@@ -1837,7 +1837,7 @@ html[data-navpos="l"] #nav .gm .gi .mi{zoom:1}
 .tdp{display:grid;grid-template-columns:repeat(var(--tdn,5),minmax(175px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px;align-items:stretch;min-height:calc(100vh - 230px)}
 .tdc{display:flex;flex-direction:column;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:8px;min-width:0}
 .tdch{display:flex;align-items:center;gap:7px;margin-bottom:8px;min-height:32px}.tdch b{font:700 15px var(--disp)}.tdch small{color:var(--mut);font-weight:700}
-.tdl{flex:1;display:flex;flex-direction:column;gap:9px}.tddn{margin-top:auto;display:flex;flex-direction:column;gap:9px;padding-top:8px}.tddh{color:var(--mut);font-weight:700;font-size:calc(var(--fs) * .85);border-top:1px dashed var(--line);padding-top:8px;text-align:center}.tdl .card{padding-right:10px}.tdl .card:not(.hascat){padding-left:17px}.tdl .card .r1,.tdl .card .r2{flex-wrap:wrap;row-gap:3px}.tdl .card .refs{flex:1 0 auto}.tdl .card .ref{white-space:nowrap;word-break:normal}.tdl .card .act{flex-wrap:wrap;gap:6px}.tdl .card .act button{white-space:nowrap}.tdl .card>.cvis{position:static!important;margin-top:6px;align-self:flex-start}.tdadv{margin:0 0 9px}.tdadv.hide{display:none}
+.tdl{flex:1;display:flex;flex-direction:column;gap:9px}.tddn{margin-top:auto;display:flex;flex-direction:column;gap:9px;padding-top:8px}.grid>.tddn.gdn{grid-column:1/-1;display:grid;grid-template-columns:inherit;margin-top:0;min-width:0}.gdn>.tddh{grid-column:1/-1}.tddh{color:var(--mut);font-weight:700;font-size:calc(var(--fs) * .85);border-top:1px dashed var(--line);padding-top:8px;text-align:center}.tdl .card{padding-right:10px}.tdl .card:not(.hascat){padding-left:17px}.tdl .card .r1,.tdl .card .r2{flex-wrap:wrap;row-gap:3px}.tdl .card .refs{flex:1 0 auto}.tdl .card .ref{white-space:nowrap;word-break:normal}.tdl .card .act{flex-wrap:wrap;gap:6px}.tdl .card .act button{white-space:nowrap}.tdl .card>.cvis{position:static!important;margin-top:6px;align-self:flex-start}.tdadv{margin:0 0 9px}.tdadv.hide{display:none}
 .hpd{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 #seg .mod[data-m="TODO"],#seg .mod[data-m="PPWK"]{position:relative}.tdn{margin-left:auto;display:inline-flex;gap:4px;align-items:center}.tdn i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:999px;display:grid;place-items:center;color:#fff;font:700 11px/1 var(--body)}.tdn i.r{background:#E5484D}.tdn i.b{background:#2F6FDE}
 html:not([data-navpos="l"]) #seg .mod[data-m="TODO"] .tdn,html:not([data-navpos="l"]) #seg .mod[data-m="PPWK"] .tdn{position:absolute;top:0;right:0}
@@ -1960,10 +1960,10 @@ html[data-navpos="l"] #app #nav .mod[data-n]::after,html[data-menu][data-navpos=
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.209</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.210</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.209</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.210</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -3413,7 +3413,9 @@ function drawCards0(){
   const out = rows.slice()
     .sort(cur === 'DOCUMENTS' ? (a, b) => String(a.titre).localeCompare(String(b.titre), 'fr', {sensitivity:'base'}) : (a,b) => (cur === 'PPWK' ? (co[a.categorie_id] ?? 999) - (co[b.categorie_id] ?? 999) : 0) || (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || String(b.cree_le).localeCompare(String(a.cree_le)));
   list.className = 'grid';
-  list.innerHTML = out.map(card).join('') || '<div class="empty">Rien ici pour le moment.</div>';
+  // CCTV : les demandes terminées sont regroupées en bas, comme dans les Todo
+  const done = cur === 'CCTV' && !showArch ? out.filter(r => kindOfM(cur, r) === 'ok').sort((a, b) => String(b.etape_le || '').localeCompare(String(a.etape_le || ''))) : [];
+  list.innerHTML = out.filter(r => !done.includes(r)).map(card).join('') + (done.length ? `<div class="tddn gdn"><div class="tddh">Terminés · ${done.length}</div>${done.map(card).join('')}</div>` : '') || '<div class="empty">Rien ici pour le moment.</div>';
   drawTiles();
 }
 function val(r, k){
@@ -3523,11 +3525,11 @@ function userHits(q){
   if (!q || q.length < 2) return [];
   const flat = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), f = flat(q), num = q.replace(/\D/g, ''), isNum = num.length >= 3 && /^[\d\s.+()-]+$/.test(q);
   return ANU.l.filter(u => flat(u.prenom + ' ' + u.nom).includes(f) || flat(u.nom + ' ' + u.prenom).includes(f) || (isNum && String(u.tel).replace(/\D/g, '').includes(num)))
-    .slice(0, 6).map(u => ({kind: 'user', module: 'USER', id: u.email, title: ((u.prenom + ' ' + u.nom).trim() || u.email), tel: u.tel, photo: u.photo}));
+    .slice(0, 6).map(u => ({kind: 'user', module: 'USER', id: u.email, title: ((u.prenom + ' ' + u.nom).trim() || u.email), tel: u.tel, photo: u.photo, part: u.part}));
 }
 function userRow(x, i){
   const a = nextAbs(x.id);
-  return `<button data-i="${i}" class="sugu" title="${x.tel ? 'Copier le numéro' : ''}"><span class="si">${/^data:image\//.test(x.photo || '') ? '<img src="' + esc(x.photo) + '" alt="">' : IC.users}</span><span class="st"><b>${esc(x.title)}</b><small>Utilisateur · ${x.tel ? '<strong>' + esc(x.tel) + '</strong>' : 'pas de numéro'}</small></span>${a ? '<span class="sua">' + esc(a) + '</span>' : ''}</button>`;
+  return `<button data-i="${i}" class="sugu" title="${x.tel ? 'Copier le numéro' : ''}"><span class="si">${/^data:image\//.test(x.photo || '') ? '<img src="' + esc(x.photo) + '" alt="">' : IC.users}</span><span class="st"><b>${esc(x.title)}</b><small>${x.part ? 'Partenaire' : 'Utilisateur'} · ${x.tel ? '<strong>' + esc(x.tel) + '</strong>' : 'pas de numéro'}</small></span>${a ? '<span class="sua">' + esc(a) + '</span>' : ''}</button>`;
 }
 function pickUser(it){
   if (!it.tel) return toast('Pas de numéro enregistré');
