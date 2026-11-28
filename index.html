@@ -280,10 +280,12 @@ html.pulse{animation:pw 3.4s ease-in-out infinite}
 .modal.on{opacity:1;pointer-events:auto}
 .sheet{background:var(--panel);border:1px solid var(--line);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px;transform:translateY(40px);transition:transform .3s var(--ease)}
 .sheet.wide{max-width:740px}
+#svS.sheet.wide.svw{max-width:1040px;width:96vw}
 .modal.on .sheet{transform:none}
 @media(min-width:800px){.modal{align-items:center}.sheet{border-radius:20px;transform:translateY(18px) scale(.96)}.modal.on .sheet{transform:none}}
 .sh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
 .sh .tt{flex:1;min-width:0}
+@media(max-width:600px){#sDet .sh{flex-wrap:wrap;row-gap:6px}#sDet .sh .tt{flex:1 1 100%}}
 .sh h3{font:700 var(--fs-t)/1.2 var(--disp);margin:0;word-break:break-word}
 .sh .sub{color:var(--mut);font-size:var(--fs);margin-top:2px}
 label{display:block;font-weight:500;color:var(--mut);margin:14px 0 6px;font-size:var(--fs)}
@@ -908,6 +910,7 @@ html[data-theme=light] .hls.u .hlt{color:#C22B31}html[data-theme=light] .hls.w .
 .hli .hx{flex:none;color:var(--mut)}
 .hli.more{justify-content:center;background:transparent;color:var(--mut)}
 .det [data-wb2][hidden]{display:none!important}
+.det dd.wb2q{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.det dd.wb2q input{flex:1 1 170px;min-width:0;margin:0}
 @keyframes dflash{0%,100%{background:var(--bg);box-shadow:0 0 0 0 rgba(255,60,60,0)}50%{background:rgba(255,60,60,.26);box-shadow:0 0 14px 1px rgba(255,60,60,.55)}}
 @media(prefers-reduced-motion:reduce){.dt3.late{animation:none;background:rgba(255,60,60,.2)}}
 .cbox.todo.al{animation:dflash 1.1s ease-in-out infinite;border-color:rgba(255,60,60,.7)}
@@ -1948,7 +1951,7 @@ html:not([data-navpos="l"]) #seg .mod[data-m="TODO"] .tdn,html:not([data-navpos=
 .svc.svok{border-color:rgba(47,179,107,.65);background:rgba(47,179,107,.13)}
 .svc.al-late{border-color:#E5484D;animation:alsoft 1.8s ease-in-out infinite}.svc.al-warn{border-color:#E8830C;animation:alsofto 1.8s ease-in-out infinite}
 .svrp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85em;margin-top:4px;color:var(--mut)}.svrp .s{padding:2px 10px}
-.svrpt{color:var(--mut)}
+.svrpt{color:var(--mut)}.svft{display:flex;align-items:flex-end;gap:8px}.svfl{flex:1;min-width:0}.svft>.s.stp{flex:none;margin:0;padding:6px 9px;justify-content:center}
 .prow .rlw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:flex-end}
 dl.det .svpb{animation:svpb 1.8s ease-in-out infinite;color:#E5484D;font-weight:700}dl.det .svpb.al-warn{color:#E8830C}
 @keyframes svpb{50%{background:rgba(255,120,40,.18)}}
@@ -1980,10 +1983,10 @@ html[data-navpos="l"] #app #nav .mod[data-n]::after,html[data-menu][data-navpos=
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.216</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.217</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.216</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.217</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2666,7 +2669,7 @@ function navBadges(){
  const repTxt=i=>'Remis à demain par '+e(i.reporte_prenom||pname(i.reporte_par));
  function card(i){
   const k=stl(i.etat)[2],x=run(i),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
-  return `<div class="svc ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" ${urg(i)?'title="Urgent"':''}>${urg(i)?'<span>Urgent</span>':''}</div>${i.nom_client||rt?`<div class="svt"><b>${e(i.nom_client||'')}</b><span>${rt}</span></div>`:''}<div class="svtit">${e(nom(i))}</div><div class="svd c-${x.c||'n'}">${x.t}</div>${i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:''}<div class="svn">Commentaires : ${i.nc||0}</div></div>`}
+  return `<div class="svc ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" ${urg(i)?'title="Urgent"':''}>${urg(i)?'<span>Urgent</span>':''}</div>${i.nom_client||rt?`<div class="svt"><b>${e(i.nom_client||'')}</b><span>${rt}</span></div>`:''}<div class="svtit">${e(nom(i))}</div><div class="svft"><div class="svfl"><div class="svd c-${x.c||'n'}">${x.t}</div>${i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:''}<div class="svn">Commentaires : ${i.nc||0}</div></div>${canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`}
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -2683,7 +2686,7 @@ function navBadges(){
    :`<div class="svg">${ST.map(([k,l,c])=>{const L=S.items.filter(i=>i.etat===k);return `<div class="svcol" data-st="${k}"><div class="svh" style="--c:${c}">${l} <small>${L.length}</small></div>${L.map(card).join('')}</div>`}).join('')}</div>`;
   h.innerHTML=note+body;
   if(!h._sv){h._sv=1;
-   h.addEventListener('click',ev=>{const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svc').dataset.id,true);return}const cd=ev.target.closest('.svc');if(cd)openDetail(cd.dataset.id)});
+   h.addEventListener('click',ev=>{const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;const sb=ev.target.closest('[data-step]');if(sb){ev.stopPropagation();const i=S.items.find(x=>x.id===sb.closest('.svc').dataset.id);if(i)steps(i);return}const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svc').dataset.id,true);return}const cd=ev.target.closest('.svc');if(cd)openDetail(cd.dataset.id)});
    h.addEventListener('dragstart',ev=>{const c=ev.target.closest('.svc');if(!c||S.arch)return;ev.dataTransfer.setData('text/plain',c.dataset.id);ev.dataTransfer.effectAllowed='move';c.classList.add('drg')});
    h.addEventListener('dragend',()=>{h.querySelectorAll('.drg,.ov').forEach(x=>x.classList.remove('drg','ov'))});
    h.addEventListener('dragover',ev=>{const c=ev.target.closest('.svcol');if(!c)return;ev.preventDefault();h.querySelectorAll('.ov').forEach(x=>{if(x!==c)x.classList.remove('ov')});c.classList.add('ov')});
@@ -2732,9 +2735,9 @@ function navBadges(){
   const ph=S.fl.map((f,n)=>{const isI=/^image\//.test(f.mime||'');const th=f.thumb?(String(f.thumb).startsWith('data:')?f.thumb:'data:image/jpeg;base64,'+f.thumb):'';return `<div class="ph" data-a="fopen" data-i="${n}" title="${e(f.nom)}">${isI&&th?`<img alt="${e(f.nom)}" src="${th}">`:`<span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.nom)}</span>`}${w?`<button class="x" data-a="fdel" data-i="${n}" aria-label="Supprimer" title="Supprimer">${IC.close}</button>`:''}</div>`}).join('');
   const add=w?`<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFu" multiple hidden></label>`:'';
   const cml=S.cm.length?S.cm.map((c,n)=>`<div class="cmr"><div class="cmw"><b>${e(pname(c.par))}</b><small>${fd(c.le)}</small></div><i class="cmv"></i><div class="cmx">${e(c.texte)}</div>${(adm()||String(c.par).toLowerCase()===me())?`<button class="ico sm warn" data-a="cmdel" data-i="${n}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>`:''}</div>`).join(''):'<div class="m">Aucun commentaire.</div>';
-  o.innerHTML=hd(nom(i),acts)+`<div class="scg"><div class="scl"><div>${stat}</div><dl class="det">${dl}</dl>
-   <div id="xBlocks"><div class="xh">Pièces jointes${S.fl.length?' · '+S.fl.length:''}</div><div class="pgrid">${ph}${add}</div></div></div><div class="scr">
-  <div class="cmb"><div class="cmbh"><span>Commentaires${S.cm.length?' · '+S.cm.length:''}</span>${w&&!S.cmOpen?`<button class="ico sm" data-a="cmnew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>`:''}</div>${w&&S.cmOpen?`<div class="cmi cmn"><textarea id="svCt" rows="4" maxlength="1000" placeholder="Écris ton commentaire…">${e(S.cmD)}</textarea><div class="cma"><button class="s" data-a="cmcancel">Annuler</button><button class="p" data-a="cmadd">Enregistrer</button></div></div>`:''}<div class="cml">${cml}</div></div></div></div>`}
+  o.innerHTML=hd(nom(i),acts)+`<div class="scg"><div class="scl"><div>${stat}</div><dl class="det">${dl}</dl></div><div class="scr">
+  <div class="cmb"><div class="cmbh"><span>Commentaires${S.cm.length?' · '+S.cm.length:''}</span>${w&&!S.cmOpen?`<button class="ico sm" data-a="cmnew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>`:''}</div>${w&&S.cmOpen?`<div class="cmi cmn"><textarea id="svCt" rows="4" maxlength="1000" placeholder="Écris ton commentaire…">${e(S.cmD)}</textarea><div class="cma"><button class="s" data-a="cmcancel">Annuler</button><button class="p" data-a="cmadd">Enregistrer</button></div></div>`:''}<div class="cml">${cml}</div></div>
+  <div id="xBlocks"><div class="xh">Pièces jointes${S.fl.length?' · '+S.fl.length:''}</div><div class="pgrid">${ph}${add}</div></div></div></div>`;o.classList.add('svw')}
  async function fget(f){return api('suivi_file_get',{id:f.id})}
  async function onM(ev){
   const c=ev.target.closest('[data-cp]');if(c){cp(c.dataset.cp);return}
@@ -2779,7 +2782,7 @@ function navBadges(){
   if(F.type==='demande'){const b=q('#svBi'),r=q('#svRi'),m=q('#svMs'),mc=q('#svMc');if(b){b.value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!F.bordereaux.includes(x))F.bordereaux.push(x)});b.value=''}if(r){const v=r.value.trim();if(v&&!F.routes.includes(v))F.routes.push(v);r.value=''}if(m)F.motifSel=m.value;if(mc)F.motifC=mc.value}}
  function routesList(){const s=new Set();try{(cache.ENTREPRISES||[]).forEach(r=>entR(r).forEach(x=>{const n=String(x.nom||'').trim();if(n)s.add(n)}))}catch(x){}S.items.forEach(i=>(i.routes||[]).forEach(r=>s.add(r)));return [...s].sort()}
  function draw2(){const F=S.F,o=q('#svS');if(!F||!o)return;
-  o.classList.remove('wbx');
+  o.classList.remove('wbx','svw');
   const d=F.type==='demande';
   const vs=(a,list,cur)=>`<div class="vsel">${list.map(([v,l])=>`<button type="button" class="s vb${cur===v?' on':''}" data-a="${a}" data-v="${v}">${l}</button>`).join('')}</div>`;
   o.innerHTML=hd((F.id?'Modifier':'Nouveau')+(d?' demande':' information'),`<button class="ico sm ok ic0" data-a="f_save" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button>`,'f_cancel')+
@@ -3969,8 +3972,12 @@ function renderDet(){
     if (WB2[x.k]) {
       const on = wb2Key(v.categorie_id) === x.k;
       if (ed) return `<dt data-wb2="${x.k}"${on ? '' : ' hidden'}>${x.l}</dt><dd class="ed" data-wb2="${x.k}"${on ? '' : ' hidden'}>${editCell(x, v)}</dd>`;
-      const h2 = on && viewCell(x, r);
-      return h2 ? `<dt>${x.l}</dt><dd>${h2}</dd>` : '';
+      if (!on) return '';
+      const h2 = viewCell(x, r);
+      if (h2) return `<dt>${x.l}</dt><dd>${h2}</dd>`;
+      // pas encore renseigné : saisie ou scan directement dans la fiche
+      if (!w || showArch || String(r.id).startsWith('tmp_')) return '';
+      return `<dt>${x.l}</dt><dd class="wb2q"><input id="q_wb2" data-k="${x.k}" value="${esc(det.wb2Draft || '')}" placeholder="Numéro du bordereau" autocomplete="off"><button type="button" class="s" data-scan="q_wb2">${IC.scan}Scanner</button><button type="button" class="ico sm ok" id="wb2Ok" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button></dd>`;
     }
     if (ed) return `<dt>${x.l}</dt><dd class="ed">${editCell(x, v)}</dd>`;
     if (hideView(x.k)) return '';
@@ -4005,6 +4012,13 @@ function renderDet(){
   const src = r && !ed && document.querySelector('#main [data-id="' + (window.CSS && CSS.escape ? CSS.escape(String(r.id)) : r.id) + '"]');
   if (src && (src.classList.contains('al-late') || src.classList.contains('al-warn') || src.classList.contains('alh'))) el.querySelectorAll('.dstat .tag, .bbs .bb.u').forEach(x => x.classList.add('dal', src.classList.contains('al-warn') ? 'w' : 'l'));
   if ($('#dHist')) $('#dHist').onclick = () => openHist(r);
+  const q2 = el.querySelector('#q_wb2');
+  if (q2) {
+    const save = () => { const v = q2.value.replace(/\s+/g, '').toUpperCase(); if (!v) return toast('Saisis ou scanne le bordereau'); det.wb2Draft = ''; saveLocal(r, {[q2.dataset.k]: v}); renderDet(); };
+    q2.oninput = () => det.wb2Draft = q2.value;
+    q2.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); save(); } };
+    el.querySelector('#wb2Ok').onclick = save;
+  }
   $('#dX').onclick = () => (ed && r) ? (det.editing = false, renderDet()) : closeDet();
   if ($('#dPen')) $('#dPen').onclick = () => { det.editing = true; renderDet(); };
   if ($('#dDocDel')) $('#dDocDel').onclick = () => delDoc(r);
