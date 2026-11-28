@@ -460,7 +460,7 @@ html:not([data-theme="light"]) .cvis.pv{color:#b87b7b}html:not([data-theme="ligh
 .lsearch>svg{display:none!important}:root:root:root .lsearch input{padding-left:10px!important}
 .prt,.pri{--mc:255,90,42!important}
 :root:root:root .card:hover,:root:root:root .ht.hcal:hover,:root:root:root .hr>.ht:hover{transform:none!important}
-*{scrollbar-width:thin;scrollbar-color:rgba(128,138,158,.5) transparent}
+
 :root:root:root .seg2 button.on,:root:root:root .vis2 button.on,:root:root:root .vb.on{background:#2F6FDE!important;border-color:#2F6FDE!important;color:#fff!important}
 html[data-menu] #nav .mod[data-n]::after{display:inline-flex!important;align-items:center;justify-content:center;line-height:1!important;padding:1px 5px 0!important}
 .card.lib>.cvis{position:static!important;display:inline-flex;margin:4px 0 2px;left:auto!important;bottom:auto!important}
@@ -1975,6 +1975,66 @@ html[data-navpos="l"] #app #nav .mod[data-n]::after,html[data-menu][data-navpos=
 .rmc{background:rgba(128,138,158,.12)}
 @media(prefers-reduced-motion:reduce){.card.al-late,.card.al-warn,.card.alh{animation:none!important}}
 #nav #seg .mod[data-m=ADMIN].on,#nav .mod[data-m=ADMIN].on{--mc:238,70,80}#nav #seg .mod[data-m=ADMIN].on .mi{color:#ee4650!important}
+/* ===== Cadre à la hauteur de l'écran, ascenseur dans la colonne concernée (ordinateur et tablette) ===== */
+.svstack{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.svg .svcol{display:flex;flex-direction:column;min-width:0}.svstack>.svcol{flex:1 0 auto}
+@media(min-width:901px){.svg{grid-template-columns:repeat(3,minmax(190px,1fr)) minmax(0,1fr)}}
+.svls{padding:3px}
+@media(max-width:900px){.svg .svvoid{display:none}.svg{grid-template-columns:repeat(3,minmax(220px,1fr))}}
+@media (hover:hover) and (pointer:fine){
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background-color:var(--sbc,#ff8a1f);border:3px solid transparent;background-clip:padding-box;border-radius:99px;min-height:36px;min-width:36px}
+::-webkit-scrollbar-thumb:hover{border-width:2px}
+}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#ff8a1f transparent}}
+.tdl,.svls{--sbc:var(--c)}.rmls{--sbc:rgb(var(--rc))}.lsr .grid{--sbc:rgb(238,70,80)}
+html.fitpg #main{padding-bottom:0!important}
+html.fitpg body{min-height:0!important}
+html.fitpg #main>.pg,html.fitpg #main>.lsr,html.fitpg #main>.home{height:var(--pgh)!important;min-height:0!important;margin-bottom:0!important;overflow:hidden}
+html.fitpg #main>.pg{display:flex;flex-direction:column}
+html.fitpg #main>.pg>*{flex:none}
+/* par défaut : la dernière zone de la page prend la place restante et défile */
+html.fitpg #main>.pg>:last-child{flex:1 1 0;min-height:0;overflow:auto}
+html.fitpg #main>.pg>.grid,html.fitpg #main>.pg>.lgrid{align-content:start;padding:3px}
+/* Todo et PPWK */
+html.fitpg #main>.pg>.tdp{min-height:0!important;grid-template-rows:minmax(0,1fr);overflow-x:auto;overflow-y:hidden}
+html.fitpg .tdp .tdc{min-height:0}
+html.fitpg .tdp .tdl{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:3px}
+html.fitpg .tdp .tdl>*{flex-shrink:0}
+html.fitpg .tdp .tdadv{max-height:45%;overflow-y:auto}
+/* Suivi Spark */
+html.fitpg #main>.pg>#svHost,html.fitpg #main>.pg[data-m=SUIVI]>.pgbody{display:flex;flex-direction:column;overflow:hidden}
+html.fitpg #main .pgbody>.svnote{flex:none}
+html.fitpg #main .pgbody>.svg{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);overflow-x:auto;overflow-y:hidden;padding-bottom:0}
+html.fitpg #main .pgbody>.svl{flex:1 1 0;min-height:0;overflow:auto;align-content:start}
+html.fitpg .svg .svcol{min-height:0}
+html.fitpg .svstack>.svcol{flex:1 1 0}
+html.fitpg .svg .svls{flex:1 1 0;min-height:0;overflow-y:auto}
+/* RoadMap */
+html.fitpg #main>.pg>#rmBody{display:flex;flex-direction:column;overflow:hidden}
+html.fitpg #rmBody>.rmtop{flex:none}
+html.fitpg #rmBody>.rmg{flex:1 1 0;min-height:0;grid-auto-rows:minmax(0,1fr)}
+html.fitpg .rmg>.rmc{display:flex;flex-direction:column;min-height:0}
+html.fitpg .rmls{flex:1 1 0;min-height:0;overflow-y:auto}
+/* SCMS et CCTV */
+html.fitpg #main>.lsr{grid-template-rows:minmax(0,1fr)}
+html.fitpg .lsr>.lcol{min-height:0}
+html.fitpg .lsr>.lcol>.abh{flex:none}
+html.fitpg .lsr>.lcol>.grid{flex:1 1 0;min-height:0;overflow-y:auto;align-content:start;padding:3px}
+/* Administration */
+html.fitpg #main>.pg>#admPg{display:flex;flex-direction:column;overflow:hidden}
+html.fitpg #admPg>.abh{flex:none}
+html.fitpg #admPg>.adm{flex:1 1 0;min-height:0}
+html.fitpg #admPg .adg{height:100%;grid-template-rows:minmax(0,1fr)}
+html.fitpg #admPg .at{min-height:0;overflow-y:auto}
+/* Accueil */
+html.fitpg #main>.home{display:flex;flex-direction:column}
+html.fitpg .home>h2{flex:none}
+html.fitpg .home>.hv5{flex:1 1 0;min-height:0}
+html.fitpg .home .hbtns{flex:none}
+html.fitpg .home .hcal{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 </style>
 </head>
 <body>
@@ -1989,10 +2049,10 @@ html[data-navpos="l"] #app #nav .mod[data-n]::after,html[data-menu][data-navpos=
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.221</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.222</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.221</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.222</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2629,7 +2689,9 @@ function navBadges(){
     const host = $('#rmBody'); if (!host || cur !== 'ROADMAP') return;
     if (ed) { form(); if (!open) $('#rmT').focus(); }
     const a = get();
-    host.innerHTML = '<div class="rmtop"><button class="s" id="rmNew">+ Nouvelle tâche</button></div><div class="rmg">' + ST.map(s => { const L = a.filter(x => x.st === s[0]); return '<section class="rmc" data-st="' + s[0] + '"><div class="rmh">' + s[1] + ' <small>' + L.length + '</small></div>' + (L.map((x, i) => '<div class="rmi' + (s[0] !== 'done' ? ' mv' : '') + '" tabindex="0" role="button" draggable="true" data-id="' + esc(x.id) + '"><b>' + rmIc(x.ic) + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (s[0] !== 'done' ? '<i class="rmo"><button type="button" data-mv="-1" title="Monter" aria-label="Monter"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-mv="1" title="Descendre" aria-label="Descendre"' + (i < L.length - 1 ? '' : ' disabled') + '>▼</button></i>' : '') + '</div>').join('') || '<div class="rme">Rien ici</div>') + '</section>'; }).join('') + '</div>';
+    const rmY = [...host.querySelectorAll('.rmls')].map(x => x.scrollTop);
+    host.innerHTML = '<div class="rmtop"><button class="s" id="rmNew">+ Nouvelle tâche</button></div><div class="rmg">' + ST.map(s => { const L = a.filter(x => x.st === s[0]); return '<section class="rmc" data-st="' + s[0] + '"><div class="rmh">' + s[1] + ' <small>' + L.length + '</small></div><div class="rmls">' + (L.map((x, i) => '<div class="rmi' + (s[0] !== 'done' ? ' mv' : '') + '" tabindex="0" role="button" draggable="true" data-id="' + esc(x.id) + '"><b>' + rmIc(x.ic) + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (s[0] !== 'done' ? '<i class="rmo"><button type="button" data-mv="-1" title="Monter" aria-label="Monter"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-mv="1" title="Descendre" aria-label="Descendre"' + (i < L.length - 1 ? '' : ' disabled') + '>▼</button></i>' : '') + '</div>').join('') || '<div class="rme">Rien ici</div>') + '</div></section>'; }).join('') + '</div>';
+    host.querySelectorAll('.rmls').forEach((x, i) => { x.scrollTop = rmY[i] || 0; });
     $('#rmNew').onclick = () => { ed = {id: Date.now().toString(36), t: '', d: '', st: 'wait'}; ask = null; draw(); };
     host.querySelectorAll('.rmi').forEach(b => b.onclick = e => { const m = e.target.closest('[data-mv]'); if (m) return move(b.dataset.id, Number(m.dataset.mv)); if (e.target.closest('.rmo')) return; ed = Object.assign({}, a.find(x => x.id === b.dataset.id)); ask = null; draw(); });
     host.querySelectorAll('.rmi').forEach(b => b.onkeydown = e => { if (e.target === b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); b.click(); } });
@@ -2688,9 +2750,12 @@ function navBadges(){
   const h=S.host;if(!h||!h.isConnected)return;
   bar();
   const note=`<p class="m svnote">Délais comptés de ${S.heures[0]} h à ${S.heures[1]} h, du lundi au vendredi (hors jours fériés).${S.arch?' · Archives':''}</p>`;
+  const col=key=>{const [k,l,c]=stl(key),L=S.items.filter(i=>i.etat===k);return `<div class="svcol" data-st="${k}" style="--c:${c}"><div class="svh">${l} <small>${L.length}</small></div><div class="svls">${L.map(card).join('')}</div></div>`};
+  const keep=[...h.querySelectorAll('.svls')].map(x=>[x.parentNode.dataset.st,x.scrollTop]);
   const body=S.arch?`<div class="svl">${S.items.map(card).join('')||'<div class="empty">Aucune archive</div>'}</div>`
-   :`<div class="svg">${ST.map(([k,l,c])=>{const L=S.items.filter(i=>i.etat===k);return `<div class="svcol" data-st="${k}"><div class="svh" style="--c:${c}">${l} <small>${L.length}</small></div>${L.map(card).join('')}</div>`}).join('')}</div>`;
+   :`<div class="svg"><div class="svstack">${col('A_FAIRE')}${col('BLOQUE')}</div>${col('EN_COURS')}${col('TERMINE')}<div class="svvoid" aria-hidden="true"></div></div>`;
   h.innerHTML=note+body;
+  keep.forEach(([k,y])=>{const x=h.querySelector('.svcol[data-st="'+k+'"] .svls');if(x)x.scrollTop=y});
   if(!h._sv){h._sv=1;
    h.addEventListener('click',ev=>{const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;const sb=ev.target.closest('[data-step]');if(sb){ev.stopPropagation();const i=S.items.find(x=>x.id===sb.closest('.svc').dataset.id);if(i)steps(i);return}const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svc').dataset.id,true);return}const cd=ev.target.closest('.svc');if(cd)openDetail(cd.dataset.id)});
    h.addEventListener('dragstart',ev=>{const c=ev.target.closest('.svc');if(!c||S.arch)return;ev.dataTransfer.setData('text/plain',c.dataset.id);ev.dataTransfer.effectAllowed='move';c.classList.add('drg')});
@@ -6437,6 +6502,29 @@ async function openAbsReq(pre){
   document.addEventListener('mouseout', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) hide(); });
   document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[title],[data-tip]'); if (el) { arm(el); if (e.target.matches(':focus-visible')) show(el); } });   // au clavier seulement : un clic ne laisse pas de bulle
   ['focusout', 'mousedown', 'click', 'scroll', 'keydown'].forEach(ev => document.addEventListener(ev, hide, true));
+})();
+</script>
+<script>
+// Hauteur des cadres : du haut du cadre au bandeau du bas (le zoom des paramètres est compensé)
+(function(){
+  const d = document.documentElement; let q = 0;
+  const run = () => { q = 0;
+    const on = innerWidth > 900 && innerHeight >= 520;
+    const f = document.querySelector('#main > .pg, #main > .lsr, #main > .home');
+    d.classList.toggle('fitpg', on && !!f);
+    if (!on || !f) return;
+    const z = parseFloat(d.style.zoom) || 1, ft = document.getElementById('foot');
+    const top = f.getBoundingClientRect().top + scrollY, bot = ft ? ft.getBoundingClientRect().height : 0;
+    const h = Math.max(320, Math.floor((innerHeight - top - bot) / z) - 8) + 'px';
+    if (d.style.getPropertyValue('--pgh') !== h) d.style.setProperty('--pgh', h);
+  };
+  const sched = () => { if (!q) q = requestAnimationFrame(run); };
+  addEventListener('resize', sched);
+  const m = document.getElementById('main'); if (m) new MutationObserver(sched).observe(m, {childList: true, subtree: true});
+  new MutationObserver(sched).observe(d, {attributes: true, attributeFilter: ['style', 'data-dense', 'data-ultra', 'data-navpos', 'data-menu']});
+  const a = document.getElementById('app'); if (a) new MutationObserver(sched).observe(a, {attributes: true, attributeFilter: ['class']});
+  if (window.ResizeObserver) { const ro = new ResizeObserver(sched); ['nav', 'foot'].forEach(id => { const e = document.getElementById(id); if (e) ro.observe(e); }); const hd = document.querySelector('header'); if (hd) ro.observe(hd); }
+  sched();
 })();
 </script>
 </body>
