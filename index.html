@@ -831,9 +831,9 @@ html[data-theme=light] .hc b{color:var(--ink)}
 .absb{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px}
 .abh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.abh h3{margin:0;flex:1}
 .hbub{margin-left:auto;background:#ff8a1f;color:#fff;font:700 12px var(--body);min-width:22px;height:22px;padding:0 7px;border-radius:11px;display:grid;place-items:center}
-.abt{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}table.abt th,table.abt td{padding:3px 1px}.abt th.tdy,.abt td.tdy{background:rgba(255,196,40,.24)}.abt th.tdy{border-radius:8px 8px 0 0}.abt th:first-child{width:84px}table.abt .wk{padding-left:6px}.abc.wend{background:transparent}.abt th.wkh{text-align:left;font-weight:700}
+.abt{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}table.abt th,table.abt td{padding:3px 1px}.abt th.tdy,.abt td.tdy{background:rgba(255,196,40,.24)}.abt th.tdy{border-radius:8px 8px 0 0}.abt th:first-child{width:100px}table.abt .wk{padding-left:6px}.abc.wend{background:transparent}.abt th.wkh{text-align:left;font-weight:700}
 .abt th{font-size:.7em;line-height:1.1;color:var(--mut);font-weight:700;text-align:center}.abt th.td{color:var(--blue)}
-.abt td.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;padding:3px 6px 3px 4px}
+.abt td.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;padding:3px 6px 3px 4px}
 .abc{display:flex;height:22px;width:100%;border-radius:2px;background:var(--raised);overflow:hidden}
 .abc i{flex:1;min-width:0;overflow:hidden;display:grid;place-items:center;font:700 11px var(--body);font-style:normal;color:#fff}
 .abc.adm{cursor:pointer}.abc.adm:hover{outline:2px solid var(--blue)}.abc{position:relative}.abn{position:absolute;right:0;top:0;width:0;height:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent rgba(0,0,0,.6) transparent transparent;pointer-events:none}.abq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.abq b{background:#e53935;color:#fff;border-radius:12px;padding:3px 12px;font:700 13px var(--body)}.abq span{font-size:.85em;opacity:.85}
@@ -907,8 +907,11 @@ html[data-theme=light] .hls.u .hlt{color:#C22B31}html[data-theme=light] .hls.w .
 .hli .hn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .hli .hx{flex:none;color:var(--mut)}
 .hli.more{justify-content:center;background:transparent;color:var(--mut)}
+.det [data-wb2][hidden]{display:none!important}
 @keyframes dflash{0%,100%{background:var(--bg);box-shadow:0 0 0 0 rgba(255,60,60,0)}50%{background:rgba(255,60,60,.26);box-shadow:0 0 14px 1px rgba(255,60,60,.55)}}
 @media(prefers-reduced-motion:reduce){.dt3.late{animation:none;background:rgba(255,60,60,.2)}}
+.cbox.todo.al{animation:dflash 1.1s ease-in-out infinite;border-color:rgba(255,60,60,.7)}
+@media(prefers-reduced-motion:reduce){.cbox.todo.al{animation:none;background:rgba(255,60,60,.2)}}
 html[data-theme=light] .dt3.warn b{color:#B45309}
 .dstat{flex-wrap:wrap}.dstat .dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1;min-width:0}.dstat .dl .bbs{display:contents}
 .ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0}.ph.add svg{margin:0}
@@ -1843,7 +1846,7 @@ html[data-navpos="l"] #nav .gm .gi .mi{zoom:1}
 .tdp{display:grid;grid-template-columns:repeat(var(--tdn,5),minmax(175px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px;align-items:stretch;min-height:calc(100vh - 230px)}
 .tdc{display:flex;flex-direction:column;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:8px;min-width:0}
 .tdch{display:flex;align-items:center;gap:7px;margin-bottom:8px;min-height:32px}.tdch b{font:700 15px var(--disp)}.tdch small{color:var(--mut);font-weight:700}
-.tdl{flex:1;display:flex;flex-direction:column;gap:9px}.tddn{margin-top:auto;display:flex;flex-direction:column;gap:9px;padding-top:8px}.lsr>.lcol{display:flex;flex-direction:column}.grid.gcol{display:flex;flex-direction:column;flex:1}.gcol>.gact,.gcol>.gdn{display:grid;grid-template-columns:inherit;gap:inherit;align-items:start;min-width:0}.gcol>.gdn{margin-top:auto}.gdn>.tddh{grid-column:1/-1}.tddh{color:var(--mut);font-weight:700;font-size:calc(var(--fs) * .85);border-top:1px dashed var(--line);padding-top:8px;text-align:center}.tdl .card{padding-right:10px}.tdl .card:not(.hascat){padding-left:17px}.tdl .card .r1,.tdl .card .r2{flex-wrap:wrap;row-gap:3px}.tdl .card .refs{flex:1 0 auto}.tdl .card .ref{white-space:nowrap;word-break:normal}.tdl .card .act{flex-wrap:wrap;gap:6px}.tdl .card .act button{white-space:nowrap}.tdl .card>.cvis{position:static!important;margin-top:6px;align-self:flex-start}.tdadv{margin:0 0 9px}.tdadv.hide{display:none}
+.tdl{flex:1;display:flex;flex-direction:column;gap:9px}.tdc.ov{outline:2px dashed var(--blue);outline-offset:-2px}.card[draggable=true]{cursor:grab}.card.drg{opacity:.45}.tddn{margin-top:auto;display:flex;flex-direction:column;gap:9px;padding-top:8px}.lsr>.lcol{display:flex;flex-direction:column}.grid.gcol{display:flex;flex-direction:column;flex:1}.gcol>.gact,.gcol>.gdn{display:grid;grid-template-columns:inherit;gap:inherit;align-items:start;min-width:0}.gcol>.gdn{margin-top:auto}.gdn>.tddh{grid-column:1/-1}.tddh{color:var(--mut);font-weight:700;font-size:calc(var(--fs) * .85);border-top:1px dashed var(--line);padding-top:8px;text-align:center}.tdl .card{padding-right:10px}.tdl .card:not(.hascat){padding-left:17px}.tdl .card .r1,.tdl .card .r2{flex-wrap:wrap;row-gap:3px}.tdl .card .refs{flex:1 0 auto}.tdl .card .ref{white-space:nowrap;word-break:normal}.tdl .card .act{flex-wrap:wrap;gap:6px}.tdl .card .act button{white-space:nowrap}.tdl .card>.cvis{position:static!important;margin-top:6px;align-self:flex-start}.tdadv{margin:0 0 9px}.tdadv.hide{display:none}
 .hpd{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 #seg .mod[data-m="TODO"],#seg .mod[data-m="PPWK"]{position:relative}.tdn{margin-left:auto;display:inline-flex;gap:4px;align-items:center}.tdn i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:999px;display:grid;place-items:center;color:#fff;font:700 11px/1 var(--body)}.tdn i.r{background:#E5484D}.tdn i.b{background:#2F6FDE}
 html:not([data-navpos="l"]) #seg .mod[data-m="TODO"] .tdn,html:not([data-navpos="l"]) #seg .mod[data-m="PPWK"] .tdn{position:absolute;top:0;right:0}
@@ -1919,6 +1922,11 @@ html:not([data-navpos="l"]) #seg .mod[data-m="TODO"] .tdn,html:not([data-navpos=
 .avp{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;overflow:hidden;background:rgba(128,138,158,.2);color:var(--mut)}.avp img{width:100%;height:100%;object-fit:cover}.avp svg{width:50%;height:50%}.avp.xl{width:84px;height:84px}
 .sugu .si img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pfph{display:flex;align-items:center;gap:16px;margin:0 0 16px}.pfbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pfg{max-width:640px}.pftop{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:stretch}.pfcol{display:flex;flex-direction:column;gap:10px}
+.pftop .pfph{flex-direction:column;justify-content:center;text-align:center;gap:8px;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px}.pftop .pfbt{justify-content:center;margin:0}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}.fld label{margin:0}.fld input{width:100%;min-width:0;margin:0}
+.pfds{margin:18px 0 8px}.pf2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pfhl{margin:14px 0 6px;font-weight:700}.pf4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.pftop{grid-template-columns:1fr}.pftop .pfph{order:-1}.pf4{grid-template-columns:1fr 1fr}}
 .uhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.uhead h3{margin:0}
 .ugr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
 .utile{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 10px 14px;min-width:0}.utile b{font:700 var(--fs-b) var(--disp);color:var(--hi);max-width:100%;overflow-wrap:anywhere}.utile .utel{color:var(--mut)}.utile small{color:#E5543A}.utile button{margin-top:auto}.utile.off{opacity:.62}
@@ -1972,10 +1980,10 @@ html[data-navpos="l"] #app #nav .mod[data-n]::after,html[data-menu][data-navpos=
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.215</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.216</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.215</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.216</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2920,10 +2928,11 @@ async function renderTodo(want){
   const title = (tdBoard === 'PPWK' ? 'PPWK' : 'Todo') + (tdView === 'arch' ? ' · Archives' : '');
   $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="tdArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${addChoices().length ? '<button class="p addbtn" id="bAdd">' + IC.plus + 'Ajouter</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
     const nv = c.cat ? 'dossier « ' + c.label + ' »' : (MODS[c.m].nv || MODS[c.m].label);
-    return `<section class="tdc" data-m="${c.m}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
+    return `<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
   const box = $('#main .tdp');
   box.querySelectorAll('.tdc').forEach(c => c.addEventListener('click', () => focusMod(c.dataset.m), true));
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
+  if (tdBoard === 'PPWK') ppwkDnD(box);
   box.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { focusMod(b.dataset.new); tdNewCat = b.dataset.cat; openDetail(null, true); tdNewCat = ''; });
   box.querySelectorAll('[data-advice]').forEach(b => b.onclick = () => { tdAdvice = !tdAdvice; box.querySelector('.tdadv').classList.toggle('hide', !tdAdvice); });
   $('#tdArch').onclick = () => { showArch = !showArch; renderTodo('VIEW'); };
@@ -2935,6 +2944,24 @@ async function renderTodo(want){
   if (need) { try { await wait(() => tdFetch(f, tdView)); } catch (e) { toast(e.message); } rows = cache[key()] || []; tdDraw(); }
   else if (f) rows = cache[key()] || [];
   return need ? undefined : void all;
+}
+// PPWK : glisser un dossier d'une colonne (type) à une autre
+function ppwkDnD(box){
+  let id = null;
+  const clear = () => box.querySelectorAll('.tdc.ov').forEach(x => x.classList.remove('ov'));
+  box.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.card[draggable="true"]'); if (!c) return; id = c.dataset.id; e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('drg'); });
+  box.addEventListener('dragend', e => { id = null; clear(); if (e.target.classList) e.target.classList.remove('drg'); });
+  box.addEventListener('dragover', e => { const s = e.target.closest('.tdc'); if (!id || !s) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if (!s.classList.contains('ov')) { clear(); s.classList.add('ov'); } });
+  box.addEventListener('drop', e => {
+    const s = e.target.closest('.tdc'); if (!id || !s) return; e.preventDefault(); clear();
+    const moved = id; id = null;
+    focusMod('PPWK');
+    const r = rows.find(x => x.id === moved), cat = s.dataset.cat;
+    if (!r || !cat || r.categorie_id === cat) return;
+    saveLocal(r, {categorie_id: cat});
+    tdDraw();
+    toast('Déplacé vers « ' + s.querySelector('.tdch b').textContent + ' »');
+  });
 }
 // Compteurs du menu « Todo » : rouge = à faire, bleu = en cours
 function todoBadges(){
@@ -3491,8 +3518,9 @@ function card(r){
   const M = MODS[cur], kind = kindOf(r), name = String(M.name(r) || '').toUpperCase();
   const tmp = r._tmp === true, w = canWrite();
   const tag = `<span class="tag ${kind}">${esc(stLabR(r))}</span>`;
-  const refs = r.waybill || r.pid
-    ? `<div class="refs ${name ? '' : 'solo'}">${lnkc(r.waybill, r.pid && r.waybill ? 'AWB' : '')}${lnkc(r.pid, r.waybill ? 'PID' : '')}</div>` : '';
+  const k2 = cur === 'PPWK' ? wb2Key(r.categorie_id) : '', v2 = k2 ? r[k2] : '';
+  const refs = r.waybill || r.pid || v2
+    ? `<div class="refs ${name ? '' : 'solo'}">${lnkc(r.waybill, (r.pid || v2) && r.waybill ? 'AWB' : '')}${lnkc(r.pid, r.waybill ? 'PID' : '')}${v2 ? lnkc(v2, WB2[k2]) : ''}</div>` : '';
   const bub = r.location ? `<span class="bub" title="Étagère">${IC.pin}${esc(r.location)}</span>` : '';
   const urg = '';
   const dem = cur === 'CCTV' ? String(val(r, 'demande') || '').replace(/\s+/g, ' ').trim() : '';
@@ -3510,7 +3538,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = todoOn() ? stLabel(r.etape) : '';   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur));
-  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${gcl(r)}" ${gst(r)} data-id="${r.id}">${cl ? `<div class="rcat" title="${esc(cl)}"><span>${esc(cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${esc(cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -3523,7 +3551,7 @@ let sTimer = 0, sSeq = 0, sItems = [], sHl = -1, sQ = '';
 function localHits(q){
   const out = [];
   Object.keys(MODS).forEach(m => (cache[m] || []).forEach(r => {
-    const hay = [m === 'ENTREPRISES' ? r.nom + ' ' + r.adresse : '', r.waybill, r.pid, r.nom_client, r.nom_dest, r.titre, r.motif_libre, (r.fichiers || []).map(f => f.nom).join(' '), r.remarque, r.location, r.commentaire, r.mots_cles, r.texte ? htmlText(r.texte) : '', CMMODS.includes(m) ? (CMT[r.id] || []).map(c => c.texte).join(' ') : ''].join(' ').toLowerCase();
+    const hay = [m === 'ENTREPRISES' ? r.nom + ' ' + r.adresse : '', r.waybill, r.waybill_atr, r.waybill_rt, r.pid, r.nom_client, r.nom_dest, r.titre, r.motif_libre, (r.fichiers || []).map(f => f.nom).join(' '), r.remarque, r.location, r.commentaire, r.mots_cles, r.texte ? htmlText(r.texte) : '', CMMODS.includes(m) ? (CMT[r.id] || []).map(c => c.texte).join(' ') : ''].join(' ').toLowerCase();
     if (hay.includes(q)) out.push({kind:'row', module:m, id:r.id, title:String((m === 'ENTREPRISES' && r.nom) || r.nom_client || r.nom_dest || r.titre || r.waybill || r.pid || MODS[m].label).toUpperCase(), sub:[r.waybill, r.pid].filter(Boolean).join(' · '), archive:false});
   }));
   const prH = [];
@@ -3736,7 +3764,8 @@ function doStep(r, code){
   const m = cur, k = key();
   r = live(r); if (det && det.r && det.r.id === r.id) det.r = r; if (bandR && bandR.id === r.id) bandR = r;
   if (m === 'HP' && code === 'OUVRIR_SPARK') return hpVersSpark(r);
-  const old = {etape:r.etape, etape_par:r.etape_par, etape_le:r.etape_le, paye:r.paye, paye_le:r.paye_le};
+  const old = {etape:r.etape, etape_par:r.etape_par, etape_le:r.etape_le, paye:r.paye, paye_le:r.paye_le, scms_le:r.scms_le};
+  if (m === 'SECURITY' && code === 'SCMS_CREE') r.scms_le = new Date().toISOString();
   if (m === 'HP' && code === 'PAYE') { r.paye = true; r.paye_le = r.paye_le || todayISO(); }
   const ev = {date_heure:new Date().toISOString(), utilisateur:ME.email, action:'etape', ancienne_valeur:old.etape, nouvelle_valeur:code};
   Object.assign(r, {etape:code, etape_par:ME.email, etape_le:ev.date_heure});
@@ -3877,10 +3906,13 @@ function drawHist(r, m = cur){
   box.innerHTML = histHtml(h, m);
 }
 
+// PPWK : certains types ont un second bordereau, un champ distinct pour chacun (la valeur reste si le dossier change de type)
+const WB2 = {waybill_atr: 'ATR', waybill_rt: 'RT'};
+const wb2Key = id => { const c = catsFor('PPWK').find(x => x.id === id), l = c ? String(c.libelle).toUpperCase() : ''; return /A(TR|CR)\b.*SIGN/.test(l) ? 'waybill_atr' : /PPWK\s*RTO/.test(l) ? 'waybill_rt' : ''; };
 function viewCell(x, r){
   const v = r[x.k];
   if (x.t === 'addr') return v ? '<span class="adrow"><span class="adrv">' + esc(v) + '</span>' + mapBtn(v, r.geo, '', (MODS[cur] && MODS[cur].name) ? MODS[cur].name(r) : '') + '</span>' : '';
-  if (x.k === 'waybill' || x.k === 'pid') return v ? link(v) + `<button class="cp" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button>` : '';
+  if (x.k === 'waybill' || WB2[x.k] || x.k === 'pid') return v ? link(v) + `<button class="cp" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button>` : '';
   if (x.t === 'bool') return v === true ? 'Oui' : 'Non';
   if (x.t === 'date') return fdateD(v);
   if (x.t === 'motif') return [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? esc(r.motif_libre) : ''].filter(Boolean).join(' · ') || '—';
@@ -3908,7 +3940,7 @@ function editCell(x, v){
   return `<input id="${id}" class="${x.up ? 'up' : ''}" value="${esc(val)}" autocomplete="off">`;
 }
 
-document.addEventListener('click', e => { const b = e.target.closest('.cch'); if (!b) return; const p = b.closest('.catp'), h = $('#f_categorie_id'); if (!h) return; h.value = b.dataset.cv; p.classList.remove('err'); p.querySelectorAll('.cch').forEach(x => x.classList.toggle('on', x === b)); });
+document.addEventListener('click', e => { const b = e.target.closest('.cch'); if (!b) return; const p = b.closest('.catp'), h = $('#f_categorie_id'); if (!h) return; h.value = b.dataset.cv; p.classList.remove('err'); p.querySelectorAll('.cch').forEach(x => x.classList.toggle('on', x === b)); const k = cur === 'PPWK' ? wb2Key(h.value) : ''; document.querySelectorAll('#sDet [data-wb2]').forEach(x => x.hidden = x.dataset.wb2 !== k); });
 function renderDet(){
   if (!det) return;
   const M = MODS[cur], r = det.r, ed = det.editing, el = $('#sDet'), w = canWrite(); 
@@ -3934,6 +3966,12 @@ function renderDet(){
   const hideView = k => k === 'urgent' || k === 'visibilite' || k === 'wrong_ok' || k === 'paye';
   const fields = M.fields.map(x => {
     if (x.t === 'photos' || x.t === 'file') return '';
+    if (WB2[x.k]) {
+      const on = wb2Key(v.categorie_id) === x.k;
+      if (ed) return `<dt data-wb2="${x.k}"${on ? '' : ' hidden'}>${x.l}</dt><dd class="ed" data-wb2="${x.k}"${on ? '' : ' hidden'}>${editCell(x, v)}</dd>`;
+      const h2 = on && viewCell(x, r);
+      return h2 ? `<dt>${x.l}</dt><dd>${h2}</dd>` : '';
+    }
     if (ed) return `<dt>${x.l}</dt><dd class="ed">${editCell(x, v)}</dd>`;
     if (hideView(x.k)) return '';
     if (x.k === 'pid' && M.fields.some(f => f.k === 'waybill')) return '';
@@ -4093,7 +4131,8 @@ function contactBox(r){
   const done = l ? l.length > 0 : !!r.contact_fait_le, n = l ? l.length : (r.contact_fait_le ? 1 : 0);
   const btn = w ? `<button class="s go" id="bContact">${IC.phone}${done ? 'Nouveau contact' : "J'ai contacté le client"}</button>` : '';
   const list = l && l.length ? `<div class="ctls">${l.map(c => `<div class="ctl"><b>${esc(c.moyen || '')}</b><span>${esc(who(c.par))}</span><small>${fdate(c.le, true)}</small>${c.commentaire ? `<em>${esc(c.commentaire)}</em>` : ''}</div>`).join('')}</div>` : '';
-  return `<div class="cbox ${done ? 'done' : 'todo'}"><div class="cbh"><span class="ci">${IC.phone}</span><div class="ct"><b>${done ? 'Client contacté' + (n > 1 ? ' · ' + n + ' fois' : '') : 'Client à contacter'}</b><small>${done ? 'Dernier contact : ' + fdate(l ? l[0].le : r.contact_fait_le, true) : 'Aucun contact enregistré.'}</small></div>${btn}</div>${list}</div>`;
+  const al = !done && r.archive !== true && !scmsMissing(r) && kindOfM('SECURITY', r) !== 'ok';
+  return `<div class="cbox ${done ? 'done' : 'todo'}${al ? ' al' : ''}"><div class="cbh"><span class="ci">${IC.phone}</span><div class="ct"><b>${done ? 'Client contacté' + (n > 1 ? ' · ' + n + ' fois' : '') : 'Client à contacter'}</b><small>${done ? 'Dernier contact : ' + fdate(l ? l[0].le : r.contact_fait_le, true) : 'Aucun contact enregistré.'}</small></div>${btn}</div>${list}</div>`;
 }
 function fileBox(r){
   const staged = (det.staged && det.staged.files) || [], w = !r || (canWrite() && !showArch);
@@ -4126,13 +4165,13 @@ function addComment(r){
   enqueue(async () => { const id = await api('comment_add', {module:m, ref_id:r.id, texte}); tmp.id = id; tmp._sync = false; if (det && det.r === r) drawX(); },
     () => { CMT[r.id] = (CMT[r.id] || []).filter(x => x !== tmp); if (det && det.r === r) drawX(); });
 }
-const scmsMissing = r => r && r.archive !== true && !r.scms_le && !String(r.id || '').startsWith('tmp_') && kindOfM('SECURITY', r) !== 'ok';
+const scmsMissing = r => r && r.archive !== true && !r.scms_le && r.etape !== 'SCMS_CREE' && !String(r.id || '').startsWith('tmp_') && kindOfM('SECURITY', r) !== 'ok';
 function scmsLayout(r, cm){
   const wf = MODS.SECURITY.fields.find(f => f.k === 'waybill'), wb = r.waybill ? viewCell(wf, r) : '';
   const arch = r.archive === true ? `<div class="m" style="margin-top:4px">Archivé par ${esc(who(r.archive_par))} · ${fdate(r.archive_le, true)}</div>` : '';
   const hist = '';
   return `<div class="scg"><div class="scl">${wb ? `<div class="scw"><small>Waybill</small>${wb}</div>` : ''}
-    <div class="sc2"><div class="dt3"><small>Découverte</small><b>${fdateD(r.date_decouverte)}</b></div><div class="dt3${scmsMissing(r) ? ' late' : ''}"><small>SCMS créé</small><b>${r.scms_le ? fdate(r.scms_le) : (scmsMissing(r) ? 'À créer' : '—')}</b></div></div>${arch}
+    <div class="sc2"><div class="dt3"><small>Découverte</small><b>${fdateD(r.date_decouverte)}</b></div><div class="dt3${scmsMissing(r) ? ' late' : ''}"><small>SCMS créé</small><b>${r.scms_le || r.etape === 'SCMS_CREE' ? fdate(r.scms_le || r.etape_le) : (scmsMissing(r) ? 'À créer' : '—')}</b></div></div>${arch}
     <div class="dph">${IC.DOCUMENTS}<div>Document « Découverte de contenu interdit »<small style="display:block">Bientôt disponible.</small></div></div><div>${photosBlock(r)}</div></div>
     <div class="scr">${contactBox(r)}${cm || ''}${hist}</div></div>`;
 }
@@ -4645,19 +4684,18 @@ async function renderSec(){
     let pr = PRO; if (!pr) { try { pr = PRO = await wait(() => api('profile_get')); } catch (e) { return toast(e.message); } }
     const ds = P.ds || {};
     el.innerHTML = `<h3>Mon profil</h3><p class="lead">${esc(pr.prenom)} ${esc(pr.nom)} · ${esc(pr.email)}</p>
-      <div class="pfph">${avatar(pr.photo, 'xl')}<div><b>Photo de profil</b><div class="pfbt"><button type="button" class="s" id="pPhB">Choisir une photo</button><button type="button" class="s" id="pPhX"${pr.photo ? '' : ' hidden'}>Retirer</button></div></div><input type="file" id="pPhF" accept="image/*" hidden></div>
-      <div class="frm"><label for="pTel">Téléphone</label><input id="pTel" value="${esc(pr.tel)}" autocomplete="off">
-      <label for="pId">Identifiant</label><input id="pId" value="${esc(pr.identifiant)}" autocomplete="off">
-      <label for="pPw">Mot de passe</label><input id="pPw" type="password" placeholder="Laisse vide pour ne pas le changer" autocomplete="new-password">
-      <div style="grid-column:1/-1;margin-top:10px"><b>Daysheet</b><div class="m" style="margin:2px 0 0">Nom et prénom : ceux de ton compte (${esc(pr.prenom)} ${esc(pr.nom)}).</div></div>
-      <label for="pMat">Matricule</label><input id="pMat" value="${esc(ds.matricule || '')}" autocomplete="off">
-      <label for="pAct">Activité daysheet</label><input id="pAct" value="${esc(ds.activite || '')}" autocomplete="off">
-      <label for="pH1">Heure de prise de poste habituelle</label><input id="pH1" type="time" value="${esc(ds.h1 || '')}">
-      <label for="pH2">Heure de pause habituelle</label><input id="pH2" type="time" value="${esc(ds.h2 || '')}">
-      <label for="pH3">Heure de fin de pause habituelle</label><input id="pH3" type="time" value="${esc(ds.h3 || '')}">
-      <label for="pH4">Heure de fin de poste habituelle</label><input id="pH4" type="time" value="${esc(ds.h4 || '')}"></div>
+      <div class="pfg"><div class="pftop"><div class="pfcol">
+        <div class="fld"><label for="pTel">Téléphone</label><input id="pTel" value="${esc(pr.tel)}" autocomplete="off"></div>
+        <div class="fld"><label for="pId">Identifiant</label><input id="pId" value="${esc(pr.identifiant)}" autocomplete="off"></div>
+        <div class="fld"><label for="pPw">Mot de passe</label><input id="pPw" type="password" placeholder="Laisse vide pour ne pas le changer" autocomplete="new-password"></div></div>
+      <div class="pfph">${avatar(pr.photo, 'xl')}<b>Photo de profil</b><div class="pfbt"><button type="button" class="s" id="pPhB">Choisir une photo</button><button type="button" class="s" id="pPhX"${pr.photo ? '' : ' hidden'}>Retirer</button></div><input type="file" id="pPhF" accept="image/*" hidden></div></div>
+      <div class="pfds"><b>Daysheet</b><div class="m">Nom et prénom : ceux de ton compte (${esc(pr.prenom)} ${esc(pr.nom)}).</div></div>
+      <div class="pf2"><div class="fld"><label for="pMat">Matricule</label><input id="pMat" value="${esc(ds.matricule || '')}" autocomplete="off"></div>
+        <div class="fld"><label for="pAct">Activité daysheet</label><input id="pAct" value="${esc(ds.activite || '')}" autocomplete="off"></div></div>
+      <div class="pfhl">Horaires habituels</div>
+      <div class="pf4">${[['pH1', 'Prise de poste', ds.h1], ['pH2', 'Pause', ds.h2], ['pH3', 'Fin de pause', ds.h3], ['pH4', 'Fin de poste', ds.h4]].map(([id, l, v]) => `<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="time" value="${esc(v || '')}"></div>`).join('')}</div>
       <p class="m" style="margin-top:12px">L'identifiant et le mot de passe sont affichés en QR code dans « Mes identifiants ».</p>
-      <div class="foot"><button class="p" id="pOk">Enregistrer</button></div>`;
+      <div class="foot"><button class="p" id="pOk">Enregistrer</button></div></div>`;
     const setPhoto = async photo => { try { await wait(() => api('profile_set', {data: {photo}}), true); pr.photo = photo; ANU.t = 0; US = null; const a = el.querySelector('.pfph .avp'); if (a) a.outerHTML = avatar(photo, 'xl'); $('#pPhX').hidden = !photo; toast(photo ? 'Photo enregistrée' : 'Photo retirée'); } catch (e) { toast(e.message); } };
     $('#pPhB').onclick = () => $('#pPhF').click();
     $('#pPhX').onclick = () => setPhoto('');
@@ -4863,7 +4901,7 @@ IC.TODO = ic('<path d="m3 6 2 2 3-3"/><path d="m3 14 2 2 3-3"/><path d="M11 7h10
 IC.CARTE = ic('<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z"/><path d="M9 4v13M15 7v13"/>');
 IC.DEBRIEF = ic('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>');
 IC.PR = ic('<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>');
-MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', show: ['categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
+MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', show: ['categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'waybill' ? [f, {k: 'waybill_atr', l: 'Waybill envoi ATR', t: 'scan'}, {k: 'waybill_rt', l: 'Waybill RT', t: 'scan'}] : f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
 IC.PPWK = ic('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>');
 function navOrder(list) {
   const base = list.filter(m => !PGS[m]), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && ME.rights[p]);
