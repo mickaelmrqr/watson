@@ -285,7 +285,9 @@ html.pulse{animation:pw 3.4s ease-in-out infinite}
 @media(min-width:800px){.modal{align-items:center}.sheet{border-radius:20px;transform:translateY(18px) scale(.96)}.modal.on .sheet{transform:none}}
 .sh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
 .sh .tt{flex:1;min-width:0}
-@media(max-width:600px){#sDet .sh{flex-wrap:wrap;row-gap:6px}#sDet .sh .tt{flex:1 1 100%}}
+.sh .arcb{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin:0 8px 0 0;padding:7px 14px;border:0;border-radius:10px;background:#1c8f4e;color:#fff;font:700 var(--fs) var(--disp);cursor:pointer;box-shadow:0 2px 8px rgba(28,143,78,.35)}
+.sh .arcb:hover{background:#167a41}.sh .arcb svg{width:18px;height:18px;stroke:#fff}
+@media(max-width:600px){#sDet .sh,#svS .sh{position:relative;flex-wrap:wrap;gap:3px;row-gap:6px}#sDet .sh .tt,#svS .sh .tt{flex:1 1 100%}#sDet .sh:not(:has(#dSave)) .tt,#svS.svw .sh .tt{padding-right:46px}#sDet .sh:not(:has(#dSave)) #dX,#svS.svw .sh [data-a=close]{position:absolute;top:-6px;right:-4px}#sDet .sh .gsp,#sDet .sh .vsep{display:none!important}.sh .arcb{margin-right:4px;padding:7px 11px}}
 .sh h3{font:700 var(--fs-t)/1.2 var(--disp);margin:0;word-break:break-word}
 .sh .sub{color:var(--mut);font-size:var(--fs);margin-top:2px}
 label{display:block;font-weight:500;color:var(--mut);margin:14px 0 6px;font-size:var(--fs)}
@@ -1983,10 +1985,10 @@ html[data-navpos="l"] #app #nav .mod[data-n]::after,html[data-menu][data-navpos=
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.217</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.218</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.217</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.218</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2722,7 +2724,7 @@ function navBadges(){
  function drawD(){
   const i=S.items.find(x=>x.id===S.cur);const o=q('#svS');if(o)o.classList.remove('wbx');if(!o)return;if(!i){closeM();return}
   const w=!i.archive,x=run(i);
-  const acts=(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'')+(w&&done(i)&&(adm()||own(i))?`<button class="ico sm" data-a="archive" title="Archiver" aria-label="Archiver">${IC.archive}</button>`:'');
+  const acts=(w&&done(i)&&(adm()||own(i))?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
   const stat=`<div class="dstat"><div class="dl">${w&&!done(i)&&!i.reporte&&canStep(i)?'<button type="button" class="s" data-a="report">Remettre à demain</button>':''}${i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:''}</div><div class="dr"><span class="tag ${done(i)?'ok':i.etat==='A_FAIRE'?'':'go'}">${stl(i.etat)[1]}</span>${canStep(i)?`<button class="s go stp" data-a="steps" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`;
   const al=alc(i),pb=al?'svpb '+al:'';
   const rowp=(l,v,on)=>on?`<dt class="${pb}">${l}</dt><dd class="${pb}">${v}</dd>`:row(l,v);
@@ -3791,10 +3793,10 @@ function hpVersSpark(r){
 }
 async function doArchive(r, archive){
   if (archive && !(await ask('Archiver cet élément ?', 'Il quittera la liste active. Tu pourras le retrouver dans « Voir les archives ».', 'Archiver'))) return;
-  const m = cur, k = key(), before = rows;
+  const m = cur, k = key(), before = cache[k] || rows;
   if (det && det.r && det.r.id === r.id) closeDet();
   FX.out('arch', FX.card(r.id));
-  rows = rows.filter(x => x.id !== r.id); cache[k] = rows; drawCards();
+  rows = before.filter(x => x.id !== r.id); cache[k] = rows; drawCards();
   enqueue(() => api(archive ? 'archive' : 'unarchive', {module:m, id:r.id}), () => { cache[k] = before; if (key() === k) { rows = before; drawCards(); } else tdDraw(); });
 }
 // Fenêtre de confirmation
@@ -3960,9 +3962,12 @@ function renderDet(){
   const gD = `${canDelDoc ? `<button class="ico sm warn dng" id="dDocDel" title="Supprimer le document" aria-label="Supprimer le document">${IC.trash}</button>` : ''}${r && !M.noSteps && w && !r.suppr_par && !String(r.id).startsWith('tmp_') && (ME.rights[cur] === 'admin' || String(r.cree_par).toLowerCase() === ME.email) ? `<button class="ico sm warn dng" id="dDel" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>` : ''}${r && !M.noSteps && w && showArch ? `<button class="ico sm" id="dUn" title="Désarchiver" aria-label="Désarchiver">${IC.unarchive}</button>` : ''}`;
   const gM = `${r && !M.noSteps && !String(r.id).startsWith('tmp_') ? `<button class="ico sm" id="dMsg" title="Envoyer ce dossier par message" aria-label="Envoyer ce dossier par message">${IC.mail}</button><button class="ico sm" id="dRem" title="Créer un rappel sur ce dossier" aria-label="Créer un rappel sur ce dossier">${IC.bell}</button>` : ''}`;
   const gP = `${w && !showArch ? `<button class="ico sm" id="dPen" title="Modifier" aria-label="Modifier">${IC.pencil}</button>` : ''}`;
+  // étape terminée : on propose d'archiver, au créateur ou à l'admin
+  const canArc = r && !ed && !M.noSteps && w && !showArch && r.archive !== true && !r.suppr_par && !String(r.id).startsWith('tmp_') && kindOfM(cur, r) === 'ok' && (ME.rights[cur] === 'admin' || String(r.cree_par).toLowerCase() === ME.email);
+  const gA = canArc ? `<button type="button" class="arcb" id="dArch" title="Archiver">${IC.archive}Archiver</button>` : '';
   const btns = ed
     ? `<button class="ico sm ok" id="dSave" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button><button class="ico sm" id="dX" title="${r ? 'Annuler la modification' : 'Fermer'}" aria-label="Annuler">${IC.close}</button>`
-    : [gH, gD, gM, gP].filter(Boolean).join('<span class="vsep"></span>') + '<span class="gsp"></span><button class="ico sm" id="dX" title="Fermer" aria-label="Fermer">' + IC.close + '</button>';
+    : gA + [gH, gD, gM, gP].filter(Boolean).join('<span class="vsep"></span>') + '<span class="gsp"></span><button class="ico sm" id="dX" title="Fermer" aria-label="Fermer">' + IC.close + '</button>';
   const hlc = det && det.hl && det.hl.champs || [], canTg = r && w && !showArch && !ed, hasU = r && M.fields.some(f => f.k === 'urgent'), hasW = r && M.fields.some(f => f.k === 'wrong_ok'), hasP = r && M.fields.some(f => f.k === 'paye');
   const bubs = r && !ed ? `<div class="bbs">${hasP ? `<button class="bb tg ${r.paye === true ? 'wk' : 'off'}" data-tg="paye" ${canTg ? '' : 'disabled'} title="${r.paye === true ? 'Payé' : 'Non payé'}${canTg ? ' · cliquer pour changer' : ''}">${r.paye === true ? IC.check + 'Payé' : 'Non payé'}</button>` : ''}${hasU ? `<button class="bb tg ${r.urgent === true ? 'u' : 'off'} ${hlc.includes('urgent') ? 'hl' : ''}" data-tg="urgent" ${canTg ? '' : 'disabled'} title="${r.urgent === true ? 'Urgent' : 'Pas urgent'}${canTg ? ' · cliquer pour changer' : ''}" aria-label="${r.urgent === true ? 'Urgent' : 'Pas urgent'}">${r.urgent === true ? IC.alert : ic('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M3 3l18 18"/>')}</button>` : ''}${hasW ? `<button class="bb tg ${r.wrong_ok === true ? 'wk' : 'off'} ${hlc.includes('wrong_ok') ? 'hl' : ''}" data-tg="wrong_ok" ${canTg ? '' : 'disabled'} title="${canTg ? 'Cliquer pour changer' : ''}">${IC.check}${r.wrong_ok === true ? 'Wrong OK' : 'Pas wrong OK'}</button>` : ''}<button class="bb tg ${r.visibilite === 'prive' ? '' : 'sh'} ${hlc.includes('visibilite') ? 'hl' : ''}" data-tg="visibilite" ${canTg ? '' : 'disabled'} title="${r.visibilite === 'prive' ? 'Privé' : 'Partagé'}${canTg ? ' · cliquer pour changer' : ''}" aria-label="${r.visibilite === 'prive' ? 'Privé' : 'Partagé'}">${r.visibilite === 'prive' ? IC.lock : IC.users}</button>${waitB(r)}</div>` : '';
   const stat = r && !M.noSteps ? `<div class="dstat ${ed ? 'lock' : ''}"><div class="dl">${bubs}</div><div class="dr"><span class="tag ${kind} ${det && det.hl && det.hl.etape ? 'hl' : ''}">${esc(stLabR(r))}</span>${w && !showArch ? `<button class="s go stp" data-a="stepmenu" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>` : ''}</div></div>` : '';
