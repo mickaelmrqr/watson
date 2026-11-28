@@ -1968,10 +1968,10 @@ html[data-navpos="l"] #app #nav .mod[data-n]::after,html[data-menu][data-navpos=
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.213</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.214</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.213</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.214</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -3340,7 +3340,7 @@ function renderHome(){
   if (ME.rights.PARTENAIRE && window.svHome) { window.svHome(); return; }
   const mods = Object.keys(MODS).filter(m => ME.rights[m] && m !== 'DOCUMENTS' && m !== 'LIBRARY');
   const cal = ME.rights.ABSENCES ? '<div class="ht nc hcal" data-go="abs">' + absBox(21) + '</div>' : '';
-  $('#main').innerHTML = `<div class="home"><h2>Bonjour ${esc(ME.prenom || '')}</h2><div class="hv5"><div class="hbtns"><div class="ht" id="dsBtn" tabindex="0" role="button" style="--mc:230,90,50"><div class="hth"><span class="mi">${IC.print}</span><b>Faire ma daysheet</b></div></div><div class="ht" id="abBtn" tabindex="0" role="button" style="--mc:47,179,107"><div class="hth"><span class="mi">${IC.absreq}</span><b>Demande d’absence</b></div></div></div>${cal}<div class="hr"><div class="ht nc" data-go="abs" style="--mc:90,140,220"><div class="hth"><span class="mi">${IC.ENTREPRISES || ''}</span><b>Suivi partenaires et DL</b></div></div></div>
+  $('#main').innerHTML = `<div class="home"><h2>Bonjour ${esc(ME.prenom || '')}</h2><div class="hv5"><div class="hbtns"><div class="ht" id="dsBtn" tabindex="0" role="button" style="--mc:230,90,50"><div class="hth"><span class="mi">${IC.print}</span><b>Faire ma daysheet</b></div></div><div class="ht" id="abBtn" tabindex="0" role="button" style="--mc:47,179,107"><div class="hth"><span class="mi">${IC.absreq}</span><b>Demande d’absence</b></div></div></div>${cal}
   </div></div>`;
   absInit(); navBadges(); $('#abBtn').onclick = e => { e.stopPropagation(); openAbsReq(); }; $('#abBtn').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openAbsReq(); } };
   $('#dsBtn').onclick = e => { e.stopPropagation(); openDaysheet(); }; $('#dsBtn').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openDaysheet(); } };
