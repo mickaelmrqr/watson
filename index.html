@@ -117,11 +117,11 @@ button{font-family:inherit;cursor:pointer}
 .card.st-wait{--rail:var(--line);opacity:.55;filter:grayscale(1)}.card.st-wait:hover{opacity:.85}
 .tag.wait{background:var(--raised);color:var(--mut)}
 .hc.wt{opacity:.7}
-.card.hascat{padding-left:40px}.card.hascat:before{width:26px}.card.hascat:hover:before{width:29px}
-.card .rcat{position:absolute;left:0;top:0;bottom:0;width:26px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;z-index:2}
-.card .rcat span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(100% - 10px);color:var(--ink);opacity:.8}
+.card.hascat{padding-left:48px}.card.hascat:before{width:34px}.card.hascat:hover:before{width:37px}
+.card .rcat{position:absolute;left:0;top:0;bottom:0;width:34px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;z-index:2}
+.card .rcat span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font:700 10px/1.2 var(--disp);letter-spacing:.03em;text-transform:uppercase;white-space:normal;text-align:center;word-break:break-word;overflow:hidden;width:2.5em;max-height:calc(100% - 8px);color:var(--ink);opacity:.85}
 .card.st-go .rcat span,.card.st-ok .rcat span{color:#fff;opacity:.95}
-html[data-dense="1"] .card.hascat{padding-left:36px}
+html[data-dense="1"] .card.hascat{padding-left:44px}
 .epu{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:8px 12px}
 .epu summary{cursor:pointer;font-weight:700;display:flex;gap:8px;align-items:center}
 .epu summary small{font-weight:600;color:var(--mut)}
@@ -494,8 +494,8 @@ footer .fr{gap:6px}
 .svl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .svcol{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:140px}.svcol.ov{outline:2px dashed #2F6FDE;outline-offset:-2px}
 .svh{font-weight:600;margin-bottom:8px;display:flex;gap:6px;align-items:center}.svh:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}.svh small{opacity:.6}
-.svc{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 36px;margin-bottom:8px;background:var(--panel);cursor:pointer;min-height:44px}.svc:hover{border-color:#2F6FDE}.svc.drg{opacity:.4}.svc b{display:block;margin-bottom:4px;word-break:break-word}
-.svr{position:absolute;left:0;top:0;bottom:0;width:26px;background:var(--sc);display:flex;align-items:center;justify-content:center;overflow:hidden}.svr span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#fff}
+.svc{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 44px;margin-bottom:8px;background:var(--panel);cursor:pointer;min-height:44px}.svc:hover{border-color:#2F6FDE}.svc.drg{opacity:.4}.svc b{display:block;margin-bottom:4px;word-break:break-word}
+.svr{position:absolute;left:0;top:0;bottom:0;width:34px;background:var(--sc);display:flex;align-items:center;justify-content:center;overflow:hidden}.svr span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font:700 10px/1.2 var(--disp);letter-spacing:.03em;text-transform:uppercase;white-space:normal;text-align:center;word-break:break-word;overflow:hidden;width:2.5em;max-height:calc(100% - 8px);color:#fff}
 .svch{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;font-size:.85em}.svch a{color:#2F6FDE;text-decoration:none}.svch i{font-style:normal;cursor:pointer;opacity:.7;display:inline-flex}.svch i svg{width:12px;height:12px}.svch.m{background:rgba(47,111,222,.14)}.svch.r{background:rgba(128,138,158,.18)}
 .alz .alb .g{color:#6B7A99}html:not([data-theme~="light"]) .alz .alb .g{color:#A9B4CC}.svalz{margin-top:0}
 .svd{font-size:.82em;opacity:.8;margin-top:4px}.svd.on{color:#FF8A1F;opacity:1}.svn{font-size:.82em;opacity:.7;margin-top:4px}
@@ -1066,7 +1066,7 @@ html[data-theme=light] .sug .sn mark{color:#D2431B}
 @media (max-width:760px){.sug button{flex-wrap:wrap}.sug .sn{flex-basis:100%;border-left:0;padding-left:46px;flex:none}}
 /* Affichage ultra condensé */
 
-html[data-ultra="1"] .card.hascat{padding-left:30px}
+html[data-ultra="1"] .card.hascat{padding-left:38px}
 
 #zRng{width:150px;accent-color:var(--orange);vertical-align:middle;margin:0 6px}
 .prow.wide{grid-template-columns:1fr;gap:8px}
@@ -2049,6 +2049,20 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 .wbl li.wblk{opacity:.8}
 #sug button.sulk{cursor:default;opacity:.7}
 #sug button.sulk .st small{display:block}
+
+#mMsg.mm{align-items:center;justify-content:center;background:rgba(10,12,16,.5)}
+#mMsg.mm .drawer.mmd{flex-direction:row;width:min(1040px,96vw);height:min(740px,92dvh);padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(18px) scale(.97);transition:transform .28s var(--ease),opacity .22s;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#mMsg.mm.on .drawer.mmd{opacity:1;transform:none}
+.mmd .mml{width:340px;flex:none;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);padding:16px 12px 12px}
+.mmd .mmr{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;padding:16px 18px 14px}
+.mmd .mlist{flex:1;min-height:0;overflow:auto}
+.mmd .mt.on{background:var(--raised)}
+.mmd .mempty{flex:1;display:grid;place-items:center;color:var(--mut);text-align:center;padding:20px}
+.mmd .back,.mmd .mxm{display:none}
+.mmd .mb small .rs{border-bottom:1px dotted currentColor;cursor:help}
+.mmd .mb small .rs.ok{font-weight:700}
+.mmd .m.ld{display:grid;place-items:center;padding:34px 0}
+@media(max-width:760px){#mMsg.mm .drawer.mmd{width:100vw;height:100dvh;border-radius:0;border:0}.mmd .mml{width:100%;border-right:0}.mmd .mmr{display:none}#msgp.th .mml{display:none}#msgp.th .mmr{display:flex}.mmd .back,.mmd .mxm{display:grid}}
 </style>
 </head>
 <body>
@@ -2063,10 +2077,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.232</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.233</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.232</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.233</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2086,7 +2100,7 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <div class="idc"><b>Identifiant</b><div class="qrt" id="qrId"></div></div>
   <div class="idc"><b>Mot de passe</b><div class="qrt" id="qrPw"></div></div></div></div></div>
 <div class="modal top" id="mSearch"><div class="sheet"><input id="sq" placeholder="Rechercher un nom, un bordereau, un PID…" aria-label="Rechercher" autocomplete="off"><div class="sug static" id="sug"></div></div></div>
-<div class="modal right" id="mMsg"><aside class="drawer" id="msgp"></aside></div>
+<div class="modal mm" id="mMsg"><aside class="drawer mmd" id="msgp"></aside></div>
 <div class="modal right" id="mDrawer"><aside class="drawer" id="drawer"></aside></div>
 <div class="modal" id="mMap"><div class="sheet" id="sMap"><div class="sh"><div class="tt"><h3>Carte</h3></div><button class="ico sm" id="mpX" aria-label="Fermer" title="Fermer"></button></div><div id="mpBody"></div></div></div>
 <div class="modal" id="mRem"><div class="sheet"><div class="sh"><div class="tt"><h3>Rappels</h3></div><button class="ico sm" id="rX" aria-label="Fermer" title="Fermer"></button></div>
@@ -2174,8 +2188,8 @@ const todayISO = () => new Date().toLocaleDateString('sv-SE', {timeZone:'Europe/
 // ------------------------------------------------------------ Animations (2 s) : ajout, modification, suppression, archivage, « vu », notification
 const FX = (() => {
   const D = 2000, live = new Map();
-  const P = {add: '<path d="M12 5v14M5 12h14"/>', mod: '<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/>', del: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>', arch: '<path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/>', vu: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', notif: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'};
-  const C = {add: '#2fb36b', mod: '#2fb36b', del: '#E5484D', arch: '#2F6FDE', vu: '#2fb36b', notif: '#FF8A1F'};
+  const P = {add: '<path d="M12 5v14M5 12h14"/>', mod: '<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/>', del: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>', arch: '<path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/>', vu: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', notif: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', msg: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
+  const C = {add: '#2fb36b', mod: '#2fb36b', del: '#E5484D', arch: '#2F6FDE', vu: '#2fb36b', notif: '#FF8A1F', msg: '#2F6FDE'};
   const still = () => window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   const find = sel => [...document.querySelectorAll(sel)].find(e => !e.closest('.fx') && e.getBoundingClientRect().width > 0);
   // Le zoom de la page (réglage des paramètres) fausse les positions : un repère invisible mesure l'écart
@@ -2205,7 +2219,7 @@ const FX = (() => {
     if (still()) return;
     const el = find(sel); if (!el) return;
     const box = make(kind, el, sel), v = veil(), i = icon(kind);
-    if (kind === 'notif') {
+    if (kind === 'notif' || kind === 'msg') {
       box.append(i); el.animate([{opacity: 0}, {opacity: 0, offset: .25}, {opacity: 1}], {duration: 1700, easing: 'ease-in', fill: 'backwards'});
       i.animate([{transform: 'rotate(0)', opacity: 0, offset: 0}, {transform: 'rotate(-25deg)', opacity: 1, offset: .1}, {transform: 'rotate(22deg)', offset: .18}, {transform: 'rotate(-20deg)', offset: .26}, {transform: 'rotate(17deg)', offset: .34}, {transform: 'rotate(-12deg)', offset: .42}, {transform: 'rotate(8deg)', offset: .5}, {transform: 'rotate(0) scale(1)', opacity: 1, offset: .6}, {transform: 'scale(1.8)', opacity: 0, offset: 1}], {duration: D, fill: 'both'});
     } else {
@@ -2783,9 +2797,10 @@ function navBadges(){
   return {t:(p?'Prise en charge':'Réponse')+' · '+fm(v),c:c,v:v,p:p}}
  const alc=i=>{if(S.arch||done(i)||i.reporte)return '';const c=run(i).c;return c==='r'?'al-late':c==='o'?'al-warn':''};
  const repTxt=i=>'Remis à demain par '+e(i.reporte_prenom||pname(i.reporte_par));
+ const barTxt=(i,x)=>{ const v=done(i)?i.d_res:x.v; const d=v==null?'':' · '+fm(v).replace(' min',' mn'); return (urg(i)?'URGENT · ':'')+stl(i.etat)[1]+d; };
  function card(i){
-  const k=stl(i.etat)[2],x=run(i),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
-  return `<div class="svc ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" ${urg(i)?'title="Urgent"':''}>${urg(i)?'<span>Urgent</span>':''}</div>${i.nom_client||rt?`<div class="svt"><b>${e(i.nom_client||'')}</b><span>${rt}</span></div>`:''}<div class="svtit">${e(nom(i))}</div><div class="svft"><div class="svfl"><div class="svd c-${x.c||'n'}">${x.t}</div>${i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:''}<div class="svn">Commentaires : ${i.nc||0}</div></div>${canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`}
+  const k=stl(i.etat)[2],x=run(i),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
+  return `<div class="svc ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}"><span>${e(bt)}</span></div>${i.nom_client||rt?`<div class="svt"><b>${e(i.nom_client||'')}</b><span>${rt}</span></div>`:''}<div class="svtit">${e(nom(i))}</div><div class="svft"><div class="svfl">${i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:''}<div class="svn">Commentaires : ${i.nc||0}</div></div>${canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`}
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -3623,8 +3638,8 @@ function cardSec(r){
   const cbub = r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
     : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
   const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
-  return `<div class="card st-${kind} ${tmp ? ' tmpc' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}">${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
-    <div class="r2"><div class="refs">${lnkc(r.waybill)}</div><span class="tag ${kind}">${esc(stLabel(r.etape))}</span></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
+  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span></div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
+    <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
 }
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
 const stLabR = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? 'En cours par ' + who(r.etape_par) : (isAwb(cur) && r.etape === 'EN_ATTENTE' && r.etape_par ? 'Mis en attente par ' + who(r.etape_par) : stLabel(r.etape));
@@ -3650,10 +3665,10 @@ function card(r){
   const urg = '';
   const dem = cur === 'CCTV' ? String(val(r, 'demande') || '').replace(/\s+/g, ' ').trim() : '';
   const head = dem
-    ? `<div class="r1"><div class="name cctl" title="${esc(dem)}">${esc(dem)}</div></div><div class="r2">${refs || '<div class="refs"></div>'}${tag}</div>`
+    ? `<div class="r1"><div class="name cctl" title="${esc(dem)}">${esc(dem)}</div></div><div class="r2">${refs || '<div class="refs"></div>'}</div>`
     : name
-    ? `<div class="r1">${urg}<div class="name" title="${esc(name)}">${esc(name)}</div>${bub}</div><div class="r2">${refs || '<div class="refs"></div>'}${tag}</div>`
-    : `<div class="r1">${urg}${refs || '<div class="name">—</div>'}${tag}</div>`;
+    ? `<div class="r1">${urg}<div class="name" title="${esc(name)}">${esc(name)}</div>${bub}</div><div class="r2">${refs || '<div class="refs"></div>'}</div>`
+    : `<div class="r1">${urg}${refs || '<div class="name">—</div>'}</div>`;
   const wk = cur === 'SPARK' && r.wrong_ok === true ? `<div class="rowb"><span class="bb wk">${IC.check}Wrong OK</span></div>` : '';
   const lines = M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
   const rb = '';
@@ -3661,7 +3676,7 @@ function card(r){
   const al = cur === 'DOM' ? domAlert(r) : null, rk = cur === 'HP' ? tdRank('HP', r) : 2;
   const alc = al ? (['J1', 'J4', 'J10'].some(k => al[k] === 'late') ? ' al-late' : ['J1', 'J4', 'J10'].some(k => al[k] === 'warn') ? ' al-warn' : '') : rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
-  const cl = todoOn() ? stLabel(r.etape) : '';   // l'étape est écrite dans la bande de gauche
+  const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur));
   return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${esc(cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
@@ -4528,7 +4543,7 @@ function showMsgToasts(){
     el.onclick = e => { if (e.target.closest('button')) { FX.out('vu', el); hide(); } else { hide(); openMsg(); openThread(k.w, k.cv); } };
     el._t = setTimeout(hide, 20000);
     box.prepend(el);
-    FX.on('notif', '#ntoasts [data-mk="' + key + '"]');
+    FX.on('msg', '#ntoasts [data-mk="' + key + '"]');
   });
 }
 async function openNotif(n){
@@ -4630,60 +4645,150 @@ function refLbl(m, id){
   const t = row ? (m === 'SECURITY' ? motifTxt(row) : String(M.name(row) || '')) || row.waybill || row.pid || '' : '';
   return M.label + (t ? ' · ' + t : ' · dossier');
 }
+MSG.cache = null; MSG.busy = null; MSG.again = false; MSG.err = false; MSG.timer = 0; MSG.t = 0; MSG.drafts = {}; MSG.dk = null; MSG.lsig = ''; MSG.to = '';
+const mmKey = (w, c) => String(w).toLowerCase() + '|' + (c || '');
+const mmP = n => String(n).padStart(2, '0');
+const mmDT = iso => { const d = new Date(iso); return isNaN(d) ? '' : mmP(d.getDate()) + '/' + mmP(d.getMonth() + 1) + ' à ' + mmP(d.getHours()) + ':' + mmP(d.getMinutes()); };
+const mmOn = () => $('#mMsg').classList.contains('on');
+const mmCur = () => mmKey(MSG.w || '', MSG.conv);
+const mmList = () => (MSG.cache && MSG.cache[mmCur()]) || [];
+const mmSpin = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
+const mmMsgs = list => !MSG.cache ? (MSG.err ? '<div class="m">Impossible de charger les messages.</div>' : mmSpin) : list.length ? list.map(msgBody).join('') : '<div class="m">Aucun message.</div>';
+function mmGroup(rows){
+  const by = {};
+  rows.forEach(m => { const de = String(m.de).toLowerCase(), a = String(m.a).toLowerCase(), k = mmKey(de === ME.email ? a : de, m.conv); (by[k] = by[k] || []).push(m); });
+  return by;
+}
+function mmRebuild(){
+  const by = {};
+  Object.keys(MSG.cache || {}).forEach(k => (MSG.cache[k] || []).forEach(m => {
+    const de = String(m.de).toLowerCase(), a = String(m.a).toLowerCase(), o = de === ME.email ? a : de, cv = String(m.conv || ''), le = String(m.le);
+    const x = by[k] = by[k] || { with: o, conv: cv, titre: '', texte: '', le: '', unread: 0, since: '', allread: true };
+    if (m.titre && !x.titre) x.titre = String(m.titre);
+    if (le >= x.le) { x.le = le; x.texte = String(m.texte || '') || (m.ref_module ? 'Lien vers un dossier' : ''); x.de = de; }
+    if (m.lu !== 'oui') x.allread = false;
+    if (a === ME.email && m.lu !== 'oui') { x.unread++; if (!x.since || le < x.since) x.since = le; }
+  }));
+  MSG.threads = Object.keys(by).map(k => by[k]).sort((a, b) => b.le.localeCompare(a.le));
+  mmBadge();
+}
+function mmBadge(){
+  const open = mmOn() && MSG.view === 'thread';
+  NOT.msgs = (MSG.threads || []).reduce((a, t) => a + (open && t.with === MSG.w && (t.conv || '') === MSG.conv ? 0 : t.unread), 0);
+  drawBadges();
+}
+async function mmPreload(){
+  if (MSG.busy) { MSG.again = true; return MSG.busy; }
+  MSG.busy = (async () => {
+    try {
+      const rows = await api('msg_all');
+      const by = mmGroup(rows), old = MSG.cache || {};
+      Object.keys(old).forEach(k => { const pend = old[k].filter(x => x._sync); if (pend.length) by[k] = (by[k] || []).concat(pend); });
+      MSG.cache = by; MSG.err = false; MSG.t = Date.now(); mmRebuild();
+    } catch (e) { MSG.err = !MSG.cache; }
+    MSG.busy = null;
+    if (mmOn()) { drawMsg(false, true); if (MSG.view === 'thread') mmReadNow(); }
+    if (MSG.again) { MSG.again = false; mmPreload(); }
+  })();
+  return MSG.busy;
+}
+async function loadThreads(){ return mmPreload(); }
+function mmReadNow(){
+  if (document.hidden || !mmOn() || MSG.view !== 'thread' || !MSG.cache) return;
+  const w = MSG.w, c = MSG.conv, unr = mmList().filter(m => String(m.a).toLowerCase() === ME.email && m.lu !== 'oui' && !m._sync);
+  if (!unr.length) return;
+  const now = new Date().toISOString(); unr.forEach(m => { m.lu = 'oui'; m.lu_le = now; });
+  mmRebuild(); mmLeft(); mmDelState();
+  enqueue(() => api('msg_thread', {with: w, conv: c}), () => {});
+}
 function openMsg(o){
-  MSG.view = o && o.ref ? 'new' : 'list'; MSG.ref = o && o.ref || null; MSG.w = null; MSG.conv = ''; MSG.titre = ''; MSG.list = []; MSG.draft = ''; MSG.subj = '';
-  closeDrawer(); $('#mMsg').classList.add('on'); drawMsg(); loadThreads();
+  MSG.view = o && o.ref ? 'new' : 'list'; MSG.ref = o && o.ref || null; MSG.w = null; MSG.conv = ''; MSG.titre = ''; MSG.subj = ''; MSG.to = ''; MSG.drafts = {}; MSG.dk = null;
+  closeDrawer(); $('#msgp').innerHTML = ''; $('#mMsg').classList.add('on'); drawMsg(true);
+  mmPreload(); clearInterval(MSG.timer);
+  MSG.timer = setInterval(() => { if (!document.hidden && mmOn()) mmPreload(); }, 12000);
 }
-function closeMsg(){ $('#mMsg').classList.remove('on'); MSG.view = 'list'; MSG.w = null; MSG.conv = ''; }
-async function loadThreads(){
-  try { MSG.threads = await api('msg_threads'); NOT.msgs = MSG.threads.reduce((a, t) => a + (MSG.view === 'thread' && t.with === MSG.w && (t.conv || '') === MSG.conv ? 0 : t.unread), 0); drawBadges(); if (MSG.view === 'list') drawMsg(); } catch (e) { MSG.threads = MSG.threads || []; }
-}
-async function openThread(w, c){ c = c || ''; MSG.view = 'thread'; MSG.w = w; MSG.conv = c; const th = (MSG.threads || []).find(x => x.with === w && (x.conv || '') === c); MSG.titre = th ? th.titre || '' : MSG.titre; MSG.list = []; drawMsg(); await loadThread(); const t = (MSG.threads || []).find(x => x.with === w && (x.conv || '') === c); if (t) t.unread = 0; NOT.msgs = (MSG.threads || []).reduce((a, x) => a + x.unread, 0); drawBadges(); }
-async function loadThread(){
-  const w = MSG.w, c = MSG.conv; if (!w) return;
-  try { const l = await api('msg_thread', {with:w, conv:c}); if (MSG.w === w && MSG.conv === c && MSG.view === 'thread') { MSG.list = l.concat(MSG.list.filter(x => x._sync)); drawMsg(true); } } catch (e) {}
+function closeMsg(){ $('#mMsg').classList.remove('on'); clearInterval(MSG.timer); MSG.view = 'list'; MSG.w = null; MSG.conv = ''; mmBadge(); }
+function openThread(w, c){
+  c = c || ''; MSG.view = 'thread'; MSG.w = w; MSG.conv = c;
+  const th = (MSG.threads || []).find(x => x.with === w && (x.conv || '') === c); MSG.titre = th ? th.titre || '' : MSG.titre;
+  MSG.ref = null; drawMsg(true); mmBadge(); mmReadNow();
 }
 function msgBody(m){
-  const link = m.ref_module ? `<button class="mlk" data-mref="${m.ref_module}" data-mid="${esc(m.ref_id)}">${IC.open}<span>${esc(refLbl(m.ref_module, m.ref_id))}</span></button>` : '';
-  return `<div class="mb ${m.de === ME.email ? 'me' : ''} ${m._sync ? 'sy' : ''}">${m.texte ? esc(m.texte) : ''}${link}<small>${ftime(m.le)}${m.de === ME.email && m.a !== ME.email ? (m._sync ? ' · envoi…' : m.lu === 'oui' ? ' · Lu' : ' · Non lu depuis ' + (ago(m.le) || '…')) : ''}</small></div>`;
+  const mine = String(m.de).toLowerCase() === ME.email, other = mine && String(m.a).toLowerCase() !== ME.email;
+  const link = m.ref_module ? `<button class="mlk" data-mref="${esc(m.ref_module)}" data-mid="${esc(m.ref_id)}">${IC.open}<span>${esc(refLbl(m.ref_module, m.ref_id))}</span></button>` : '';
+  let st = '';
+  if (other) st = m._sync ? '<span class="rs">envoi…</span>' : m.lu === 'oui'
+    ? `<span class="rs ok" title="${esc(m.lu_le ? 'Lu le ' + mmDT(m.lu_le) : 'Lu')}">Lu</span>`
+    : `<span class="rs" title="${esc('Pas encore lu' + (ago(m.le) ? ' · envoyé il y a ' + ago(m.le) : ''))}">Envoyé</span>`;
+  return `<div class="mb ${mine ? 'me' : ''} ${m._sync ? 'sy' : ''}">${m.texte ? esc(m.texte) : ''}${link}<small>${ftime(m.le)}${st ? ' · ' + st : ''}</small></div>`;
 }
-function drawMsg(bottom){
-  const el = $('#msgp'); if (!el) return;
-  const keep = $('#mText') ? $('#mText').value : null; if (keep !== null) MSG.draft = keep;
-  const prev = $('#mTo') ? $('#mTo').value : '';
-  const people = [ME.email].concat(Object.keys(ME.annuaire || {}).filter(e => e !== ME.email));
-  const comp = `<div class="mcomp">${MSG.ref ? `<div class="mlk" id="mRef">${IC.open}<span style="flex:1">${esc(refLbl(MSG.ref.module, MSG.ref.id))}</span><button class="ico sm" id="mRefX" aria-label="Retirer le lien" title="Retirer le lien">${IC.close}</button></div>` : ''}
-    <div class="row"><textarea id="mText" rows="2" maxlength="2000" placeholder="Écrire un message…">${esc(MSG.draft)}</textarea><button class="s go" id="mSend" aria-label="Envoyer" title="Envoyer">${IC.send}</button></div></div>`;
-  if (MSG.view === 'list') {
-    const th = MSG.threads;
-    el.innerHTML = `<div class="dh"><h3>Messages</h3><button class="s" id="mNew">${IC.plus}Nouveau</button><button class="ico sm" id="mX" aria-label="Fermer">${IC.close}</button></div>
-      <div class="mmsgs" style="gap:0">${th === null ? '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>' : th.length ? th.map(t => `<button class="mt" data-w="${esc(t.with)}" data-c="${esc(t.conv || '')}"><span class="av">${esc((who(t.with) || '?')[0].toUpperCase())}</span><span class="mx"><b>${esc(mTitle(t))}</b>${t.titre ? `<span class="who">${esc(t.with === ME.email ? 'Moi' : who(t.with))}</span>` : ''}<span>${t.de === ME.email ? 'Toi : ' : ''}${esc(t.texte)}</span>${t.unread ? `<span class="sinc">Non lu${ago(t.since) ? ' depuis ' + ago(t.since) : ''}</span>` : ''}</span><small>${fdate(t.le, true)}</small>${t.unread ? `<span class="un">${t.unread}</span>` : ''}</button>`).join('') : '<div class="m">Aucune conversation. Clique sur « Nouveau » pour écrire à quelqu\'un.</div>'}</div>`;
-  } else if (MSG.view === 'new') {
-    el.innerHTML = `<div class="dh"><button class="ico sm back" id="mBack" aria-label="Retour">${IC.back}</button><h3>Nouveau message</h3><button class="ico sm" id="mX" aria-label="Fermer">${IC.close}</button></div>
-      <div class="mto"><label for="mTo" style="margin:0">À</label><select id="mTo">${people.length ? people.map(e => `<option value="${esc(e)}" ${e === prev ? 'selected' : ''}>${e === ME.email ? 'Moi (' + esc(who(e)) + ')' : esc(who(e))}</option>`).join('') : '<option value="">Aucun utilisateur</option>'}</select></div><div class="mto"><label for="mSubj" style="margin:0">Sujet</label><input id="mSubj" maxlength="80" placeholder="Facultatif" value="${esc(MSG.subj || (MSG.ref ? refLbl(MSG.ref.module, MSG.ref.id) : ''))}"></div><div class="mmsgs"></div>${comp}`;
-  } else {
-    el.innerHTML = `<div class="dh"><button class="ico sm back" id="mBack" aria-label="Retour">${IC.back}</button><h3 style="flex:1;min-width:0">${esc(MSG.titre || who(MSG.w))}${MSG.titre ? `<small class="ms">${esc(MSG.w === ME.email ? 'Moi' : who(MSG.w))}</small>` : ''}</h3><button class="ico sm warn" id="mDel" title="${MSG.list.length && MSG.list.every(x => x.lu === 'oui' && !x._sync) ? 'Supprimer la conversation' : 'Suppression possible quand tout est lu par vous deux'}" aria-label="Supprimer la conversation" ${MSG.list.length && MSG.list.every(x => x.lu === 'oui' && !x._sync) ? '' : 'data-off="1"'}>${IC.trash}</button><button class="ico sm" id="mX" aria-label="Fermer">${IC.close}</button></div>
-      <div class="mmsgs" id="mList">${MSG.list.length ? MSG.list.map(msgBody).join('') : '<div class="m">Aucun message.</div>'}</div>${comp}`;
-  }
-  const ml = $('#mList'); if (ml && bottom !== false) ml.scrollTop = ml.scrollHeight;
-  $('#mX').onclick = closeMsg;
-  if ($('#mNew')) $('#mNew').onclick = () => { MSG.view = 'new'; MSG.ref = null; MSG.draft = ''; MSG.subj = ''; drawMsg(); };
-  if ($('#mBack')) $('#mBack').onclick = () => { MSG.view = 'list'; MSG.w = null; MSG.conv = ''; MSG.ref = null; drawMsg(); loadThreads(); };
-  if ($('#mSend')) $('#mSend').onclick = sendMsg;
-  if ($('#mSubj')) $('#mSubj').oninput = e => { MSG.subj = e.target.value; };
-  if ($('#mDel')) $('#mDel').onclick = async e => {
-    if (e.currentTarget.dataset.off) return toast('Suppression possible quand tous les messages sont lus par vous deux');
-    if (!(await ask('Supprimer cette conversation ?', 'Elle sera supprimée pour les deux personnes.', 'Supprimer'))) return;
-    const w = MSG.w, c = MSG.conv;
-    MSG.threads = (MSG.threads || []).filter(x => !(x.with === w && (x.conv || '') === c)); MSG.view = 'list'; MSG.w = null; MSG.conv = ''; drawMsg();
-    enqueue(() => api('msg_delete', {with:w, conv:c}), () => loadThreads());
-  };
-  if ($('#mRefX')) $('#mRefX').onclick = () => { MSG.ref = null; drawMsg(false); };
-  const ta = $('#mText'); if (ta) { ta.oninput = () => { MSG.draft = ta.value; }; ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }; if (MSG.view !== 'list' && bottom !== false) setTimeout(() => ta.focus(), 50); }
+function mmShell(el){
+  el.innerHTML = `<div class="mml"><div class="dh"><h3>Messages</h3><button class="s" id="mNew">${IC.plus}Nouveau</button><button class="ico sm mcl mxm" aria-label="Fermer" title="Fermer">${IC.close}</button></div><div class="mlist" id="mLeft"></div></div><div class="mmr" id="mRight"></div>`;
+  MSG.lsig = ''; MSG.dk = null;
   el.onclick = e => {
     const t = e.target.closest('.mt'); if (t) return openThread(t.dataset.w, t.dataset.c);
-    const l = e.target.closest('.mlk[data-mref]'); if (l) { closeMsg(); openNotif({module:l.dataset.mref, ref_id:l.dataset.mid, id:'', detail:'{}', lu:'oui'}); }
+    const l = e.target.closest('.mlk[data-mref]'); if (l) { closeMsg(); return openNotif({module: l.dataset.mref, ref_id: l.dataset.mid, id: '', detail: '{}', lu: 'oui'}); }
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('mcl')) return closeMsg();
+    if (b.id === 'mNew') { MSG.view = 'new'; MSG.ref = null; MSG.w = null; MSG.conv = ''; MSG.subj = ''; return drawMsg(); }
+    if (b.id === 'mBack') { MSG.view = 'list'; MSG.w = null; MSG.conv = ''; MSG.ref = null; drawMsg(); return mmBadge(); }
+    if (b.id === 'mSend') return sendMsg();
+    if (b.id === 'mDel') return mmDel(b);
+    if (b.id === 'mRefX') { MSG.ref = null; return drawMsg(false); }
+    if (b.id === 'mRetry') { MSG.err = false; mmLeft(); return mmPreload(); }
   };
+}
+function mmLeft(){
+  const box = $('#mLeft'); if (!box) return;
+  let h;
+  if (!MSG.cache) h = MSG.err ? '<div class="m">Impossible de charger les conversations. <button class="s" id="mRetry">Réessayer</button></div>' : mmSpin;
+  else h = (MSG.threads || []).length ? MSG.threads.map(t => `<button class="mt ${MSG.view === 'thread' && t.with === MSG.w && (t.conv || '') === MSG.conv ? 'on' : ''}" data-w="${esc(t.with)}" data-c="${esc(t.conv || '')}"><span class="av">${esc((who(t.with) || '?')[0].toUpperCase())}</span><span class="mx"><b>${esc(mTitle(t))}</b>${t.titre ? `<span class="who">${esc(t.with === ME.email ? 'Moi' : who(t.with))}</span>` : ''}<span>${t.de === ME.email ? 'Toi : ' : ''}${esc(t.texte)}</span>${t.unread ? `<span class="sinc">Non lu${ago(t.since) ? ' depuis ' + ago(t.since) : ''}</span>` : ''}</span><small>${fdate(t.le, true)}</small>${t.unread ? `<span class="un">${t.unread}</span>` : ''}</button>`).join('')
+    : '<div class="m">Aucune conversation. Clique sur « Nouveau » pour écrire à quelqu\'un.</div>';
+  if (box._h === h) return; box._h = h; const st = box.scrollTop; box.innerHTML = h; box.scrollTop = st;
+}
+function mmDelState(){
+  const b = $('#mDel'); if (!b) return; const l = mmList(), ok = l.length && l.every(x => x.lu === 'oui' && !x._sync);
+  b.title = ok ? 'Supprimer la conversation' : 'Suppression possible quand tout est lu par vous deux';
+  if (ok) delete b.dataset.off; else b.dataset.off = '1';
+}
+async function mmDel(b){
+  if (b.dataset.off) return toast('Suppression possible quand tous les messages sont lus par vous deux');
+  if (!(await ask('Supprimer cette conversation ?', 'Elle sera supprimée pour les deux personnes.', 'Supprimer'))) return;
+  const w = MSG.w, c = MSG.conv; if (MSG.cache) delete MSG.cache[mmKey(w, c)];
+  MSG.view = 'list'; MSG.w = null; MSG.conv = ''; mmRebuild(); drawMsg();
+  enqueue(() => api('msg_delete', {with: w, conv: c}), () => mmPreload());
+}
+function mmRight(bottom, soft){
+  const box = $('#mRight'); if (!box) return;
+  if ($('#mText') && MSG.dk !== null) MSG.drafts[MSG.dk] = $('#mText').value;
+  const v = MSG.view, nk = v === 'thread' ? mmCur() : v === 'new' ? 'new' : '', list = v === 'thread' ? mmList() : [];
+  const lsig = list.map(m => m.id + (m.lu === 'oui' ? 'L' : 'N') + (m.lu_le || '') + (m._sync ? 's' : '')).join(',') + '|' + (MSG.cache ? 1 : 0) + (MSG.err ? 1 : 0);
+  if (soft && MSG.dk === nk && v === 'thread' && $('#mList')) {
+    if (MSG.lsig === lsig) return;
+    const ml = $('#mList'), atEnd = ml.scrollHeight - ml.scrollTop - ml.clientHeight < 60;
+    MSG.lsig = lsig; ml.innerHTML = mmMsgs(list); if (atEnd) ml.scrollTop = ml.scrollHeight; mmDelState(); return;
+  }
+  if (nk !== MSG.dk) { MSG.dk = nk; MSG.draft = MSG.drafts[nk] || ''; }
+  MSG.lsig = lsig; $('#msgp').classList.toggle('th', v !== 'list');
+  const closeB = `<button class="ico sm mcl" aria-label="Fermer" title="Fermer">${IC.close}</button>`;
+  const backB = `<button class="ico sm back" id="mBack" aria-label="Retour" title="Retour">${IC.back}</button>`;
+  const comp = `<div class="mcomp">${MSG.ref ? `<div class="mlk" id="mRef">${IC.open}<span style="flex:1">${esc(refLbl(MSG.ref.module, MSG.ref.id))}</span><button class="ico sm" id="mRefX" aria-label="Retirer le lien" title="Retirer le lien">${IC.close}</button></div>` : ''}<div class="row"><textarea id="mText" rows="2" maxlength="2000" placeholder="Écrire un message…">${esc(MSG.draft)}</textarea><button class="s go" id="mSend" aria-label="Envoyer" title="Envoyer">${IC.send}</button></div></div>`;
+  if (v === 'list') { box.innerHTML = `<div class="dh"><h3 style="flex:1"></h3>${closeB}</div><div class="mempty">Choisis une conversation à gauche,<br>ou écris un nouveau message.</div>`; return; }
+  if (v === 'new') {
+    const people = [ME.email].concat(Object.keys(ME.annuaire || {}).filter(e => e !== ME.email)), sel = MSG.to || people[0];
+    box.innerHTML = `<div class="dh">${backB}<h3 style="flex:1">Nouveau message</h3>${closeB}</div><div class="mto"><label for="mTo" style="margin:0">À</label><select id="mTo">${people.length ? people.map(e => `<option value="${esc(e)}" ${e === sel ? 'selected' : ''}>${e === ME.email ? 'Moi (' + esc(who(e)) + ')' : esc(who(e))}</option>`).join('') : '<option value="">Aucun utilisateur</option>'}</select></div><div class="mto"><label for="mSubj" style="margin:0">Objet</label><input id="mSubj" maxlength="80" placeholder="Facultatif" value="${esc(MSG.subj || (MSG.ref ? refLbl(MSG.ref.module, MSG.ref.id) : ''))}"></div><div class="mmsgs"></div>${comp}`;
+    $('#mSubj').oninput = e => { MSG.subj = e.target.value; }; $('#mTo').onchange = e => { MSG.to = e.target.value; };
+  } else {
+    const ok = list.length && list.every(x => x.lu === 'oui' && !x._sync);
+    box.innerHTML = `<div class="dh">${backB}<h3 style="flex:1;min-width:0">${esc(MSG.titre || who(MSG.w))}${MSG.titre ? `<small class="ms">${esc(MSG.w === ME.email ? 'Moi' : who(MSG.w))}</small>` : ''}</h3><button class="ico sm warn" id="mDel" title="${ok ? 'Supprimer la conversation' : 'Suppression possible quand tout est lu par vous deux'}" aria-label="Supprimer la conversation" ${ok ? '' : 'data-off="1"'}>${IC.trash}</button>${closeB}</div><div class="mmsgs" id="mList">${mmMsgs(list)}</div>${comp}`;
+  }
+  const ml = $('#mList'); if (ml && bottom !== false) ml.scrollTop = ml.scrollHeight;
+  const ta = $('#mText'); if (ta) { ta.oninput = () => { MSG.draft = ta.value; }; ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }; if (bottom !== false) setTimeout(() => { if (mmOn()) ta.focus(); }, 50); }
+}
+function drawMsg(bottom, soft){
+  const el = $('#msgp'); if (!el) return;
+  if (!$('#mLeft')) mmShell(el);
+  mmLeft(); mmRight(bottom, soft);
 }
 function sendMsg(){
   const ta = $('#mText'); if (ta) MSG.draft = ta.value;
@@ -4692,12 +4797,15 @@ function sendMsg(){
   if (fromNew) { to = $('#mTo') && $('#mTo').value; conv = newConvId(); titre = ($('#mSubj') ? $('#mSubj').value : MSG.subj).trim(); }
   if (!to) return toast('Choisis un destinataire');
   if (!texte && !ref) return;
-  const tmp = {id:'tmp_' + Date.now(), de:ME.email, a:to, le:new Date().toISOString(), texte, ref_module: ref ? ref.module : '', ref_id: ref ? ref.id : '', _sync:true};
-  if (ta) ta.value = '';
-  MSG.w = to; MSG.conv = conv; MSG.titre = titre; MSG.view = 'thread'; MSG.list = (fromNew ? [] : MSG.list).concat(tmp); MSG.draft = ''; MSG.subj = ''; MSG.ref = null; drawMsg(true);
-  enqueue(async () => { await api('msg_send', {to, texte, conv, titre, ref_module:tmp.ref_module, ref_id:tmp.ref_id}); tmp._sync = false; if (MSG.w === to && MSG.conv === conv) await loadThread(); loadThreads(); },
-    () => { MSG.list = MSG.list.filter(x => x !== tmp); if (MSG.view === 'thread') drawMsg(); });
+  const tmp = {id: 'tmp_' + Date.now(), de: ME.email, a: to, le: new Date().toISOString(), texte, ref_module: ref ? ref.module : '', ref_id: ref ? ref.id : '', conv, titre, lu: '', _sync: true};
+  const k = mmKey(to, conv); MSG.cache = MSG.cache || {}; (MSG.cache[k] = MSG.cache[k] || []).push(tmp);
+  if (ta) ta.value = ''; MSG.drafts[MSG.dk] = ''; MSG.drafts['new'] = '';
+  MSG.w = to; MSG.conv = conv; MSG.titre = titre; MSG.view = 'thread'; MSG.draft = ''; MSG.subj = ''; MSG.to = ''; MSG.ref = null;
+  mmRebuild(); drawMsg(true);
+  enqueue(async () => { await api('msg_send', {to, texte, conv, titre, ref_module: tmp.ref_module, ref_id: tmp.ref_id}); tmp._sync = false; if (mmOn()) drawMsg(false, true); await mmPreload(); },
+    () => { const l = MSG.cache && MSG.cache[k]; if (l) { const i = l.indexOf(tmp); if (i >= 0) l.splice(i, 1); if (!l.length) delete MSG.cache[k]; } mmRebuild(); if (mmOn()) drawMsg(false); });
 }
+$('#bMsg').addEventListener('mouseenter', () => { if (!mmOn() && !MSG.busy && (!MSG.cache || Date.now() - MSG.t > 30000)) mmPreload(); });
 $('#bMsg').onclick = () => openMsg();
 $('#mMsg').addEventListener('mousedown', e => { if (e.target.id === 'mMsg') closeMsg(); });
 
