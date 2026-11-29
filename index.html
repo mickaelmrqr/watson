@@ -2166,6 +2166,92 @@ html[data-envbox="0"] #envBox{display:none!important}
 .mrgico{width:54px;height:54px;border-radius:8px;background:color-mix(in srgb,var(--orange) 14%,var(--raised));color:var(--orange);display:grid;place-items:center;font:800 13px var(--disp);flex:none}
 .mrgpv{width:100%;height:min(62vh,640px);min-height:380px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
 .itp2 #mrgN{width:100%}
+.flow.vt{flex-direction:column;align-items:stretch;gap:5px;overflow-x:visible;overflow-y:auto;max-height:60vh;padding:6px 2px}
+.flow.vt .stp{flex:none;min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:7px 12px}
+.flow.vt .stp .wh{margin-left:auto;text-align:right}
+.flow.vt .stp::before,.flow.vt .stp::after{display:none}
+.flow.vt .stp.fin .dot{background:#2e9d5b;color:#fff;border-color:#2e9d5b}
+.flow.vt .stp.fin{border-color:#2e9d5b}
+#band .nxt{width:100%;margin:2px 0 6px;justify-content:center;font-weight:700}
+.card.etal{box-shadow:inset 0 0 0 2px #f08a00;position:relative}
+.card.etal::after{content:"Alerte";position:absolute;top:3px;right:6px;font-size:10px;font-weight:800;color:#f08a00;letter-spacing:.3px}
+html[data-mob="1"]:not([data-mobpc="1"]) header,html[data-mob="1"]:not([data-mobpc="1"]) #app,html[data-mob="1"]:not([data-mobpc="1"]) #foot{display:none!important}
+#mob{display:none}
+html[data-mob="1"]:not([data-mobpc="1"]) #mob{display:flex}
+#mob{position:fixed;inset:0;z-index:15;flex-direction:column;background:var(--bg);color:var(--ink);overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;font-size:15px}
+#mob button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+#mob .mh{flex:none;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:#2a2d33;color:#fff}
+#mob .mh .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff}
+#mob .mhs{flex:1}#mob .mht{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+#mob .mag{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.3px}
+#mob .mhb{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;margin-left:-6px;color:#fff}
+#mob .mall{color:#ffb089;font-weight:700;font-size:13px;display:flex;align-items:center;gap:5px}#mob .mall.mdk{color:var(--orange)}
+#mob .mbody{flex:1;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+#mob .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#mob .mtl{aspect-ratio:1/1;background:var(--panel);border:1px solid var(--line)!important;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600;text-align:center;padding:6px;box-shadow:0 1px 3px rgba(20,30,50,.06)}
+#mob .mtc{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff}
+#mob .mdock{flex:none;padding:0 14px 10px;display:flex;flex-direction:column;gap:10px}
+#mob .mbig{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+#mob .mbig button{background:var(--panel);border:1px solid var(--line)!important;border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 1px 3px rgba(20,30,50,.06)}
+#mob .mbig b{font-size:30px;line-height:1;color:var(--orange)}#mob .mbig span{font-size:13px;font-weight:700}
+#mob .mbar{display:grid;grid-template-columns:repeat(3,1fr);background:#2a2d33;color:#fff;border-radius:18px;padding:8px}
+#mob .mbar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font-size:12px;font-weight:700;border-radius:12px}
+#mob .mnav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#2a2d33;color:rgba(255,255,255,.6);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#mob .mnav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:600}
+#mob .mnav button.mon{color:#fff}#mob .mnav button.mon svg{color:var(--orange)}
+#mob .mbd{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--orange);color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+#mob .mr .mbd{position:static;margin-left:auto}
+#mob .mdt{position:absolute;top:4px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:#ef4444}
+#mob .mchips{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 14px 4px}
+#mob .mchips button{flex:none;padding:8px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)!important;font-weight:700;font-size:13px;white-space:nowrap}
+#mob .mchips button.mon{background:#2a2d33;color:#fff;border-color:#2a2d33!important}#mob .mchips i{font-style:normal;opacity:.6;margin-left:3px}
+#mob .msec{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7b8498;margin:14px 2px 6px}
+#mob .mc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line)!important;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(20,30,50,.05)}
+#mob .mc b{font-size:15px}#mob .mw{font-size:13px;color:#5b667a;font-family:ui-monospace,Menlo,monospace}
+#mob .mst{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;background:#e8eefc;color:#2f5fd0;margin-top:2px}
+#mob .mst[data-k="ok"]{background:#dcf5e6;color:#1d8a4c}#mob .mst[data-k="wait"]{background:#eceef2;color:#6b7385}
+#mob .mc.mal{border-color:#f08a00!important;box-shadow:inset 0 0 0 1px #f08a00}
+#mob .mmpty{text-align:center;color:#7b8498;padding:30px 10px}
+#mob .mdn{display:flex;align-items:center;gap:10px;margin-bottom:12px}#mob .mdn a{font-size:20px;font-weight:800;color:var(--blue);font-family:ui-monospace,Menlo,monospace}
+#mob .mstep{display:flex;align-items:center;gap:10px;width:100%;background:#2a2d33;color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;text-align:left}
+#mob .mstep span{font-size:12px;opacity:.65}#mob .mstep b{flex:1;font-size:16px}
+#mob .mdr{display:flex;flex-direction:column;gap:2px;padding:10px 2px;border-bottom:1px solid var(--line)}#mob .mdr span{font-size:12px;color:#7b8498}#mob .mdr b{font-weight:600;word-break:break-word}
+#mob .mfull{margin-top:16px;width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)!important;background:var(--panel);font-weight:700}
+#mob .msheet{position:absolute;inset:0;z-index:5;background:rgba(20,24,32,.5);display:flex;flex-direction:column;justify-content:flex-end}#mob .mshb{flex:1}
+#mob .msh{background:var(--panel);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+#mob .msht{display:flex;align-items:center;gap:12px;margin-bottom:10px}#mob .msht b{flex:1;font-size:17px}
+#mob .mnx{width:100%;padding:14px;border-radius:14px;background:var(--orange);color:#fff!important;font-weight:800;margin-bottom:10px}
+#mob .msl{display:flex;flex-direction:column;gap:6px}
+#mob .msl>button{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;border:1px solid var(--line)!important;text-align:left;font-weight:600}
+#mob .msl>button.mcur{background:#e8eefc;border-color:#2f78e6!important}
+#mob .msl>button.mfin .mdot{background:#2e9d5b;color:#fff}
+#mob .mdot{width:28px;height:28px;border-radius:50%;background:#eceef2;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+#mob .mnt{display:flex;align-items:stretch;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+#mob .mnt.mun{border-left:4px solid var(--orange)}
+#mob .mnb{flex:1;text-align:left;padding:11px 12px;display:flex;flex-direction:column;gap:3px}#mob .mnb span{font-size:13px;color:#5b667a}#mob .mnb i{font-style:normal;font-size:11px;color:#9aa3b5}
+#mob .mck{width:52px;display:grid;place-items:center;color:#1d8a4c;border-left:1px solid var(--line)!important}
+#mob .mlst{display:flex;flex-direction:column;gap:8px}
+#mob .mr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 14px;background:var(--panel);border:1px solid var(--line)!important;border-radius:16px;font-weight:700}
+#mob .mvid{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:10px}
+#mob .mvid video{width:100%;height:100%;object-fit:cover}#mob .mvid i{position:absolute;inset:22% 12%;border:2px solid rgba(255,255,255,.8);border-radius:14px}
+#mob .mman{display:flex;gap:8px;margin-bottom:12px}#mob .mman input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+#mob .mman button{padding:0 18px;border-radius:12px;background:#2a2d33;color:#fff!important;font-weight:700}
+#mob .mcode{font-size:26px;font-weight:800;text-align:center;font-family:ui-monospace,Menlo,monospace;margin:20px 0}#mob .mq{text-align:center;font-weight:700;margin:8px 0 14px}
+#mob .mchoice{display:grid;grid-template-columns:1fr 1fr;gap:12px}#mob .mchoice button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line)!important;font-size:17px}
+#mob .mform label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#5b667a;margin-bottom:12px}
+#mob .mform input,#mob .mform select,#mob .mform textarea{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
+#mob .mgo{width:100%;padding:15px;border-radius:16px;background:var(--orange);color:#fff!important;font-weight:800;font-size:16px}#mob .mgo:disabled{opacity:.4}
+#mob .mpick{display:flex;flex-direction:column;gap:8px}#mob .mpick button{padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)!important;font-weight:700;text-align:left}
+#mob .mnum{display:flex;align-items:center;gap:8px;background:#2a2d33;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px}#mob .mnum b{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:17px}
+#mob .mres .mxr{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+#mob .mhr{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:6px}#mob .mhr>button:first-child,#mob .mhr>span{flex:1;text-align:left;display:flex;justify-content:space-between;gap:8px}#mob .mhr i{font-style:normal;font-size:11px;color:#9aa3b5}
+#mob .mhr>button:last-child{width:38px;height:38px;display:grid;place-items:center;color:#d24545}
+#mob .msum{text-align:center;padding:40px 10px}#mob .msum b{display:block;font-size:56px;color:var(--orange)}#mob .mko{color:#d24545;font-size:13px}
+#mobBack{position:fixed;left:12px;bottom:14px;z-index:30;display:flex;align-items:center;gap:6px;padding:11px 16px;border-radius:24px;background:#2a2d33;color:#fff;font:inherit;font-weight:700;border:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#mobSw{position:fixed;right:12px;bottom:14px;z-index:30;padding:10px 14px;border-radius:22px;background:#2a2d33;color:#fff;font:inherit;font-weight:700;font-size:13px;border:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#mob .mpt{font-size:22px;font-weight:800;margin:0 0 12px}#mob .mp0{padding:14px 14px 0;margin:0}#mob .mptr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#mob .mptr .mpt{margin:0}
+#mob .mlogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff}
+html[data-mob="1"]:not([data-mobpc="1"]) #ntoasts{display:none!important}
 </style>
 </head>
 <body>
@@ -2181,10 +2267,10 @@ html[data-envbox="0"] #envBox{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.242</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.243</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.242</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.243</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -3419,9 +3505,9 @@ window.wbMulti = function(sheet, getList, onItems){
 function kindOfM(m, r){
   if (r.etape === 'A_FAIRE') return '';
   if (STEP_KIND[r.etape]) return STEP_KIND[r.etape];
-  const st = stepsOf(m), i = st.findIndex(x => x.code === r.etape), n = st.length;
+  const st = stepsOf(m, r), i = st.findIndex(x => x.code === r.etape), n = st.length;
   if (i <= 0) return '';
-  return (n >= 4 && i >= n - 2) || (n < 4 && i === n - 1) ? 'ok' : 'go';
+  return ME.etapes.some(x => x.defaut !== undefined) ? (st[i].final === true ? 'ok' : 'go') : ((n >= 4 && i >= n - 2) || (n < 4 && i === n - 1) ? 'ok' : 'go');
 }
 const dossName = (m, r) => { try { return String((m === 'SECURITY' ? MODS[m].title(r) : MODS[m].name(r)) || r.waybill || r.pid || 'Dossier'); } catch (e) { return 'Dossier'; } };
 function homeTile(m){
@@ -3721,7 +3807,12 @@ async function refresh(){
     if (key() === k) { rows = fresh; relinkDet(); drawCards(); }
   } catch (e) {}
 }
-const stepsOf = m => ME.etapes.filter(e => e.module === m).sort((a,b) => a.ordre - b.ordre);
+const stepsOf = (m, r) => {
+  const cid = r ? String(r.categorie_id || '') : null, seen = {};
+  return ME.etapes.filter(e => e.module === m && (!e.categorie_id || cid === null || String(e.categorie_id) === cid) && (e.masque !== true || (r && r.etape === e.code)))
+    .sort((a,b) => a.ordre - b.ordre)
+    .filter(e => (cid !== null || m !== 'PPWK') ? true : (seen[e.code] ? false : (seen[e.code] = 1)));
+};
 const canWrite = () => ['ecriture','admin'].includes(ME.rights[cur]);
 
 function renderList(){ if (todoOn() && boardOf(cur)) return renderTodo(cur); if (lsrPage && (cur === 'SECURITY' || cur === 'CCTV') && lsrOk()) return renderLsrPage(cur);
@@ -3769,9 +3860,9 @@ function val(r, k){
 const kindOf = r => {
   if (r.etape === 'A_FAIRE') return '';
   if (STEP_KIND[r.etape]) return STEP_KIND[r.etape];
-  const st = stepsOf(cur), i = st.findIndex(x => x.code === r.etape), n = st.length;
+  const st = stepsOf(cur, r), i = st.findIndex(x => x.code === r.etape), n = st.length;
   if (i <= 0) return '';
-  return (n >= 4 && i >= n - 2) || (n < 4 && i === n - 1) ? 'ok' : 'go';
+  return ME.etapes.some(x => x.defaut !== undefined) ? (st[i].final === true ? 'ok' : 'go') : ((n >= 4 && i >= n - 2) || (n < 4 && i === n - 1) ? 'ok' : 'go');
 };
 const stLabel = (code, m = cur) => { const s = ME.etapes.find(e => e.module === m && e.code === code); return s ? s.libelle_etat : code; };
 const motifTxt = r => [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? String(r.motif_libre) : ''].filter(Boolean).join(' · ');
@@ -3821,7 +3912,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur));
-  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -4130,14 +4221,15 @@ const STEP_IC = (() => {
 })();
 function drawBand(){
   const r = bandR; if (!r) return;
-  const st = stepsOf(cur), ci = st.findIndex(s => s.code === r.etape), M = MODS[cur];
+  const st = stepsOf(cur, r), ci = st.findIndex(s => s.code === r.etape), M = MODS[cur];
+const nxt = (() => { const c = st[ci]; if (!c || c.final === true) return null; if (r.etape === 'EN_ATTENTE') { const a = st.find(x => x.code === 'A_FAIRE'); if (a) return a; } return st[ci + 1] || null; })();
   const title = String(M.name(r) || '').toUpperCase() || r.waybill || r.pid || M.label;
   $('#band').innerHTML = `<div class="bt"><b>${esc(title)}</b><span>Choisis l'étape</span><button class="ico sm" id="bandX" aria-label="Fermer" title="Fermer">${IC.close}</button></div>
-    <div class="flow">${st.map((s, i) => { const l = lastBy(r, s.code);
-      return `<button class="stp ${i < ci ? 'done' : ''} ${i === ci ? 'cur' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${STEP_IC[s.code] || (i < ci ? IC.check : i + 1)}</span>${esc(s.libelle_bouton || s.libelle_etat)}
+    ${nxt ? `<button class="s go nxt" data-e="${nxt.code}">Prochaine étape : ${esc(nxt.libelle_bouton || nxt.libelle_etat)}</button>` : ''}<div class="flow vt">${st.map((s, i) => { const l = lastBy(r, s.code);
+      return `<button class="stp ${i < ci ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${STEP_IC[s.code] || (i < ci ? IC.check : i + 1)}</span>${esc(s.libelle_bouton || s.libelle_etat)}
       <span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined ? '…' : '—')}</span></button>`; }).join('')}</div>`;
   $('#bandX').onclick = closePop;
-  $('#band').onclick = e => { const o = e.target.closest('.stp'); if (!o || o.classList.contains('cur')) return; const code = o.dataset.e; closePop(); doStep(r, code); };
+  $('#band').onclick = e => { const o = e.target.closest('.stp, .nxt'); if (!o || o.classList.contains('cur')) return; const code = o.dataset.e; closePop(); doStep(r, code); };
 }
 $('#mBand').addEventListener('mousedown', e => { if (e.target.id === 'mBand') closePop(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') {
@@ -4398,7 +4490,7 @@ function saveLocal(r, data, extra){
   if (r) { r = live(r); if (det && det.r && det.r.id === r.id) det.r = r; }
   if (r) { if (H[r.id]) Object.keys(data).forEach(f => { if (String(r[f] ?? '') !== String(data[f] ?? '')) H[r.id].unshift({date_heure:now, utilisateur:ME.email, action:'modification', champ:f, ancienne_valeur:r[f] ?? '', nouvelle_valeur:data[f]}); }); const paid = m === 'HP' && data.paye === true && r.paye !== true; Object.assign(r, data, {modifie_le: now}); if (paid) Object.assign(r, {etape:'TERMINE', etape_par:ME.email, etape_le:now, paye_le: data.paye_le || todayISO()}); syncOn(r); }
   else {
-    const row = Object.assign({id:'tmp_' + Date.now(), cree_par:ME.email, cree_le:now, etape:(stepsOf(m).find(x => x.code === 'A_FAIRE') || stepsOf(m)[0] || {}).code || '', etape_par:ME.email, etape_le:now, archive:false, _tmp:true}, data, extra && extra.files ? {fichiers: extra.files.map(f => ({id:'tmp', nom:f.name, taille:f.size}))} : {}, extra && extra.photos && extra.photos[0] ? {thumb: extra.photos[0].thumb} : {});
+    const row = Object.assign({id:'tmp_' + Date.now(), cree_par:ME.email, cree_le:now, etape:(stepsOf(m, data).find(x => x.defaut === true) || stepsOf(m, data).find(x => x.code === 'A_FAIRE') || stepsOf(m, data)[0] || {}).code || '', etape_par:ME.email, etape_le:now, archive:false, _tmp:true}, data, extra && extra.files ? {fichiers: extra.files.map(f => ({id:'tmp', nom:f.name, taille:f.size}))} : {}, extra && extra.photos && extra.photos[0] ? {thumb: extra.photos[0].thumb} : {});
     if (m === 'HP' && row.paye === true) row.etape = 'TERMINE';
     rows.unshift(row); cache[k] = rows;
   }
@@ -5032,7 +5124,7 @@ $('#rvList').onclick = e => {
 const isAdmin = () => ME.rights.PARAMETRES === 'admin';
 const SECTIONS = [
   {id:'aff', l:'Affichage', ic:'gear'}, {id:'profil', l:'Mon profil', ic:'users'}, {id:'notif', l:'Notifications', ic:'bell'}, {id:'region', l:'Région', ic:'globe'}, {id:'rapports', l:'Rapports automatiques', ic:'chart'},
-  {id:'archi', l:'Archivage et suppression', ic:'archive', adm:1}, {id:'sec', l:'SCMS', ic:'SECURITY', adm:1}, {id:'dom', l:'Délais DOM', ic:'DOM', adm:1}, {id:'suivi', l:'Délais Suivi Spark', ic:'bell', adm:1}, {id:'trait', l:'Traitement quotidien', ic:'clock', adm:1},
+  {id:'archi', l:'Archivage et suppression', ic:'archive', adm:1}, {id:'sec', l:'SCMS', ic:'SECURITY', adm:1}, {id:'dom', l:'Délais DOM', ic:'DOM', adm:1}, {id:'suivi', l:'Délais Suivi Spark', ic:'bell', adm:1}, {id:'etal', l:'Alertes d\'étape PPWK', ic:'bell', adm:1}, {id:'trait', l:'Traitement quotidien', ic:'clock', adm:1},
   {id:'histo', l:'Historique', ic:'clock', adm:1}];
 const PLAB = {archivage_auto_dom_jours:'DOM — archivage automatique', archivage_auto_awb_jours:'AWB — archivage automatique', archivage_auto_spark_jours:'Spark à ouvrir — archivage automatique',
   suppression_apres_archive_awb_jours:'AWB — suppression après archivage', suppression_apres_archive_spark_jours:'Spark à ouvrir — suppression après archivage', suppression_apres_archive_dom_jours:'DOM — suppression après archivage',
@@ -5279,6 +5371,22 @@ async function renderAdminPage(){
   if (admOpen() && JSON.stringify(ADM) !== before) draw();
 }
 
+async function renderEtAlert(el){
+  const rows = ME.etapes.filter(e => e.module === 'PPWK' && e.categorie_id && e.final !== true);
+  const catName = id => { const c = (ME.categories_awb || []).find(x => String(x.id) === String(id)); return c ? (c.libelle || c.nom || id) : id; };
+  if (!rows.length || !ME.etapes.some(x => x.alerte_h !== undefined)) { el.innerHTML = '<h3>Alertes d\'étape PPWK</h3><p class="lead">Les étapes par catégorie ne sont pas encore activées.</p>'; return; }
+  const by = {}; rows.forEach(e => { (by[e.categorie_id] = by[e.categorie_id] || []).push(e); });
+  el.innerHTML = '<h3>Alertes d\'étape PPWK</h3><p class="lead">Réservé à l\'administrateur. Nombre d\'heures sans changement d\'étape avant l\'alerte (vide = pas d\'alerte). Rappel chaque lendemain à l\'heure de prise de poste du profil.</p>' +
+    Object.keys(by).map(cid => '<h4 style="margin:14px 0 4px">' + esc(String(catName(cid))) + '</h4>' + by[cid].sort((a, b) => a.ordre - b.ordre).map(e =>
+      '<div class="prow"><div><b>' + esc(e.libelle_etat) + '</b></div><div><input type="number" min="0" step="1" style="width:90px" data-ec="' + esc(cid) + '" data-ek="' + esc(e.code) + '" value="' + esc(e.alerte_h === undefined || e.alerte_h === null ? '' : e.alerte_h) + '"> h</div></div>').join('')).join('');
+  el.onchange = ev => {
+    const t = ev.target.closest('input[data-ek]'); if (!t) return;
+    const v = t.value === '' ? '' : Math.max(0, Math.round(Number(t.value) || 0)), cid = t.dataset.ec, code = t.dataset.ek;
+    const row = ME.etapes.find(x => x.module === 'PPWK' && String(x.categorie_id) === String(cid) && x.code === code); if (row) row.alerte_h = v;
+    toast('Enregistré');
+    enqueue(() => api('etapes_alerte_set', {module: 'PPWK', categorie_id: cid, code: code, heures: v}), () => {});
+  };
+}
 async function renderAdmin(){
   if (isAdmin() && !PARAMS) { try { PARAMS = await wait(() => api('params_get')); } catch (e) { return toast(e.message); } }
   const secs = SECTIONS.filter(x => !x.adm || isAdmin());
@@ -5358,7 +5466,9 @@ async function renderSec(){
     el.innerHTML = `<h3>Rapports automatiques</h3><p class="lead">Envoi régulier d'un récapitulatif.</p><div class="soon">Bientôt disponible.</div>`;
   } else if (setSec === 'suivi') {
     await renderRelances(el);
-  } else if (setSec === 'users') {
+  } else if (setSec === 'etal') {
+renderEtAlert(el);
+} else if (setSec === 'users') {
     await renderUsers(el);
   } else {
     const sec = SECTIONS.find(x => x.id === setSec), keys = PGROUP[setSec] || [];
@@ -6248,6 +6358,332 @@ function mrgInit(host){
   mrgDraw();
   if (MRG.files.length && !MRG.url && !MRG.busy) mrgBuild();
 }
+// ===================== VERSION MOBILE =====================
+const MOB = { on: false, view: 'home', mod: '', cat: '', stack: [], cam: null, last: '', lastT: 0, busy: false, form: null, speed: null, liveQ: '' };
+const MOB_TD = ['HP', 'RTO', 'SPARK', 'AWB', 'DOM'];
+const MOB_LAB = { HP: 'HP', RTO: 'RTO', SPARK: 'Spark à ouvrir', AWB: 'AWB', DOM: 'DOM', PPWK: 'PPWK' };
+const MOB_IC = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+  bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>', dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  live: '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>', back: '<path d="M15 5l-7 7 7 7"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', send: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  logout: '<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>', map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', building: '<path d="M4 21V5l8-2v18M12 9l8 2v10M2 21h20M8 9h1M8 13h1M8 17h1M16 14h1M16 18h1"/>',
+  pin: '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>', cam: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', step: '<path d="M5 12h14M13 6l6 6-6 6"/>', hist: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/>'
+};
+const mi = (n, s) => '<svg class="mic" viewBox="0 0 24 24" width="' + (s || 22) + '" height="' + (s || 22) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MOB_IC[n] || '') + '</svg>';
+
+function mobPhone() { return /Android|iPhone|iPod/i.test(navigator.userAgent) && Math.min(screen.width, screen.height) <= 700; }
+function mobWanted() { let f = null; try { f = localStorage.getItem('wmob'); } catch (e) {} if (f === '1') return true; if (f === '0') return false; return window.innerWidth <= 700 || mobPhone(); }
+function mobSetPref(v) { try { localStorage.setItem('wmob', v); } catch (e) {} mobApply(); }
+
+// ---------- données
+function mobMods() { return MOB_TD.filter(m => ME.rights[m]); }
+function mobWr(m) { return ['ecriture', 'admin'].includes(ME.rights[m]); }
+function mobStepRow(m, r) { return (ME.etapes || []).find(e => e.module === m && e.code === r.etape && (!e.categorie_id || String(e.categorie_id) === String(r.categorie_id || ''))); }
+function mobFinal(m, r) { const s = mobStepRow(m, r); if (s && s.defaut !== undefined) return s.final === true; return STEP_KIND[r.etape] === 'ok' || !!(s && s.final === true); }
+function mobStepLab(m, r) { const s = mobStepRow(m, r); return s ? (s.libelle_etat || s.code) : (r.etape || ''); }
+function mobTodoRows() { const o = []; mobMods().forEach(m => (cache[m] || []).forEach(r => { if (r.archive === true || String(r.cree_par || '').toLowerCase() !== String(ME.email).toLowerCase() || mobFinal(m, r)) return; o.push({ m: m, r: r }); })); return o; }
+function mobPpwkRows() { if (!ME.rights.PPWK) return []; return (cache.PPWK || []).filter(r => r.archive !== true && !mobFinal('PPWK', r)).map(r => ({ m: 'PPWK', r: r })); }
+function mobCats() { return (ME.categories_awb || []).filter(c => String(c.groupe || '').toUpperCase() === 'PPWK' && c.actif !== false); }
+function mobCatName(id) { const c = (ME.categories_awb || []).find(x => String(x.id) === String(id)); return c ? String(c.libelle || '') : ''; }
+function mobOrd(m) { const o = {}; stepsOf(m).forEach((x, i) => { o[x.code] = (x.code === 'EN_ATTENTE' && x.defaut !== true) ? 500 : i; }); return o; }
+function mobSort(m, list) { const o = mobOrd(m); return list.slice().sort((a, b) => ((a.alerte_le ? 0 : 1) - (b.alerte_le ? 0 : 1)) || ((o[a.etape] === undefined ? 400 : o[a.etape]) - (o[b.etape] === undefined ? 400 : o[b.etape])) || String(b.cree_le).localeCompare(String(a.cree_le))); }
+function mobName(m, r) { let n = ''; try { n = MODS[m].name(r) || ''; } catch (e) {} return String(n || r.nom_client || r.nom_dest || r.titre || '').toUpperCase(); }
+async function mobLoad(force) {
+  const ms = mobMods().concat(ME.rights.PPWK ? ['PPWK'] : []);
+  await Promise.all(ms.map(async m => { if (force || !cache[m]) { try { cache[m] = await api('list', { module: m, archives: false }); } catch (e) {} } }));
+}
+
+// ---------- rendu général
+const $m = s => document.querySelector('#mob ' + s);
+function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
+function mobHead(title, back, right) {
+  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back') + '</button>' : '<span class="mlogo">' + mobLogo() + '</span>') +
+    (title && back ? '<b class="mht">' + esc(title) + '</b>' : '') + '<span class="mhs"></span>' + (back && right ? right : '<span class="mag">' + esc(mobAgence()) + '</span>') + '</div>';
+}
+function mobLogo() { const l = document.querySelector('header .logo'); if (!l) return '<b>Watson</b>'; const c = l.cloneNode(true), a = c.querySelector('#agz'); if (a) a.remove(); return c.innerHTML; }
+function mobAgence() { const a = document.getElementById('agz'); return a ? a.textContent.trim() : ''; }
+function mobNav() {
+  const it = [['home', 'Accueil', 'home'], ['todo', 'À terminer', 'list'], ['notifs', 'Notifs', 'bell'], ['more', 'Plus', 'dots']];
+  const on = MOB.view === 'ppwk' ? 'todo' : MOB.view;
+  return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '">' + mi(x[2], 22) +
+    (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
+}
+function mobRender() {
+  if (!MOB.on) return;
+  const e = mobEl(), v = MOB.view; let h = '', nav = false;
+  if (v === 'home') h = mobHome();
+  else if (v === 'todo') h = mobList('todo');
+  else if (v === 'ppwk') h = mobList('ppwk');
+  else if (v === 'notifs') h = mobNotifs();
+  else if (v === 'more') h = mobMore();
+  else if (v === 'detail') { h = mobDetail(); nav = false; }
+  else if (v === 'scan') { h = mobScan(); nav = false; }
+  else if (v === 'live') { h = mobLive(); nav = false; }
+  else if (v === 'speed') { h = mobSpeed(); nav = false; }
+  const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
+  e.dataset.v = v; e.innerHTML = h + (nav ? mobNav() : '');
+  const nv = e.querySelector('.mvid'); if (ov && nv) { nv.replaceWith(ov); try { const pv = ov.querySelector('video'); if (pv && pv.paused) pv.play(); } catch (x) {} }
+  const b = e.querySelector('.mbody'); if (b && same) b.scrollTop = keep;
+  mobAfter();
+}
+function mobGo(v, o) { mobCamStop(); Object.assign(MOB, o || {}); MOB.view = v; mobRender(); }
+
+// ---------- Accueil
+function mobTile(k, lab, ic, col, on) { return '<button class="mtl" data-a="tile" data-k="' + k + '" style="--c:' + col + '"><span class="mtc">' + mi(ic, 24) + '</span><span>' + lab + '</span></button>'; }
+function mobHome() {
+  const tiles = [['CCTV', 'CCTV', 'cam', '#06b6d4'], ['OUTILS', 'Carte', 'map', '#22c55e'], ['LIBRARY', 'Biblio', 'book', '#6366f1'], ['ENTREPRISES', 'Entreprises', 'building', '#ec4899'], ['PR', 'Points relais', 'pin', '#f97316']]
+    .filter(t => t[0] === 'OUTILS' || ME.rights[t[0]]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
+  const nt = mobTodoRows().length, np = mobPpwkRows().length;
+  return mobHead('', false) + '<div class="mbody"><div class="mgrid">' + tiles + '</div></div><div class="mdock">' +
+    '<div class="mbig"><button data-a="tab" data-v="todo"><b>' + nt + '</b><span>Mes à terminer</span></button>' + (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk"><b>' + np + '</b><span>Mes PPWK</span></button>' : '') + '</div>' +
+    '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 24) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 24) + '<span>Speed</span></button><button data-a="open" data-v="live">' + mi('live', 24) + '<span>Live</span></button></div></div>' + mobNav();
+}
+
+// ---------- Listes
+function mobCard(x) {
+  const m = x.m, r = x.r, wb = r.waybill || r.pid || '';
+  return '<button class="mc' + (r.alerte_le ? ' mal' : '') + '" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b>' +
+    '<span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (mobFinal(m, r) ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + '</span></button>';
+}
+function mobList(kind) {
+  const isP = kind === 'ppwk', rows = isP ? mobPpwkRows() : mobTodoRows();
+  let chips, cur, items;
+  if (isP) {
+    const cats = mobCats().filter(c => rows.some(x => String(x.r.categorie_id) === String(c.id)));
+    if (!MOB.cat || !cats.some(c => String(c.id) === MOB.cat)) MOB.cat = cats[0] ? String(cats[0].id) : '';
+    chips = cats.map(c => [String(c.id), String(c.libelle || ''), rows.filter(x => String(x.r.categorie_id) === String(c.id)).length]); cur = MOB.cat;
+    items = rows.filter(x => String(x.r.categorie_id) === cur).map(x => x.r); items = mobSort('PPWK', items).map(r => ({ m: 'PPWK', r: r }));
+  } else {
+    const ms = MOB_TD.filter(m => rows.some(x => x.m === m));
+    if (!MOB.mod || !ms.includes(MOB.mod)) MOB.mod = ms[0] || '';
+    chips = ms.map(m => [m, MOB_LAB[m], rows.filter(x => x.m === m).length]); cur = MOB.mod;
+    items = mobSort(cur, rows.filter(x => x.m === cur).map(x => x.r)).map(r => ({ m: cur, r: r }));
+  }
+  let body = '', last = null;
+  items.forEach(x => { const l = mobStepLab(x.m, x.r); if (l !== last) { body += '<div class="msec">' + esc(l) + '</div>'; last = l; } body += mobCard(x); });
+  return mobHead('', false) + '<h2 class="mpt mp0">' + (isP ? 'Mes PPWK' : 'Mes à terminer') + '</h2><div class="mchips">' + chips.map(c => '<button data-a="chip" data-k="' + esc(c[0]) + '" class="' + (c[0] === cur ? 'mon' : '') + '">' + esc(c[1]) + ' <i>' + c[2] + '</i></button>').join('') + '</div>' +
+    '<div class="mbody">' + (body || '<p class="mmpty">Rien à terminer ici.</p>') + '</div>' + mobNav();
+}
+
+// ---------- Détail et étape
+const MOB_FL = { nom_client: 'Client', nom_dest: 'Destinataire', pid: 'PID', adresse: 'Adresse', remarque: 'Remarque', commentaire: 'Commentaire', location: 'Location', problemes: 'Problèmes', ctc_details: 'Contact', ctc_commercial: 'Commercial', waybill_atr: 'AWB ATR', waybill_rt: 'AWB RTO' };
+function mobFind(m, id) { return (cache[m] || []).find(r => String(r.id) === String(id)); }
+function mobDetail() {
+  const m = MOB.dm, r = mobFind(m, MOB.did); if (!r) return mobHead('', true) + '<div class="mbody"><p class="mmpty">Introuvable.</p></div>';
+  const wb = r.waybill || '', rows = Object.keys(MOB_FL).filter(k => r[k]).map(k => '<div class="mdr"><span>' + MOB_FL[k] + '</span><b>' + esc(r[k]) + '</b></div>').join('') +
+    (r.categorie_id ? '<div class="mdr"><span>Catégorie</span><b>' + esc(mobCatName(r.categorie_id)) + '</b></div>' : '') +
+    '<div class="mdr"><span>Créé par</span><b>' + esc(who(r.cree_par)) + ' · ' + esc(fdate(r.cree_le, true)) + '</b></div>';
+  return mobHead(mobName(m, r) || wb, true) + '<div class="mbody"><div class="mdn">' + (wb ? '<a href="https://sherloc.dhl.com/#/hwb/' + encodeURIComponent(wb) + '" target="_blank" rel="noopener">' + esc(wb) + '</a><button data-a="copy" data-v="' + esc(wb) + '" aria-label="Copier">' + mi('copy', 18) + '</button>' : '') + '</div>' +
+    '<button class="mstep" data-a="stepsheet"><span>Étape</span><b>' + esc(mobStepLab(m, r)) + '</b>' + mi('step', 20) + '</button>' + rows +
+    '<button class="mfull" data-a="full">Fiche complète</button></div>';
+}
+function mobStepSheet() {
+  const m = MOB.dm, r = mobFind(m, MOB.did); if (!r) return;
+  const st = stepsOf(m, r), ci = st.findIndex(s => s.code === r.etape), c = st[ci];
+  let nx = null; if (c && c.final !== true) { if (r.etape === 'EN_ATTENTE') nx = st.find(x => x.code === 'A_FAIRE') || null; nx = nx || st[ci + 1] || null; }
+  const o = document.createElement('div'); o.className = 'msheet'; o.id = 'mobSheet';
+  o.innerHTML = '<div class="mshb"></div><div class="msh"><div class="msht"><b>Étape</b><button data-a="shx" aria-label="Fermer">' + mi('x', 20) + '</button></div>' +
+    (nx ? '<button class="mnx" data-a="setstep" data-c="' + nx.code + '">Prochaine étape : ' + esc(nx.libelle_bouton || nx.libelle_etat) + '</button>' : '') +
+    '<div class="msl">' + st.map((s, i) => '<button data-a="setstep" data-c="' + s.code + '" class="' + (i === ci ? 'mcur ' : '') + (s.final === true ? 'mfin' : '') + '"><span class="mdot">' + (s.final === true ? mi('check', 16) : (i + 1)) + '</span>' + esc(s.libelle_bouton || s.libelle_etat) + '</button>').join('') + '</div></div>';
+  document.getElementById('mob').appendChild(o);
+}
+async function mobStep(m, r, code) {
+  const prev = { etape: r.etape, etape_par: r.etape_par, etape_le: r.etape_le, alerte_le: r.alerte_le };
+  r.etape = code; r.etape_par = ME.email; r.etape_le = new Date().toISOString(); r.alerte_le = ''; mobRender();
+  try {
+    await api('step', { module: m, id: r.id, etape: code });
+    if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); }
+    toast('Étape : ' + mobStepLab(m, r));
+  } catch (e) { Object.assign(r, prev); toast(e.message); }
+  mobRender();
+}
+
+// ---------- Notifs
+function mobAgo(v) { const d = (Date.now() - new Date(v).getTime()) / 60000; if (isNaN(d)) return ''; if (d < 1) return 'à l\'instant'; if (d < 60) return Math.round(d) + ' min'; if (d < 1440) return Math.round(d / 60) + ' h'; return Math.round(d / 1440) + ' j'; }
+function mobNotifs() {
+  const items = (NOT.items || []).slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le)));
+  return mobHead('', false) + '<div class="mbody"><div class="mptr"><h2 class="mpt">Notifications</h2>' + (items.length ? '<button class="mall mdk" data-a="nall">Tout valider</button>' : '') + '</div>' +
+    (items.map(n => '<div class="mnt' + (n.lu === 'oui' ? '' : ' mun') + '" data-id="' + esc(n.id) + '"><button class="mnb" data-a="ntap" data-id="' + esc(n.id) + '"><b>' + esc(n.titre) + '</b><span>' + esc(n.texte) + '</span><i>' + mobAgo(n.cree_le) + '</i></button><button class="mck" data-a="nok" data-id="' + esc(n.id) + '" aria-label="Valider">' + mi('check', 20) + '</button></div>').join('') || '<p class="mmpty">Aucune notification.</p>') + '</div>' + mobNav();
+}
+
+// ---------- Plus
+function mobMore() {
+  const row = (a, ic, l, x) => '<button class="mr" data-a="' + a + '">' + mi(ic, 22) + '<span>' + l + '</span>' + (x || '') + '</button>';
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Plus</h2><div class="mlst">' + row('msgs', 'mail', 'Messages', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : '') + row('envoi', 'send', 'Envoyer à un mobile') + row('params', 'gear', 'Paramètres') +
+    row('pc', 'monitor', 'Version PC') + row('out', 'logout', 'Déconnexion') + '</div></div>' + mobNav();
+}
+
+// ---------- Caméra
+async function mobCamStart(onCode) {
+  mobCamStop();
+  try {
+    MOB.cam = new ZXing.BrowserMultiFormatReader();
+    await MOB.cam.decodeFromConstraints({ video: { facingMode: 'environment' } }, 'mobVid', res => {
+      if (!res) return; const t = String(res.getText() || '').trim(), n = Date.now(); if (!t || (t === MOB.last && n - MOB.lastT < 2500)) return;
+      MOB.last = t; MOB.lastT = n; onCode(t);
+    });
+  } catch (e) { toast('Caméra indisponible'); }
+}
+function mobCamStop() { try { if (MOB.cam) MOB.cam.reset(); } catch (e) {} MOB.cam = null; }
+function mobVid() { return '<div class="mvid"><video id="mobVid" muted playsinline></video><i></i></div>'; }
+function mobManual(ph) { return '<div class="mman"><input id="mobIn" inputmode="text" autocomplete="off" placeholder="' + ph + '"><button data-a="manual">OK</button></div>'; }
+
+// ---------- Scan
+function mobScan() {
+  const f = MOB.form;
+  if (!f) return mobHead('Scan', true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '</div>';
+  if (!f.type) return mobHead('Scan', true) + '<div class="mbody"><div class="mcode">' + esc(f.code) + '</div><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="ftype" data-v="todo">' + mi('list', 26) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="ftype" data-v="ppwk">' + mi('list', 26) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr);
+  const mod = isP ? 'PPWK' : (f.mod || ms[0]), M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).includes(k);
+  return mobHead(isP ? 'Nouveau PPWK' : 'Nouvelle Todo', true) + '<div class="mbody mform">' +
+    '<label>Numéro<input id="fWb" value="' + esc(f.code) + '"></label>' +
+    (isP ? '<label>Catégorie<select id="fCat">' + mobCats().map(c => '<option value="' + esc(c.id) + '"' + (String(f.cat) === String(c.id) ? ' selected' : '') + '>' + esc(c.libelle) + '</option>').join('') + '</select></label>'
+      : '<label>Type<select id="fMod">' + ms.map(m => '<option value="' + m + '"' + (m === mod ? ' selected' : '') + '>' + MOB_LAB[m] + '</option>').join('') + '</select></label>') +
+    (has('nom_client') ? '<label>Nom du client<input id="fNom" value="' + esc(f.nom || '') + '"></label>' : '') +
+    (has('remarque') ? '<label>Remarque<textarea id="fRem" rows="3">' + esc(f.rem || '') + '</textarea></label>' : '') +
+    '<button class="mgo" data-a="fsave">Créer</button></div>';
+}
+function mobScanCode(code) { MOB.form = { code: code, type: '' }; mobCamStop(); mobRender(); }
+function mobData(mod, o) {
+  const M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).includes(k), d = { waybill: o.code };
+  if (has('nom_client') && o.nom) d.nom_client = o.nom; if (has('remarque') && o.rem) d.remarque = o.rem; if (o.cat) d.categorie_id = o.cat;
+  if (has('visibilite')) d.visibilite = (mod === 'AWB' || mod === 'RTO') ? 'prive' : 'agence';
+  return d;
+}
+async function mobCreate(mod, o) { const id = await api('save', { module: mod, id: null, data: mobData(mod, o) }); try { cache[mod] = await api('list', { module: mod, archives: false }); } catch (e) {} return id; }
+
+// ---------- Live
+function mobHistGet() { try { return JSON.parse(localStorage.getItem('wmobhist') || '[]'); } catch (e) { return []; } }
+function mobHistSet(a) { try { localStorage.setItem('wmobhist', JSON.stringify(a.slice(0, 60))); } catch (e) {} }
+function mobLive() {
+  return mobHead('Live', true, '<button class="mall" data-a="lhist">' + mi('hist', 18) + ' Historique</button>') + '<div class="mbody mlive">' + mobVid() +
+    '<div class="mnum"><b id="mobNum">' + esc(MOB.liveQ || 'Scanne un code…') + '</b>' + (MOB.liveQ ? '<button data-a="lclear" aria-label="Annuler">' + mi('x', 20) + '</button>' : '') + '</div><div id="mobRes" class="mres">' + (MOB.liveHtml || '') + '</div></div>';
+}
+async function mobLiveCode(code) {
+  MOB.liveQ = code; const h = mobHistGet().filter(x => x.c !== code); h.unshift({ c: code, t: Date.now() }); mobHistSet(h); mobLiveSearch(code);
+}
+async function mobLiveSearch(code) {
+  const n = $m('#mobNum'); if (n) n.textContent = code; const rs = $m('#mobRes'); if (rs) rs.innerHTML = '<p class="mmpty">Recherche…</p>';
+  let html = '';
+  try { const srv = await api('search', { q: code.toLowerCase() }); html = srv.map(x => { let s = ''; try { s = sxHtml(x); } catch (e) {} return s ? '<div class="mxr" data-m="' + esc(x.module) + '" data-id="' + esc(x.id) + '">' + s + '</div>' : ''; }).join(''); } catch (e) { html = '<p class="mmpty">' + esc(e.message) + '</p>'; }
+  MOB.liveHtml = html || '<p class="mmpty">Aucun résultat.</p>'; if (MOB.liveQ === code) { const r2 = $m('#mobRes'); if (r2) r2.innerHTML = MOB.liveHtml; }
+}
+function mobHistSheet() {
+  const h = mobHistGet(), o = document.createElement('div'); o.className = 'msheet'; o.id = 'mobSheet';
+  o.innerHTML = '<div class="mshb"></div><div class="msh"><div class="msht"><b>Historique</b>' + (h.length ? '<button class="mall mdk" data-a="hall">Tout vider</button>' : '') + '<button data-a="shx" aria-label="Fermer">' + mi('x', 20) + '</button></div><div class="msl">' +
+    (h.map((x, i) => '<div class="mhr"><button data-a="hpick" data-i="' + i + '"><b>' + esc(x.c) + '</b><i>' + mobAgo(x.t) + '</i></button><button data-a="hdel" data-i="' + i + '" aria-label="Supprimer">' + mi('trash', 18) + '</button></div>').join('') || '<p class="mmpty">Historique vide.</p>') + '</div></div>';
+  const old = document.getElementById('mobSheet'); if (old) old.remove(); document.getElementById('mob').appendChild(o);
+}
+
+// ---------- Speed Scan
+function mobSpeed() {
+  const s = MOB.speed || (MOB.speed = { step: 0, type: '', mod: '', cat: '', codes: [], done: null });
+  if (s.done) return mobHead('Speed Scan', true) + '<div class="mbody"><div class="msum"><b>' + s.done.ok + '</b><span>créé' + (s.done.ok > 1 ? 's' : '') + '</span>' + (s.done.ko ? '<p class="mko">' + s.done.ko + ' en échec : ' + esc(s.done.errs.join(' · ')) + '</p>' : '') + '</div><button class="mgo" data-a="sfin">Terminé</button></div>';
+  if (!s.step) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">Série de codes pour…</p><div class="mchoice"><button data-a="stype" data-v="todo">' + mi('list', 26) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="stype" data-v="ppwk">' + mi('list', 26) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  if (s.step === 1) { const opts = s.type === 'ppwk' ? mobCats().map(c => [String(c.id), String(c.libelle)]) : mobMods().filter(mobWr).map(m => [m, MOB_LAB[m]]);
+    return mobHead('Catégorie', true) + '<div class="mbody"><div class="mpick">' + opts.map(o => '<button data-a="scat" data-v="' + esc(o[0]) + '">' + esc(o[1]) + '</button>').join('') + '</div></div>'; }
+  return mobHead((s.type === 'ppwk' ? mobCatName(s.cat) : MOB_LAB[s.mod]), true) + '<div class="mbody mlive">' + mobVid() + mobManual('ou saisis un numéro') +
+    '<div class="mcodes">' + (s.codes.map((c, i) => '<div class="mhr"><span><b>' + esc(c) + '</b></span><button data-a="sdel" data-i="' + i + '" aria-label="Supprimer">' + mi('trash', 18) + '</button></div>').join('') || '<p class="mmpty">Scanne les codes un par un.</p>') + '</div></div>' +
+    '<div class="mdock"><button class="mgo" data-a="sdone"' + (s.codes.length ? '' : ' disabled') + '>Terminer (' + s.codes.length + ')</button></div>';
+}
+function mobSpeedAdd(c) { const s = MOB.speed; if (!s || s.step !== 2 || !c || s.codes.includes(c)) return; s.codes.push(c); mobRender(); }
+async function mobSpeedDone() {
+  const s = MOB.speed; if (!s || !s.codes.length || MOB.busy) return; MOB.busy = true; mobCamStop();
+  const done = { ok: 0, ko: 0, errs: [] };
+  for (const c of s.codes) { try { await mobCreate(s.type === 'ppwk' ? 'PPWK' : s.mod, { code: c, cat: s.type === 'ppwk' ? s.cat : '' }); done.ok++; } catch (e) { done.ko++; done.errs.push(c + ' (' + e.message + ')'); } }
+  s.done = done; MOB.busy = false; mobRender();
+}
+
+// ---------- caméra selon la vue + événements
+function mobCamKeep() { if (MOB.view === 'speed' && MOB.speed && MOB.speed.step === 2 && !MOB.cam) mobCamStart(c => mobSpeedAdd(c)); }
+function mobAfter() {
+  const v = MOB.view;
+  if (v === 'scan' && !MOB.form && !MOB.cam) mobCamStart(c => mobScanCode(c));
+  else if (v === 'live' && !MOB.cam) mobCamStart(c => mobLiveCode(c));
+  else if (v === 'speed') mobCamKeep();
+  if (!['scan', 'live', 'speed'].includes(v)) mobCamStop();
+}
+function mobPcPage(k) {
+  document.documentElement.setAttribute('data-mobpc', '1');
+  const b = [...document.querySelectorAll('[data-m="' + k + '"]')].find(x => x.tagName === 'BUTTON' || x.tagName === 'A' || x.closest('nav')); if (b) b.click();
+  let f = document.getElementById('mobBack'); if (!f) { f = document.createElement('button'); f.id = 'mobBack'; f.innerHTML = mi('back', 18) + ' Mobile'; f.onclick = () => { document.documentElement.removeAttribute('data-mobpc'); f.remove(); mobRender(); }; document.body.appendChild(f); }
+}
+async function mobReload() { try { await reloadAll(); await mobLoad(true); } catch (e) {} mobRender(); }
+function mobClick(e) {
+  const b = e.target.closest('[data-a]'); if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { MOB.dm = sx.dataset.m; MOB.did = sx.dataset.id; MOB.back = 'live'; mobCamStop(); MOB.view = 'detail'; mobRender(); } } return; }
+  const a = b.dataset.a, d = b.dataset;
+  if (a === 'tab') { mobGo(d.v); }
+  else if (a === 'open') { if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
+  else if (a === 'back') { if (MOB.view === 'scan' && MOB.form && MOB.form.type) { MOB.form.type = ''; mobRender(); } else if (MOB.view === 'speed' && MOB.speed && MOB.speed.step && !MOB.speed.done) { MOB.speed.step--; MOB.speed.codes = MOB.speed.step ? MOB.speed.codes : []; mobCamStop(); mobRender(); } else { const bk = MOB.view === 'detail' ? (MOB.back || 'todo') : 'home'; mobGo(bk); } }
+  else if (a === 'tile') mobPcPage(d.k);
+  else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
+  else if (a === 'card') { MOB.dm = d.m; MOB.did = d.id; MOB.back = MOB.view; mobCamStop(); MOB.view = 'detail'; mobRender(); }
+  else if (a === 'copy') { try { navigator.clipboard.writeText(d.v); toast('Copié'); } catch (x) { toast(d.v); } }
+  else if (a === 'stepsheet') mobStepSheet();
+  else if (a === 'shx') { const s = document.getElementById('mobSheet'); if (s) s.remove(); }
+  else if (a === 'setstep') { const s = document.getElementById('mobSheet'); if (s) s.remove(); const r = mobFind(MOB.dm, MOB.did); if (r && r.etape !== d.c) mobStep(MOB.dm, r, d.c); }
+  else if (a === 'full') { const r = mobFind(MOB.dm, MOB.did); if (r) { cur = MOB.dm; openDetail(r); } }
+  else if (a === 'ntap') { const n = NOT.items.find(x => x.id === d.id); if (n) { setRead(n); const r = n.module && mobFind(n.module, n.ref_id); if (r) { MOB.dm = n.module; MOB.did = n.ref_id; MOB.back = 'notifs'; MOB.view = 'detail'; } mobRender(); } }
+  else if (a === 'nok') { const n = NOT.items.find(x => x.id === d.id); if (n) { delNotif(n); mobRender(); } }
+  else if (a === 'nall') { ask('Tout valider ?', 'Toutes les notifications seront supprimées définitivement.', 'Tout valider').then(ok => { if (!ok) return; NOT.items = []; NOT.unread = 0; drawBadges(); mobRender(); enqueue(() => api('notif_clear'), () => pollNotifs()); }); }
+  else if (a === 'msgs') document.getElementById('bMsg').click();
+  else if (a === 'envoi') envOuvrir();
+  else if (a === 'params') document.getElementById('bSet').click();
+  else if (a === 'pc') { mobSetPref('0'); }
+  else if (a === 'out') logout();
+  else if (a === 'manual') { const i = document.getElementById('mobIn'), v = i ? i.value.trim() : ''; if (!v) return; i.value = ''; if (MOB.view === 'scan') mobScanCode(v); else if (MOB.view === 'speed') mobSpeedAdd(v); }
+  else if (a === 'ftype') { MOB.form.type = d.v; MOB.form.mod = ''; MOB.form.cat = (mobCats()[0] || {}).id || ''; mobRender(); }
+  else if (a === 'fsave') mobFormSave();
+  else if (a === 'lclear') { MOB.liveQ = ''; MOB.liveHtml = ''; MOB.last = ''; mobRender(); }
+  else if (a === 'lhist') mobHistSheet();
+  else if (a === 'hpick') { const h = mobHistGet()[Number(d.i)]; const s = document.getElementById('mobSheet'); if (s) s.remove(); if (h) { MOB.liveQ = h.c; mobRender(); mobLiveSearch(h.c); } }
+  else if (a === 'hdel') { const h = mobHistGet(); h.splice(Number(d.i), 1); mobHistSet(h); mobHistSheet(); }
+  else if (a === 'hall') { mobHistSet([]); mobHistSheet(); }
+  else if (a === 'stype') { MOB.speed.type = d.v; MOB.speed.step = 1; mobRender(); }
+  else if (a === 'scat') { if (MOB.speed.type === 'ppwk') MOB.speed.cat = d.v; else MOB.speed.mod = d.v; MOB.speed.step = 2; mobRender(); }
+  else if (a === 'sdel') { MOB.speed.codes.splice(Number(d.i), 1); mobRender(); }
+  else if (a === 'sdone') mobSpeedDone();
+  else if (a === 'sfin') { MOB.speed = null; mobGo('home'); }
+}
+async function mobFormSave() {
+  if (MOB.busy) return; const f = MOB.form, g = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  const isP = f.type === 'ppwk', mod = isP ? 'PPWK' : (g('fMod') || mobMods()[0]), o = { code: g('fWb'), cat: isP ? g('fCat') : '', nom: g('fNom'), rem: g('fRem') };
+  if (!o.code) return toast('Numéro obligatoire'); if (isP && !o.cat) return toast('Catégorie obligatoire');
+  MOB.busy = true;
+  try { await mobCreate(mod, o); toast('Créé'); MOB.form = null; MOB.view = 'scan'; MOB.last = ''; } catch (e) { toast(e.message); }
+  MOB.busy = false; mobRender();
+}
+document.addEventListener('change', e => { if (e.target && e.target.id === 'fMod' && MOB.form) { MOB.form.mod = e.target.value; MOB.form.code = (document.getElementById('fWb') || {}).value || MOB.form.code; mobRender(); } });
+document.addEventListener('keydown', e => { if (MOB.on && e.key === 'Enter' && e.target && e.target.id === 'mobIn') { const b = document.querySelector('#mob [data-a="manual"]'); if (b) b.click(); } });
+
+// glisser vers le bas pour recharger (toutes les pages, sans indication)
+(function () {
+  let y0 = null, ok = false;
+  document.addEventListener('touchstart', e => { if (!MOB.on || document.documentElement.hasAttribute('data-mobpc')) return; const b = e.target.closest('#mob .mbody'); ok = !!b && b.scrollTop <= 0 && !['scan', 'live', 'speed'].includes(MOB.view); y0 = ok ? e.touches[0].clientY : null; }, { passive: true });
+  document.addEventListener('touchend', e => { if (y0 === null || !ok) return; const dy = (e.changedTouches[0] || {}).clientY - y0; y0 = null; if (dy > 90) mobReload(); }, { passive: true });
+})();
+
+function mobApply() {
+  const want = mobWanted() && !!window.ME;
+  if (want === MOB.on) { if (want) mobRender(); mobSw(); return; }
+  MOB.on = want; if (want) document.documentElement.setAttribute('data-mob', '1'); else document.documentElement.removeAttribute('data-mob');
+  const e = mobEl(); e.onclick = mobClick;
+  if (want) { MOB.view = 'home'; mobRender(); mobLoad().then(mobRender); } else { mobCamStop(); e.innerHTML = ''; document.documentElement.removeAttribute('data-mobpc'); }
+  mobSw();
+}
+function mobSw() {
+  let s = document.getElementById('mobSw'); const show = !MOB.on && mobPhone();
+  if (!show) { if (s) s.remove(); return; }
+  if (!s) { s = document.createElement('button'); s.id = 'mobSw'; s.textContent = 'Version mobile'; s.onclick = () => mobSetPref('1'); document.body.appendChild(s); }
+}
+(function waitMe() { if (window.ME && window.ME.etapes && typeof NOT !== 'undefined') { mobApply(); window.addEventListener('resize', () => { try { if (localStorage.getItem('wmob') === null) mobApply(); } catch (e) {} }); setInterval(() => { if (MOB.on && !['scan', 'live', 'speed', 'detail'].includes(MOB.view) && !document.documentElement.hasAttribute('data-mobpc')) mobRender(); }, 20000); } else setTimeout(waitMe, 600); })();
+
 function itpOut(dl){
   if (!itpReady()) return;
   const blob = itpPdf(), url = URL.createObjectURL(blob);
