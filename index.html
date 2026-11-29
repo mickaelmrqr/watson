@@ -2154,6 +2154,15 @@ header .logo #agz,header .logo #agz select{color:#ffb089}
 @media (max-width:860px){.itp2{grid-template-columns:1fr}.itx-c2{position:static}}
 .envt{max-width:620px}.envt .itxrow input{flex:1}
 html[data-envbox="0"] #envBox{display:none!important}
+.itxst{display:flex;gap:6px;flex-wrap:wrap}
+.itxdot{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:inherit;border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font:600 12px var(--body)}
+.itxdot i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--raised);display:inline-grid;place-items:center;font:700 11px var(--disp)}
+.itxdot.on{border-color:var(--orange)}.itxdot.on i,.itxdot.done i{background:var(--orange);color:#fff}
+.itxdot[disabled]{opacity:.45;cursor:default}
+.itxnav{display:flex;justify-content:space-between;gap:8px}.itxnav button[hidden]{display:none}
+.itxpv{max-height:62vh;overflow:auto;align-items:flex-start;padding:2px}
+.itxpg:not(.a4){padding:0}.itxpg:not(.a4) .itxft{margin:0 6px 3px}
+.itxpg{flex:none}
 </style>
 </head>
 <body>
@@ -2169,10 +2178,10 @@ html[data-envbox="0"] #envBox{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.239</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.240</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.239</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.240</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -5759,24 +5768,25 @@ const itpToday = () => { const d = new Date(); return d.getFullYear() + '-' + St
 function itpInit(host){
   if (!host) return;
   ITP.host = host;
+  ITP.step = ITP.step || 0;
   if (!ITP.name) ITP.name = 'Images_' + itpToday();
   if (!ITP.cov.date) ITP.cov.date = itpToday();
   const POS = id => '<select id="' + id + '" aria-label="Position"><option value="l">À gauche</option><option value="c">Au centre</option><option value="r">À droite</option></select>';
   host.innerHTML = '<div class="itp2">'
-    + '<div class="itx-c1">'
-    + '<section class="itxc"><h4><i>1</i>Images</h4><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden></section>'
-    + '<section class="itxc" id="itpO" hidden></section>'
-    + '<section class="itxc" id="itpC" hidden><h4><i>3</i>Page de couverture</h4><label class="itpck"><input type="checkbox" id="itpCk"> Ajouter une page de couverture</label>'
+    + '<div class="itx-c1"><div class="itxst" id="itpSt"></div>'
+    + '<section class="itxc itxs" data-s="0"><h4><i>1</i>Images</h4><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden><div id="itpL" class="itpl"></div><div id="itpE" class="itxe">Aucune image pour l’instant.</div></section>'
+    + '<section class="itxc itxs" data-s="1" id="itpO"></section>'
+    + '<section class="itxc itxs" data-s="2" id="itpC"><h4><i>3</i>Page de couverture</h4><label class="itpck"><input type="checkbox" id="itpCk"> Ajouter une page de couverture</label>'
     + '<div class="itpcf" id="itpCf" hidden><input id="itpCt" type="text" placeholder="Titre" maxlength="120" aria-label="Titre">'
     + '<div class="itxrow"><label class="itpck"><input type="checkbox" id="itpCdk"> Afficher la date</label><input id="itpCd" type="date" aria-label="Date"></div>'
     + '<textarea id="itpCx" rows="4" maxlength="1200" placeholder="Texte" aria-label="Texte"></textarea></div></section>'
-    + '<section class="itxc" id="itpF" hidden><h4><i>4</i>Pied de page</h4><label class="itpck"><input type="checkbox" id="itpFk"> Ajouter un pied de page</label>'
+    + '<section class="itxc itxs" data-s="3" id="itpF"><h4><i>4</i>Pied de page</h4><label class="itpck"><input type="checkbox" id="itpFk"> Ajouter un pied de page</label>'
     + '<div class="itpcf" id="itpFf" hidden><div class="itxrow"><input id="itpFt" type="text" placeholder="Texte du pied de page" maxlength="120" aria-label="Texte du pied de page">' + POS('itpFtp') + '</div>'
     + '<div class="itxrow"><label class="itpck"><input type="checkbox" id="itpFn"> Numéroter (p. 1 / 5)</label>' + POS('itpFnp') + '</div>'
     + '<label class="itpck" id="itpFcl"><input type="checkbox" id="itpFc"> Aussi sur la couverture</label></div></section>'
-    + '<div id="itpA" class="itpa"></div></div>'
-    + '<div class="itx-c2"><section class="itxc"><h4>Pages <span id="itpCnt"></span></h4><div id="itpL" class="itpl"></div><div id="itpE" class="itxe">Aucune image pour l’instant.</div></section>'
-    + '<section class="itxc" id="itpV" hidden><h4>Aperçu</h4><div class="itxpv" id="itpPv"></div></section>'
+    + '<div class="itxnav"><button type="button" class="s" data-a="prev" id="itpPrevB">← Précédent</button><button type="button" class="s go" data-a="next" id="itpNextB">Suivant →</button></div></div>'
+    + '<div class="itx-c2"><section class="itxc"><h4>Aperçu <span id="itpCnt"></span></h4><div class="itxpv" id="itpPv"></div><div id="itpE2" class="itxe">L’aperçu des pages apparaît ici dès que tu ajoutes des images.</div></section>'
+    + '<section class="itxc" id="itpA" hidden></section>'
     + '<div class="itpn">Rien n’est enregistré : tout reste dans ton navigateur et disparaît quand tu fermes la page.</div></div></div>';
   const $ = q => host.querySelector(q);
   const dz = $('#itpDz'), inp = $('#itpIn');
@@ -5813,9 +5823,12 @@ function itpInit(host){
     if (a === 'up' && i > 0) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i - 1, 0, x); }
     else if (a === 'down' && i < ITP.items.length - 1) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i + 1, 0, x); }
     else if (a === 'del') ITP.items.splice(i, 1);
-    else if (a === 'clr') ITP.items = [];
+    else if (a === 'clr') { ITP.items = []; ITP.step = 0; }
     else if (a === 'lvl') ITP.lvl = +b.dataset.l;
     else if (a === 'pg') ITP.page = b.dataset.p;
+    else if (a === 'next') ITP.step = Math.min(3, (ITP.step || 0) + 1);
+    else if (a === 'prev') ITP.step = Math.max(0, (ITP.step || 0) - 1);
+    else if (a === 'step') ITP.step = +b.dataset.s;
     else if (a === 'view') return itpOut(false);
     else if (a === 'dl') return itpOut(true);
     itpDraw();
@@ -5873,21 +5886,36 @@ async function itpRun(){
     }
   } finally { ITP.busy = 0; ITP.cur = null; itpDraw(); }
 }
+function itpStep(){
+  const h = ITP.host; if (!h || !h.isConnected) return;
+  const n = ITP.items.length; if (!n) ITP.step = 0;
+  ITP.step = Math.max(0, Math.min(3, ITP.step || 0));
+  h.querySelectorAll('.itxs').forEach(x => { x.hidden = +x.dataset.s !== ITP.step; });
+  const names = ['Images', 'Réglages', 'Couverture', 'Pied de page'];
+  h.querySelector('#itpSt').innerHTML = names.map((nm, i) => '<button type="button" class="itxdot' + (i === ITP.step ? ' on' : '') + (i < ITP.step ? ' done' : '') + '" data-a="step" data-s="' + i + '"' + (i && !n ? ' disabled' : '') + '><i>' + (i + 1) + '</i><span>' + nm + '</span></button>').join('');
+  h.querySelector('#itpPrevB').disabled = ITP.step === 0;
+  const nb = h.querySelector('#itpNextB'); nb.hidden = ITP.step === 3; nb.disabled = !n;
+}
 function itpPrev(){
   const h = ITP.host; if (!h || !h.isConnected) return;
+  const pv = h.querySelector('#itpPv'); if (!pv) return;
   const C = ITP.cov, F = ITP.ft, n = ITP.items.length, np = n + (C.on ? 1 : 0);
-  const box = h.querySelector('#itpV'), pv = h.querySelector('#itpPv'); if (!box || !pv) return;
-  box.hidden = !(n && (C.on || F.on));
-  if (box.hidden) return;
+  h.querySelector('#itpE2').hidden = !!n; h.querySelector('#itpCnt').textContent = n ? '· ' + np + ' page' + (np > 1 ? 's' : '') : '';
+  if (!n) { pv.innerHTML = ''; return; }
   const ds = C.date && C.dateOn !== false ? new Date(C.date + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
   const ft = num => {
     if (!F.on) return '';
     const g = {l: [], c: [], r: []}; if ((F.text || '').trim()) g[F.tpos].push(esc(F.text.trim())); if (F.num) g[F.npos].push('p. ' + num + ' / ' + np);
     return '<div class="itxft">' + ['l', 'c', 'r'].map(p => '<span>' + g[p].join(' · ') + '</span>').join('') + '</div>';
   };
-  let s = '';
-  if (C.on) s += '<div class="itxpg"><div class="itxcv"><b>' + (esc((C.title || '').trim()) || 'Titre') + '</b><u></u>' + (ds ? '<small>' + esc(ds) + '</small>' : '') + '<p>' + esc((C.text || '').trim()).replace(/\n/g, '<br>') + '</p></div>' + (F.cover ? ft(1) : '') + '</div>';
-  s += '<div class="itxpg"><div class="itxim"><img src="' + ITP.items[0].thumb + '" alt=""></div>' + ft(C.on ? 2 : 1) + '</div>';
+  let s = '', pn = 0;
+  if (C.on) { pn++; s += '<div class="itxpg a4" style="aspect-ratio:1/1.414"><div class="itxcv"><b>' + (esc((C.title || '').trim()) || 'Titre') + '</b><u></u>' + (ds ? '<small>' + esc(ds) + '</small>' : '') + '<p>' + esc((C.text || '').trim()).replace(/\n/g, '<br>') + '</p></div>' + (F.cover ? ft(pn) : '') + '</div>'; }
+  const a4 = ITP.page === 'a4';
+  ITP.items.forEach(it => {
+    pn++;
+    const land = it.w > it.h, ar = a4 ? (land ? '1.414/1' : '1/1.414') : (it.w + '/' + (it.h + (F.on ? 62.5 : 0)));
+    s += '<div class="itxpg' + (a4 ? ' a4' : '') + '" style="aspect-ratio:' + ar + ';width:' + (land ? 190 : 140) + 'px" title="' + esc(it.name) + '"><div class="itxim"><img src="' + it.thumb + '" alt=""></div>' + (F.on ? ft(pn) : '') + '</div>';
+  });
   pv.innerHTML = s;
 }
 function itpDraw(){
@@ -5896,13 +5924,10 @@ function itpDraw(){
   const seg = (a, v, on, inner) => '<button type="button" class="itxsg' + (on ? ' on' : '') + '" data-a="' + a + '" data-' + (a === 'lvl' ? 'l' : 'p') + '="' + v + '">' + inner + '</button>';
   h.querySelector('#itpL').innerHTML = ITP.items.map((it, i) => '<div class="itpi" draggable="true" data-i="' + i + '"><span class="itxn">' + (i + 1) + '</span><img src="' + it.thumb + '" alt="" draggable="false"><div class="itpt"><b title="' + esc(it.name) + '">' + esc(it.name) + '</b><small>' + it.w + ' × ' + it.h + ' · ' + itpMo(it.size) + (it.enc[2] ? '' : (ITP.cur === it ? ' · compression…' : ' · en attente')) + '</small></div><div class="itpb"><button type="button" class="ico sm" data-a="up" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-a="down" data-i="' + i + '" aria-label="Descendre"' + (i < n - 1 ? '' : ' disabled') + '>↓</button><button type="button" class="ico sm" data-a="del" data-i="' + i + '" aria-label="Retirer">✕</button></div></div>').join('');
   h.querySelector('#itpE').hidden = !!n;
-  h.querySelector('#itpCnt').textContent = n ? '· ' + n + ' image' + (n > 1 ? 's' : '') : '';
-  const O = h.querySelector('#itpO'); O.hidden = !n;
-  O.innerHTML = n ? '<h4><i>2</i>Réglages</h4><div class="itpg"><span class="itpgl">Taille de page</span><div class="itps">' + seg('pg', 'img', ITP.page === 'img', '<b>Taille de l’image</b>') + seg('pg', 'a4', ITP.page === 'a4', '<b>A4</b>') + '</div></div><div class="itpg"><span class="itpgl">Compression</span><div class="itps">' + ITP_LV.map((L, i) => seg('lvl', i, ITP.lvl === i, '<b>' + L.k + '</b><small>' + (ok ? '≈ ' + itpMo(itpSize(i)) : '…') + '</small>')).join('') + '</div></div>' : '';
-  h.querySelector('#itpC').hidden = !n; h.querySelector('#itpF').hidden = !n;
-  const np = n + (ITP.cov.on ? 1 : 0);
-  h.querySelector('#itpA').innerHTML = n ? (ok ? '<input id="itpN" type="text" value="' + esc(ITP.name) + '" aria-label="Nom du fichier" maxlength="80"><button type="button" class="s" data-a="view">Voir le PDF</button><button type="button" class="s go" data-a="dl">Télécharger</button><button type="button" class="s" data-a="clr">Tout effacer</button><span class="itpn">' + np + ' page' + (np > 1 ? 's' : '') + ' · ≈ ' + itpMo(itpSize(ITP.lvl)) + '</span>' : '<span class="itpn">Préparation… ' + done + '/' + n + '</span><button type="button" class="s" data-a="clr">Tout effacer</button>') : '';
-  itpPrev();
+  h.querySelector('#itpO').innerHTML = '<h4><i>2</i>Réglages</h4>' + (n ? '<div class="itpg"><span class="itpgl">Taille de page</span><div class="itps">' + seg('pg', 'img', ITP.page === 'img', '<b>Taille de l’image</b>') + seg('pg', 'a4', ITP.page === 'a4', '<b>A4</b>') + '</div></div><div class="itpg"><span class="itpgl">Compression</span><div class="itps">' + ITP_LV.map((L, i) => seg('lvl', i, ITP.lvl === i, '<b>' + L.k + '</b><small>' + (ok ? '≈ ' + itpMo(itpSize(i)) : '…') + '</small>')).join('') + '</div></div>' : '<p class="itpn">Ajoute d’abord des images.</p>');
+  const np = n + (ITP.cov.on ? 1 : 0), A = h.querySelector('#itpA'); A.hidden = !n;
+  A.innerHTML = n ? '<h4>Ton PDF</h4>' + (ok ? '<input id="itpN" type="text" value="' + esc(ITP.name) + '" aria-label="Nom du fichier" maxlength="80"><div class="itxrow"><button type="button" class="s" data-a="view">Voir le PDF</button><button type="button" class="s go" data-a="dl">Télécharger</button><button type="button" class="s" data-a="clr">Tout effacer</button></div><span class="itpn">' + np + ' page' + (np > 1 ? 's' : '') + ' · ≈ ' + itpMo(itpSize(ITP.lvl)) + '</span>' : '<span class="itpn">Préparation… ' + done + '/' + n + '</span><div class="itxrow"><button type="button" class="s" data-a="clr">Tout effacer</button></div>') : '';
+  itpStep(); itpPrev();
 }
 function itpW(txt, bold, size){ const c = itpW.c || (itpW.c = document.createElement('canvas').getContext('2d')); c.font = (bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif'; return c.measureText(txt).width; }
 function itpWrap(txt, bold, size, maxw){
