@@ -2078,6 +2078,16 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 #bUpd svg{width:14px;height:14px}
 #bUpd:hover{background:var(--orange);color:#fff}
 #bUpd.hide{display:none}
+footer #sync{display:none!important}
+#bRef .sdot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--green);pointer-events:none;box-sizing:border-box;transition:background .3s,opacity .2s}
+#bRef.sw .sdot{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:transparent;border:2px solid rgba(255,90,43,.28);border-top-color:var(--orange);animation:rfspin .8s linear infinite}
+#bRef.er .sdot{background:var(--red)}
+#bRef.spin .sdot{opacity:0}
+footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba(255,120,80,.75)}
+.card.ec-ot{--rail:#7d8fab;background:color-mix(in srgb,var(--panel) 86%,#7d8fab);border-color:rgba(125,143,171,.5)}
+.card.ec-me{box-shadow:0 0 0 2px rgba(58,140,255,.55),0 0 14px 3px rgba(58,140,255,.35)}
+.card .rcat span b.ecn{color:#ffa94d;font-weight:800;opacity:1}
+.rmc[data-st="done"] .rmi>:not(b):not(.rmo){display:none!important}
 </style>
 </head>
 <body>
@@ -2093,10 +2103,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.234</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.235</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.234</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.235</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2408,9 +2418,11 @@ function agEntete(){
 }
 $('#mErr').addEventListener('mousedown', e => { if (e.target.id === 'mErr') closeErr(); });
 $('#sync').addEventListener('click', () => { if (failed && pending === 0) showErr(); });
+function sdot(){ const b = $('#bRef'); if (!b.querySelector('.sdot')) b.insertAdjacentHTML('beforeend', '<span class="sdot"></span>'); return b; }
 function setSync(){
   const s = $('#sync'); s.classList.remove('hide'); s.classList.toggle('work', pending > 0); s.classList.toggle('err', failed && pending === 0);
   $('#syncT').textContent = pending > 0 ? 'Synchronisation' : failed ? 'Erreur de synchro' : 'Synchronisé';
+  { const b = sdot(); b.classList.toggle('sw', pending > 0); b.classList.toggle('er', !!failed && pending === 0); let rl = false; try { rl = reloading; } catch (e) {} if (!rl) b.title = pending > 0 ? 'Synchronisation en cours…' : failed ? 'Erreur de synchro : clique pour voir' : 'Synchronisé · Recharger les données'; }
 }
 function syncUi(){}
 function syncOn(r){ r._n = (r._n || 0) + 1; r._sync = true; hintRec = r.id; queueMicrotask(() => { hintRec = null; }); syncUi(r); }
@@ -3569,7 +3581,7 @@ function rfSet(p){ $('#bRef').style.setProperty('--rf', String(Math.max(0, Math.
 function rfStart(){ clearTimeout(rfTm); rfRing(); const b = $('#bRef'); b.classList.remove('ok'); b.classList.add('spin'); rfDn = 0; rfTot = 4; b.title = 'Rechargement… 0 %'; rfSet(0.04); }
 function rfStep(){ rfRing(); rfDn++; const p = Math.min(0.96, rfDn / Math.max(rfTot, 1)); rfSet(p); $('#bRef').title = 'Rechargement… ' + Math.round(p * 100) + ' %'; }
 function rfDone(){ rfRing(); rfSet(1); const b = $('#bRef'); b.classList.add('ok'); b.title = 'Données à jour'; }
-function rfEnd(){ const b = $('#bRef'); b.classList.remove('spin'); rfTm = setTimeout(() => { b.classList.remove('ok'); rfSet(0); b.title = 'Recharger les données'; }, 1500); }
+function rfEnd(){ const b = $('#bRef'); b.classList.remove('spin'); rfTm = setTimeout(() => { b.classList.remove('ok'); rfSet(0); b.title = 'Recharger les données'; setSync(); }, 1500); }
 function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfr')) b.insertAdjacentHTML('beforeend', '<svg class="rfr" viewBox="0 0 36 36" aria-hidden="true"><circle class="rfb" cx="18" cy="18" r="16"></circle><circle class="rfp" cx="18" cy="18" r="16" pathLength="100"></circle></svg>'); }
 // ------------------------------------------------------------ Nouvelle version disponible
 (function(){
@@ -3597,7 +3609,8 @@ function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfr')) b.insertA
   setTimeout(chk, 20000);
   window.wChkVer = chk;
 })();
-$('#bRef').onclick = () => reloadAll();
+$('#bRef').onclick = () => { if (failed && pending === 0 && SERR.length) return showErr(); reloadAll(); };
+sdot(); setSync();
 
 // ------------------------------------------------------------ Liste
 async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
@@ -3694,6 +3707,7 @@ function cardSec(r){
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
 const stLabR = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? 'En cours par ' + who(r.etape_par) : (isAwb(cur) && r.etape === 'EN_ATTENTE' && r.etape_par ? 'Mis en attente par ' + who(r.etape_par) : stLabel(r.etape));
 const ecCls = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? (String(r.etape_par).toLowerCase() === ME.email ? ' ec-me' : ' ec-ot') : '';
+const clh = (r, cl) => { const p = 'En cours par '; if (ecCls(r) === ' ec-me' && String(cl).indexOf(p) === 0) return esc(p) + '<b class="ecn">' + esc(String(cl).slice(p.length)) + '</b>'; return esc(cl); };
 const waitB = r => r.suppr_par ? `<span class="bb wait" title="Le créateur doit valider la suppression">${IC.trash}En attente de suppression</span>` : '';
 function cardDoc(r){
   const tmp = r._tmp === true;
@@ -3728,7 +3742,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur));
-  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${esc(cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
