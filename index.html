@@ -2163,6 +2163,9 @@ html[data-envbox="0"] #envBox{display:none!important}
 .itxpv{max-height:62vh;overflow:auto;align-items:flex-start;padding:2px}
 .itxpg:not(.a4){padding:0}.itxpg:not(.a4) .itxft{margin:0 6px 3px}
 .itxpg{flex:none}
+.mrgico{width:54px;height:54px;border-radius:8px;background:color-mix(in srgb,var(--orange) 14%,var(--raised));color:var(--orange);display:grid;place-items:center;font:800 13px var(--disp);flex:none}
+.mrgpv{width:100%;height:min(62vh,640px);min-height:380px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+.itp2 #mrgN{width:100%}
 </style>
 </head>
 <body>
@@ -2178,10 +2181,10 @@ html[data-envbox="0"] #envBox{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.241</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.242</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.241</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.242</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -5542,7 +5545,7 @@ IC.link = ic('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
 const PGS = {
   TODO: {label: 'Todo', tabs: null},
   CARTE: {label: 'Carte', tabs: null},
-  OUTILS: {label: 'Outils', tabs: ['Carte et routes', 'Conversion image vers PDF', 'Envoyer un numéro ou un lien à un portable']},
+  OUTILS: {label: 'Outils', tabs: ['Carte et routes', 'Conversion image vers PDF', 'Envoyer un numéro ou un lien à un portable', 'Fusionner des PDF']},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']}
@@ -6039,6 +6042,212 @@ function itpPdf(){
   put(xr + 'trailer\n<< /Size ' + size + ' /Root 1 0 R >>\nstartxref\n' + xo + '\n%%EOF');
   return new Blob(parts, {type: 'application/pdf'});
 }
+const MRG = {files: [], lvl: 0, name: '', step: 0, drag: null, host: null, url: null, bytes: 0, pages: 0, busy: false, tok: 0, err: '', prog: '', tm: 0, seq: 0, info: ''};
+const MRG_LV = [
+  {k: 'Aucune', d: 'Fusion sans toucher aux images', q: 0, mx: 0},
+  {k: 'Faible', d: 'Qualité quasi identique', q: 0.85, mx: 3000},
+  {k: 'Moyenne', d: 'Bon équilibre écran / e-mail', q: 0.7, mx: 2000},
+  {k: 'Forte', d: 'Fichier le plus léger', q: 0.5, mx: 1300}
+];
+function mrgIsPdf(f){ return f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''); }
+async function mrgAdd(list){
+  const arr = Array.from(list || []);
+  if (!arr.length) return;
+  const pdfs = arr.filter(mrgIsPdf);
+  if (pdfs.length < arr.length) toast('Seuls les fichiers PDF sont acceptés');
+  if (!pdfs.length) return;
+  MRG.busy = true; MRG.err = ''; MRG.prog = 'Lecture des fichiers…'; mrgDraw();
+  try { await dsLib(); } catch (e) { MRG.busy = false; MRG.err = e.message; mrgDraw(); return; }
+  for (const f of pdfs) {
+    try {
+      const buf = await f.arrayBuffer();
+      const doc = await window.PDFLib.PDFDocument.load(buf, {updateMetadata: false});
+      MRG.files.push({id: ++MRG.seq, name: f.name, size: f.size, buf: buf, pages: doc.getPageCount()});
+    } catch (e) {
+      toast(/encrypt/i.test(String(e && (e.name || e.message))) ? f.name + ' est protégé par un mot de passe : impossible de le fusionner' : f.name + ' : fichier illisible');
+    }
+  }
+  MRG.busy = false;
+  mrgDraw(); mrgBuild();
+}
+async function mrgShrink(doc, L, tok){
+  const P = window.PDFLib, ctx = doc.context, N = n => P.PDFName.of(n);
+  const nm = o => { o = o && ctx.lookup(o); return o && o.toString ? o.toString() : ''; };
+  const num = o => { o = o && ctx.lookup(o); return o && o.asNumber ? o.asNumber() : 0; };
+  const items = [];
+  for (const [ref, obj] of ctx.enumerateIndirectObjects()) {
+    if (!(obj instanceof P.PDFRawStream)) continue;
+    const d = obj.dict;
+    if (nm(d.get(N('Subtype'))) !== '/Image' || nm(d.get(N('ImageMask'))) === 'true' || d.has(N('Decode')) || d.has(N('Mask'))) continue;
+    items.push([ref, obj]);
+  }
+  let done = 0;
+  for (let k = 0; k < items.length; k++) {
+    if (tok !== MRG.tok) return false;
+    const ref = items[k][0], obj = items[k][1], d = obj.dict;
+    MRG.prog = 'Compression des images… ' + (k + 1) + ' / ' + items.length;
+    const pe = MRG.host && MRG.host.querySelector('#mrgProg'); if (pe) pe.textContent = MRG.prog;
+    await new Promise(r => setTimeout(r, 0));
+    try {
+      let flt = ctx.lookup(d.get(N('Filter')));
+      if (flt instanceof P.PDFArray) { if (flt.size() !== 1) continue; flt = ctx.lookup(flt.get(0)); }
+      const f = flt ? flt.toString() : '';
+      let cs = ctx.lookup(d.get(N('ColorSpace'))), nc = 0;
+      if (cs instanceof P.PDFName) { const s = cs.toString(); nc = s === '/DeviceRGB' ? 3 : s === '/DeviceGray' ? 1 : 0; }
+      else if (cs instanceof P.PDFArray && cs.size() === 2 && nm(cs.get(0)) === '/ICCBased') { const ic = ctx.lookup(cs.get(1)); nc = ic && ic.dict ? num(ic.dict.get(N('N'))) : 0; if (nc !== 1 && nc !== 3) nc = 0; }
+      if (!nc) continue;
+      const W = num(d.get(N('Width'))), H = num(d.get(N('Height'))), bpc = num(d.get(N('BitsPerComponent')));
+      if (!W || !H || bpc !== 8) continue;
+      let bmp = null;
+      if (f === '/DCTDecode') {
+        if (obj.contents.length < 30000) continue;
+        bmp = await createImageBitmap(new Blob([obj.contents], {type: 'image/jpeg'}));
+      } else if (f === '/FlateDecode' && W * H >= 250000) {
+        const raw = P.decodePDFRawStream(obj).decode();
+        if (raw.length !== W * H * nc) continue;
+        const id = new ImageData(W, H), o = id.data;
+        if (nc === 3) { for (let i = 0, j = 0; i < raw.length; i += 3, j += 4) { o[j] = raw[i]; o[j + 1] = raw[i + 1]; o[j + 2] = raw[i + 2]; o[j + 3] = 255; } }
+        else { for (let i = 0, j = 0; i < raw.length; i++, j += 4) { o[j] = o[j + 1] = o[j + 2] = raw[i]; o[j + 3] = 255; } }
+        bmp = await createImageBitmap(id);
+      } else continue;
+      const sc = Math.min(1, L.mx / Math.max(bmp.width, bmp.height));
+      const nw = Math.max(1, Math.round(bmp.width * sc)), nh = Math.max(1, Math.round(bmp.height * sc));
+      const cv = document.createElement('canvas'); cv.width = nw; cv.height = nh;
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, nw, nh); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, nw, nh);
+      if (bmp.close) bmp.close();
+      const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', L.q));
+      if (!blob) continue;
+      const nb = new Uint8Array(await blob.arrayBuffer());
+      if (nb.length >= obj.contents.length * 0.9) continue;
+      const nd = ctx.obj({Type: 'XObject', Subtype: 'Image', Width: nw, Height: nh, ColorSpace: 'DeviceRGB', BitsPerComponent: 8, Filter: 'DCTDecode', Length: nb.length});
+      const sm = d.get(N('SMask')); if (sm) nd.set(N('SMask'), sm);
+      ctx.assign(ref, P.PDFRawStream.of(nd, nb));
+      done++;
+    } catch (e) { /* image ignorée */ }
+  }
+  MRG.info = items.length ? done + ' image' + (done > 1 ? 's' : '') + ' recompressée' + (done > 1 ? 's' : '') + ' sur ' + items.length : 'Aucune image à compresser dans ces PDF';
+  return true;
+}
+async function mrgMerge(lvl, tok){
+  await dsLib();
+  const P = window.PDFLib, out = await P.PDFDocument.create();
+  for (const f of MRG.files) {
+    if (tok !== MRG.tok) return null;
+    const src = await P.PDFDocument.load(f.buf, {updateMetadata: false});
+    const pgs = await out.copyPages(src, src.getPageIndices());
+    pgs.forEach(p => out.addPage(p));
+    await new Promise(r => setTimeout(r, 0));
+  }
+  out.setProducer('Watson'); out.setCreator('Watson');
+  MRG.info = '';
+  if (lvl > 0) { MRG.prog = 'Compression des images…'; const ok = await mrgShrink(out, MRG_LV[lvl], tok); if (!ok) return null; }
+  MRG.pages = out.getPageCount();
+  return await out.save({useObjectStreams: lvl > 0});
+}
+function mrgBuild(){
+  clearTimeout(MRG.tm);
+  const tok = ++MRG.tok;
+  if (MRG.url) { URL.revokeObjectURL(MRG.url); MRG.url = null; }
+  if (!MRG.files.length) { MRG.busy = false; MRG.err = ''; MRG.info = ''; mrgDraw(); return; }
+  MRG.busy = true; MRG.err = ''; MRG.prog = 'Fusion en cours…'; mrgDraw();
+  MRG.tm = setTimeout(async () => {
+    try {
+      const bytes = await mrgMerge(MRG.lvl, tok);
+      if (tok !== MRG.tok || !bytes) return;
+      MRG.bytes = bytes.length; MRG.url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
+    } catch (e) { if (tok !== MRG.tok) return; MRG.err = 'La fusion a échoué : ' + ((e && e.message) || e); }
+    MRG.busy = false; mrgDraw();
+  }, 300);
+}
+function mrgStep(){
+  const h = MRG.host; if (!h || !h.isConnected) return;
+  const n = MRG.files.length; if (!n) MRG.step = 0;
+  MRG.step = Math.max(0, Math.min(1, MRG.step || 0));
+  h.querySelectorAll('.itxs').forEach(x => { x.hidden = +x.dataset.s !== MRG.step; });
+  const names = ['Fichiers', 'Compression'];
+  h.querySelector('#mrgSt').innerHTML = names.map((nm, i) => '<button type="button" class="itxdot' + (i === MRG.step ? ' on' : '') + (i < MRG.step ? ' done' : '') + '" data-a="step" data-s="' + i + '"' + (i && !n ? ' disabled' : '') + '><i>' + (i + 1) + '</i><span>' + nm + '</span></button>').join('');
+  h.querySelector('#mrgPrevB').disabled = MRG.step === 0;
+  const nb = h.querySelector('#mrgNextB'); nb.hidden = MRG.step === 1; nb.disabled = !n;
+}
+function mrgDraw(){
+  const h = MRG.host; if (!h || !h.isConnected) return;
+  const n = MRG.files.length, tot = MRG.files.reduce((s, f) => s + f.size, 0), pg = MRG.files.reduce((s, f) => s + f.pages, 0);
+  h.querySelector('#mrgL').innerHTML = MRG.files.map((f, i) => '<div class="itpi" draggable="true" data-i="' + i + '"><span class="itxn">' + (i + 1) + '</span><div class="mrgico">PDF</div><div class="itpt"><b title="' + esc(f.name) + '">' + esc(f.name) + '</b><small>' + f.pages + ' page' + (f.pages > 1 ? 's' : '') + ' · ' + itpMo(f.size) + '</small></div><div class="itpb"><button type="button" class="ico sm" data-a="up" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-a="down" data-i="' + i + '" aria-label="Descendre"' + (i < n - 1 ? '' : ' disabled') + '>↓</button><button type="button" class="ico sm" data-a="del" data-i="' + i + '" aria-label="Retirer">✕</button></div></div>').join('');
+  h.querySelector('#mrgE').hidden = !!n;
+  h.querySelector('#mrgO').innerHTML = '<h4><i>2</i>Compression</h4><div class="itps">' + MRG_LV.map((L, i) => '<button type="button" class="itxsg' + (MRG.lvl === i ? ' on' : '') + '" data-a="lvl" data-l="' + i + '"><b>' + L.k + '</b><small>' + L.d + '</small></button>').join('') + '</div><p class="itpn">La compression réduit surtout les PDF qui contiennent des photos ou des scans. Un PDF fait uniquement de texte change peu.</p>';
+  h.querySelector('#mrgCnt').textContent = n ? '· ' + n + ' fichier' + (n > 1 ? 's' : '') + ' · ' + pg + ' page' + (pg > 1 ? 's' : '') : '';
+  const sig = [n, MRG.busy ? 1 : 0, MRG.err, MRG.url || ''].join('|');
+  const pv = h.querySelector('#mrgPv');
+  if (pv.dataset.sig !== sig) {
+    pv.dataset.sig = sig;
+    if (!n && !MRG.busy) pv.innerHTML = '<div class="itxe">Ton PDF fusionné apparaîtra ici dès que tu ajoutes des fichiers.</div>';
+    else if (MRG.busy) pv.innerHTML = '<div class="itxe"><span id="mrgProg">' + esc(MRG.prog) + '</span></div>';
+    else if (MRG.err) pv.innerHTML = '<div class="itxe">' + esc(MRG.err) + '</div>';
+    else if (MRG.url && window.innerWidth >= 761) pv.innerHTML = '<iframe class="mrgpv" src="' + MRG.url + '#toolbar=0&navpanes=0&view=FitH" title="Aperçu du PDF fusionné"></iframe>';
+    else if (MRG.url) pv.innerHTML = '<div class="itxe">Aperçu disponible sur ordinateur. Utilise « Voir le PDF ».</div>';
+  }
+  const A = h.querySelector('#mrgA'); A.hidden = !n;
+  if (A.dataset.sig !== sig) {
+    A.dataset.sig = sig;
+    if (n) {
+      if (!MRG.name) MRG.name = 'PDF_fusionné_' + itpToday();
+      const ready = !!MRG.url;
+      A.innerHTML = '<h4>Ton PDF</h4><input id="mrgN" type="text" value="' + esc(MRG.name) + '" aria-label="Nom du fichier" maxlength="80"><div class="itxrow"><button type="button" class="s" data-a="view"' + (ready ? '' : ' disabled') + '>Voir le PDF</button><button type="button" class="s go" data-a="dl"' + (ready ? '' : ' disabled') + '>Télécharger</button><button type="button" class="s" data-a="clr">Tout effacer</button></div><span class="itpn">' + (ready ? MRG.pages + ' page' + (MRG.pages > 1 ? 's' : '') + ' · ' + itpMo(tot) + ' → ' + itpMo(MRG.bytes) + (MRG.info ? ' · ' + esc(MRG.info) : '') : (MRG.err ? '' : 'Préparation…')) + '</span>';
+    } else A.innerHTML = '';
+  }
+  mrgStep();
+}
+function mrgOut(dl){
+  if (!MRG.url) return;
+  if (dl) {
+    const nm = (String(MRG.name || '').trim().replace(/[\\/:*?"<>|]+/g, '_') || 'PDF_fusionné').replace(/\.pdf$/i, '') + '.pdf';
+    const a = document.createElement('a'); a.href = MRG.url; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
+  } else if (!window.open(MRG.url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise Télécharger');
+}
+function mrgInit(host){
+  if (!host) return;
+  MRG.host = host;
+  MRG.step = MRG.step || 0;
+  host.innerHTML = '<div class="itp2"><div class="itx-c1"><div class="itxst" id="mrgSt"></div>'
+    + '<section class="itxc itxs" data-s="0"><h4><i>1</i>Fichiers PDF</h4><div class="itpdz" id="mrgDz" tabindex="0" role="button"><b>Ajouter des PDF</b><small>ou glisse-les ici · plusieurs à la fois</small></div><input type="file" id="mrgIn" accept="application/pdf,.pdf" multiple hidden><div id="mrgL" class="itpl"></div><div class="itxe" id="mrgE">Aucun fichier pour l’instant. L’ordre de la liste sera l’ordre dans le PDF final.</div></section>'
+    + '<section class="itxc itxs" data-s="1" id="mrgO"></section>'
+    + '<div class="itxnav"><button type="button" class="s" data-a="prev" id="mrgPrevB">← Précédent</button><button type="button" class="s go" data-a="next" id="mrgNextB">Suivant →</button></div></div>'
+    + '<div class="itx-c2"><section class="itxc"><h4>Aperçu <span id="mrgCnt"></span></h4><div id="mrgPv"></div></section><section class="itxc" id="mrgA" hidden></section><div class="itpn">Rien n’est enregistré : tout reste dans ton navigateur et disparaît quand tu fermes la page.</div></div></div>';
+  const q = s => host.querySelector(s), dz = q('#mrgDz'), inp = q('#mrgIn');
+  const isF = e => !!(e.dataTransfer && [...(e.dataTransfer.types || [])].indexOf('Files') >= 0);
+  dz.onclick = () => inp.click();
+  dz.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } };
+  inp.onchange = () => { const f = inp.files; mrgAdd(f); inp.value = ''; };
+  host.oninput = e => { if (e.target && e.target.id === 'mrgN') MRG.name = e.target.value; };
+  host.ondragstart = e => { const r = e.target.closest && e.target.closest('.itpi'); if (!r) return; MRG.drag = +r.dataset.i; r.classList.add('drg'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'x'); } catch (x) {} };
+  host.ondragend = () => { MRG.drag = null; host.querySelectorAll('.itpi').forEach(x => x.classList.remove('drg', 'ovr')); dz.classList.remove('ov'); };
+  host.ondragover = e => {
+    if (MRG.drag !== null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); host.querySelectorAll('.itpi.ovr').forEach(x => x.classList.remove('ovr')); r.classList.add('ovr'); return; }
+    if (isF(e)) { e.preventDefault(); dz.classList.add('ov'); }
+  };
+  host.ondragleave = e => { if (!e.relatedTarget || !host.contains(e.relatedTarget)) dz.classList.remove('ov'); };
+  host.ondrop = e => {
+    if (MRG.drag !== null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); const from = MRG.drag, to = +r.dataset.i; MRG.drag = null; if (from !== to) { const x = MRG.files.splice(from, 1)[0]; MRG.files.splice(to, 0, x); mrgDraw(); mrgBuild(); } return; }
+    if (isF(e)) { e.preventDefault(); dz.classList.remove('ov'); mrgAdd(e.dataTransfer.files); }
+  };
+  host.onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b || !host.contains(b) || b.disabled) return;
+    const a = b.dataset.a, i = +b.dataset.i;
+    if (a === 'up' && i > 0) { const x = MRG.files.splice(i, 1)[0]; MRG.files.splice(i - 1, 0, x); mrgDraw(); mrgBuild(); }
+    else if (a === 'down' && i < MRG.files.length - 1) { const x = MRG.files.splice(i, 1)[0]; MRG.files.splice(i + 1, 0, x); mrgDraw(); mrgBuild(); }
+    else if (a === 'del') { MRG.files.splice(i, 1); mrgDraw(); mrgBuild(); }
+    else if (a === 'clr') { MRG.files = []; MRG.step = 0; MRG.name = ''; MRG.lvl = 0; mrgBuild(); }
+    else if (a === 'lvl') { MRG.lvl = +b.dataset.l; mrgDraw(); mrgBuild(); }
+    else if (a === 'next') { MRG.step = Math.min(1, MRG.step + 1); mrgStep(); }
+    else if (a === 'prev') { MRG.step = Math.max(0, MRG.step - 1); mrgStep(); }
+    else if (a === 'step') { MRG.step = +b.dataset.s; mrgStep(); }
+    else if (a === 'view') mrgOut(false);
+    else if (a === 'dl') mrgOut(true);
+  };
+  MRG.host.querySelectorAll('[data-sig]').forEach(x => delete x.dataset.sig);
+  mrgDraw();
+  if (MRG.files.length && !MRG.url && !MRG.busy) mrgBuild();
+}
 function itpOut(dl){
   if (!itpReady()) return;
   const blob = itpPdf(), url = URL.createObjectURL(blob);
@@ -6054,12 +6263,13 @@ function renderPg(m) {
   $('#bSet').classList.remove('on');
   if (m === 'OUTILS' && PGT[m] === undefined && !ME.rights.CARTE) PGT[m] = 1;
   const p = PGS[m], t = PGT[m] || 0;
-  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
+  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : t === 3 ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
   document.querySelectorAll('#main .pgtab').forEach(b => b.onclick = () => { PGT[m] = +b.dataset.i; renderPg(m); });
   if (m === 'CARTE') carteInit();
   if (m === 'OUTILS' && t === 0 && ME.rights.CARTE) carteInit();
   if (m === 'OUTILS' && t === 1) itpInit(document.getElementById('itpBox'));
   if (m === 'OUTILS' && t === 2) envToolInit(document.getElementById('envTool'));
+  if (m === 'OUTILS' && t === 3) mrgInit(document.getElementById('mrgBox'));
   if (m === 'PR') prInit();
   if (m === 'SUIVI' && window.svInit) window.svInit(document.querySelector('#main .pgbody'));
   if (m === 'DEBRIEF' && t === 0) dbfOpen(document.querySelector('#main .pgbody'));
