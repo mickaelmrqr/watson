@@ -550,7 +550,7 @@ html[data-theme=light] input[type=checkbox]:not(.sw input):checked:after{content
 .utab select{padding:5px 8px;font-size:var(--fs);width:auto;min-width:100px}
 .soon{display:inline-block;margin-top:6px;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mut)}
 @media(max-width:800px){.set{grid-template-columns:1fr}.snav{position:static;grid-template-columns:1fr 1fr}.frm,.prow{grid-template-columns:1fr}.utab{display:block;overflow-x:auto}}
-@keyframes hlb{0%,100%{background:transparent;box-shadow:0 0 0 0 rgba(58,140,255,0)}50%{background:rgba(58,140,255,.3);box-shadow:0 0 0 2px rgba(58,140,255,.65)}}
+@keyframes hlb{0%,100%{background:transparent;box-shadow:inset 0 0 0 0 rgba(58,140,255,0)}50%{background:rgba(58,140,255,.3);box-shadow:inset 0 0 0 2px rgba(58,140,255,.65)}}
 .hl{animation:hlb 1.6s ease-in-out 4;border-radius:8px}
 .ico{position:relative}
 .badge{position:absolute;top:1px;right:1px;min-width:18px;height:18px;border-radius:9px;background:var(--orange);color:#fff;font:700 var(--fs)/18px var(--disp);text-align:center;padding:0 5px;pointer-events:none;box-shadow:0 0 0 2px var(--bg)}
@@ -922,7 +922,7 @@ html[data-theme=light] .hls.u .hlt{color:#C22B31}html[data-theme=light] .hls.w .
 .hli.more{justify-content:center;background:transparent;color:var(--mut)}
 .det [data-wb2][hidden]{display:none!important}
 .det dd.wb2q{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.det dd.wb2q input{flex:1 1 170px;min-width:0;margin:0}
-@keyframes dflash{0%,100%{background:var(--bg);box-shadow:0 0 0 0 rgba(255,60,60,0)}50%{background:rgba(255,60,60,.26);box-shadow:0 0 14px 1px rgba(255,60,60,.55)}}
+@keyframes dflash{0%,100%{background:var(--bg);box-shadow:inset 0 0 0 0 rgba(255,60,60,0)}50%{background:rgba(255,60,60,.26);box-shadow:inset 0 0 14px 1px rgba(255,60,60,.55)}}
 @media(prefers-reduced-motion:reduce){.dt3.late{animation:none;background:rgba(255,60,60,.2)}}
 .cbox.todo.al{animation:dflash 1.1s ease-in-out infinite;border-color:rgba(255,60,60,.7)}
 @media(prefers-reduced-motion:reduce){.cbox.todo.al{animation:none;background:rgba(255,60,60,.2)}}
@@ -930,7 +930,7 @@ html[data-theme=light] .dt3.warn b{color:#B45309}
 .dstat{flex-wrap:wrap}.dstat .dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1;min-width:0}.dstat .dl .bbs{display:contents}
 .ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0}.ph.add svg{margin:0}
 .dstat .dl .bb,.dstat .dl .tag{margin:0}
-@keyframes wflash{0%,100%{background:var(--bg);box-shadow:0 0 0 0 rgba(255,159,26,0)}50%{background:rgba(255,159,26,.24);box-shadow:0 0 14px 1px rgba(255,159,26,.55)}}
+@keyframes wflash{0%,100%{background:var(--bg);box-shadow:inset 0 0 0 0 rgba(255,159,26,0)}50%{background:rgba(255,159,26,.24);box-shadow:inset 0 0 14px 1px rgba(255,159,26,.55)}}
 .dt3.warn{animation:wflash 1.1s ease-in-out infinite}
 @keyframes rflash{0%,100%{background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,60,60,0)}50%{background:#ff7a7a;box-shadow:0 0 12px 2px rgba(255,60,60,.8)}}
 @keyframes oflash{0%,100%{background:#ff9f1a;box-shadow:0 0 0 0 rgba(255,159,26,0)}50%{background:#ffc15a;box-shadow:0 0 12px 2px rgba(255,159,26,.8)}}
@@ -1850,7 +1850,7 @@ html[data-navpos="l"] #nav .gm .gi .mi{zoom:1}
 .svc.al2{border-color:#FF8C1A;background:rgba(255,140,26,.12);box-shadow:0 0 0 1px #FF8C1A,0 0 12px rgba(255,140,26,.4)!important}
 .svc.al3{border-color:#E5484D;background:rgba(229,72,77,.13);box-shadow:0 0 0 1px #E5484D,0 0 14px rgba(229,72,77,.45)!important}
 .svc.alv{border-color:#ff3b3b!important;animation:svblink 1.1s ease-in-out infinite}
-@keyframes svblink{0%,100%{background-color:var(--panel);box-shadow:0 0 0 1px rgba(229,72,77,.55)}50%{background-color:rgba(255,60,60,.30);box-shadow:0 0 0 2px #ff3b3b,0 0 18px 2px rgba(255,60,60,.65)}}
+@keyframes svblink{0%,100%{background-color:var(--panel);box-shadow:inset 0 0 0 1px rgba(229,72,77,.55)}50%{background-color:rgba(255,60,60,.30);box-shadow:inset 0 0 0 2px #ff3b3b,inset 0 0 18px 2px rgba(255,60,60,.65)}}
 @media(prefers-reduced-motion:reduce){.svc.alv{animation:none;background:rgba(255,60,60,.25)}}
 .alz .alb .y{color:#8A6A00}html:not([data-theme="light"]) .alz .alb .y{color:#FFD84D}
 .alz .alb .v{color:#C7332F;font-weight:700}html:not([data-theme="light"]) .alz .alb .v{color:#FF8A85}
@@ -1972,8 +1972,8 @@ dl.det .svpb{animation:svpb 1.8s ease-in-out infinite;color:#E5484D;font-weight:
 @media(prefers-reduced-motion:reduce){.svc.al-late,.svc.al-warn,dl.det .svpb{animation:none}}
 .abgr{display:flex;align-items:center;gap:12px;margin:0 0 8px}.abgr .abg{margin:0}.abgr .abq{margin:0 0 0 auto}
 .card.st-ok{background-image:linear-gradient(rgba(47,179,107,.18),rgba(47,179,107,.18))}
-@keyframes alsoft{50%{box-shadow:0 0 0 3px rgba(229,72,77,.28)}}
-@keyframes alsofto{50%{box-shadow:0 0 0 3px rgba(255,159,26,.28)}}
+@keyframes alsoft{50%{box-shadow:inset 0 0 0 3px rgba(229,72,77,.28)}}
+@keyframes alsofto{50%{box-shadow:inset 0 0 0 3px rgba(255,159,26,.28)}}
 .card.al-late,.card.alh{animation:alsoft 1.8s ease-in-out infinite!important}
 .card.al-warn,.card.alh.al-warn{animation:alsofto 1.8s ease-in-out infinite!important}
 .card.al-late:before,.card.al-warn:before{animation:none!important}
@@ -2090,9 +2090,9 @@ footer #sync{display:none!important}
 #bRef.spin .sdot{opacity:0}
 footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba(255,120,80,.75)}
 .card.ec-ot{--rail:#7d8fab;background:color-mix(in srgb,var(--panel) 86%,#7d8fab);border-color:rgba(125,143,171,.5)}
-.card.ec-me{box-shadow:0 0 0 4px rgba(58,140,255,.8),0 0 22px 7px rgba(58,140,255,.5)}
-.card.ec-me .rcat span{font-weight:400;font-size:11px;color:#fff;opacity:1}
-.card .rcat span b.ecn{color:#fff;font-weight:400;opacity:1}
+.card.ec-me{box-shadow:none}
+.card.ec-me .rcat span{font-weight:400;font-size:11px;color:#fff!important;opacity:1!important;text-shadow:none}
+.card .rcat span b.ecn{color:#fff!important;font-weight:400;opacity:1!important}
 .rmc[data-st="done"] .rmi>:not(b):not(.rmo){display:none!important}
 #bUpd{color:#ffb08a}
 .updm{font:600 12px var(--disp);color:#ffe3d8;white-space:nowrap}
@@ -2118,6 +2118,13 @@ footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba
 .itpc{display:flex;flex-direction:column;gap:8px}.itpc[hidden],.itpcf[hidden]{display:none}.itpck{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
 .itpcf{display:flex;flex-direction:column;gap:8px;max-width:520px}
 .itpcf input,.itpcf textarea{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;resize:vertical}
+@media (min-width:761px){.sug button:not(.sugu):not(.sulk) .st{flex:0 0 36%;max-width:36%;min-width:0}.sug button .sx,.sug .sn{flex:1 1 0;min-width:0}}
+.sx .sxt.sxbn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#e5484d;color:#fff;font:700 13px var(--body);box-shadow:0 1px 6px rgba(229,72,77,.45)}
+.sx .sxt.sxbn svg{width:16px;height:16px}
+.sx.sxph{justify-content:center}
+.sxload{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--mut);font:600 12px var(--body)}
+@media (min-width:761px){header .logo #agz{border-left:1px solid rgba(222,228,240,.22)}}
+header .logo #agz,header .logo #agz select{color:#ffb089}
 </style>
 </head>
 <body>
@@ -2133,10 +2140,10 @@ footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.237</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.238</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.237</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.238</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -3832,7 +3839,7 @@ function pickUser(it){
   const done = () => toast('Numéro copié : ' + it.tel);
   try { navigator.clipboard.writeText(it.tel).then(done, () => toast(it.tel)); } catch (e) { toast(it.tel); }
 }
-function openSearch(){ anuLoad(); if (ME.rights.PR) prLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
+function openSearch(){ SXRO = {}; SXROP = {}; anuLoad(); if (ME.rights.PR) prLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
 function closeSearch(){ $('#mSearch').classList.remove('on'); }
 function initSearch(){
   const q = $('#sq'), box = $('#sug');
@@ -3875,8 +3882,8 @@ function snipHtml(sn, q){
 }
 const SXI = { ban: ic('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'), ok: ic('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'), tel: ic('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>') };
 function sxHtml(x){
-  if (!x || x.kind !== 'row' || x.ro) return '';
-  var m = x.module, c = (cache[m] || []).find(function (r) { return String(r.id) === String(x.id); });
+  if (!x || x.kind !== 'row') return '';
+  var m = x.module, c = x.ro ? SXRO[String(x.id)] : (cache[m] || []).find(function (r) { return String(r.id) === String(x.id); });
   if (!c) return '';
   var lab = function (cl, t, ti) { return '<span class="' + cl + '"' + (ti ? ' title="' + esc(ti) + '"' : '') + '>' + t + '</span>'; };
   var line = function (a) { a = a.filter(Boolean); return a.length ? '<span class="sxl">' + a.join('') + '</span>' : ''; };
@@ -3899,7 +3906,7 @@ function sxHtml(x){
     rows.push(line([urg, etp]));
   } else if (m === 'SECURITY') {
     var miss = scmsMissing(c) ? lab('sxu', IC.alert + 'SCMS à créer') : '';
-    var ct = c.contact_fait_le ? lab('sxt ok', SXI.ok, 'Client déjà contacté') : (c.contacter_client === false ? lab('sxt no', SXI.ban, 'Ne rien dire au client') : lab('sxt go', SXI.tel, 'Client à contacter'));
+    var ct = c.contact_fait_le ? lab('sxt ok', SXI.ok, 'Client déjà contacté') : (c.contacter_client === false ? lab('sxt no sxbn', SXI.ban + 'Ne pas informer le client', 'Ne rien dire au client') : lab('sxt go', SXI.tel, 'Client à contacter'));
     rows.push(line([c.date_decouverte ? lab('sxd', 'Découverte <b>' + fdateD(c.date_decouverte) + '</b>') : '', c.scms_le ? lab('sxd', 'SCMS créé <b>' + fdateD(c.scms_le) + '</b>') : '', miss, ct]));
     rows.push(line([etp]));
   } else {
@@ -3907,6 +3914,19 @@ function sxHtml(x){
   }
   rows = rows.filter(Boolean);
   return rows.length ? '<span class="sx">' + rows.join('') + '</span>' : '';
+}
+var SXRO = {}, SXROP = {};
+function sxRoLoad(){
+  try {
+    (sItems || []).forEach(function (x) {
+      if (!x || !x.ro || x.module !== 'SECURITY') return;
+      var k = String(x.id); if (SXRO[k] || SXROP[k]) return; SXROP[k] = 1;
+      api('scms_ro', {id: x.id}).then(function (o) { SXRO[k] = o || {}; }, function () { SXRO[k] = {}; }).then(function () { sxDecorate(); });
+    });
+  } catch (e) {}
+}
+function sxLoad(loading){
+  try { var box = document.querySelector('#sug'); if (loading && sItems.length && box) box.insertAdjacentHTML('beforeend', '<div class="sxload" role="status" aria-label="Recherche en cours"><span class="d3s"><i></i><i></i><i></i></span><span>Recherche en cours…</span></div>'); } catch (e) {}
 }
 function sxSep(){
   try {
@@ -3929,8 +3949,11 @@ function sxDecorate(){
   try {
     document.querySelectorAll('#sug button[data-i]').forEach(function (b) {
       var x = sItems[+b.dataset.i], st = b.querySelector('.st');
-      if (!x || !st || x.kind === 'user' || b.querySelector('.sx')) return;
-      var h = sxHtml(x); if (!h) return;
+      if (!x || !st || x.kind === 'user') return;
+      var ph = b.querySelector('.sxph'); if (ph && !(x.ro && !SXRO[String(x.id)])) { ph.remove(); b.classList.remove('hsx'); }
+      if (b.querySelector('.sx')) return;
+      if (x.ro && !SXRO[String(x.id)]) { st.insertAdjacentHTML('afterend', '<span class="sx sxph" role="status" aria-label="Recherche en cours"><span class="sxl"><span class="d3s"><i></i><i></i><i></i></span></span></span>'); b.classList.add('hsx'); return; }
+      var h = ''; try { h = sxHtml(x); } catch (e) {} if (!h) return;
       st.insertAdjacentHTML('afterend', h); b.classList.add('hsx');
       if (x.module === 'PR') { var pc = (cache.PR || []).find(function (r) { return String(r.id) === String(x.id); }), sm = st.querySelector('small'); if (pc && sm) sm.innerHTML = 'PR · ' + (pc.code_relais ? esc(pc.code_relais) + ' · ' : '') + '<b class="sxcode">' + esc(pc.code_pr) + '</b>'; }
     });
@@ -3942,7 +3965,7 @@ document.addEventListener('click', function (e) {
   var done = function () { c.classList.add('ok'); setTimeout(function () { c.classList.remove('ok'); }, 1200); };
   try { navigator.clipboard.writeText(c.getAttribute('data-cp')).then(done, done); } catch (_) {}
 }, true);
-function drawSug(items, loading, hint){ items = (items || []).filter(function (x) { return x.kind !== 'user'; }); if (!hint) items = userHits(sQ).concat(items); var dl = function (x) { return x && x.kind === 'hist' && !x.alive; }; items = (items || []).filter(function (x) { return !dl(x); }).concat((items || []).filter(dl)); try { return drawSug0(items, loading, hint); } finally { sxDecorate(); sxSep(); } }
+function drawSug(items, loading, hint){ items = (items || []).filter(function (x) { return x.kind !== 'user'; }); if (!hint) items = userHits(sQ).concat(items); var dl = function (x) { return x && x.kind === 'hist' && !x.alive; }; items = (items || []).filter(function (x) { return !dl(x); }).concat((items || []).filter(dl)); try { return drawSug0(items, loading, hint); } finally { sxDecorate(); sxSep(); sxRoLoad(); sxLoad(loading); } }
 function lockRow(x, i){
   return `<button data-i="${i}" class="sulk" aria-disabled="true" title="Dossier privé : ouverture impossible"><span class="si">${IC[x.module] || IC.lock}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${esc([wbLabel(x), x.sub, x.archive ? 'archivé' : ''].filter(Boolean).join(' · '))}</small><small>${esc(lockInfo(x))}</small></span><span class="lkm">${IC.lock}Privé</span></button>`;
 }
