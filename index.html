@@ -2080,17 +2080,44 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 #bUpd.hide{display:none}
 footer #sync{display:none!important}
 #bRef .sdot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--green);pointer-events:none;box-sizing:border-box;transition:background .3s,opacity .2s}
-#bRef.sw .sdot{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:transparent;border:2px solid rgba(255,90,43,.28);border-top-color:var(--orange);animation:rfspin .8s linear infinite}
+#bRef.sw .sdot{opacity:0}
+#bRef.sw:not(.spin):not(.ok) .rfr{opacity:1;animation:rfspin .9s linear infinite}
+#bRef.sw:not(.spin):not(.ok) .rfp{stroke-dashoffset:72}
+#bRef.sw svg:not(.rfr){animation:none}
+#bRef .rft{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:5px;font:700 11px var(--disp);color:#cfd6e6;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+#bRef.spin .rft,#bRef.ok .rft{opacity:1}
 #bRef.er .sdot{background:var(--red)}
 #bRef.spin .sdot{opacity:0}
 footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba(255,120,80,.75)}
 .card.ec-ot{--rail:#7d8fab;background:color-mix(in srgb,var(--panel) 86%,#7d8fab);border-color:rgba(125,143,171,.5)}
-.card.ec-me{box-shadow:0 0 0 2px rgba(58,140,255,.55),0 0 14px 3px rgba(58,140,255,.35)}
-.card .rcat span b.ecn{color:#ffa94d;font-weight:800;opacity:1}
+.card.ec-me{box-shadow:0 0 0 4px rgba(58,140,255,.8),0 0 22px 7px rgba(58,140,255,.5)}
+.card.ec-me .rcat span{font-weight:400;font-size:11px;color:#fff;opacity:1}
+.card .rcat span b.ecn{color:#fff;font-weight:400;opacity:1}
 .rmc[data-st="done"] .rmi>:not(b):not(.rmo){display:none!important}
 #bUpd{color:#ffb08a}
 .updm{font:600 12px var(--disp);color:#ffe3d8;white-space:nowrap}
 .updm.hide{display:none}
+.mod[data-m="OUTILS"],.pg[data-m="OUTILS"]{--mc:110,200,255}
+.pg[data-m="OUTILS"] .pgbody{min-height:0}
+.itp{max-width:860px;display:flex;flex-direction:column;gap:14px}
+.itpdz{border:2px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;background:var(--panel)}
+.itpdz b{font:700 15px var(--disp)}.itpdz small{color:var(--mut)}.itpdz:hover,.itpdz.ov{border-color:var(--orange)}
+.itpl{display:flex;flex-direction:column;gap:8px}
+.itpi{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel)}
+.itpi img{width:54px;height:54px;object-fit:cover;border-radius:8px;background:var(--raised)}
+.itpt{flex:1;min-width:0;display:flex;flex-direction:column}.itpt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.itpt small{color:var(--mut)}
+.itpb{display:flex;gap:4px}.itpb .ico[disabled]{opacity:.3;pointer-events:none}
+.itpg{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.itpgl{font-weight:600;min-width:110px}
+.itps{display:flex;flex-wrap:wrap;gap:8px}
+.itpsb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;min-width:92px}
+.itpsb small{color:var(--mut);font-size:12px}.itpsb.on{border-color:var(--orange);background:rgba(255,90,43,.12)}
+.itpa{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.itpa input{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:200px;flex:1;max-width:320px}
+.itpn{color:var(--mut);font-size:12px}
+.itpi{cursor:grab}.itpi.drg{opacity:.4}.itpi.ovr{border-color:var(--orange)}
+.itpc{display:flex;flex-direction:column;gap:8px}.itpc[hidden],.itpcf[hidden]{display:none}.itpck{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+.itpcf{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.itpcf input,.itpcf textarea{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;resize:vertical}
 </style>
 </head>
 <body>
@@ -2106,10 +2133,10 @@ footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.236</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.237</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.236</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.237</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2421,7 +2448,7 @@ function agEntete(){
 }
 $('#mErr').addEventListener('mousedown', e => { if (e.target.id === 'mErr') closeErr(); });
 $('#sync').addEventListener('click', () => { if (failed && pending === 0) showErr(); });
-function sdot(){ const b = $('#bRef'); if (!b.querySelector('.sdot')) b.insertAdjacentHTML('beforeend', '<span class="sdot"></span>'); return b; }
+function sdot(){ rfRing(); const b = $('#bRef'); if (!b.querySelector('.sdot')) b.insertAdjacentHTML('beforeend', '<span class="sdot"></span>'); return b; }
 function setSync(){
   const s = $('#sync'); s.classList.remove('hide'); s.classList.toggle('work', pending > 0); s.classList.toggle('err', failed && pending === 0);
   $('#syncT').textContent = pending > 0 ? 'Synchronisation' : failed ? 'Erreur de synchro' : 'Synchronisé';
@@ -2533,7 +2560,7 @@ $('#mSet').addEventListener('mousedown', e => { if (e.target.id === 'mSet') clos
 async function start(){
   try {
     ME = await wait(() => api('me', {device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'Smartphone' : 'Navigateur', ua: navigator.userAgent})); window.ME = ME;
-    if (ME.session) { token = ME.session; try { localStorage.setItem('wst', token); } catch (e) {} }
+    ensureOutils(); if (ME.session) { token = ME.session; try { localStorage.setItem('wst', token); } catch (e) {} }
     if (ME.agence) agGarde(ME.agence);
     agEntete();
     $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#foot').classList.remove('hide');
@@ -2547,7 +2574,7 @@ async function start(){
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ME) { pollNotifs(); if (cur === '_home') renderHome(); else if (cur === 'LIBRARY') { if (pending === 0) reloadLib(); } else if (cur === 'ENTREPRISES') { if (pending === 0 && !ENT.edit) reloadEnt(); } else if (cur && cur !== '_admin' && pending === 0) refresh(); } });
 const NGRP = [
   {id:'suivi', label:'Suivi', items:['AWB','SPARK','DOM'], icon:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>'},
-  {id:'reseau', label:'Réseau', items:['CARTE','PR','ENTREPRISES'], icon:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16.8M12 11.5l5.5 5.3"/></svg>'},
+  {id:'reseau', label:'Réseau', items:['OUTILS','PR','ENTREPRISES'], icon:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16.8M12 11.5l5.5 5.3"/></svg>'},
   {id:'lsr', label:'LSR', items:['SECURITY','CCTV','CCTV+'], icon:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'},
 ];
 function navPosPref(){ try { return localStorage.getItem('wnavpos') === 't' ? 't' : 'l'; } catch (e) { return 'l'; } }
@@ -3564,7 +3591,7 @@ async function reloadAll(){
   reloading = true; rfStart();
   try {
     const old = JSON.stringify(ME.rights), me = await api('me', {refresh:true, device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'Smartphone' : 'Navigateur', ua: navigator.userAgent});
-    ME = me; window.ME = me; applyDisplay(); rfStep();
+    ME = me; window.ME = me; ensureOutils(); applyDisplay(); rfStep();
     const mods = Object.keys(MODS).filter(m => ME.rights[m]);
     if (JSON.stringify(ME.rights) !== old) buildNav();
     const keys = Object.keys(cache); keys.forEach(k => delete cache[k]);
@@ -3580,12 +3607,12 @@ async function reloadAll(){
   reloading = false; rfEnd();
 }
 let rfTot = 4, rfDn = 0, rfTm = 0;
-function rfSet(p){ $('#bRef').style.setProperty('--rf', String(Math.max(0, Math.min(1, p)))); }
+function rfSet(p){ const v = Math.max(0, Math.min(1, p)), b = $('#bRef'); b.style.setProperty('--rf', String(v)); const r = b.querySelector('.rft'); if (r) r.textContent = Math.round(v * 100) + ' %'; }
 function rfStart(){ clearTimeout(rfTm); rfRing(); const b = $('#bRef'); b.classList.remove('ok'); b.classList.add('spin'); rfDn = 0; rfTot = 4; b.title = 'Rechargement… 0 %'; rfSet(0.04); }
 function rfStep(){ rfRing(); rfDn++; const p = Math.min(0.96, rfDn / Math.max(rfTot, 1)); rfSet(p); $('#bRef').title = 'Rechargement… ' + Math.round(p * 100) + ' %'; }
 function rfDone(){ rfRing(); rfSet(1); const b = $('#bRef'); b.classList.add('ok'); b.title = 'Données à jour'; }
 function rfEnd(){ const b = $('#bRef'); b.classList.remove('spin'); rfTm = setTimeout(() => { b.classList.remove('ok'); rfSet(0); b.title = 'Recharger les données'; setSync(); }, 1500); }
-function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfr')) b.insertAdjacentHTML('beforeend', '<svg class="rfr" viewBox="0 0 36 36" aria-hidden="true"><circle class="rfb" cx="18" cy="18" r="16"></circle><circle class="rfp" cx="18" cy="18" r="16" pathLength="100"></circle></svg>'); }
+function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rft')) b.insertAdjacentHTML('beforeend', '<span class="rft"></span>'); if (!b.querySelector('.rfr')) b.insertAdjacentHTML('beforeend', '<svg class="rfr" viewBox="0 0 36 36" aria-hidden="true"><circle class="rfb" cx="18" cy="18" r="16"></circle><circle class="rfp" cx="18" cy="18" r="16" pathLength="100"></circle></svg>'); }
 // ------------------------------------------------------------ Nouvelle version disponible
 (function(){
   const bu = $('#bUpd'); bu.innerHTML = IC.refresh + '<span>Mettre à jour</span>';
@@ -5413,6 +5440,7 @@ IC.link = ic('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
 const PGS = {
   TODO: {label: 'Todo', tabs: null},
   CARTE: {label: 'Carte', tabs: null},
+  OUTILS: {label: 'Outils', tabs: ['Carte et routes', 'Conversion image vers PDF']},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']}
@@ -5420,13 +5448,14 @@ const PGS = {
 IC.SUIVI = ic('<path d="M11 20l-8-4V8l8-4 8 4v2"/><path d="M3 8l8 4 8-4M11 12v3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l3 3"/>');
 const PGT = {};
 IC.TODO = ic('<path d="m3 6 2 2 3-3"/><path d="m3 14 2 2 3-3"/><path d="M11 7h10M11 15h10M11 20h7"/>');
+IC.OUTILS = ic('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>');
 IC.CARTE = ic('<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z"/><path d="M9 4v13M15 7v13"/>');
 IC.DEBRIEF = ic('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>');
 IC.PR = ic('<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>');
 MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', show: ['categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'waybill' ? [f, {k: 'waybill_atr', l: 'Waybill envoi ATR', t: 'scan'}, {k: 'waybill_rt', l: 'Waybill RT', t: 'scan'}] : f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
 IC.PPWK = ic('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>');
 function navOrder(list) {
-  const base = list.filter(m => !PGS[m]), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && ME.rights[p]);
+  const base = list.filter(m => !PGS[m]), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && p !== 'CARTE' && ME.rights[p]);
   let at = -1; base.forEach((m, i) => { if (['AWB', 'SPARK', 'DOM', 'SECURITY'].includes(m)) at = i; });
   base.splice(at + 1, 0, ...pg); const dbi = base.indexOf('DEBRIEF'); if (dbi >= 0) base.push(base.splice(dbi, 1)[0]); { const ei = base.indexOf('ENTREPRISES'), pi = base.indexOf('PR'); if (ei > pi && pi >= 0) base.splice(pi, 0, base.splice(ei, 1)[0]); }
   // « Suivi Spark » à la place qui suivait les anciennes pages de suivi
@@ -5655,14 +5684,198 @@ document.addEventListener('click', e => {
   const a = ADL[+b.dataset.ak]; if (!a || !$('#f_adresse')) return;
   $('#f_adresse').value = a.label; $('#f_geo').value = geoStr(a); $('#f_adresse_sg').innerHTML = '';
 });
+// ------------------------------------------------------------ Outils : conversion image vers PDF (tout reste dans le navigateur, rien n'est enregistré)
+function ensureOutils(){ try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; } catch (e) {} }
+const ITP = {items: [], lvl: 1, page: 'img', seq: 0, busy: 0, cur: null, host: null, name: '', drag: null, cov: {on: false, title: '', date: '', text: ''}};
+const ITP_LV = [{k: 'Faible', dim: 3000, q: 0.9}, {k: 'Moyenne', dim: 2000, q: 0.75}, {k: 'Forte', dim: 1280, q: 0.55}];
+const ITP_W = {'’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '–': 0x96, '—': 0x97, '€': 0x80, 'œ': 0x9c, 'Œ': 0x8c, '…': 0x85, '•': 0x95};
+const itpMo = n => n >= 104858 ? (n / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(n / 1024)) + ' Ko';
+const itpReady = () => ITP.items.length > 0 && ITP.items.every(x => x.enc[2]);
+const itpSize = i => ITP.items.reduce((a, x) => a + (x.enc[i] ? x.enc[i].bytes.length : 0) + 700, 1600);
+const itpToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function itpInit(host){
+  if (!host) return;
+  ITP.host = host;
+  if (!ITP.name) ITP.name = 'Images_' + itpToday();
+  if (!ITP.cov.date) ITP.cov.date = itpToday();
+  host.innerHTML = '<div class="itp"><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden><div id="itpL" class="itpl"></div><div id="itpO"></div><div id="itpC" class="itpc" hidden><label class="itpck"><input type="checkbox" id="itpCk"> Ajouter une page de couverture</label><div class="itpcf" id="itpCf" hidden><input id="itpCt" type="text" placeholder="Titre" maxlength="120" aria-label="Titre"><input id="itpCd" type="date" aria-label="Date"><textarea id="itpCx" rows="4" maxlength="1200" placeholder="Texte" aria-label="Texte"></textarea></div></div><div id="itpA" class="itpa"></div><div class="itpn">Rien n’est enregistré : tout reste dans ton navigateur et disparaît quand tu fermes la page.</div></div>';
+  const dz = host.querySelector('#itpDz'), inp = host.querySelector('#itpIn');
+  host.querySelector('#itpCk').checked = ITP.cov.on; host.querySelector('#itpCf').hidden = !ITP.cov.on;
+  host.querySelector('#itpCt').value = ITP.cov.title; host.querySelector('#itpCd').value = ITP.cov.date; host.querySelector('#itpCx').value = ITP.cov.text;
+  dz.onclick = () => inp.click();
+  dz.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } };
+  inp.onchange = () => { const f = [...inp.files]; inp.value = ''; itpAdd(f); };
+  const isFiles = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+  host.ondragstart = e => { const r = e.target.closest && e.target.closest('.itpi'); if (!r) return; ITP.drag = +r.dataset.i; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'itp'); } catch (x) {} r.classList.add('drg'); };
+  host.ondragend = () => { ITP.drag = null; host.querySelectorAll('.itpi').forEach(x => x.classList.remove('drg', 'ovr')); };
+  host.ondragover = e => {
+    if (ITP.drag != null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); host.querySelectorAll('.itpi.ovr').forEach(x => x.classList.remove('ovr')); r.classList.add('ovr'); }
+    else if (isFiles(e)) { e.preventDefault(); dz.classList.add('ov'); }
+  };
+  host.ondragleave = e => { if (!host.contains(e.relatedTarget)) dz.classList.remove('ov'); };
+  host.ondrop = e => {
+    dz.classList.remove('ov');
+    if (ITP.drag != null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); const from = ITP.drag, to = +r.dataset.i; ITP.drag = null; if (from !== to) { const x = ITP.items.splice(from, 1)[0]; ITP.items.splice(to, 0, x); } itpDraw(); }
+    else if (isFiles(e)) { e.preventDefault(); itpAdd(e.dataTransfer.files); }
+  };
+  host.onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a, i = +b.dataset.i;
+    if (a === 'up' && i > 0) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i - 1, 0, x); }
+    else if (a === 'down' && i < ITP.items.length - 1) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i + 1, 0, x); }
+    else if (a === 'del') ITP.items.splice(i, 1);
+    else if (a === 'clr') ITP.items = [];
+    else if (a === 'lvl') ITP.lvl = +b.dataset.l;
+    else if (a === 'pg') ITP.page = b.dataset.p;
+    else if (a === 'view') return itpOut(false);
+    else if (a === 'dl') return itpOut(true);
+    itpDraw();
+  };
+  host.oninput = e => {
+    const id = e.target.id;
+    if (id === 'itpN') ITP.name = e.target.value;
+    else if (id === 'itpCt') ITP.cov.title = e.target.value;
+    else if (id === 'itpCd') ITP.cov.date = e.target.value;
+    else if (id === 'itpCx') ITP.cov.text = e.target.value;
+  };
+  host.onchange = e => { if (e.target.id === 'itpCk') { ITP.cov.on = e.target.checked; host.querySelector('#itpCf').hidden = !ITP.cov.on; } };
+  itpDraw(); itpRun();
+}
+async function itpAdd(files){
+  const all = [...files], list = all.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));
+  let bad = all.length - list.length;
+  for (const f of list) {
+    try {
+      const b = await createImageBitmap(f), sc = Math.min(1, 120 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(b.width * sc)); c.height = Math.max(1, Math.round(b.height * sc));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0, c.width, c.height);
+      ITP.items.push({id: ++ITP.seq, file: f, name: f.name, size: f.size, w: b.width, h: b.height, thumb: c.toDataURL('image/jpeg', 0.7), enc: [null, null, null]});
+      try { b.close(); } catch (e) {}
+    } catch (e) { bad++; }
+  }
+  if (bad) toast(bad + ' fichier(s) ignoré(s) : ce n’est pas une image lisible');
+  itpDraw(); itpRun();
+}
+async function itpEncode(it){
+  const bmp = await createImageBitmap(it.file);
+  try {
+    for (let i = 0; i < 3; i++) {
+      const L = ITP_LV[i], sc = Math.min(1, L.dim / Math.max(bmp.width, bmp.height));
+      const w = Math.max(1, Math.round(bmp.width * sc)), h = Math.max(1, Math.round(bmp.height * sc));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, w, h);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', L.q));
+      it.enc[i] = {w, h, bytes: new Uint8Array(await blob.arrayBuffer())};
+    }
+  } finally { try { bmp.close(); } catch (e) {} }
+}
+async function itpRun(){
+  if (ITP.busy) return; ITP.busy = 1;
+  try {
+    for (;;) {
+      const it = ITP.items.find(x => !x.enc[2]); if (!it) break;
+      ITP.cur = it; itpDraw();
+      try { await itpEncode(it); } catch (e) { ITP.items = ITP.items.filter(x => x !== it); toast('Image illisible : ' + it.name); }
+    }
+  } finally { ITP.busy = 0; ITP.cur = null; itpDraw(); }
+}
+function itpDraw(){
+  const h = ITP.host; if (!h || !h.isConnected) return;
+  const n = ITP.items.length, ok = itpReady(), done = ITP.items.filter(x => x.enc[2]).length;
+  h.querySelector('#itpL').innerHTML = ITP.items.map((it, i) => '<div class="itpi" draggable="true" data-i="' + i + '"><img src="' + it.thumb + '" alt="" draggable="false"><div class="itpt"><b title="' + esc(it.name) + '">' + esc(it.name) + '</b><small>' + it.w + ' × ' + it.h + ' · ' + itpMo(it.size) + (it.enc[2] ? '' : (ITP.cur === it ? ' · compression…' : ' · en attente')) + '</small></div><div class="itpb"><button type="button" class="ico sm" data-a="up" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-a="down" data-i="' + i + '" aria-label="Descendre"' + (i < n - 1 ? '' : ' disabled') + '>↓</button><button type="button" class="ico sm" data-a="del" data-i="' + i + '" aria-label="Retirer" title="Retirer">' + IC.close + '</button></div></div>').join('');
+  const seg = (a, k, cur, lab) => '<button type="button" class="itpsb' + (cur ? ' on' : '') + '" data-a="' + a + '" data-' + (a === 'lvl' ? 'l' : 'p') + '="' + k + '">' + lab + '</button>';
+  h.querySelector('#itpO').innerHTML = n ? '<div class="itpg"><span class="itpgl">Taille de page</span><div class="itps">' + seg('pg', 'img', ITP.page === 'img', '<b>Taille de l’image</b>') + seg('pg', 'a4', ITP.page === 'a4', '<b>A4</b>') + '</div></div><div class="itpg"><span class="itpgl">Compression</span><div class="itps">' + ITP_LV.map((L, i) => seg('lvl', i, ITP.lvl === i, '<b>' + L.k + '</b><small>' + (ok ? '≈ ' + itpMo(itpSize(i)) : '…') + '</small>')).join('') + '</div></div>' : '';
+  h.querySelector('#itpC').hidden = !n;
+  const np = n + (ITP.cov.on ? 1 : 0);
+  h.querySelector('#itpA').innerHTML = n ? (ok ? '<input id="itpN" type="text" value="' + esc(ITP.name) + '" aria-label="Nom du fichier" maxlength="80"><button type="button" class="s" data-a="view">Voir le PDF</button><button type="button" class="s go" data-a="dl">Télécharger</button><button type="button" class="s" data-a="clr">Tout effacer</button><span class="itpn">' + np + ' page' + (np > 1 ? 's' : '') + ' · ≈ ' + itpMo(itpSize(ITP.lvl)) + '</span>' : '<span class="itpn">Préparation… ' + done + '/' + n + '</span><button type="button" class="s" data-a="clr">Tout effacer</button>') : '';
+}
+function itpW(txt, bold, size){ const c = itpW.c || (itpW.c = document.createElement('canvas').getContext('2d')); c.font = (bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif'; return c.measureText(txt).width; }
+function itpWrap(txt, bold, size, maxw){
+  const out = [];
+  String(txt).replace(/\r/g, '').split('\n').forEach(par => {
+    if (!par.trim()) { out.push(''); return; }
+    let cur = '';
+    par.split(/\s+/).filter(Boolean).forEach(w => { const t = cur ? cur + ' ' + w : w; if (cur && itpW(t, bold, size) > maxw) { out.push(cur); cur = w; } else cur = t; });
+    if (cur) out.push(cur);
+  });
+  return out;
+}
+function itpHex(s){ let h = ''; for (const ch of s) { const c = ch.codePointAt(0), b = c < 256 ? c : (ITP_W[ch] != null ? ITP_W[ch] : 63); h += (b < 16 ? '0' : '') + b.toString(16); } return '<' + h + '>'; }
+function itpCover(){
+  const C = ITP.cov, pw = 595.28, mw = 455, f2 = v => (Math.round(v * 100) / 100).toString();
+  const title = (C.title || '').trim(), text = (C.text || '').trim();
+  const ds = C.date ? new Date(C.date + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+  let y = 590; const ops = [];
+  const line = (txt, bold, size, gray, lead) => { if (txt) ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + gray + ' g 1 0 0 1 ' + f2((pw - itpW(txt, bold, size)) / 2) + ' ' + f2(y) + ' Tm ' + itpHex(txt) + ' Tj ET'); y -= lead; };
+  if (title) {
+    itpWrap(title, true, 30, mw).slice(0, 6).forEach(l => line(l, true, 30, '0.1', 36));
+    const ry = y + 36 - 20; ops.push('1 0.353 0.169 rg ' + f2((pw - 60) / 2) + ' ' + f2(ry) + ' 60 3 re f'); y = ry - 30;
+  }
+  if (ds) line(ds, false, 14, '0.4', 32);
+  if (text) itpWrap(text, false, 12, mw).slice(0, 28).forEach(l => line(l, false, 12, '0.15', 17));
+  return ops.join('\n');
+}
+function itpPdf(){
+  const lv = ITP.lvl, A4 = ITP.page === 'a4', te = new TextEncoder(), parts = [], xref = [], kids = [];
+  let off = 0, nid = 3;
+  const put = b => { if (typeof b === 'string') b = te.encode(b); parts.push(b); off += b.length; };
+  const obj = (k, body) => { xref[k] = off; put(k + ' 0 obj\n' + body + '\nendobj\n'); };
+  const f2 = v => (Math.round(v * 100) / 100).toString();
+  put('%PDF-1.4\n%âãÏÓ\n');
+  const F1 = nid++, F2 = nid++;
+  obj(F1, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  obj(F2, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  if (ITP.cov.on) {
+    const cc = nid++, cp = nid++, cs = itpCover();
+    obj(cc, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+    obj(cp, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 ' + F1 + ' 0 R /F2 ' + F2 + ' 0 R >> >> /Contents ' + cc + ' 0 R >>');
+    kids.push(cp + ' 0 R');
+  }
+  ITP.items.forEach(it => {
+    const e = it.enc[lv], base = nid; nid += 3;
+    let pw, ph, dw, dh, x = 0, y = 0;
+    if (A4) {
+      const land = e.w > e.h, m = 28.35; pw = land ? 841.89 : 595.28; ph = land ? 595.28 : 841.89;
+      const sc = Math.min((pw - 2 * m) / e.w, (ph - 2 * m) / e.h); dw = e.w * sc; dh = e.h * sc; x = (pw - dw) / 2; y = (ph - dh) / 2;
+    } else {
+      const k = 72 / 150; pw = Math.min(14400, Math.max(36, it.w * k)); ph = Math.min(14400, Math.max(36, it.h * k)); dw = pw; dh = ph;
+    }
+    xref[base] = off;
+    put(base + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + e.w + ' /Height ' + e.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + e.bytes.length + ' >>\nstream\n');
+    put(e.bytes); put('\nendstream\nendobj\n');
+    const cs = 'q ' + f2(dw) + ' 0 0 ' + f2(dh) + ' ' + f2(x) + ' ' + f2(y) + ' cm /Im0 Do Q';
+    obj(base + 1, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+    obj(base + 2, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + f2(pw) + ' ' + f2(ph) + '] /Resources << /XObject << /Im0 ' + base + ' 0 R >> >> /Contents ' + (base + 1) + ' 0 R >>');
+    kids.push((base + 2) + ' 0 R');
+  });
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>');
+  const size = nid, xo = off;
+  let xr = 'xref\n0 ' + size + '\n0000000000 65535 f \n';
+  for (let k = 1; k < size; k++) xr += String(xref[k]).padStart(10, '0') + ' 00000 n \n';
+  put(xr + 'trailer\n<< /Size ' + size + ' /Root 1 0 R >>\nstartxref\n' + xo + '\n%%EOF');
+  return new Blob(parts, {type: 'application/pdf'});
+}
+function itpOut(dl){
+  if (!itpReady()) return;
+  const blob = itpPdf(), url = URL.createObjectURL(blob);
+  if (dl) {
+    const nm = (String(ITP.name || '').trim().replace(/[\\/:*?"<>|]+/g, '_') || 'Images').replace(/\.pdf$/i, '') + '.pdf';
+    const a = document.createElement('a'); a.href = url; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
+  } else if (!window.open(url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise Télécharger');
+  setTimeout(() => URL.revokeObjectURL(url), 180000);
+}
 function renderPg(m) {
   cur = m; closePop(); closeDet();
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#bSet').classList.remove('on');
+  if (m === 'OUTILS' && PGT[m] === undefined && !ME.rights.CARTE) PGT[m] = 1;
   const p = PGS[m], t = PGT[m] || 0;
-  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
+  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : '<div id="itpBox"></div>') : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
   document.querySelectorAll('#main .pgtab').forEach(b => b.onclick = () => { PGT[m] = +b.dataset.i; renderPg(m); });
   if (m === 'CARTE') carteInit();
+  if (m === 'OUTILS' && t === 0 && ME.rights.CARTE) carteInit();
+  if (m === 'OUTILS' && t === 1) itpInit(document.getElementById('itpBox'));
   if (m === 'PR') prInit();
   if (m === 'SUIVI' && window.svInit) window.svInit(document.querySelector('#main .pgbody'));
   if (m === 'DEBRIEF' && t === 0) dbfOpen(document.querySelector('#main .pgbody'));
