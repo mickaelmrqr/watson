@@ -2125,7 +2125,7 @@ footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba
 .sxload{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--mut);font:600 12px var(--body)}
 @media (min-width:761px){header .logo #agz{border-left:1px solid rgba(222,228,240,.22)}}
 header .logo #agz,header .logo #agz select{color:#ffb089}
-.itp2{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:16px;align-items:start;max-width:1100px}
+.itp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;max-width:1100px}
 .itx-c1,.itx-c2{display:flex;flex-direction:column;gap:12px;min-width:0}
 .itx-c2{position:sticky;top:8px}
 .itxc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -2178,10 +2178,10 @@ html[data-envbox="0"] #envBox{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.240</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.241</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.240</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.241</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -5100,11 +5100,41 @@ async function envVoirNouveaux(){
 function closeEnv(){ $('#mEnv').classList.remove('on'); }
 function envToolInit(host){
   if (!host) return;
-  host.innerHTML = '<div class="envt"><section class="itxc"><h4>Envoyer un numéro ou un lien à un portable</h4><p class="itpn">Saisis un numéro ou un lien, puis choisis la personne : elle reçoit une notification sur son mobile. L’envoi est effacé après 24 h.</p><div class="itxrow"><input id="envToolIn" type="text" placeholder="Lien ou numéro…" autocomplete="off" aria-label="Lien ou numéro à envoyer sur un mobile"><button type="button" class="s go" id="envToolGo">' + IC.send + 'Continuer</button></div><p class="itpn">Le champ du bandeau en haut peut être affiché ou masqué dans les paramètres d’affichage.</p></section></div>';
-  const go = () => envOuvrir(host.querySelector('#envToolIn').value.trim());
-  host.querySelector('#envToolGo').onclick = go;
-  host.querySelector('#envToolIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-  setTimeout(() => { const i = host.querySelector('#envToolIn'); if (i) i.focus(); }, 60);
+  host.innerHTML = '<div class="envt"><section class="itxc"><h4>Envoyer un numéro ou un lien à un portable</h4>'
+    + '<div class="fld"><label for="etVal">Numéro de téléphone ou lien</label><input id="etVal" autocomplete="off" inputmode="url" placeholder="Lien ou numéro…" aria-label="Numéro de téléphone ou lien"></div>'
+    + '<div class="fld"><label for="etTo">Destinataire</label><select id="etTo" disabled><option>Chargement…</option></select></div>'
+    + '<div class="fld"><label for="etMot">Message (facultatif)</label><input id="etMot" maxlength="200" autocomplete="off" placeholder="Ex. : client à rappeler avant midi"></div>'
+    + '<p class="itpn">La personne reçoit une notification sur son mobile. L’envoi est effacé après 24 h.</p>'
+    + (envMobile() && !envActif() ? '<p class="itpn"><button type="button" class="s" id="etRec">Recevoir les envois sur ce mobile</button></p>' : '')
+    + '<div class="cma"><button type="button" class="s go" id="etOk" disabled>' + IC.send + 'Envoyer</button></div>'
+    + '<p class="itpn">Le champ du bandeau en haut peut être affiché ou masqué dans les paramètres d’affichage.</p></section></div>';
+  const $$ = q => host.querySelector(q);
+  const fill = () => {
+    const s = $$('#etTo'); if (!s || !host.isConnected) return;
+    const prev = s.disabled ? envGet('wenvto') : s.value;
+    s.innerHTML = '<option value="">Choisir…</option>' + ENVI.users.map(u => '<option value="' + esc(u.email) + '" ' + (u.mobile ? '' : 'disabled') + ' ' + (u.mobile && u.email === prev ? 'selected' : '') + '>' + esc(u.email === ME.email ? 'Moi (' + u.nom + ')' : u.nom) + (u.mobile ? '' : ' (mobile non activé)') + '</option>').join('');
+    s.disabled = false; $$('#etOk').disabled = false;
+  };
+  if (ENVI) fill();
+  envInfo().then(fill).catch(e => { if (!ENVI) toast(e.message); });
+  const send = async () => {
+    const valeur = $$('#etVal').value.trim(), a = $$('#etTo').value, mot = $$('#etMot').value.trim();
+    if (!valeur) return toast('Colle un numéro ou un lien');
+    if (!a) return toast('Choisis un destinataire');
+    $$('#etOk').disabled = true;
+    try {
+      await wait(() => api('push_send', {a, valeur, mot}));
+      envSet('wenvto', a);
+      const u = ENVI.users.find(x => x.email === a);
+      toast(a === ME.email ? 'Envoyé sur ton mobile' : 'Envoyé sur le mobile de ' + (u ? u.nom : a));
+      if ($$('#etVal')) { $$('#etVal').value = ''; $$('#etMot').value = ''; $$('#etVal').focus(); }
+    } catch (e) { toast(e.message); }
+    if ($$('#etOk')) $$('#etOk').disabled = false;
+  };
+  $$('#etOk').onclick = send;
+  if ($$('#etRec')) $$('#etRec').onclick = () => { setSec = 'notif'; $('#mSet').classList.add('on'); renderAdmin(); };
+  host.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !$$('#etOk').disabled) { e.preventDefault(); send(); } };
+  setTimeout(() => { const i = $$('#etVal'); if (i) i.focus(); }, 60);
 }
 function envOuvrir(arg){
   const v = typeof arg === 'string' ? arg : $('#envIn').value.trim();
