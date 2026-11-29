@@ -2335,7 +2335,7 @@ html[data-mob="1"] #mMsg{font-size:19px}
 html[data-mob="1"] #mMsg input,html[data-mob="1"] #mMsg select,html[data-mob="1"] #mMsg textarea{font-size:19px}
 html[data-mob="1"] #mMsg .mt b{font-size:20px}
 
-/* v4.11.246 : étapes terminées = contour fin ; modales PC moins larges */
+/* v4.11.247 : étapes terminées = contour fin ; modales PC moins larges */
 .flow.vt .stp.fin .dot{background:transparent;color:#2e9d5b;border:1px solid #2e9d5b}
 #mob .msl>button.mfin .mdot{background:transparent;color:#2e9d5b;box-shadow:inset 0 0 0 1px #2e9d5b}
 @media(min-width:800px){
@@ -2363,7 +2363,7 @@ html[data-mob="1"] #mMsg .mt b{font-size:20px}
 #mUsr .sheet.xl{max-width:880px}
 #mSearch .sheet{max-width:740px}
 }
-/* v4.11.246 : étapes PC = icônes ; faites = gris plein, en cours = couleur pleine */
+/* v4.11.247 : étapes PC = icônes ; faites = gris plein, en cours = couleur pleine */
 .flow .stp .dot svg{width:20px;height:20px}
 .flow .stp.done .dot{background:#8a93a3;border-color:#8a93a3;color:#fff}
 .flow .stp.cur .dot{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -2379,6 +2379,30 @@ html[data-mob="1"] #mMsg .mt b{font-size:20px}
 #mob .mse svg{width:38px;height:38px}
 #mobSheet .mdot{width:54px;height:54px}
 #mobSheet .mdot svg{width:30px;height:30px}
+
+#mob .mhn{position:relative;flex:none;width:48px;height:48px;margin-right:-10px;display:grid;place-items:center;color:#fff;background:none;border:0}
+#mob .mhn .mbd{position:absolute;top:2px;left:auto;right:0}
+#mob .mbig .msbs{display:flex;gap:6px;font-style:normal}
+#mob .mbig .msbs i,#mob .msbs.top i{font-style:normal;font-size:20px;font-weight:800;color:#fff;min-width:38px;height:38px;border-radius:19px;display:grid;place-items:center;padding:0 10px}
+#mob .msbs.top{display:flex;gap:8px;margin:-4px 0 6px}
+#mob .msb.o{background:#f08a00}#mob .msb.b{background:#2F6FDE}#mob .msb.r{background:#E5484D}
+#mob .mtgl{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;margin:8px 0 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:20px;font-weight:700;text-align:left}
+#mob .mtgl svg{opacity:.3}
+#mob .mtgl.mon{background:color-mix(in srgb,var(--blue) 14%,transparent);border-color:var(--blue);color:var(--blue)}
+#mob .mtgl.mon svg{opacity:1}
+#mobSheet{z-index:40!important}
+#mobSheet .msp{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;column-gap:12px}
+#mobSheet .msp .msw{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+#mobSheet .msp .mdot{grid-column:2;grid-row:1}
+#mobSheet .msp .mspl{grid-column:3;grid-row:1}
+#mobSheet .msp[disabled]{opacity:.5}
+html[data-mob="1"] #mDet.modal{align-items:stretch;z-index:30}
+html[data-mob="1"] #sDet.sheet{width:100%!important;max-width:none!important;height:100%;max-height:none!important;border-radius:0;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));--fs:17px;--fs-t:24px;font-size:17px}
+html[data-mob="1"] #sDet input:not([type=checkbox]):not([type=radio]),html[data-mob="1"] #sDet textarea,html[data-mob="1"] #sDet select{font-size:17px;padding:12px}
+html[data-mob="1"] #sDet .ico{width:48px;height:48px}
+html[data-mob="1"] #sDet .ico svg{width:26px;height:26px}
+html[data-mob="1"] #spane[data-s="aff"] .prow:nth-of-type(n+2){display:none}
+html[data-mob="1"] #sSet .snav button[data-s="archi"],html[data-mob="1"] #sSet .snav button[data-s="sec"],html[data-mob="1"] #sSet .snav button[data-s="dom"],html[data-mob="1"] #sSet .snav button[data-s="suivi"],html[data-mob="1"] #sSet .snav button[data-s="etal"],html[data-mob="1"] #sSet .snav button[data-s="trait"],html[data-mob="1"] #sSet .snav button[data-s="histo"]{display:none}
 </style>
 </head>
 <body>
@@ -2394,10 +2418,10 @@ html[data-mob="1"] #mMsg .mt b{font-size:20px}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.246</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.247</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.246</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.247</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -4367,7 +4391,7 @@ const nxt = (() => { const c = st[ci]; if (!c || c.final === true) return null; 
   const title = String(M.name(r) || '').toUpperCase() || r.waybill || r.pid || M.label;
   $('#band').innerHTML = `<div class="bt"><b>${esc(title)}</b><span>Choisis l'étape</span><button class="ico sm" id="bandX" aria-label="Fermer" title="Fermer">${IC.close}</button></div>
     <div class="flow vt">${st.map((s, i) => { const l = lastBy(r, s.code);
-      return `<button class="stp ${i < ci ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${stepIc(s.code)}</span><span class="nm">${esc(s.libelle_bouton || s.libelle_etat)}</span><span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined ? '…' : '—')}</span></button>`; }).join('')}</div>`;
+      return `<button class="stp ${i < ci && l ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${stepIc(s.code)}</span><span class="nm">${esc(s.libelle_bouton || s.libelle_etat)}</span><span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined ? '…' : '—')}</span></button>`; }).join('')}</div>`;
   $('#bandX').onclick = closePop;
   $('#band').onclick = e => { const o = e.target.closest('.stp, .nxt'); if (!o || o.classList.contains('cur')) return; const code = o.dataset.e; closePop(); doStep(r, code); };
 }
@@ -5538,7 +5562,7 @@ async function renderAdmin(){
   renderSec();
 }
 async function renderSec(){
-  const el = $('#spane'), P = ME.prefs || {};
+  const el = $('#spane'), P = ME.prefs || {}; el.dataset.s = setSec;
   if (setSec === 'profil') {
     let pr = PRO; if (!pr) { try { pr = PRO = await wait(() => api('profile_get')); } catch (e) { return toast(e.message); } }
     const ds = P.ds || {};
@@ -6535,6 +6559,7 @@ function mobOrd(m) { const o = {}; stepsOf(m).forEach((x, i) => { o[x.code] = (x
 function mobSort(m, list) { const o = mobOrd(m); return list.slice().sort((a, b) => ((a.alerte_le ? 0 : 1) - (b.alerte_le ? 0 : 1)) || ((o[a.etape] === undefined ? 400 : o[a.etape]) - (o[b.etape] === undefined ? 400 : o[b.etape])) || String(b.cree_le).localeCompare(String(a.cree_le))); }
 function mobName(m, r) { let n = ''; try { n = MODS[m].name(r) || ''; } catch (e) {} return String(n || r.nom_client || r.nom_dest || r.titre || '').toUpperCase(); }
 async function mobLoad(force) {
+  if (ME.rights.SUIVI) { MOB.svAt = 0; mobSuiviLoad(); }
   const ms = mobMods().concat(ME.rights.PPWK ? ['PPWK'] : []);
   await Promise.all(ms.map(async m => { if (force || !cache[m]) { try { cache[m] = await api('list', { module: m, archives: false }); } catch (e) {} } }));
 }
@@ -6562,10 +6587,10 @@ function mobAgence() { const a = document.getElementById('agz'); return a ? a.te
 // ---------- rendu général
 function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
 function mobHead(title, back) {
-  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 34) + '</button>' : '<button class="mlogo" data-a="logo" aria-label="Recharger Watson">' + mobLogo() + '</button>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag">' + esc(mobAgence()) + '</span></div><div class="mrf" id="mobRf"></div>';
+  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 34) + '</button>' : '<button class="mlogo" data-a="logo" aria-label="Recharger Watson">' + mobLogo() + '</button>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag">' + esc(mobAgence()) + '</span><button class="mhn" data-a="tab" data-v="notifs" aria-label="Notifications">' + mi('bell', 34) + (NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + '</button></div><div class="mrf" id="mobRf"></div>';
 }
 function mobNav() {
-  const it = [['home', 'Accueil', 'home'], ['todo', 'À terminer', 'list']].concat(ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], [['notifs', 'Notifs', 'bell'], ['more', 'Plus', 'dots']]);
+  const it = [['home', 'Accueil', 'home'], ['todo', 'À terminer', 'list']].concat(ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], ME.rights.SUIVI ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
   const on = MOB.view;
   return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '">' + mi(x[2], 34) + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
@@ -6575,7 +6600,7 @@ function mobRender() {
   if (v === 'home') h = mobHome(); else if (v === 'todo' || v === 'ppwk') { h = mobList(v); nav = true; }
   else if (v === 'notifs') { h = mobNotifs(); } else if (v === 'more') { h = mobMore(); }
   else if (v === 'detail') h = mobDetail(); else if (v === 'scan') h = mobScan(); else if (v === 'live') h = mobLive(); else if (v === 'speed') h = mobSpeed();
-  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen();
+  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
   const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
   e.dataset.v = v; e.innerHTML = h + (nav ? mobNav() : '');
   const nv = e.querySelector('.mvid'); if (ov && nv) { nv.replaceWith(ov); try { const pv = ov.querySelector('video'); if (pv && pv.paused) pv.play(); } catch (x) {} }
@@ -6596,10 +6621,11 @@ function mobTile(k, lab, ic, col) { return '<button class="mtl" data-a="tile" da
 function mobHome() {
   const T = [['cctv', 'CCTV', 'cam', '#06b6d4', ME.rights.CCTV], ['scms', 'SCMS', 'shield', '#ef4444', ME.rights.SECURITY], ['carte', 'Carte', 'map', '#22c55e', true], ['lib', 'Biblio', 'book', '#6366f1', ME.rights.LIBRARY], ['ent', 'Entreprises', 'building', '#ec4899', ME.rights.ENTREPRISES], ['pr', 'Points relais', 'pin', '#f97316', ME.rights.PR]];
   const tiles = T.filter(t => t[4]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
+  if (ME.rights.SUIVI && !MOB.svBusy && Date.now() - (MOB.svAt || 0) > 90000) mobSuiviLoad();
   const nt = mobTodoRows().length, np = mobPpwkRows().length;
   return mobHead('', false) + '<div class="mbody"><div class="mgrid">' + tiles + '</div></div><div class="mdock"><div class="mbig">' +
     '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Mes à terminer</span><b>' + nt + '</b></button>' +
-    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span><b>' + np + '</b></button>' : '') + '</div>' +
+    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span><b>' + np + '</b></button>' : '') + (ME.rights.SUIVI ? '<button data-a="open" data-v="suivi">' + mi('suivi', 36) + '<span>Suivi Spark</span><em class="msbs">' + mobSvBubbles() + '</em></button>' : '') + '</div>' +
     '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 36) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 36) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 36) + '<span>Live Scan</span></button></div></div>' + mobNav();
 }
 
@@ -6653,7 +6679,7 @@ function mobNext(m, r) { const st = stepsOf(m, r), ci = st.findIndex(s => s.code
 function mobSheetHtml(m, r) {
   const st = stepsOf(m, r), ci = st.findIndex(s => s.code === r.etape), nx = mobNext(m, r), pc = cur; cur = m;
   const rows = st.map((s, i) => { let l = null; try { l = lastBy(r, s.code); } catch (e) {} const ico = (typeof stepIc === 'function') ? stepIc(s.code) : '';
-    return '<button class="msp ' + (i < ci ? 'done' : '') + ' ' + (i === ci ? 'cur' : '') + ' ' + (s.final === true ? 'fin' : '') + '" data-a="setstep" data-c="' + s.code + '"><span class="mdot">' + ico + '</span><span class="mspl">' + esc(s.libelle_bouton || s.libelle_etat) + '</span><span class="msw">' + (l ? '<b>' + esc(who(l.u)) + '</b>' + esc(fdate(l.d, true)) : (H[r.id] === undefined ? '…' : '—')) + '</span></button>'; }).join('');
+    return '<button class="msp ' + (i < ci && l ? 'done' : '') + ' ' + (i === ci ? 'cur' : '') + ' ' + (s.final === true ? 'fin' : '') + '" data-a="setstep" data-c="' + s.code + '"><span class="mdot">' + ico + '</span><span class="mspl">' + esc(s.libelle_bouton || s.libelle_etat) + '</span><span class="msw">' + (l ? '<b>' + esc(who(l.u)) + '</b>' + esc(fdate(l.d, true)) : (H[r.id] === undefined ? '…' : '—')) + '</span></button>'; }).join('');
   cur = pc;
   return '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobName(m, r) || r.waybill || '') + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + (nx ? '<button class="mnx" data-a="setstep" data-c="' + nx.code + '">Prochaine étape : ' + esc(nx.libelle_bouton || nx.libelle_etat) + '</button>' : '') + '<div class="msl">' + rows + '</div></div>';
 }
@@ -6670,7 +6696,7 @@ async function mobStep(m, r, code) {
   if (m === 'SECURITY' && code === 'SCMS_CREE') r.scms_le = new Date().toISOString();
   if (m === 'HP' && code === 'PAYE') { r.paye = true; r.paye_le = r.paye_le || todayISO(); }
   r.etape = code; r.etape_par = ME.email; r.etape_le = new Date().toISOString(); r.alerte_le = ''; if (H[r.id]) H[r.id].unshift({ action: 'etape', nouvelle_valeur: code, utilisateur: ME.email, date_heure: r.etape_le });
-  MOB.flash = r.id; mobRender(); mobOk(mobStepLab(m, r));
+  MOB.flash = r.id; mobRender(); mobOk(mobStepLab(m, r)); try { if (det && det.r && String(det.r.id) === String(r.id)) renderDet(); } catch (e) {}
   try { await api('step', { module: m, id: r.id, etape: code }); if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); } } catch (e) { Object.assign(r, prev); toast(e.message); MOB.flash = r.id; }
   mobRender();
 }
@@ -6721,14 +6747,16 @@ function mobScan() {
   const sel = isP ? String(f.cat || '') : String(mod || '');
   return mobHead(isP ? 'Nouveau PPWK' : 'Nouvelle Todo', true) + '<div class="mbody mform"><label>Numéro<input id="fWb" value="' + esc(f.code) + '"></label>' +
     '<div class="mlab">Catégorie</div><div class="mcats">' + opts.map(o => '<button data-a="fcat" data-v="' + esc(o[0]) + '" class="' + (sel === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
-    (has('nom_client') ? '<label>Nom client<input id="fNom" value="' + esc(f.nom || '') + '"></label>' : '') + (has('remarque') ? '<label>Remarque<textarea id="fRem" rows="3">' + esc(f.rem || '') + '</textarea></label>' : '') + '<button class="mgo" data-a="fsave">Créer</button></div>';
+    (has('nom_client') ? '<label>Nom client<input id="fNom" value="' + esc(f.nom || '') + '"></label>' : '') + (mod === 'SPARK' && has('problemes') ? mobProbs(f) : '') + (has('remarque') ? '<label>Remarque<textarea id="fRem" rows="3">' + esc(f.rem || '') + '</textarea></label>' : '') + (mod === 'SPARK' && has('wrong_ok') ? mobWok(f) : '') + '<button class="mgo" data-a="fsave">Créer</button></div>';
 }
 function mobScanCode(code) { MOB.form = { code: code, type: '' }; mobCamStop(); mobRender(); }
 function mobFormRead() { const f = MOB.form; if (!f) return; const g = s => { const e = $m(s); return e ? e.value : undefined; }; const c = g('#fWb'), n = g('#fNom'), r = g('#fRem'); if (c !== undefined) f.code = c; if (n !== undefined) f.nom = n; if (r !== undefined) f.rem = r; }
 function mobData(mod, o) {
   const M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).some(f => (f && f.k || f) === k), d = { waybill: o.code };
   if (has('nom_client') && o.nom) d.nom_client = o.nom; if (has('remarque') && o.rem) d.remarque = o.rem; if (o.cat) d.categorie_id = o.cat;
-  d.visibilite = (mod === 'AWB' || mod === 'RTO') ? 'prive' : 'agence'; return d;
+  d.visibilite = (mod === 'AWB' || mod === 'RTO') ? 'prive' : 'agence';
+  if (mod === 'SPARK') { if ((o.pb || []).length && has('problemes')) d.problemes = o.pb.join(';'); if (o.wok && has('wrong_ok')) d.wrong_ok = true; }
+  return d;
 }
 async function mobCreate(mod, o) {
   const d = mobData(mod, o), df = (stepsOf(mod, { categorie_id: o.cat || '' }).find(s => s.defaut === true) || {}).code || 'A_FAIRE', tmp = 'tmp_' + Date.now() + Math.random().toString(36).slice(2, 5);
@@ -6741,7 +6769,7 @@ async function mobFormSave() {
   const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr), mod = isP ? 'PPWK' : (f.mod || ms[0]);
   if (isP && !f.cat) return toast('Choisis une catégorie');
   MOB.busy = true;
-  try { await mobCreate(mod, { code: code, nom: f.nom, rem: f.rem, cat: isP ? f.cat : '' }); mobLs('wmoblast_' + (isP ? 'ppwk' : 'todo'), isP ? String(f.cat) : mod); MOB.form = null; mobOk('Créé'); MOB.view = 'scan'; MOB.busy = false; mobRender(); try { cache[mod] = await api('list', { module: mod, archives: false }); } catch (e) {} }
+  try { await mobCreate(mod, { code: code, nom: f.nom, rem: f.rem, cat: isP ? f.cat : '', pb: f.pb, wok: f.wok }); mobLs('wmoblast_' + (isP ? 'ppwk' : 'todo'), isP ? String(f.cat) : mod); MOB.form = null; mobOk('Créé'); MOB.view = 'scan'; MOB.busy = false; mobRender(); try { cache[mod] = await api('list', { module: mod, archives: false }); } catch (e) {} }
   catch (e) { toast(e.message || 'Création impossible'); MOB.busy = false; }
 }
 
@@ -6839,6 +6867,47 @@ function mobBack() {
   if (v === 'detail' || v === 'gen') return mobGo(MOB.back || 'todo');
   mobGo('home');
 }
+// ---------- Suivi Spark (mobile), fiche, formulaire Spark
+Object.assign(MOB_IC, { suivi: '<path d="M3 12h4l3-8 4 16 3-8h4"/>' });
+const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'x'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'refresh'], ['TERMINE', 'Terminés', 'Terminé', '#2fb36b', 'check']];
+async function mobSuiviLoad() {
+  if (!ME.rights.SUIVI || MOB.svBusy) return; MOB.svBusy = true;
+  try { const r = await api('suivi_list', { archives: false }); MOB.sv = ((r && r.items) || []).slice(); } catch (e) {}
+  MOB.svAt = Date.now(); MOB.svBusy = false;
+  if (MOB.on && (MOB.view === 'home' || MOB.view === 'suivi')) mobRender();
+}
+const mobSvN = k => (MOB.sv || []).filter(i => !i.archive && i.etat === k).length;
+function mobSvBubbles() { return [['A_FAIRE', 'o'], ['EN_COURS', 'b'], ['BLOQUE', 'r']].map(x => { const n = mobSvN(x[0]); return n > 0 ? '<i class="msb ' + x[1] + '">' + n + '</i>' : ''; }).join(''); }
+function mobSvName(i) { return i.titre || (i.bordereaux || [])[0] || i.nom_client || 'Suivi'; }
+function mobSvCan(i) { let a = false; try { a = !!isAdmin(); } catch (e) {} return !i.archive && (a || ME.rights.SUIVI === 'ecriture' || String(i.cree_par || '').toLowerCase() === String(ME.email || '').toLowerCase() || !!ME.rights.PARTENAIRE); }
+function mobSvCard(i) {
+  const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], bs = (i.bordereaux || []).slice(0, 3).join(' · ');
+  return '<div class="mc" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><b>' + esc(mobSvName(i)) + '</b><span class="mw">' + esc(bs || i.nom_client || '') + (i.motif ? ' · ' + esc(i.motif) : '') + '</span><span class="mst" style="background:color-mix(in srgb,' + st[3] + ' 16%,transparent);color:' + st[3] + '">' + st[2] + ((i.priorite || 1) >= 2 ? ' · Urgent' : '') + '</span></button></div>';
+}
+function mobSuivi() {
+  const items = (MOB.sv || []).filter(i => !i.archive);
+  const g = MOB_SV.map(x => { const a = items.filter(i => i.etat === x[0]); return a.length ? '<h3 class="mgh" style="color:' + x[3] + '">' + x[1] + '<i>' + a.length + '</i></h3>' + a.map(mobSvCard).join('') : ''; }).join('');
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2><div class="msbs top">' + mobSvBubbles() + '</div>' + (g || '<p class="mmpty">' + (MOB.sv ? 'Aucun suivi.' : 'Chargement…') + '</p>') + '</div>';
+}
+function mobSvSheet(id) {
+  const i = (MOB.sv || []).find(x => String(x.id) === String(id)); if (!i) return; const can = mobSvCan(i);
+  let s = document.getElementById('mobSheet'); if (!s) { s = document.createElement('div'); s.id = 'mobSheet'; s.onclick = mobClick; document.body.appendChild(s); }
+  const row = (l, v) => v ? '<div class="mdr"><span>' + l + '</span><b>' + v + '</b></div>' : '';
+  const bs = (i.bordereaux || []).map(b => '<a href="' + SHERLOC + encodeURIComponent(b) + '" target="_blank" rel="noopener">' + esc(b) + '</a>').join(' · ');
+  const states = MOB_SV.slice().sort((a, b) => ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(a[0]) - ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(b[0])).map(x => '<button class="msp' + (i.etat === x[0] ? ' cur' : '') + '" data-a="svset" data-id="' + esc(i.id) + '" data-c="' + x[0] + '"' + (can ? '' : ' disabled') + '><span class="mdot">' + mi(x[4], 30) + '</span><span class="mspl">' + x[2] + '</span><span class="msw"></span></button>').join('');
+  s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobSvName(i)) + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + row('Client', esc(i.nom_client || '')) + row('Bordereaux', bs) + row('Motif', esc(i.motif || '')) + row('Routes', esc((i.routes || []).join(' · '))) + row('Créé', esc(who(i.cree_par)) + ' · ' + esc(fdate(i.cree_le, true))) + '<div style="height:10px"></div>' + states + '</div>';
+}
+async function mobSvSet(id, to) {
+  const i = (MOB.sv || []).find(x => String(x.id) === String(id)); mobSheetClose(); if (!i || i.etat === to || !mobSvCan(i)) return;
+  const old = i.etat; i.etat = to; MOB.flash = i.id; mobRender(); mobOk((MOB_SV.find(x => x[0] === to) || [])[2] || '');
+  try { await api('suivi_state', { id: i.id, etat: to }); } catch (e) { i.etat = old; mobRender(); toast(e.message || 'Changement impossible'); return; }
+  MOB.svAt = 0; mobSuiviLoad();
+}
+function mobProbs(f) { const sel = f.pb || []; return '<div class="mlab">Problèmes</div><div class="mcats">' + (ME.problemes_spark || []).map(p => '<button data-a="fprob" data-v="' + esc(p) + '" class="' + (sel.includes(p) ? 'mon' : '') + '">' + esc(p) + '</button>').join('') + '</div>'; }
+function mobWok(f) { return '<button class="mtgl' + (f.wok ? ' mon' : '') + '" data-a="fwok">' + mi('check', 26) + '<span>Wrong OK</span></button>'; }
+function mobOpenDet(m, id) { const r = mobFind(m, id); if (!r) return; MOB.dm = m; MOB.did = id; cur = m; mobSheetClose(); openDetail(r); }
+(function () { const c0 = closeDet; closeDet = function () { c0.apply(this, arguments); if (MOB.on) { try { mobRender(); } catch (e) {} } }; })();
+document.addEventListener('click', e => { if (!MOB.on) return; const b = e.target.closest('#sDet [data-a="stepmenu"], #sDet [data-step]'); if (!b || !det || !det.r) return; e.stopPropagation(); e.preventDefault(); mobStepSheet(cur, det.r.id); }, true);
 async function mobLogoGo() {
   if (pending > 0) return toast('Des modifications sont en cours d’envoi, réessaie dans un instant');
   mobProg('start');
@@ -6849,7 +6918,7 @@ async function mobLogoGo() {
 }
 function mobClick(e) {
   const b = e.target.closest('[data-a]');
-  if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { MOB.dm = sx.dataset.m; MOB.did = sx.dataset.id; MOB.back = 'live'; mobCamStop(); MOB.view = 'detail'; mobRender(); } } return; }
+  if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { mobCamStop(); mobOpenDet(sx.dataset.m, sx.dataset.id); } } return; }
   const a = b.dataset.a, d = b.dataset;
   if (a === 'tab') { if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
   else if (a === 'open') { if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
@@ -6857,14 +6926,16 @@ function mobClick(e) {
   else if (a === 'logo') mobLogoGo();
   else if (a === 'tile') { if (d.k === 'cctv') mobOpenMod('CCTV'); else if (d.k === 'scms') mobOpenMod('SECURITY'); else mobOpenSpecial(d.k); }
   else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
-  else if (a === 'card') { MOB.dm = d.m; MOB.did = d.id; MOB.back = MOB.view; mobCamStop(); MOB.view = 'detail'; mobRender(); }
+  else if (a === 'card') { mobCamStop(); mobOpenDet(d.m, d.id); }
   else if (a === 'rowstep') mobStepSheet(d.m, d.id)
+  else if (a === 'svcard') mobSvSheet(d.id)
+  else if (a === 'svset') mobSvSet(d.id, d.c)
   else if (a === 'copy') { try { navigator.clipboard.writeText(d.v); toast('Copié'); } catch (x) { toast(d.v); } }
   else if (a === 'stepsheet') mobStepSheet()
   else if (a === 'shx') mobSheetClose()
   else if (a === 'setstep') { mobSheetClose(); const r = mobFind(MOB.dm, MOB.did); if (r && r.etape !== d.c) mobStep(MOB.dm, r, d.c); }
   else if (a === 'full') { const r = mobFind(MOB.dm, MOB.did); if (r) { cur = MOB.dm; openDetail(r); } }
-  else if (a === 'ntap') { const n = NOT.items.find(x => x.id === d.id); if (n) { setRead(n); const r = n.module && mobFind(n.module, n.ref_id); if (r) { MOB.dm = n.module; MOB.did = n.ref_id; MOB.back = 'notifs'; MOB.view = 'detail'; } mobRender(); } }
+  else if (a === 'ntap') { const n = NOT.items.find(x => x.id === d.id); if (n) { setRead(n); const r = n.module && mobFind(n.module, n.ref_id); if (r) { mobOpenDet(n.module, n.ref_id); } mobRender(); } }
   else if (a === 'nok') { const n = NOT.items.find(x => x.id === d.id); if (n) { const el = b.closest('.mnt'); if (el) el.classList.add('mout'); setTimeout(() => { delNotif(n); mobRender(); }, 260); } }
   else if (a === 'nall') { ask('Tout valider ?', 'Toutes les notifications seront supprimées définitivement.', 'Tout valider').then(ok => { if (!ok) return; document.querySelectorAll('#mob .mnt').forEach(x => x.classList.add('mout')); setTimeout(() => { NOT.items = []; NOT.unread = 0; drawBadges(); mobRender(); enqueue(() => api('notif_clear'), () => pollNotifs()); }, 260); }); }
   else if (a === 'msgs') document.getElementById('bMsg').click();
@@ -6876,6 +6947,8 @@ function mobClick(e) {
   else if (a === 'ftype') { MOB.form.type = d.v; const L = mobLast(d.v); if (d.v === 'ppwk') { const cs = mobCats(); MOB.form.cat = cs.some(c => String(c.id) === L) ? L : (cs[0] ? String(cs[0].id) : ''); } else { const ms = mobMods().filter(mobWr); MOB.form.mod = ms.includes(L) ? L : ms[0] || ''; } mobRender(); }
   else if (a === 'fcat') { mobFormRead(); if (MOB.form.type === 'ppwk') MOB.form.cat = d.v; else MOB.form.mod = d.v; mobRender(); }
   else if (a === 'fsave') mobFormSave()
+  else if (a === 'fprob') { mobFormRead(); const f = MOB.form; f.pb = f.pb || []; const k = f.pb.indexOf(d.v); if (k >= 0) f.pb.splice(k, 1); else f.pb.push(d.v); mobRender(); }
+  else if (a === 'fwok') { mobFormRead(); MOB.form.wok = !MOB.form.wok; mobRender(); }
   else if (a === 'lclear') { MOB.liveQ = ''; MOB.liveHtml = ''; MOB.last = ''; mobRender(); }
   else if (a === 'lhist') mobHistSheet()
   else if (a === 'hpick') { const h = mobHistGet()[Number(d.i)]; mobSheetClose(); if (h) { MOB.liveQ = h.c; mobRender(); mobLiveSearch(h.c); } }
@@ -6896,7 +6969,7 @@ document.addEventListener('input', e => {
   if (i.id === 'mobQ') { MOB.q = i.value; const r = $m('#mobRes'); if (!r) return; const v = MOB.view; r.innerHTML = v === 'mod' ? mobModRows() : v === 'lib' ? mobLibRows() : v === 'ent' ? mobEntRows() : v === 'pr' ? mobPrRows() : r.innerHTML; }
 });
 document.addEventListener('keydown', e => { if (!MOB.on || e.key !== 'Enter') return; if (e.target && e.target.id === 'mobIn') { const b = $m('[data-a="manual"]'); if (b) b.click(); } });
-document.addEventListener('visibilitychange', () => { if (!MOB.on) return; if (document.hidden) mobCamStop(true); else if (['scan', 'live', 'speed'].includes(MOB.view)) mobRender(); });
+document.addEventListener('visibilitychange', () => { if (!MOB.on) return; if (document.hidden) mobCamStop(); else if (['scan', 'live', 'speed'].includes(MOB.view)) mobRender(); });
 
 // ---------- bascule PC / mobile
 function mobApply() {
