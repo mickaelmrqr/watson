@@ -2049,10 +2049,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.224</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.225</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.224</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.225</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -5035,9 +5035,12 @@ const zcol = r => ZCOL[r] || ('hsl(' + ([...String(r)].reduce((a, c) => (a * 31 
 const rtNorm = s => String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[-'’.,]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^ST /, 'SAINT ').replace(/^STE /, 'SAINTE ').replace(/ ST /g, ' SAINT ');
 const zPip = (pt, poly) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) ins = !ins; } return ins; };
 let ZD = null;
+// Fichiers privés (modèles PDF, zones) : fournis par le serveur après connexion
+const resBuf = async nom => { const d = await api('res_get', {nom}); return Uint8Array.from(atob(d.b64), c => c.charCodeAt(0)); };
+const resJson = async nom => JSON.parse(new TextDecoder().decode(await resBuf(nom)));
 const zonesData = () => ZD || (ZD = Promise.all([
-  fetch('zones-dhl.json').then(r => r.json()),
-  fetch('routes-communes.json').then(r => r.json()),
+  resJson('zones-dhl.json'),
+  resJson('routes-communes.json'),
   fetch('https://geo.api.gouv.fr/communes?codeDepartement=67&fields=nom,code,codesPostaux&format=json').then(r => r.json()),
   api('zones_get').catch(() => ({}))
 ]).then(([zr, base, com, ov]) => {
@@ -6368,8 +6371,8 @@ IC.print = ic('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 
 const dsLib = () => new Promise((ok, ko) => { if (window.PDFLib) return ok(); const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; sc.onload = ok; sc.onerror = () => ko(new Error('Bibliothèque PDF indisponible (connexion ?)')); document.head.appendChild(sc); });
 async function dsBuild(v){
   await dsLib();
-  const r = await fetch('daysheet.pdf'); if (!r.ok) throw new Error('Modèle daysheet.pdf introuvable');
-  const {PDFDocument, StandardFonts, rgb} = window.PDFLib, doc = await PDFDocument.load(await r.arrayBuffer());
+  const modele = await resBuf('daysheet.pdf');
+  const {PDFDocument, StandardFonts, rgb} = window.PDFLib, doc = await PDFDocument.load(modele);
   const page = doc.getPage(0), H = page.getHeight(), font = await doc.embedFont(StandardFonts.Helvetica), bold = await doc.embedFont(StandardFonts.HelveticaBold), ink = rgb(0.02, 0.02, 0.08);
   const bx = px => 36.95 + px * 0.4312, by = py => H - (545.586 + py * 0.4309), tx = px => 36.95 + px * 0.43083, ty = py => H - (22.97 + py * 0.4304);
   const put = (t, x0, x1, yTop, yBot, size, f) => {
@@ -6425,8 +6428,8 @@ const AB_H = ['FOR', 'HVA', 'RC', 'RCN', 'REM', 'VIS'];
 const abFr = d => String(d || '').split('-').reverse().join('/');
 async function abBuild(v){
   await dsLib();
-  const r = await fetch('absence.pdf'); if (!r.ok) throw new Error('Modèle absence.pdf introuvable');
-  const {PDFDocument, StandardFonts, rgb} = window.PDFLib, doc = await PDFDocument.load(await r.arrayBuffer());
+  const modele = await resBuf('absence.pdf');
+  const {PDFDocument, StandardFonts, rgb} = window.PDFLib, doc = await PDFDocument.load(modele);
   const page = doc.getPage(0), bold = await doc.embedFont(StandardFonts.HelveticaBold), ink = rgb(0.267, 0.447, 0.769);
   const put = (t, x0, x1, base, left) => {
     t = String(t || '').replace(/[^ -ÿ]/g, '?').trim(); if (!t) return;
