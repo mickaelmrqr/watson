@@ -2125,6 +2125,35 @@ footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba
 .sxload{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--mut);font:600 12px var(--body)}
 @media (min-width:761px){header .logo #agz{border-left:1px solid rgba(222,228,240,.22)}}
 header .logo #agz,header .logo #agz select{color:#ffb089}
+.itp2{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:16px;align-items:start;max-width:1100px}
+.itx-c1,.itx-c2{display:flex;flex-direction:column;gap:12px;min-width:0}
+.itx-c2{position:sticky;top:8px}
+.itxc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.itxc[hidden],.itp2 .itpcf[hidden],.itp2 .itpck[hidden]{display:none}
+.itxc h4{margin:0;font:700 14px var(--disp);display:flex;align-items:center;gap:8px}
+.itxc h4 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;display:inline-grid;place-items:center;font:700 12px var(--disp)}
+.itxc h4 span{color:var(--mut);font-weight:400;font-size:12px}
+.itp2 .itpdz{padding:18px 12px;border-radius:12px;background:var(--raised)}
+.itp2 .itpcf{display:flex;flex-direction:column;gap:8px}
+.itp2 .itpck{display:flex;align-items:center;gap:8px;cursor:pointer}
+.itxrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.itxrow input[type=text],.itxrow input[type=date]{flex:1;min-width:130px}
+.itp2 .itps{display:flex;gap:6px;flex-wrap:wrap}
+.itxsg{border:1px solid var(--line);background:var(--raised);color:inherit;border-radius:10px;padding:7px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit}
+.itxsg.on{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--raised))}
+.itxsg small{color:var(--mut);font-size:11px}
+.itp2 .itpa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.itp2 .itpi{padding:8px;border-radius:12px}.itp2 .itpi img{width:64px;height:64px}
+.itxn{width:22px;text-align:center;color:var(--mut);font:700 12px var(--disp)}
+.itxe{color:var(--mut);text-align:center;padding:26px 8px;border:1px dashed var(--line);border-radius:12px}.itxe[hidden]{display:none}
+.itxpv{display:flex;gap:12px;flex-wrap:wrap}
+.itxpg{width:150px;aspect-ratio:1/1.414;background:#fff;color:#111;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.35);display:flex;flex-direction:column;padding:10px 9px 6px;overflow:hidden}
+.itxcv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:0}
+.itxcv b{font:700 11px var(--disp);word-break:break-word}.itxcv u{display:block;width:22px;height:2px;background:#ff5a2b}.itxcv small{font-size:7px;color:#666}.itxcv p{margin:0;font-size:6.5px;color:#333;line-height:1.35}
+.itxim{flex:1;display:grid;place-items:center;min-height:0}.itxim img{max-width:100%;max-height:100%;object-fit:contain}
+.itxft{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:6px;color:#666;border-top:1px solid #ccc;padding-top:3px;margin-top:4px}.itxft span:nth-child(2){text-align:center}.itxft span:nth-child(3){text-align:right}
+@media (max-width:860px){.itp2{grid-template-columns:1fr}.itx-c2{position:static}}
+.envt{max-width:620px}.envt .itxrow input{flex:1}
+html[data-envbox="0"] #envBox{display:none!important}
 </style>
 </head>
 <body>
@@ -2140,10 +2169,10 @@ header .logo #agz,header .logo #agz select{color:#ffb089}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.238</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.239</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.238</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.239</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2519,6 +2548,7 @@ function applyDisplay(){
   let dn = '0'; try { dn = localStorage.getItem('wdense'); if (dn === null) dn = P.dense === true ? '1' : '0'; if (dn !== '1' && dn !== '2') dn = '0'; localStorage.setItem('wdense', dn); } catch (e) {}
   document.documentElement.dataset.dense = dn === '0' ? '' : '1';
   document.documentElement.dataset.ultra = dn === '2' ? '1' : '';
+  try { document.documentElement.dataset.envbox = localStorage.getItem('wenvbox') === '0' ? '0' : ''; } catch (e) {}
   let mn = P.menu; try { if (mn === undefined) mn = localStorage.getItem('wmenu') || ''; localStorage.setItem('wmenu', mn || ''); } catch (e) {}
   document.documentElement.dataset.navpos = navPosV(); document.documentElement.dataset.menu = 'v';
   $('meta[name=theme-color]').content = t === 'light' ? '#F2F4F8' : '#15181F';
@@ -5059,8 +5089,16 @@ async function envVoirNouveaux(){
 }
 // ---- envoi
 function closeEnv(){ $('#mEnv').classList.remove('on'); }
-function envOuvrir(){
-  const v = $('#envIn').value.trim();
+function envToolInit(host){
+  if (!host) return;
+  host.innerHTML = '<div class="envt"><section class="itxc"><h4>Envoyer un numéro ou un lien à un portable</h4><p class="itpn">Saisis un numéro ou un lien, puis choisis la personne : elle reçoit une notification sur son mobile. L’envoi est effacé après 24 h.</p><div class="itxrow"><input id="envToolIn" type="text" placeholder="Lien ou numéro…" autocomplete="off" aria-label="Lien ou numéro à envoyer sur un mobile"><button type="button" class="s go" id="envToolGo">' + IC.send + 'Continuer</button></div><p class="itpn">Le champ du bandeau en haut peut être affiché ou masqué dans les paramètres d’affichage.</p></section></div>';
+  const go = () => envOuvrir(host.querySelector('#envToolIn').value.trim());
+  host.querySelector('#envToolGo').onclick = go;
+  host.querySelector('#envToolIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  setTimeout(() => { const i = host.querySelector('#envToolIn'); if (i) i.focus(); }, 60);
+}
+function envOuvrir(arg){
+  const v = typeof arg === 'string' ? arg : $('#envIn').value.trim();
   $('#sEnv').innerHTML = `<div class="sh"><div class="tt"><h3>Envoyer sur un mobile</h3></div><button class="ico sm" id="evX" title="Fermer" aria-label="Fermer">${IC.close}</button></div>
     <div class="fld"><label for="evVal">Numéro de téléphone ou lien</label><input id="evVal" value="${esc(v)}" autocomplete="off" inputmode="url"></div>
     <div class="fld"><label for="evTo">Destinataire</label><select id="evTo" disabled><option>Chargement…</option></select></div>
@@ -5090,7 +5128,7 @@ async function envEnvoyer(){
   $('#evOk').disabled = true;
   try {
     await wait(() => api('push_send', {a, valeur, mot}));
-    envSet('wenvto', a); closeEnv(); $('#envIn').value = '';
+    envSet('wenvto', a); closeEnv(); $('#envIn').value = ''; { const ti = document.getElementById('envToolIn'); if (ti) ti.value = ''; }
     const u = ENVI.users.find(x => x.email === a);
     toast(a === ME.email ? 'Envoyé sur ton mobile' : 'Envoyé sur le mobile de ' + (u ? u.nom : a));
   } catch (e) { toast(e.message); if ($('#evOk')) $('#evOk').disabled = false; }
@@ -5239,7 +5277,9 @@ async function renderSec(){
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
       <div class="prow wide"><div><b>Densité de l'affichage</b><div class="m">Normal, condensé ou ultra condensé : réduit les marges et les espaces pour voir plus de choses à l'écran.</div></div><div class="seg2" id="aDense"><button data-v="0" class="${dnv === '0' ? 'on' : ''}">Normal</button><button data-v="1" class="${dnv === '1' ? 'on' : ''}">Condensé</button><button data-v="2" class="${dnv === '2' ? 'on' : ''}" title="Ultra condensé">Ultra</button></div></div>
       <div class="prow wide"><div><b>Position du menu</b><div class="m">À gauche ou en haut de la page. Sur petit écran, il est toujours en haut.</div></div><div class="seg2" id="aNavPos"><button data-v="t" class="${navPosPref() === 't' ? 'on' : ''}">En haut</button><button data-v="l" class="${navPosPref() === 't' ? '' : 'on'}">À gauche</button></div></div>
+      <div class="prow wide"><div><b>Champ « Envoyer sur un mobile »</b><div class="m">Affiche ou masque le champ « Lien ou numéro… » dans le bandeau du haut. L’outil reste disponible dans Outils.</div></div>${sw('aEnvBox', (() => { try { return localStorage.getItem('wenvbox') !== '0'; } catch (e) { return true; } })())}</div>
       `;
+    $('#aEnvBox').onchange = e => setLocal('wenvbox', e.target.checked ? '1' : '0');
     $('#aNavPos').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#aNavPos').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); setLocal('wnavpos', b.dataset.v); };
     $('#aDense').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#aDense').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); setLocal('wdense', b.dataset.v); };
     
@@ -5463,7 +5503,7 @@ IC.link = ic('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
 const PGS = {
   TODO: {label: 'Todo', tabs: null},
   CARTE: {label: 'Carte', tabs: null},
-  OUTILS: {label: 'Outils', tabs: ['Carte et routes', 'Conversion image vers PDF']},
+  OUTILS: {label: 'Outils', tabs: ['Carte et routes', 'Conversion image vers PDF', 'Envoyer un numéro ou un lien à un portable']},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']}
@@ -5709,7 +5749,7 @@ document.addEventListener('click', e => {
 });
 // ------------------------------------------------------------ Outils : conversion image vers PDF (tout reste dans le navigateur, rien n'est enregistré)
 function ensureOutils(){ try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; } catch (e) {} }
-const ITP = {items: [], lvl: 1, page: 'img', seq: 0, busy: 0, cur: null, host: null, name: '', drag: null, cov: {on: false, title: '', date: '', text: ''}};
+const ITP = {items: [], lvl: 1, page: 'img', seq: 0, busy: 0, cur: null, host: null, name: '', drag: null, cov: {on: false, title: '', date: '', dateOn: true, text: ''}, ft: {on: false, text: '', num: true, tpos: 'l', npos: 'r', cover: false}};
 const ITP_LV = [{k: 'Faible', dim: 3000, q: 0.9}, {k: 'Moyenne', dim: 2000, q: 0.75}, {k: 'Forte', dim: 1280, q: 0.55}];
 const ITP_W = {'’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '–': 0x96, '—': 0x97, '€': 0x80, 'œ': 0x9c, 'Œ': 0x8c, '…': 0x85, '•': 0x95};
 const itpMo = n => n >= 104858 ? (n / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(n / 1024)) + ' Ko';
@@ -5721,28 +5761,54 @@ function itpInit(host){
   ITP.host = host;
   if (!ITP.name) ITP.name = 'Images_' + itpToday();
   if (!ITP.cov.date) ITP.cov.date = itpToday();
-  host.innerHTML = '<div class="itp"><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden><div id="itpL" class="itpl"></div><div id="itpO"></div><div id="itpC" class="itpc" hidden><label class="itpck"><input type="checkbox" id="itpCk"> Ajouter une page de couverture</label><div class="itpcf" id="itpCf" hidden><input id="itpCt" type="text" placeholder="Titre" maxlength="120" aria-label="Titre"><input id="itpCd" type="date" aria-label="Date"><textarea id="itpCx" rows="4" maxlength="1200" placeholder="Texte" aria-label="Texte"></textarea></div></div><div id="itpA" class="itpa"></div><div class="itpn">Rien n’est enregistré : tout reste dans ton navigateur et disparaît quand tu fermes la page.</div></div>';
-  const dz = host.querySelector('#itpDz'), inp = host.querySelector('#itpIn');
-  host.querySelector('#itpCk').checked = ITP.cov.on; host.querySelector('#itpCf').hidden = !ITP.cov.on;
-  host.querySelector('#itpCt').value = ITP.cov.title; host.querySelector('#itpCd').value = ITP.cov.date; host.querySelector('#itpCx').value = ITP.cov.text;
+  const POS = id => '<select id="' + id + '" aria-label="Position"><option value="l">À gauche</option><option value="c">Au centre</option><option value="r">À droite</option></select>';
+  host.innerHTML = '<div class="itp2">'
+    + '<div class="itx-c1">'
+    + '<section class="itxc"><h4><i>1</i>Images</h4><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden></section>'
+    + '<section class="itxc" id="itpO" hidden></section>'
+    + '<section class="itxc" id="itpC" hidden><h4><i>3</i>Page de couverture</h4><label class="itpck"><input type="checkbox" id="itpCk"> Ajouter une page de couverture</label>'
+    + '<div class="itpcf" id="itpCf" hidden><input id="itpCt" type="text" placeholder="Titre" maxlength="120" aria-label="Titre">'
+    + '<div class="itxrow"><label class="itpck"><input type="checkbox" id="itpCdk"> Afficher la date</label><input id="itpCd" type="date" aria-label="Date"></div>'
+    + '<textarea id="itpCx" rows="4" maxlength="1200" placeholder="Texte" aria-label="Texte"></textarea></div></section>'
+    + '<section class="itxc" id="itpF" hidden><h4><i>4</i>Pied de page</h4><label class="itpck"><input type="checkbox" id="itpFk"> Ajouter un pied de page</label>'
+    + '<div class="itpcf" id="itpFf" hidden><div class="itxrow"><input id="itpFt" type="text" placeholder="Texte du pied de page" maxlength="120" aria-label="Texte du pied de page">' + POS('itpFtp') + '</div>'
+    + '<div class="itxrow"><label class="itpck"><input type="checkbox" id="itpFn"> Numéroter (p. 1 / 5)</label>' + POS('itpFnp') + '</div>'
+    + '<label class="itpck" id="itpFcl"><input type="checkbox" id="itpFc"> Aussi sur la couverture</label></div></section>'
+    + '<div id="itpA" class="itpa"></div></div>'
+    + '<div class="itx-c2"><section class="itxc"><h4>Pages <span id="itpCnt"></span></h4><div id="itpL" class="itpl"></div><div id="itpE" class="itxe">Aucune image pour l’instant.</div></section>'
+    + '<section class="itxc" id="itpV" hidden><h4>Aperçu</h4><div class="itxpv" id="itpPv"></div></section>'
+    + '<div class="itpn">Rien n’est enregistré : tout reste dans ton navigateur et disparaît quand tu fermes la page.</div></div></div>';
+  const $ = q => host.querySelector(q);
+  const dz = $('#itpDz'), inp = $('#itpIn');
+  const isFiles = e => !!(e.dataTransfer && [...(e.dataTransfer.types || [])].indexOf('Files') >= 0);
+  const C = ITP.cov, F = ITP.ft;
+  $('#itpCk').checked = C.on; $('#itpCt').value = C.title; $('#itpCd').value = C.date; $('#itpCdk').checked = C.dateOn !== false; $('#itpCx').value = C.text;
+  $('#itpFk').checked = F.on; $('#itpFt').value = F.text; $('#itpFtp').value = F.tpos; $('#itpFn').checked = F.num; $('#itpFnp').value = F.npos; $('#itpFc').checked = F.cover;
+  const sync = () => {
+    C.on = $('#itpCk').checked; $('#itpCf').hidden = !C.on;
+    C.dateOn = $('#itpCdk').checked; $('#itpCd').disabled = !C.dateOn;
+    F.on = $('#itpFk').checked; $('#itpFf').hidden = !F.on;
+    F.num = $('#itpFn').checked; $('#itpFnp').disabled = !F.num;
+    F.cover = $('#itpFc').checked; $('#itpFcl').hidden = !C.on;
+    itpPrev();
+  };
   dz.onclick = () => inp.click();
   dz.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } };
-  inp.onchange = () => { const f = [...inp.files]; inp.value = ''; itpAdd(f); };
-  const isFiles = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
-  host.ondragstart = e => { const r = e.target.closest && e.target.closest('.itpi'); if (!r) return; ITP.drag = +r.dataset.i; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'itp'); } catch (x) {} r.classList.add('drg'); };
+  inp.onchange = () => { const f = inp.files; itpAdd(f); inp.value = ''; };
+  host.ondragstart = e => { const r = e.target.closest && e.target.closest('.itpi'); if (!r) return; ITP.drag = +r.dataset.i; r.classList.add('drg'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'x'); } catch (x) {} };
   host.ondragend = () => { ITP.drag = null; host.querySelectorAll('.itpi').forEach(x => x.classList.remove('drg', 'ovr')); };
   host.ondragover = e => {
-    if (ITP.drag != null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); host.querySelectorAll('.itpi.ovr').forEach(x => x.classList.remove('ovr')); r.classList.add('ovr'); }
+    if (ITP.drag !== null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); host.querySelectorAll('.itpi.ovr').forEach(x => x.classList.remove('ovr')); r.classList.add('ovr'); }
     else if (isFiles(e)) { e.preventDefault(); dz.classList.add('ov'); }
   };
   host.ondragleave = e => { if (!host.contains(e.relatedTarget)) dz.classList.remove('ov'); };
   host.ondrop = e => {
     dz.classList.remove('ov');
-    if (ITP.drag != null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); const from = ITP.drag, to = +r.dataset.i; ITP.drag = null; if (from !== to) { const x = ITP.items.splice(from, 1)[0]; ITP.items.splice(to, 0, x); } itpDraw(); }
+    if (ITP.drag !== null) { const r = e.target.closest('.itpi'); if (!r) return; e.preventDefault(); const from = ITP.drag, to = +r.dataset.i; ITP.drag = null; if (from !== to) { const x = ITP.items.splice(from, 1)[0]; ITP.items.splice(to, 0, x); } itpDraw(); }
     else if (isFiles(e)) { e.preventDefault(); itpAdd(e.dataTransfer.files); }
   };
   host.onclick = e => {
-    const b = e.target.closest('[data-a]'); if (!b) return;
+    const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     const a = b.dataset.a, i = +b.dataset.i;
     if (a === 'up' && i > 0) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i - 1, 0, x); }
     else if (a === 'down' && i < ITP.items.length - 1) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i + 1, 0, x); }
@@ -5754,15 +5820,20 @@ function itpInit(host){
     else if (a === 'dl') return itpOut(true);
     itpDraw();
   };
-  host.oninput = e => {
+  const onEdit = e => {
     const id = e.target.id;
-    if (id === 'itpN') ITP.name = e.target.value;
-    else if (id === 'itpCt') ITP.cov.title = e.target.value;
-    else if (id === 'itpCd') ITP.cov.date = e.target.value;
-    else if (id === 'itpCx') ITP.cov.text = e.target.value;
+    if (id === 'itpN') { ITP.name = e.target.value; return; }
+    if (id === 'itpCt') C.title = e.target.value;
+    else if (id === 'itpCd') C.date = e.target.value;
+    else if (id === 'itpCx') C.text = e.target.value;
+    else if (id === 'itpFt') F.text = e.target.value;
+    else if (id === 'itpFtp') F.tpos = e.target.value;
+    else if (id === 'itpFnp') F.npos = e.target.value;
+    if (e.target.closest('#itpC,#itpF')) sync();
+    if (e.type === 'change') itpDraw();
   };
-  host.onchange = e => { if (e.target.id === 'itpCk') { ITP.cov.on = e.target.checked; host.querySelector('#itpCf').hidden = !ITP.cov.on; } };
-  itpDraw(); itpRun();
+  host.oninput = onEdit; host.onchange = onEdit;
+  sync(); itpDraw(); itpRun();
 }
 async function itpAdd(files){
   const all = [...files], list = all.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));
@@ -5802,15 +5873,36 @@ async function itpRun(){
     }
   } finally { ITP.busy = 0; ITP.cur = null; itpDraw(); }
 }
+function itpPrev(){
+  const h = ITP.host; if (!h || !h.isConnected) return;
+  const C = ITP.cov, F = ITP.ft, n = ITP.items.length, np = n + (C.on ? 1 : 0);
+  const box = h.querySelector('#itpV'), pv = h.querySelector('#itpPv'); if (!box || !pv) return;
+  box.hidden = !(n && (C.on || F.on));
+  if (box.hidden) return;
+  const ds = C.date && C.dateOn !== false ? new Date(C.date + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+  const ft = num => {
+    if (!F.on) return '';
+    const g = {l: [], c: [], r: []}; if ((F.text || '').trim()) g[F.tpos].push(esc(F.text.trim())); if (F.num) g[F.npos].push('p. ' + num + ' / ' + np);
+    return '<div class="itxft">' + ['l', 'c', 'r'].map(p => '<span>' + g[p].join(' · ') + '</span>').join('') + '</div>';
+  };
+  let s = '';
+  if (C.on) s += '<div class="itxpg"><div class="itxcv"><b>' + (esc((C.title || '').trim()) || 'Titre') + '</b><u></u>' + (ds ? '<small>' + esc(ds) + '</small>' : '') + '<p>' + esc((C.text || '').trim()).replace(/\n/g, '<br>') + '</p></div>' + (F.cover ? ft(1) : '') + '</div>';
+  s += '<div class="itxpg"><div class="itxim"><img src="' + ITP.items[0].thumb + '" alt=""></div>' + ft(C.on ? 2 : 1) + '</div>';
+  pv.innerHTML = s;
+}
 function itpDraw(){
   const h = ITP.host; if (!h || !h.isConnected) return;
   const n = ITP.items.length, ok = itpReady(), done = ITP.items.filter(x => x.enc[2]).length;
-  h.querySelector('#itpL').innerHTML = ITP.items.map((it, i) => '<div class="itpi" draggable="true" data-i="' + i + '"><img src="' + it.thumb + '" alt="" draggable="false"><div class="itpt"><b title="' + esc(it.name) + '">' + esc(it.name) + '</b><small>' + it.w + ' × ' + it.h + ' · ' + itpMo(it.size) + (it.enc[2] ? '' : (ITP.cur === it ? ' · compression…' : ' · en attente')) + '</small></div><div class="itpb"><button type="button" class="ico sm" data-a="up" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-a="down" data-i="' + i + '" aria-label="Descendre"' + (i < n - 1 ? '' : ' disabled') + '>↓</button><button type="button" class="ico sm" data-a="del" data-i="' + i + '" aria-label="Retirer" title="Retirer">' + IC.close + '</button></div></div>').join('');
-  const seg = (a, k, cur, lab) => '<button type="button" class="itpsb' + (cur ? ' on' : '') + '" data-a="' + a + '" data-' + (a === 'lvl' ? 'l' : 'p') + '="' + k + '">' + lab + '</button>';
-  h.querySelector('#itpO').innerHTML = n ? '<div class="itpg"><span class="itpgl">Taille de page</span><div class="itps">' + seg('pg', 'img', ITP.page === 'img', '<b>Taille de l’image</b>') + seg('pg', 'a4', ITP.page === 'a4', '<b>A4</b>') + '</div></div><div class="itpg"><span class="itpgl">Compression</span><div class="itps">' + ITP_LV.map((L, i) => seg('lvl', i, ITP.lvl === i, '<b>' + L.k + '</b><small>' + (ok ? '≈ ' + itpMo(itpSize(i)) : '…') + '</small>')).join('') + '</div></div>' : '';
-  h.querySelector('#itpC').hidden = !n;
+  const seg = (a, v, on, inner) => '<button type="button" class="itxsg' + (on ? ' on' : '') + '" data-a="' + a + '" data-' + (a === 'lvl' ? 'l' : 'p') + '="' + v + '">' + inner + '</button>';
+  h.querySelector('#itpL').innerHTML = ITP.items.map((it, i) => '<div class="itpi" draggable="true" data-i="' + i + '"><span class="itxn">' + (i + 1) + '</span><img src="' + it.thumb + '" alt="" draggable="false"><div class="itpt"><b title="' + esc(it.name) + '">' + esc(it.name) + '</b><small>' + it.w + ' × ' + it.h + ' · ' + itpMo(it.size) + (it.enc[2] ? '' : (ITP.cur === it ? ' · compression…' : ' · en attente')) + '</small></div><div class="itpb"><button type="button" class="ico sm" data-a="up" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-a="down" data-i="' + i + '" aria-label="Descendre"' + (i < n - 1 ? '' : ' disabled') + '>↓</button><button type="button" class="ico sm" data-a="del" data-i="' + i + '" aria-label="Retirer">✕</button></div></div>').join('');
+  h.querySelector('#itpE').hidden = !!n;
+  h.querySelector('#itpCnt').textContent = n ? '· ' + n + ' image' + (n > 1 ? 's' : '') : '';
+  const O = h.querySelector('#itpO'); O.hidden = !n;
+  O.innerHTML = n ? '<h4><i>2</i>Réglages</h4><div class="itpg"><span class="itpgl">Taille de page</span><div class="itps">' + seg('pg', 'img', ITP.page === 'img', '<b>Taille de l’image</b>') + seg('pg', 'a4', ITP.page === 'a4', '<b>A4</b>') + '</div></div><div class="itpg"><span class="itpgl">Compression</span><div class="itps">' + ITP_LV.map((L, i) => seg('lvl', i, ITP.lvl === i, '<b>' + L.k + '</b><small>' + (ok ? '≈ ' + itpMo(itpSize(i)) : '…') + '</small>')).join('') + '</div></div>' : '';
+  h.querySelector('#itpC').hidden = !n; h.querySelector('#itpF').hidden = !n;
   const np = n + (ITP.cov.on ? 1 : 0);
   h.querySelector('#itpA').innerHTML = n ? (ok ? '<input id="itpN" type="text" value="' + esc(ITP.name) + '" aria-label="Nom du fichier" maxlength="80"><button type="button" class="s" data-a="view">Voir le PDF</button><button type="button" class="s go" data-a="dl">Télécharger</button><button type="button" class="s" data-a="clr">Tout effacer</button><span class="itpn">' + np + ' page' + (np > 1 ? 's' : '') + ' · ≈ ' + itpMo(itpSize(ITP.lvl)) + '</span>' : '<span class="itpn">Préparation… ' + done + '/' + n + '</span><button type="button" class="s" data-a="clr">Tout effacer</button>') : '';
+  itpPrev();
 }
 function itpW(txt, bold, size){ const c = itpW.c || (itpW.c = document.createElement('canvas').getContext('2d')); c.font = (bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif'; return c.measureText(txt).width; }
 function itpWrap(txt, bold, size, maxw){
@@ -5827,7 +5919,7 @@ function itpHex(s){ let h = ''; for (const ch of s) { const c = ch.codePointAt(0
 function itpCover(){
   const C = ITP.cov, pw = 595.28, mw = 455, f2 = v => (Math.round(v * 100) / 100).toString();
   const title = (C.title || '').trim(), text = (C.text || '').trim();
-  const ds = C.date ? new Date(C.date + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+  const ds = C.date && C.dateOn !== false ? new Date(C.date + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
   let y = 590; const ops = [];
   const line = (txt, bold, size, gray, lead) => { if (txt) ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + gray + ' g 1 0 0 1 ' + f2((pw - itpW(txt, bold, size)) / 2) + ' ' + f2(y) + ' Tm ' + itpHex(txt) + ' Tj ET'); y -= lead; };
   if (title) {
@@ -5841,6 +5933,19 @@ function itpCover(){
 function itpPdf(){
   const lv = ITP.lvl, A4 = ITP.page === 'a4', te = new TextEncoder(), parts = [], xref = [], kids = [];
   let off = 0, nid = 3;
+  const FT = ITP.ft, NP = ITP.items.length + (ITP.cov.on ? 1 : 0); let pn = 0;
+  const ftOps = (pwid, fyy, fxx, n) => {
+    const segs = [], tx = (FT.text || '').trim(), nu = FT.num ? 'p. ' + n + ' / ' + NP : '';
+    if (tx) segs.push({s: tx, p: FT.tpos}); if (nu) segs.push({s: nu, p: FT.npos});
+    if (!segs.length) return '';
+    const by = {}; segs.forEach(g => { (by[g.p] = by[g.p] || []).push(g.s); });
+    const o = ['0.75 G 0.5 w ' + (Math.round(fxx * 100) / 100) + ' ' + (fyy + 13) + ' m ' + (Math.round((pwid - fxx) * 100) / 100) + ' ' + (fyy + 13) + ' l S'];
+    Object.keys(by).forEach(p => {
+      const t = by[p].join('   ·   '), w = itpW(t, false, 9), x = p === 'l' ? fxx : p === 'r' ? pwid - fxx - w : (pwid - w) / 2;
+      o.push('BT /F1 9 Tf 0.35 g 1 0 0 1 ' + (Math.round(x * 100) / 100) + ' ' + fyy + ' Tm ' + itpHex(t) + ' Tj ET');
+    });
+    return o.join('\n');
+  };
   const put = b => { if (typeof b === 'string') b = te.encode(b); parts.push(b); off += b.length; };
   const obj = (k, body) => { xref[k] = off; put(k + ' 0 obj\n' + body + '\nendobj\n'); };
   const f2 = v => (Math.round(v * 100) / 100).toString();
@@ -5849,26 +5954,26 @@ function itpPdf(){
   obj(F1, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   obj(F2, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
   if (ITP.cov.on) {
-    const cc = nid++, cp = nid++, cs = itpCover();
+    pn++; const cc = nid++, cp = nid++, cs = itpCover() + (FT.on && FT.cover ? '\n' + ftOps(595.28, 20, 40, pn) : '');
     obj(cc, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
     obj(cp, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 ' + F1 + ' 0 R /F2 ' + F2 + ' 0 R >> >> /Contents ' + cc + ' 0 R >>');
     kids.push(cp + ' 0 R');
   }
   ITP.items.forEach(it => {
     const e = it.enc[lv], base = nid; nid += 3;
-    let pw, ph, dw, dh, x = 0, y = 0;
+    let pw, ph, dw, dh, x = 0, y = 0, fy = 20, fx = 40;
     if (A4) {
       const land = e.w > e.h, m = 28.35; pw = land ? 841.89 : 595.28; ph = land ? 595.28 : 841.89;
-      const sc = Math.min((pw - 2 * m) / e.w, (ph - 2 * m) / e.h); dw = e.w * sc; dh = e.h * sc; x = (pw - dw) / 2; y = (ph - dh) / 2;
+      const bm = FT.on ? 40 : m; const sc = Math.min((pw - 2 * m) / e.w, (ph - m - bm) / e.h); dw = e.w * sc; dh = e.h * sc; x = (pw - dw) / 2; y = bm + (ph - m - bm - dh) / 2;
     } else {
-      const k = 72 / 150; pw = Math.min(14400, Math.max(36, it.w * k)); ph = Math.min(14400, Math.max(36, it.h * k)); dw = pw; dh = ph;
+      const k = 72 / 150; pw = Math.min(14400, Math.max(36, it.w * k)); ph = Math.min(14400, Math.max(36, it.h * k)); dw = pw; dh = ph; if (FT.on) { ph += 30; y = 30; fy = 11; fx = Math.min(36, pw * 0.06); }
     }
     xref[base] = off;
     put(base + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + e.w + ' /Height ' + e.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + e.bytes.length + ' >>\nstream\n');
     put(e.bytes); put('\nendstream\nendobj\n');
-    const cs = 'q ' + f2(dw) + ' 0 0 ' + f2(dh) + ' ' + f2(x) + ' ' + f2(y) + ' cm /Im0 Do Q';
+    pn++; const cs = 'q ' + f2(dw) + ' 0 0 ' + f2(dh) + ' ' + f2(x) + ' ' + f2(y) + ' cm /Im0 Do Q' + (FT.on ? '\n' + ftOps(pw, fy, fx, pn) : '');
     obj(base + 1, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
-    obj(base + 2, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + f2(pw) + ' ' + f2(ph) + '] /Resources << /XObject << /Im0 ' + base + ' 0 R >> >> /Contents ' + (base + 1) + ' 0 R >>');
+    obj(base + 2, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + f2(pw) + ' ' + f2(ph) + '] /Resources << /XObject << /Im0 ' + base + ' 0 R >> /Font << /F1 ' + F1 + ' 0 R >> >> /Contents ' + (base + 1) + ' 0 R >>');
     kids.push((base + 2) + ' 0 R');
   });
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
@@ -5894,11 +5999,12 @@ function renderPg(m) {
   $('#bSet').classList.remove('on');
   if (m === 'OUTILS' && PGT[m] === undefined && !ME.rights.CARTE) PGT[m] = 1;
   const p = PGS[m], t = PGT[m] || 0;
-  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : '<div id="itpBox"></div>') : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
+  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
   document.querySelectorAll('#main .pgtab').forEach(b => b.onclick = () => { PGT[m] = +b.dataset.i; renderPg(m); });
   if (m === 'CARTE') carteInit();
   if (m === 'OUTILS' && t === 0 && ME.rights.CARTE) carteInit();
   if (m === 'OUTILS' && t === 1) itpInit(document.getElementById('itpBox'));
+  if (m === 'OUTILS' && t === 2) envToolInit(document.getElementById('envTool'));
   if (m === 'PR') prInit();
   if (m === 'SUIVI' && window.svInit) window.svInit(document.querySelector('#main .pgbody'));
   if (m === 'DEBRIEF' && t === 0) dbfOpen(document.querySelector('#main .pgbody'));
