@@ -2252,6 +2252,35 @@ html[data-mob="1"]:not([data-mobpc="1"]) #mob{display:flex}
 #mob .mpt{font-size:22px;font-weight:800;margin:0 0 12px}#mob .mp0{padding:14px 14px 0;margin:0}#mob .mptr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#mob .mptr .mpt{margin:0}
 #mob .mlogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff}
 html[data-mob="1"]:not([data-mobpc="1"]) #ntoasts{display:none!important}
+
+/* v4.11.244 : étapes terminées = contour fin ; modales PC moins larges */
+.flow.vt .stp.fin .dot{background:transparent;color:#2e9d5b;border:1px solid #2e9d5b}
+#mob .msl>button.mfin .mdot{background:transparent;color:#2e9d5b;box-shadow:inset 0 0 0 1px #2e9d5b}
+@media(min-width:800px){
+.sheet{max-width:480px}
+.sheet.wide{max-width:600px}
+.sheet.xw{max-width:740px}
+.sheet.xl{max-width:880px}
+#sEnv,#sRec{max-width:400px}
+#mAsk .sheet{max-width:380px}
+#mAbout .sheet{max-width:500px}
+#mAbs .sheet{max-width:400px}
+#mAbs .sheet.abmgr{max-width:540px}
+#mAbs .sheet.wide2{max-width:860px}
+#mDp .sheet{max-width:300px}
+#sPlan,#sBib{max-width:880px}
+#sLib.w2{max-width:800px}
+#mBand .sheet{max-width:800px}
+#svS.sheet.wide.svw{max-width:840px}
+#sDet.sheet.wbx,#svS.sheet.wbx{max-width:800px}
+.modal.top .sheet{max-width:520px}
+#mPeek .sheet{max-width:520px}
+#mRm .sheet{max-width:540px}
+#mRmI .sheet{max-width:600px}
+#mUsr .sheet{max-width:440px}
+#mUsr .sheet.xl{max-width:880px}
+#mSearch .sheet{max-width:740px}
+}
 </style>
 </head>
 <body>
@@ -2267,10 +2296,10 @@ html[data-mob="1"]:not([data-mobpc="1"]) #ntoasts{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.243</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.244</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.243</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.244</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
