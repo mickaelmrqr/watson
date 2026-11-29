@@ -2063,10 +2063,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.230</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.231</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.230</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.231</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -4502,13 +4502,14 @@ function showToasts(){
   want.slice().reverse().forEach(n => {
     if (box.querySelector('[data-id="' + n.id + '"]')) return;
     const el = document.createElement('div'); el.className = 'nt ' + (n.categorie === 'todo' ? 'todo' : ''); el.dataset.id = n.id;
-    el.innerHTML = `<b>${esc(n.titre)}</b><span>${esc(n.texte)}</span><button class="ico sm" aria-label="Fermer" title="Fermer">${IC.close}</button>`;
-    el.onclick = e => { if (e.target.closest('button')) { FX.out('vu', el); dismissed.add(n.id); saveDis(); el.remove(); } else openNotif(n); };
-    box.prepend(el);
+    el.innerHTML = `<b>${esc(n.titre)}</b><span>${esc(n.texte)}</span><button class="ico sm" aria-label="Vu : supprimer la notification" title="Vu : supprimer la notification">${IC.check}</button>`;
+    el.onclick = e => { if (e.target.closest('button')) { clearTimeout(el._t); FX.out('vu', el); delNotif(n); } else openNotif(n); };
+    box.prepend(el); el._t = setTimeout(() => { dismissed.add(n.id); saveDis(); if (el.isConnected) el.remove(); }, 20000);
     FX.on('notif', '#ntoasts [data-id="' + n.id + '"]');
   });
 }
 function setRead(n){ if (n.lu === 'oui') return; n.lu = 'oui'; NOT.unread = NOT.items.filter(x => x.lu !== 'oui').length; drawBadges(); showToasts(); enqueue(() => api('notif_set', {id:n.id})); }
+function delNotif(n){ NOT.items = NOT.items.filter(x => x.id !== n.id); NOT.unread = NOT.items.filter(x => x.lu !== 'oui').length; drawBadges(); showToasts(); renderDrawer(); return enqueue(() => api('notif_delete', {id:n.id}), () => pollNotifs()); }
 async function openNotif(n){
   setRead(n); closeDrawer();
   if (n.module === 'ADMIN') { if (isAdmin()) renderAdminPage(); return; } if (n.module === 'SUIVI' && n.ref_id) return window.svGo(n.ref_id); if (!n.module || !n.ref_id) { openDrawer(); return; }
@@ -4546,11 +4547,11 @@ function renderDrawer(){
   const el = $('#drawer'); if (!drawerOpen) return;
   const sc = [...el.querySelectorAll('.dpart')].map(x => x.scrollTop);
   const ev = NOT.items.filter(n => n.categorie !== 'todo');
-  el.innerHTML = `<div class="dh"><h3>Notifications</h3>${NOT.unread ? '<button class="ico sm" id="nAll" title="Tout marquer comme lu" aria-label="Tout marquer comme lu">' + IC_DBL + '</button>' : ''}<button class="ico sm" id="dwX" aria-label="Fermer">${IC.close}</button></div>
+  el.innerHTML = `<div class="dh"><h3>Notifications</h3>${ev.some(n => !(n.type === 'suppression' && n.fait !== 'oui')) ? '<button class="ico sm" id="nAll" title="Tout supprimer" aria-label="Tout supprimer">' + IC_DBL + '</button>' : ''}<button class="ico sm" id="dwX" aria-label="Fermer">${IC.close}</button></div>
     <div class="dpart"><h4>ÉVÈNEMENTS <span>${ev.length}</span><button class="s" id="rList" title="Voir les rappels en attente" aria-label="Voir les rappels en attente">${IC.clock}</button><button class="s" id="rNew" title="Créer un rappel" aria-label="Créer un rappel">${IC_BELLP}</button></h4>${ev.map(ntItem).join('') || '<div class="m">Rien pour le moment.</div>'}</div>`;
   [...el.querySelectorAll('.dpart')].forEach((x, i) => x.scrollTop = sc[i] || 0);
   $('#dwX').onclick = closeDrawer; $('#rNew').onclick = () => openRem(); $('#rList').onclick = () => openRem(null, true);
-  if ($('#nAll')) $('#nAll').onclick = () => { NOT.items.forEach(n => n.lu = 'oui'); NOT.unread = 0; drawBadges(); showToasts(); renderDrawer(); enqueue(() => api('notif_set', {all:true, categorie:'evenement'})); };
+  if ($('#nAll')) $('#nAll').onclick = async () => { if (!await ask('Tout supprimer ?', 'Toutes les notifications seront supprimées définitivement. Les demandes de suppression en attente sont conservées.', 'Tout supprimer')) return; NOT.items = NOT.items.filter(n => n.categorie === 'todo' || (n.type === 'suppression' && n.fait !== 'oui')); NOT.unread = NOT.items.filter(x => x.lu !== 'oui').length; drawBadges(); showToasts(); renderDrawer(); enqueue(() => api('notif_clear', {}), () => pollNotifs()); };
   el.onclick = e => {
     const c = e.target.closest('.nit'); if (!c) return; const n = NOT.items.find(x => x.id === c.dataset.id); if (!n) return;
     const a = e.target.closest('[data-a]');
