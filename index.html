@@ -2088,6 +2088,9 @@ footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba
 .card.ec-me{box-shadow:0 0 0 2px rgba(58,140,255,.55),0 0 14px 3px rgba(58,140,255,.35)}
 .card .rcat span b.ecn{color:#ffa94d;font-weight:800;opacity:1}
 .rmc[data-st="done"] .rmi>:not(b):not(.rmo){display:none!important}
+#bUpd{color:#ffb08a}
+.updm{font:600 12px var(--disp);color:#ffe3d8;white-space:nowrap}
+.updm.hide{display:none}
 </style>
 </head>
 <body>
@@ -2103,10 +2106,10 @@ footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.235</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.236</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.235</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.236</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -3565,8 +3568,8 @@ async function reloadAll(){
     const mods = Object.keys(MODS).filter(m => ME.rights[m]);
     if (JSON.stringify(ME.rights) !== old) buildNav();
     const keys = Object.keys(cache); keys.forEach(k => delete cache[k]);
-    rfTot = rfDn + mods.length + 3; try { if (window.svRefresh) svRefresh(); } catch (e) {}
-    await Promise.all([...mods.map(async m => { try { cache[m] = await fetchList(m, false); } catch (e) {} rfStep(); }), Promise.resolve(pollNotifs()).then(rfStep, rfStep), Promise.resolve(warm(true)).then(rfStep, rfStep), Promise.resolve(typeof mmPreload === 'function' ? mmPreload() : 0).then(rfStep, rfStep)]);
+    rfTot = rfDn + mods.length + 4; try { if (window.svRefresh) svRefresh(); } catch (e) {}
+    await Promise.all([...mods.map(async m => { try { cache[m] = await fetchList(m, false); } catch (e) {} rfStep(); }), Promise.resolve(pollNotifs()).then(rfStep, rfStep), Promise.resolve(warm(true)).then(rfStep, rfStep), Promise.resolve(typeof mmPreload === 'function' ? mmPreload() : 0).then(rfStep, rfStep), Promise.resolve(window.wChkVer ? window.wChkVer(true) : 0).then(rfStep, rfStep)]);
     if (cur === '_home') renderHome();
     else if (todoOn()) renderTodo('VIEW');
     else if (cur === 'LIBRARY') renderLib();
@@ -3588,13 +3591,13 @@ function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfr')) b.insertA
   const bu = $('#bUpd'); bu.innerHTML = IC.refresh + '<span>Mettre à jour</span>';
   if (/[?&]u=\d+/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   let busy = false, last = 0;
-  async function chk(){
-    if (busy || document.hidden || typeof ME === 'undefined' || !ME) return;
+  async function chk(force){
+    if (busy || (document.hidden && force !== true) || typeof ME === 'undefined' || !ME) return;
     busy = true; last = Date.now();
     try {
       const r = await fetch('index.html', {cache: 'no-cache'}); if (!r.ok) throw 0;
       const m = (await r.text()).match(/id="verBtn"[^>]*>(v[0-9.]+)</), cur = $('#verBtn').textContent.trim();
-      if (m && m[1] !== cur) { bu.classList.remove('hide'); bu.title = 'Nouvelle version ' + m[1] + ' disponible'; }
+      if (m && m[1] !== cur) { bu.classList.remove('hide'); bu.title = 'Nouvelle version ' + m[1] + ' disponible'; $('#updMsg').classList.remove('hide'); }
     } catch (e) {}
     busy = false;
   }
