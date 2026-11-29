@@ -43,7 +43,12 @@ footer .fm{display:flex;align-items:center;gap:10px}footer .fr{flex:1;display:fl
 footer .ico{width:34px;height:34px;border-radius:10px;font-size:17px}
 footer #sync{font-size:var(--fs)}
 .logo{display:flex;align-items:center;gap:12px;flex:1;font:700 22px var(--disp);letter-spacing:.2px}
+#agz{font:600 13px var(--disp);letter-spacing:.5px;color:var(--mut);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap;align-self:center}#agz.hide{display:none}
+#agz select{width:auto;max-width:170px;height:30px;padding:0 26px 0 9px;font:600 13px var(--disp);letter-spacing:.5px;border-radius:9px}
+@media(max-width:560px){.logo{display:grid;grid-template-columns:auto auto;justify-content:start;align-content:center;column-gap:9px;row-gap:0;line-height:1.1}.logo>.wlg{grid-row:span 2;align-self:center}
+#agz{grid-column:2;border:0;padding:0;font-size:11px;justify-self:start;line-height:14px}#agz select{height:22px;font-size:11px;padding:0 18px 0 4px;border-radius:6px}.logo:not(:has(#agz:not(.hide)))>.wlg{grid-row:auto}}
 .hmid{display:flex;align-items:center;gap:10px;justify-content:center}#envBox{display:flex;align-items:center;gap:2px;min-width:0}#envBox.hide{display:none}#envIn{width:170px;height:32px;padding:0 10px;font-size:13px;background:transparent;border:1px solid var(--line);border-radius:10px;transition:width .25s var(--ease),border-color .18s}#envIn:focus{width:270px}@media(max-width:1150px){#envIn{width:130px}#envIn:focus{width:200px}}@media(max-width:820px){#envIn{display:none}}#sEnv,#sRec{max-width:460px}.evn{margin:0 0 12px}.evc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}.evc.new{border-left:4px solid var(--orange)}.evc p{margin:6px 0 0}.evv{font:700 19px var(--disp);color:var(--hi);margin:6px 0 10px;overflow-wrap:anywhere}.eva{display:flex;flex-wrap:wrap;gap:8px}.eva a.s{text-decoration:none;display:inline-flex;align-items:center;gap:6px}.hrt{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.agrow{display:flex;align-items:center;gap:8px;margin:8px 0}.agrow input{flex:1;min-width:0;text-transform:uppercase}.agrow input::placeholder{text-transform:none}.agrow small{color:var(--mut);white-space:nowrap}.agrow button[disabled]{opacity:.3;cursor:default}.agmain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.agmain select{width:auto}
 .hsep{width:2px;height:26px;border-radius:1px;background:rgba(222,228,240,.62);margin:0 6px;flex:none}
 .hz .ht{padding:9px 13px;justify-content:center}.hz .hth{align-items:center}.hz .hth b{font-size:14.5px;line-height:1.2}.hz .hth .mi{width:30px;height:30px;font-size:15px}
 .hz{margin:14px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
@@ -2048,7 +2053,7 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 </head>
 <body>
 <header>
-  <div class="logo"><span class="wlg" style="--lw:38px" role="img" aria-label="Watson"></span>Watson</div>
+  <div class="logo"><span class="wlg" style="--lw:38px" role="img" aria-label="Watson"></span>Watson<span id="agz" class="hide"></span></div>
   <div class="hmid">
   <button id="bQR" class="ico hide" title="Mes identifiants" aria-label="Mes identifiants"></button>
   <button id="bLib" class="ico hide" title="Bibliothèque" aria-label="Bibliothèque"></button>
@@ -2058,10 +2063,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.229</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.230</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.229</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.230</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2346,13 +2351,31 @@ async function apiRaw(action, p = {}) {
   let j;
   try {
     const r = await fetch(WATSON.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({token, action, ...p})});
+      body: JSON.stringify({token, action, agence: AGA || undefined, ...p})});
     j = await r.json();
   } catch (e) { e.act = action; e.par = parSum(p); throw e; }
   if (!j.ok) { if (j.error === 'AUTH') { logout(); throw new Error('Session expirée'); } const er = new Error(j.error); er.act = action; er.par = parSum(p); throw er; }
   return j.data;
 }
 let chain = Promise.resolve(), pending = 0, failed = false;
+// ------------------------------------------------------------ Agence active (propre à cet onglet, reprise au prochain lancement)
+let AGA = (() => { try { return localStorage.getItem('wag') || ''; } catch (e) { return ''; } })();
+function agGarde(id){ AGA = id; try { localStorage.setItem('wag', id); } catch (e) {} }
+function agRecharge(){ try { sessionStorage.setItem('wback', JSON.stringify({m: cur, a: showArch})); } catch (e) {} location.reload(); }
+function agEntete(){
+  const el = $('#agz'), l = (ME && ME.agences) || [];
+  el.classList.toggle('hide', !l.length);
+  if (!l.length) return;
+  if (l.length === 1) { el.textContent = l[0].code; return; }
+  el.innerHTML = '<select aria-label="Agence" title="Agence sur laquelle tu travailles">' + l.map(a => `<option value="${esc(a.id)}"${a.id === ME.agence ? ' selected' : ''}>${esc(a.code)}</option>`).join('') + '</select>';
+  el.firstChild.onchange = async e => {
+    const v = e.target.value;
+    if (pending > 0 || WFLY > 0) { e.target.value = ME.agence; return toast('Synchronisation en cours : réessaie dans un instant'); }
+    const sv = $('#svM'), saisie = (det && det.editing) || !!(sv && sv.classList.contains('on') && sv.querySelector('#svT'));
+    if (saisie && !(await ask('Quitter la saisie en cours ?', 'Ce qui n’est pas enregistré sera perdu.', 'Quitter'))) { e.target.value = ME.agence; return; }
+    agGarde(v); agRecharge();
+  };
+}
 $('#mErr').addEventListener('mousedown', e => { if (e.target.id === 'mErr') closeErr(); });
 $('#sync').addEventListener('click', () => { if (failed && pending === 0) showErr(); });
 function setSync(){
@@ -2466,6 +2489,8 @@ async function start(){
   try {
     ME = await wait(() => api('me', {device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'Smartphone' : 'Navigateur', ua: navigator.userAgent})); window.ME = ME;
     if (ME.session) { token = ME.session; try { localStorage.setItem('wst', token); } catch (e) {} }
+    if (ME.agence) agGarde(ME.agence);
+    agEntete();
     $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#foot').classList.remove('hide');
     ['#bOut', '#bQR', '#bSearch', '#bBell', '#bMsg', '#bRef', '#hs2'].forEach(s => $(s).classList.remove('hide'));
     $('#bSet').classList.remove('hide');
@@ -4899,9 +4924,10 @@ async function renderAdminPage(){
       <tfoot><tr><td>Total</td><td>${ADM ? totA : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
-    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
+    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
   $('#admGrp').onclick = () => openGrp();
+  if ($('#admAg')) $('#admAg').onclick = () => openAgences();
   if ($('#admPpl')) $('#admPpl').onclick = async () => { try { if (!ABS.rows || Date.now() - ABS.t > 60000) { ABS.rows = await wait(() => absLoad()); ABS.t = Date.now(); } openAbsMgr(); } catch (e) { toast(e.message); } };
   if ($('#admMot')) $('#admMot').onclick = () => window.svMotifs();
   if ($('#admPr')) $('#admPr').onclick = () => openPrImport();
@@ -5053,7 +5079,36 @@ function smallPhoto(file){
 const usrModal = (() => { const m = document.createElement('div'); m.className = 'modal'; m.id = 'mUsr'; m.innerHTML = '<div class="sheet" id="sUsr"></div>'; document.body.appendChild(m); m.addEventListener('mousedown', e => { if (e.target === m) usrClose(); }); return m; })();
 function usrClose(){ usrModal.classList.remove('on'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && usrModal.classList.contains('on') && !$('#mAsk.on') && !$('#mDet.on')) { e.stopPropagation(); usrClose(); } }, true);
+async function openAgences(){
+  let l; try { l = await wait(() => api('agences_list')); } catch (e) { return toast(e.message); }
+  const box = $('#sUsr');
+  const recharge = async () => {
+    l = await api('agences_list');
+    const m = await api('me'); ME = m; window.ME = m; agEntete(); US = null;
+    draw();
+  };
+  const envoi = async (action, p, msg) => { try { await wait(() => api(action, p), true); await wait(recharge, true); toast(msg); } catch (e) { toast(e.message); } };
+  const draw = () => {
+    box.className = 'sheet';
+    box.innerHTML = `<div class="sh"><div class="tt"><h3>Agences</h3></div><button class="ico sm" id="uX" title="Fermer" aria-label="Fermer">${IC.close}</button></div>
+      <div class="aglist">${l.map(a => `<div class="agrow"><input data-code="${esc(a.id)}" value="${esc(a.code)}" maxlength="20" autocomplete="off" aria-label="Code agence"><small>${a.comptes} compte${a.comptes > 1 ? 's' : ''}</small><button class="s" data-ren="${esc(a.id)}">Renommer</button><button class="ico sm warn" data-del="${esc(a.id)}" title="${a.utilisee ? 'Agence utilisée : suppression impossible' : 'Supprimer'}" aria-label="Supprimer"${a.utilisee ? ' disabled' : ''}>${IC.trash}</button></div>`).join('')}</div>
+      <div class="agrow agnew"><input id="agN" maxlength="20" autocomplete="off" placeholder="Nouveau code agence" aria-label="Nouveau code agence"><button class="p" id="agAdd">${IC.plus}Ajouter</button></div>
+      <p class="m">Pour donner accès à une agence, ouvre la fiche d’un utilisateur.</p>`;
+    box.onchange = null;
+    box.onclick = async e => {
+      const r = e.target.closest('[data-ren]'), d = e.target.closest('[data-del]');
+      if (e.target.closest('#uX')) return usrClose();
+      if (e.target.closest('#agAdd')) { const code = $('#agN').value.trim(); if (!code) return toast('Saisis un code'); return envoi('agences_save', {code}, 'Agence ajoutée'); }
+      if (r) { const code = box.querySelector(`[data-code="${r.dataset.ren}"]`).value.trim(); if (!code) return toast('Saisis un code'); return envoi('agences_save', {id: r.dataset.ren, code}, 'Agence renommée'); }
+      if (d && !d.disabled) { const a = l.find(x => x.id === d.dataset.del); if (await ask('Supprimer cette agence ?', 'L’agence ' + a.code + ' sera retirée de la liste.', 'Supprimer')) return envoi('agences_delete', {id: a.id}, 'Agence supprimée'); }
+    };
+  };
+  draw(); usrModal.classList.add('on');
+}
 async function renderUsers(el){
+  let AGS = await api('agences_list').catch(() => []);
+  const agCases = (sel) => AGS.map(a => `<label class="tchip"><input type="checkbox" data-ag="${esc(a.id)}"${sel.includes(a.id) ? ' checked' : ''}><span>${esc(a.code)}</span></label>`).join('');
+  const agOpts = (sel, main) => AGS.filter(a => sel.includes(a.id)).map(a => `<option value="${esc(a.id)}"${a.id === main ? ' selected' : ''}>${esc(a.code)}</option>`).join('');
   let us = US; if (us) api('users_list').then(x => { const ch = JSON.stringify(x) !== JSON.stringify(us); us = US = x; if (ch && el.isConnected && setSec === 'users') grid(); }).catch(() => {}); else { try { us = US = await wait(() => api('users_list')); } catch (e) { return toast(e.message); } }
   const MU = [['AWB', 'AWB'], ['PPWK', 'PPWK'], ['HP', 'HP'], ['UNDELS', 'Undels (Spark à ouvrir + DOM)'], ['SECURITY', 'LSR'], ['ENTREPRISES', 'Entreprises + Carte'], ['DEBRIEF', 'Debrief'], ['ABSENCES', 'Absences'], ['PARTENAIRE', 'Partenaire (Suivi + lecture)'], ['PR', 'PR'], ['DOCUMENTS', 'Bibliothèque'], ['PARAMETRES', 'Paramètres']];
   const CC = {CLASSIQUES: '#3a8cff', CCTV: '#ee4650', PPWK: '#a66a3e', UNDELS: '#22b070'};
@@ -5074,13 +5129,14 @@ async function renderUsers(el){
     $('#sUsr').innerHTML = `<div class="sh"><div class="tt"><h3>Ajouter un utilisateur</h3></div><button class="ico sm" id="uX" title="Fermer" aria-label="Fermer">${IC.close}</button></div>
       <div class="frm"><label for="uMail">Adresse e-mail Google</label><input id="uMail" type="email" autocomplete="off" maxlength="120">
       <label for="uPre">Prénom</label><input id="uPre" autocomplete="off" maxlength="60"><label for="uNom">Nom</label><input id="uNom" autocomplete="off" maxlength="60">
-      <label for="uTel">Téléphone</label><input id="uTel" type="tel" autocomplete="off" maxlength="30"></div>
+      <label for="uTel">Téléphone</label><input id="uTel" type="tel" autocomplete="off" maxlength="30">${AGS.length > 1 ? `<label for="uAg">Agence</label><select id="uAg">${AGS.map(a => `<option value="${esc(a.id)}"${a.id === ME.agence ? ' selected' : ''}>${esc(a.code)}</option>`).join('')}</select>` : ''}</div>
       <p class="m">Après l’ajout, choisis ses droits : sans droits, la personne ne voit presque rien.</p>
       <div class="foot"><button class="p" id="uOk">${IC.plus}Ajouter</button></div>`;
     $('#sUsr').onchange = null; $('#sUsr').onclick = null;
     $('#uX').onclick = usrClose;
     $('#uOk').onclick = async () => {
       const p = {email: $('#uMail').value.trim().toLowerCase(), prenom: $('#uPre').value.trim(), nom: $('#uNom').value.trim(), tel: $('#uTel').value.trim()};
+      if ($('#uAg')) p.agences = [$('#uAg').value];
       if (!/^\S+@\S+\.\S+$/.test(p.email)) return toast('Adresse e-mail non valide');
       if (!p.prenom) return toast('Le prénom est obligatoire');
       try { await wait(() => api('users_add', p), true); us = US = await wait(() => api('users_list')); ANU.t = 0; GRPD = null; grid(); toast('Utilisateur ajouté'); details(p.email); } catch (e) { toast(e.message); }
@@ -5097,6 +5153,7 @@ async function renderUsers(el){
         <div class="uact"><label class="uswl">${sw('a_' + u.email, u.actif, `data-act="${esc(u.email)}"`)}<span>Compte actif</span></label><button class="s" data-conn="${esc(u.email)}" data-nm="${esc(u.prenom)}">Connexions</button></div>
         ${u.email === ME.email ? '' : `<button class="s warn" data-udel="${esc(u.email)}">${IC.trash}Supprimer le compte</button>`}</div>
       <div class="ubd">
+        ${AGS.length > 1 ? `<div class="usec"><h5>Agences</h5><div class="chips" id="uAgs">${agCases(u.agences || [])}</div><label class="agmain">Agence principale, ouverte par défaut <select id="uAgMain">${agOpts(u.agences || [], (u.agences || [])[0])}</select></label></div>` : ''}
         <div class="usec"><h5>Accès aux pages</h5><div class="ugrid">${MU.map(([m, l]) => `<div class="umod"><b>${l}</b>${seg(u, m)}</div>`).join('')}</div></div>
         <div class="urow">
           <div class="usec"><h5>Peut voir l’historique</h5><div class="chips">${[['AWB', 'AWB'], ['SPARK', 'Spark à ouvrir'], ['DOM', 'DOM'], ['SECURITY', 'LSR']].map(([m, l]) => { const adm = u.rights[m] === 'admin'; return `<label class="tchip" title="${adm ? 'Administrateur : accès toujours autorisé' : ''}"><input type="checkbox" data-hu="${esc(u.email)}" data-hm="${m}" ${adm || u.rights['HIST_' + m] === 'lecture' ? 'checked' : ''} ${adm ? 'disabled' : ''}><span>${l}</span></label>`; }).join('')}</div></div>
@@ -5108,7 +5165,16 @@ async function renderUsers(el){
   const setPhoto = async photo => { try { await wait(() => api('users_set', {email: u.email, photo}), true); u.photo = photo; const x = us.find(y => y.email === u.email); if (x) x.photo = photo; ANU.t = 0; if (u.email === ME.email) PRO = null; grid(); if (usrModal.classList.contains('on')) details(u.email); toast(photo ? 'Photo enregistrée' : 'Photo retirée'); } catch (e) { toast(e.message); } };
   box.onchange = async e => {
     const t = e.target;
-    if (t.id === 'uPhF') { const f = t.files[0]; t.value = ''; if (!f) return; try { await setPhoto(await smallPhoto(f)); } catch (x) { toast(x.message); } }
+    if (t.dataset.ag || t.id === 'uAgMain') {
+      const sel = [...box.querySelectorAll('[data-ag]:checked')].map(x => x.dataset.ag);
+      if (!sel.length) { t.checked = true; return toast('Il faut au moins une agence'); }
+      const main = sel.includes($('#uAgMain').value) ? $('#uAgMain').value : sel[0];
+      const l = [main, ...sel.filter(x => x !== main)];
+      $('#uAgMain').innerHTML = agOpts(l, main);
+      try { await wait(() => api('users_set', {email: u.email, agences: l}), true); u.agences = l; toast('Enregistré'); } catch (x) { toast(x.message); details(u.email); return; }
+      if (u.email === ME.email) { try { const m = await api('me'); const avant = ME.agence; ME = m; window.ME = m; if (m.agence !== avant) { agGarde(m.agence); agRecharge(); } else agEntete(); } catch (x) {} }
+    }
+    else if (t.id === 'uPhF') { const f = t.files[0]; t.value = ''; if (!f) return; try { await setPhoto(await smallPhoto(f)); } catch (x) { toast(x.message); } }
     else if (t.dataset.hm) saveUs({email:t.dataset.hu, rights:{['HIST_' + t.dataset.hm]: t.checked ? 'lecture' : ''}});
     else if (t.dataset.cm) saveUs({email:t.dataset.cu, rights:{[t.dataset.cm]: t.checked ? 'lecture' : ''}});
     else if (t.dataset.act) { const cd = t.closest('.ucard'); if (cd) cd.classList.toggle('off', !t.checked); saveUs({email:t.dataset.act, actif:t.checked}); }
@@ -5410,7 +5476,7 @@ function dbfOpen(box) {
   if (ME.rights.DEBRIEF !== 'admin') { box.innerHTML = '<p class="mpb">L’analyse est réservée aux administrateurs du Debrief.</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = '<p class="mpb">Chargement…</p>';
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=224'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=230'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
