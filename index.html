@@ -2175,85 +2175,164 @@ html[data-envbox="0"] #envBox{display:none!important}
 #band .nxt{width:100%;margin:2px 0 6px;justify-content:center;font-weight:700}
 .card.etal{box-shadow:inset 0 0 0 2px #f08a00;position:relative}
 .card.etal::after{content:"Alerte";position:absolute;top:3px;right:6px;font-size:10px;font-weight:800;color:#f08a00;letter-spacing:.3px}
-html[data-mob="1"]:not([data-mobpc="1"]) header,html[data-mob="1"]:not([data-mobpc="1"]) #app,html[data-mob="1"]:not([data-mobpc="1"]) #foot{display:none!important}
-#mob{display:none}
-html[data-mob="1"]:not([data-mobpc="1"]) #mob{display:flex}
-#mob{position:fixed;inset:0;z-index:15;flex-direction:column;background:var(--bg);color:var(--ink);overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;font-size:15px}
-#mob button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-#mob .mh{flex:none;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:#2a2d33;color:#fff}
-#mob .mh .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff}
-#mob .mhs{flex:1}#mob .mht{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
-#mob .mag{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.3px}
-#mob .mhb{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;margin-left:-6px;color:#fff}
-#mob .mall{color:#ffb089;font-weight:700;font-size:13px;display:flex;align-items:center;gap:5px}#mob .mall.mdk{color:var(--orange)}
-#mob .mbody{flex:1;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
-#mob .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#mob .mtl{aspect-ratio:1/1;background:var(--panel);border:1px solid var(--line)!important;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600;text-align:center;padding:6px;box-shadow:0 1px 3px rgba(20,30,50,.06)}
-#mob .mtc{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff}
-#mob .mdock{flex:none;padding:0 14px 10px;display:flex;flex-direction:column;gap:10px}
-#mob .mbig{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
-#mob .mbig button{background:var(--panel);border:1px solid var(--line)!important;border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 1px 3px rgba(20,30,50,.06)}
-#mob .mbig b{font-size:30px;line-height:1;color:var(--orange)}#mob .mbig span{font-size:13px;font-weight:700}
-#mob .mbar{display:grid;grid-template-columns:repeat(3,1fr);background:#2a2d33;color:#fff;border-radius:18px;padding:8px}
-#mob .mbar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font-size:12px;font-weight:700;border-radius:12px}
-#mob .mnav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#2a2d33;color:rgba(255,255,255,.6);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-#mob .mnav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:600}
-#mob .mnav button.mon{color:#fff}#mob .mnav button.mon svg{color:var(--orange)}
-#mob .mbd{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--orange);color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
-#mob .mr .mbd{position:static;margin-left:auto}
-#mob .mdt{position:absolute;top:4px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:#ef4444}
-#mob .mchips{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 14px 4px}
-#mob .mchips button{flex:none;padding:8px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)!important;font-weight:700;font-size:13px;white-space:nowrap}
-#mob .mchips button.mon{background:#2a2d33;color:#fff;border-color:#2a2d33!important}#mob .mchips i{font-style:normal;opacity:.6;margin-left:3px}
-#mob .msec{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7b8498;margin:14px 2px 6px}
-#mob .mc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line)!important;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(20,30,50,.05)}
-#mob .mc b{font-size:15px}#mob .mw{font-size:13px;color:#5b667a;font-family:ui-monospace,Menlo,monospace}
-#mob .mst{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;background:#e8eefc;color:#2f5fd0;margin-top:2px}
-#mob .mst[data-k="ok"]{background:#dcf5e6;color:#1d8a4c}#mob .mst[data-k="wait"]{background:#eceef2;color:#6b7385}
-#mob .mc.mal{border-color:#f08a00!important;box-shadow:inset 0 0 0 1px #f08a00}
-#mob .mmpty{text-align:center;color:#7b8498;padding:30px 10px}
-#mob .mdn{display:flex;align-items:center;gap:10px;margin-bottom:12px}#mob .mdn a{font-size:20px;font-weight:800;color:var(--blue);font-family:ui-monospace,Menlo,monospace}
-#mob .mstep{display:flex;align-items:center;gap:10px;width:100%;background:#2a2d33;color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;text-align:left}
-#mob .mstep span{font-size:12px;opacity:.65}#mob .mstep b{flex:1;font-size:16px}
-#mob .mdr{display:flex;flex-direction:column;gap:2px;padding:10px 2px;border-bottom:1px solid var(--line)}#mob .mdr span{font-size:12px;color:#7b8498}#mob .mdr b{font-weight:600;word-break:break-word}
-#mob .mfull{margin-top:16px;width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)!important;background:var(--panel);font-weight:700}
-#mob .msheet{position:absolute;inset:0;z-index:5;background:rgba(20,24,32,.5);display:flex;flex-direction:column;justify-content:flex-end}#mob .mshb{flex:1}
-#mob .msh{background:var(--panel);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
-#mob .msht{display:flex;align-items:center;gap:12px;margin-bottom:10px}#mob .msht b{flex:1;font-size:17px}
-#mob .mnx{width:100%;padding:14px;border-radius:14px;background:var(--orange);color:#fff!important;font-weight:800;margin-bottom:10px}
-#mob .msl{display:flex;flex-direction:column;gap:6px}
-#mob .msl>button{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;border:1px solid var(--line)!important;text-align:left;font-weight:600}
-#mob .msl>button.mcur{background:#e8eefc;border-color:#2f78e6!important}
-#mob .msl>button.mfin .mdot{background:#2e9d5b;color:#fff}
-#mob .mdot{width:28px;height:28px;border-radius:50%;background:#eceef2;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
-#mob .mnt{display:flex;align-items:stretch;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
-#mob .mnt.mun{border-left:4px solid var(--orange)}
-#mob .mnb{flex:1;text-align:left;padding:11px 12px;display:flex;flex-direction:column;gap:3px}#mob .mnb span{font-size:13px;color:#5b667a}#mob .mnb i{font-style:normal;font-size:11px;color:#9aa3b5}
-#mob .mck{width:52px;display:grid;place-items:center;color:#1d8a4c;border-left:1px solid var(--line)!important}
-#mob .mlst{display:flex;flex-direction:column;gap:8px}
-#mob .mr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 14px;background:var(--panel);border:1px solid var(--line)!important;border-radius:16px;font-weight:700}
-#mob .mvid{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:10px}
-#mob .mvid video{width:100%;height:100%;object-fit:cover}#mob .mvid i{position:absolute;inset:22% 12%;border:2px solid rgba(255,255,255,.8);border-radius:14px}
-#mob .mman{display:flex;gap:8px;margin-bottom:12px}#mob .mman input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
-#mob .mman button{padding:0 18px;border-radius:12px;background:#2a2d33;color:#fff!important;font-weight:700}
-#mob .mcode{font-size:26px;font-weight:800;text-align:center;font-family:ui-monospace,Menlo,monospace;margin:20px 0}#mob .mq{text-align:center;font-weight:700;margin:8px 0 14px}
-#mob .mchoice{display:grid;grid-template-columns:1fr 1fr;gap:12px}#mob .mchoice button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line)!important;font-size:17px}
-#mob .mform label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#5b667a;margin-bottom:12px}
-#mob .mform input,#mob .mform select,#mob .mform textarea{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
-#mob .mgo{width:100%;padding:15px;border-radius:16px;background:var(--orange);color:#fff!important;font-weight:800;font-size:16px}#mob .mgo:disabled{opacity:.4}
-#mob .mpick{display:flex;flex-direction:column;gap:8px}#mob .mpick button{padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)!important;font-weight:700;text-align:left}
-#mob .mnum{display:flex;align-items:center;gap:8px;background:#2a2d33;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px}#mob .mnum b{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:17px}
-#mob .mres .mxr{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
-#mob .mhr{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:6px}#mob .mhr>button:first-child,#mob .mhr>span{flex:1;text-align:left;display:flex;justify-content:space-between;gap:8px}#mob .mhr i{font-style:normal;font-size:11px;color:#9aa3b5}
-#mob .mhr>button:last-child{width:38px;height:38px;display:grid;place-items:center;color:#d24545}
-#mob .msum{text-align:center;padding:40px 10px}#mob .msum b{display:block;font-size:56px;color:var(--orange)}#mob .mko{color:#d24545;font-size:13px}
-#mobBack{position:fixed;left:12px;bottom:14px;z-index:30;display:flex;align-items:center;gap:6px;padding:11px 16px;border-radius:24px;background:#2a2d33;color:#fff;font:inherit;font-weight:700;border:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-#mobSw{position:fixed;right:12px;bottom:14px;z-index:30;padding:10px 14px;border-radius:22px;background:#2a2d33;color:#fff;font:inherit;font-weight:700;font-size:13px;border:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-#mob .mpt{font-size:22px;font-weight:800;margin:0 0 12px}#mob .mp0{padding:14px 14px 0;margin:0}#mob .mptr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#mob .mptr .mpt{margin:0}
-#mob .mlogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff}
-html[data-mob="1"]:not([data-mobpc="1"]) #ntoasts{display:none!important}
+html[data-mob="1"] body{overflow:hidden}
+#mob,#mobProg,#mobSheet{display:none}
+html[data-mob="1"] #mob{display:flex;flex-direction:column;position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--ink);font:17px/1.35 var(--body);-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+html[data-mob="1"] #mobSheet{display:block;position:fixed;inset:0;z-index:16;color:var(--ink);font:17px/1.35 var(--body)}
+html[data-mob="1"] #mobProg{display:block;position:fixed;top:0;left:0;right:0;height:5px;z-index:17;opacity:0;pointer-events:none;transition:opacity .25s}
+#mobProg.on{opacity:1}#mobProg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffb089);transition:width .25s}
+html[data-mob="1"] #ntoasts{display:none!important}
+html[data-mob="1"] #toast{font-size:17px}
+#mob button,#mobSheet button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#mob .mic,#mobSheet .mic{flex:none}
+#mob .mh{flex:none;box-sizing:content-box;height:60px;padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;gap:12px;background:#2a2d33;color:#fff;position:relative;z-index:2}
+#mob .mhb{width:44px;height:44px;margin-left:-8px;display:grid;place-items:center;color:#fff}
+#mob .mlogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:#fff}
+#mob .mht{flex:1;font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mob .mag{font-size:14px;opacity:.55;white-space:nowrap}
+#mob .mhh{display:flex;align-items:center;gap:6px;color:#ffb089;font-weight:700;font-size:16px}
+#mob .mrf{flex:none;height:0;position:relative;z-index:1}
+#mob .mrf::before{content:"";position:absolute;left:50%;top:14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--orange);opacity:0;animation:mspin .8s linear infinite}
+#mob .mrf.on::before{opacity:1}
+@keyframes mspin{to{transform:rotate(360deg)}}
+#mob .mbody{flex:1;overflow:auto;padding:14px 14px 22px;-webkit-overflow-scrolling:touch;background:var(--bg);position:relative}
+#mob .mpt{font-size:27px;margin:4px 0 14px;font-weight:800}
+#mob .mmpty{text-align:center;color:var(--mut);padding:30px 10px;font-size:17px}
+#mob .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#mob .mtl{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:700;text-align:center}
+#mob .mtc{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+#mob .mdock{flex:none;padding:10px 14px 12px}
+#mob .mbig button{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-size:19px;font-weight:800;margin-bottom:10px;text-align:left}
+#mob .mbig button span{flex:1}
+#mob .mbig b{font-size:19px;background:var(--orange);color:#fff;min-width:38px;height:38px;border-radius:19px;display:grid;place-items:center;padding:0 10px}
+#mob .mbar{display:flex;border-radius:18px;background:#2a2d33;color:#fff;overflow:hidden}
+#mob .mbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 2px;font-size:14px;font-weight:700;color:#fff}
+#mob .mbar button svg{color:#ffb089}
+#mob .mnav{flex:none;display:flex;background:#2a2d33;padding-bottom:env(safe-area-inset-bottom)}
+#mob .mnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;font-size:13px;color:#aeb4bf;position:relative}
+#mob .mnav button.mon{color:#fff;background:none;border:0}
+#mob .mnav button.mon svg{color:var(--orange)}
+#mob .mbd{position:absolute;top:4px;left:calc(50% + 6px);background:var(--orange);color:#fff;font:700 12px/1 var(--body);font-style:normal;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+#mob .mdt{position:absolute;top:8px;left:calc(50% + 8px);width:11px;height:11px;border-radius:50%;background:#e5484d}
+#mob .mchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:4px}
+#mob .mchips button{flex:none;padding:11px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:16px;font-weight:700}
+#mob .mchips button.mon{background:var(--blue);color:#fff;border-color:var(--blue)}
+#mob .mchips i{font-style:normal;opacity:.7;margin-left:6px}
+#mob .mgh{font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin:16px 4px 8px;display:flex;justify-content:space-between}
+#mob .mgh i{font-style:normal}
+#mob .mc,#mob .mnt{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;max-height:300px;transition:opacity .26s,transform .26s,max-height .26s,margin .26s,border-width .26s}
+#mob .mout{opacity:0;transform:translateX(40px);max-height:0!important;margin:0!important;border-width:0!important}
+#mob .mcb,#mob .mnb{flex:1;text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+#mob .mcb b,#mob .mnb b{font-size:18px;line-height:1.25}
+#mob .mw{font-size:15px;color:var(--mut)}
+#mob .mst{align-self:flex-start;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+#mob .mst[data-k="wait"]{background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--mut)}
+#mob .mst[data-k="ok"]{background:color-mix(in srgb,#2e9d5b 18%,transparent);color:#2e9d5b}
+#mob .mse{flex:none;width:68px;display:grid;place-items:center;border-left:1px solid var(--line);color:var(--blue)}
+#mob .mse svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
+#mob .mc.mal{box-shadow:inset 0 0 0 2px #f08a00}
+@keyframes mfl{0%{background:color-mix(in srgb,var(--orange) 38%,var(--panel));transform:scale(1.03)}100%{transform:none}}
+#mob .mflash{animation:mfl 1.3s ease}
+#mob .mdn{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#mob .mdn a{flex:1;font:800 25px var(--mono,monospace);color:var(--blue);text-decoration:none;word-break:break-all}
+#mob .mdn button{width:50px;height:50px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
+#mob .mstep{display:flex;align-items:center;gap:12px;width:100%;padding:17px 18px;border-radius:16px;background:var(--blue);color:#fff;font-size:19px;text-align:left}
+#mob .mstep span{opacity:.8}#mob .mstep b{flex:1}
+#mob .mdl{margin-top:8px}
+#mob .mdr{display:flex;flex-direction:column;gap:2px;padding:12px 4px;border-bottom:1px solid var(--line)}
+#mob .mdr span{font-size:14px;color:var(--mut);font-weight:700}
+#mob .mdr b{font-size:17px;font-weight:600;word-break:break-word;white-space:pre-wrap}
+#mob .mdr a{color:var(--blue)}
+#mob .mfull{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:16px;border-radius:16px;border:2px solid var(--line);font-weight:700;font-size:18px;width:100%;text-decoration:none;color:inherit;box-sizing:border-box}
+#mobSheet .msh-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#mobSheet .msh{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));animation:msu .25s ease}
+@keyframes msu{from{transform:translateY(40px);opacity:0}}
+#mobSheet .msh-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#mobSheet .msh-t b{font-size:20px;flex:1}
+#mobSheet .mall{padding:8px 12px;border-radius:12px;color:var(--orange);font-weight:800;font-size:16px}
+#mobSheet .mnx{width:100%;padding:16px;border-radius:16px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;margin-bottom:12px}
+#mobSheet .msp{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:14px;margin-bottom:6px;text-align:left}
+#mobSheet .mdot{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--mut);background:var(--bg)}
+#mobSheet .mdot svg{width:24px;height:24px}
+#mobSheet .msp.done .mdot{background:#8a93a3;border-color:#8a93a3;color:#fff}
+#mobSheet .msp.cur{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+#mobSheet .msp.cur .mdot{background:var(--blue);border-color:var(--blue);color:#fff}
+#mobSheet .msp.fin .mdot{border-color:#2e9d5b;color:#2e9d5b}
+#mobSheet .msp.fin.cur .mdot{background:#2e9d5b;color:#fff}
+#mobSheet .mspl{flex:1;font-size:17px;font-weight:600}
+#mobSheet .msw{font-size:13px;text-align:right;color:var(--mut);line-height:1.3}
+#mobSheet .msw b{display:block;color:var(--ink)}
+#mobSheet .mhr{display:flex;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+#mobSheet .mhr>button:first-child{flex:1;display:flex;justify-content:space-between;align-items:center;padding:16px;text-align:left}
+#mobSheet .mhr b{font:700 18px var(--mono,monospace)}#mobSheet .mhr i{font-size:13px;color:var(--mut);font-style:normal}
+#mobSheet .mhd{width:58px;color:#e5484d}
+#mobSheet .mmpty{text-align:center;color:var(--mut);padding:20px}
+#mob .mptr{display:flex;align-items:center;justify-content:space-between}
+#mob .mall{padding:10px 14px;border-radius:12px;color:var(--orange);font-weight:800;font-size:16px}
+#mob .mun{border-left:5px solid var(--orange)}
+#mob .mnb span{font-size:15px}#mob .mnb i{font-size:13px;color:var(--mut);font-style:normal}
+#mob .mck{width:68px;border-left:1px solid var(--line);color:#2e9d5b;display:grid;place-items:center}
+#mob .mrows .mrw{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px;font-size:19px;font-weight:700;text-align:left}
+#mob .mrw span{flex:1}#mob .mrw .mbd{position:static}#mob .mrw svg:last-child{opacity:.4}
+#mob .mvid{position:relative;border-radius:18px;overflow:hidden;background:#0a0b0d;aspect-ratio:4/3}
+#mob .mvid video{width:100%;height:100%;object-fit:cover}
+#mob .mvid i{position:absolute;inset:18% 12%;border:2px solid rgba(255,255,255,.6);border-radius:14px}
+#mob .mman{display:flex;gap:8px;margin-top:12px}
+#mob .mman input,#mob .msr input,#mob .mform input,#mob .mform textarea{font:inherit;font-size:18px;color:var(--ink)}
+#mob .mman input{flex:1;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);min-width:0}
+#mob .mman button{padding:0 24px;border-radius:14px;background:var(--orange);color:#fff;font-weight:800;font-size:18px}
+#mob .mcode{font:800 32px var(--mono,monospace);text-align:center;margin:22px 0;word-break:break-all}
+#mob .mq{text-align:center;font-weight:700;font-size:19px;margin:14px 0}
+#mob .mchoice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mob .mchoice button{padding:28px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:20px}
+#mob .mform label,#mob .mlab{display:block;font-size:14px;color:var(--mut);font-weight:700;margin-bottom:12px}
+#mob .mform input,#mob .mform textarea{display:block;width:100%;margin-top:6px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);box-sizing:border-box}
+#mob .mcats{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+#mob .mcats button{padding:14px 20px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-size:18px;font-weight:700}
+#mob .mcats button.mon{background:var(--blue);border-color:var(--blue);color:#fff}
+#mob .mcats.big button{width:100%;padding:22px;font-size:20px}
+#mob .mgo{width:100%;padding:18px;border-radius:16px;background:var(--orange);color:#fff;font-size:20px;font-weight:800;margin-top:14px}
+#mob .mnumw{display:flex;align-items:center;margin-top:12px;background:#2a2d33;border-radius:14px;color:#fff}
+#mob .mnum{flex:1;font:700 22px var(--mono,monospace);padding:16px;word-break:break-all}
+#mob .mnx2{width:56px;height:56px;color:#fff;display:grid;place-items:center}
+#mob .mres{margin-top:12px}
+#mob .mxr{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:10px;overflow:hidden}
+#mob .mcr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:8px;font:700 19px var(--mono,monospace)}
+#mob .mcr button{color:#e5484d;width:44px;height:44px;display:grid;place-items:center}
+#mob .msum{text-align:center;padding-top:30px}#mob .msum svg{color:#2e9d5b}#mob .mko{color:#e5484d}
+#mob .msr{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:12px}
+#mob .msr input{flex:1;border:0;background:none;padding:15px 0;outline:0;min-width:0}
+#mob .mli{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+#mob .mli b{font-size:18px}#mob .mli span{font-size:15px;color:var(--mut)}#mob .mli.mabs{opacity:.55}
+#mob .mmapw{padding:0;display:flex}#mob .mmap{flex:1;min-height:60vh}
+#mob .mok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;z-index:5;animation:mokf 1.1s forwards}
+#mob .mok span{width:100px;height:100px;border-radius:50%;background:#2e9d5b;color:#fff;display:grid;place-items:center;animation:mokp .35s ease}
+#mob .mok b{background:rgba(42,45,51,.92);color:#fff;padding:8px 18px;border-radius:999px;font-size:17px}
+@keyframes mokp{from{transform:scale(.4)}60%{transform:scale(1.12)}}
+@keyframes mokf{0%,70%{opacity:1}100%{opacity:0}}
+#mobSw{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:14;padding:13px 18px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:16px;border:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html[data-mob="1"] #mSet .sheet,html[data-mob="1"] #mMsg .sheet{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;padding:0;font-size:17px;transform:none}
+html[data-mob="1"] #mSet,html[data-mob="1"] #mMsg{align-items:stretch}
+html[data-mob="1"] #sSet{display:flex;flex-direction:column}
+html[data-mob="1"] #sSet .sh{padding:14px 14px 10px;padding-top:calc(14px + env(safe-area-inset-top))}
+html[data-mob="1"] #sSet .sh h3{font-size:22px}
+html[data-mob="1"] #sSet .tt{display:flex;align-items:center;gap:8px}
+html[data-mob="1"] #sSet .set{display:block;overflow:auto;flex:1;padding:0 14px 20px}
+html[data-mob="1"] #sSet .snav{display:flex;flex-direction:column;gap:10px;width:auto;border:0;padding:6px 0}
+html[data-mob="1"] #sSet .snav button{font-size:19px;font-weight:700;padding:18px;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+html[data-mob="1"] #sSet .snav .sep{display:none}
+html[data-mob="1"] #sSet .set:not(.mp) .spane{display:none}
+html[data-mob="1"] #sSet .set.mp .snav{display:none}
+html[data-mob="1"] #sSet .spane{padding:4px 0;font-size:17px}
+html[data-mob="1"] #sSet input,html[data-mob="1"] #sSet select,html[data-mob="1"] #sSet textarea{font-size:17px}
+html[data-mob="1"] #sSet .spane button{min-height:46px}
+html[data-mob="1"] #mMsg.mm{align-items:stretch;justify-content:stretch;background:var(--bg)}
+html[data-mob="1"] #mMsg.mm .drawer.mmd{width:100%;max-width:none;height:100%;border-radius:0;border:0;font-size:17px}
+html[data-mob="1"] #mMsg{font-size:17px}
+html[data-mob="1"] #mMsg input,html[data-mob="1"] #mMsg select,html[data-mob="1"] #mMsg textarea{font-size:17px}
+html[data-mob="1"] #mMsg .mt b{font-size:18px}
 
-/* v4.11.244 : étapes terminées = contour fin ; modales PC moins larges */
+/* v4.11.245 : étapes terminées = contour fin ; modales PC moins larges */
 .flow.vt .stp.fin .dot{background:transparent;color:#2e9d5b;border:1px solid #2e9d5b}
 #mob .msl>button.mfin .mdot{background:transparent;color:#2e9d5b;box-shadow:inset 0 0 0 1px #2e9d5b}
 @media(min-width:800px){
@@ -2281,6 +2360,13 @@ html[data-mob="1"]:not([data-mobpc="1"]) #ntoasts{display:none!important}
 #mUsr .sheet.xl{max-width:880px}
 #mSearch .sheet{max-width:740px}
 }
+/* v4.11.245 : étapes PC = icônes ; faites = gris plein, en cours = couleur pleine */
+.flow .stp .dot svg{width:20px;height:20px}
+.flow .stp.done .dot{background:#8a93a3;border-color:#8a93a3;color:#fff}
+.flow .stp.cur .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.flow.vt .stp.fin .dot{background:transparent;color:#2e9d5b;border:2px solid #2e9d5b}
+.flow.vt .stp.fin.cur .dot{background:#2e9d5b;color:#fff;border-color:#2e9d5b;box-shadow:0 0 0 6px rgba(46,157,91,.22)}
+.flow.vt .stp.cur .dot{box-shadow:0 0 0 5px rgba(58,140,255,.22)}
 </style>
 </head>
 <body>
@@ -2296,10 +2382,10 @@ html[data-mob="1"]:not([data-mobpc="1"]) #ntoasts{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.244</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.245</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.244</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.245</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -4248,6 +4334,20 @@ const STEP_IC = (() => {
     DECOUVERT: ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
     SCMS_CREE: ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="m9.5 16 2 2 3.5-3.5"/>')};
 })();
+const STEP_IC2 = {
+  ATR_SIGNE: IC.pencil, ATR_ENVOYE: IC.send, ATTENTE_REPONSE: STEP_IC.ATTENTE_CLIENT, REPONSE_APPLIQUEE: STEP_IC.RTO_FAIT,
+  REPONSE_RECUE: ic('<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>'),
+  EXPORT: ic('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
+  LIVRAISON: ic('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'),
+  DS: ic('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'),
+  FAIRE_RTO: ic('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+  NEW_AWB_POS: ic('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/>'),
+  REMB_DOUANES: ic('<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>'),
+  RANGER_ETAGERE: IC.archive,
+  VU_COMPTA: ic('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>')
+};
+['FAIRE_HO', 'REP_FAIRE_RTO'].forEach(k => { STEP_IC2[k] = STEP_IC2.FAIRE_RTO; }); ['REP_LIVRAISON', 'INSTRUCTION_LIVRAISON'].forEach(k => { STEP_IC2[k] = STEP_IC2.LIVRAISON; }); STEP_IC2.REP_DS = STEP_IC2.DS; STEP_IC2.PAYE = STEP_IC2.REMB_DOUANES;
+function stepIc(code) { return STEP_IC[code] || STEP_IC2[code] || ic('<circle cx="12" cy="12" r="4"/>'); }
 function drawBand(){
   const r = bandR; if (!r) return;
   const st = stepsOf(cur, r), ci = st.findIndex(s => s.code === r.etape), M = MODS[cur];
@@ -4255,7 +4355,7 @@ const nxt = (() => { const c = st[ci]; if (!c || c.final === true) return null; 
   const title = String(M.name(r) || '').toUpperCase() || r.waybill || r.pid || M.label;
   $('#band').innerHTML = `<div class="bt"><b>${esc(title)}</b><span>Choisis l'étape</span><button class="ico sm" id="bandX" aria-label="Fermer" title="Fermer">${IC.close}</button></div>
     ${nxt ? `<button class="s go nxt" data-e="${nxt.code}">Prochaine étape : ${esc(nxt.libelle_bouton || nxt.libelle_etat)}</button>` : ''}<div class="flow vt">${st.map((s, i) => { const l = lastBy(r, s.code);
-      return `<button class="stp ${i < ci ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${STEP_IC[s.code] || (i < ci ? IC.check : i + 1)}</span>${esc(s.libelle_bouton || s.libelle_etat)}
+      return `<button class="stp ${i < ci ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${stepIc(s.code)}</span>${esc(s.libelle_bouton || s.libelle_etat)}
       <span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined ? '…' : '—')}</span></button>`; }).join('')}</div>`;
   $('#bandX').onclick = closePop;
   $('#band').onclick = e => { const o = e.target.closest('.stp, .nxt'); if (!o || o.classList.contains('cur')) return; const code = o.dataset.e; closePop(); doStep(r, code); };
@@ -6428,282 +6528,361 @@ async function mobLoad(force) {
   await Promise.all(ms.map(async m => { if (force || !cache[m]) { try { cache[m] = await api('list', { module: m, archives: false }); } catch (e) {} } }));
 }
 
-// ---------- rendu général
+
+// ---------- v2 : outils
+Object.assign(MOB_IC, {
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>', refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'
+});
+const MOB_FL = { nom_client: 'Client', nom_dest: 'Destinataire', pid: 'PID', adresse: 'Adresse', remarque: 'Remarque', commentaire: 'Commentaire', location: 'Location', problemes: 'Problèmes', ctc_details: 'Contact', ctc_commercial: 'Commercial', waybill_atr: 'AWB ATR', waybill_rt: 'AWB RTO', demande: 'Demande', motif_cb: 'Motif', date_decouverte: 'Découverte' };
 const $m = s => document.querySelector('#mob ' + s);
-function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
-function mobHead(title, back, right) {
-  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back') + '</button>' : '<span class="mlogo">' + mobLogo() + '</span>') +
-    (title && back ? '<b class="mht">' + esc(title) + '</b>' : '') + '<span class="mhs"></span>' + (back && right ? right : '<span class="mag">' + esc(mobAgence()) + '</span>') + '</div>';
-}
+const mobSleep = ms => new Promise(r => setTimeout(r, ms));
+const mobLs = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
+function mobFind(m, id) { return (cache[m] || []).find(r => String(r.id) === String(id)); }
+function mobJ(v) { try { const a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function mobMapLink(a) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a); }
+function mobNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
 function mobLogo() { const l = document.querySelector('header .logo'); if (!l) return '<b>Watson</b>'; const c = l.cloneNode(true), a = c.querySelector('#agz'); if (a) a.remove(); return c.innerHTML; }
 function mobAgence() { const a = document.getElementById('agz'); return a ? a.textContent.trim() : ''; }
+// ---------- rendu général
+function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
+function mobHead(title, back) {
+  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 28) + '</button>' : '<span class="mlogo">' + mobLogo() + '</span>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag">' + esc(mobAgence()) + '</span></div><div class="mrf" id="mobRf"></div>';
+}
 function mobNav() {
   const it = [['home', 'Accueil', 'home'], ['todo', 'À terminer', 'list'], ['notifs', 'Notifs', 'bell'], ['more', 'Plus', 'dots']];
   const on = MOB.view === 'ppwk' ? 'todo' : MOB.view;
-  return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '">' + mi(x[2], 22) +
-    (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
+  return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '">' + mi(x[2], 28) + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
 function mobRender() {
-  if (!MOB.on) return;
-  const e = mobEl(), v = MOB.view; let h = '', nav = false;
-  if (v === 'home') h = mobHome();
-  else if (v === 'todo') h = mobList('todo');
-  else if (v === 'ppwk') h = mobList('ppwk');
-  else if (v === 'notifs') h = mobNotifs();
-  else if (v === 'more') h = mobMore();
-  else if (v === 'detail') { h = mobDetail(); nav = false; }
-  else if (v === 'scan') { h = mobScan(); nav = false; }
-  else if (v === 'live') { h = mobLive(); nav = false; }
-  else if (v === 'speed') { h = mobSpeed(); nav = false; }
+  if (!MOB.on) return; const e = mobEl(), v = MOB.view; let h = '', nav = false;
+  if (v === 'carte' && e.dataset.v === 'carte' && e.querySelector('.mmap > *')) return;
+  if (v === 'home') h = mobHome(); else if (v === 'todo' || v === 'ppwk') { h = mobList(v); nav = true; }
+  else if (v === 'notifs') { h = mobNotifs(); } else if (v === 'more') { h = mobMore(); }
+  else if (v === 'detail') h = mobDetail(); else if (v === 'scan') h = mobScan(); else if (v === 'live') h = mobLive(); else if (v === 'speed') h = mobSpeed();
+  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen();
   const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
   e.dataset.v = v; e.innerHTML = h + (nav ? mobNav() : '');
   const nv = e.querySelector('.mvid'); if (ov && nv) { nv.replaceWith(ov); try { const pv = ov.querySelector('video'); if (pv && pv.paused) pv.play(); } catch (x) {} }
-  const b = e.querySelector('.mbody'); if (b && same) b.scrollTop = keep;
-  mobAfter();
+  const b = e.querySelector('.mbody'); if (b && same) b.scrollTop = keep; mobAfter();
 }
-function mobGo(v, o) { mobCamStop(); Object.assign(MOB, o || {}); MOB.view = v; mobRender(); }
+function mobGo(v, o) { mobCamStop(); mobSheetClose(); Object.assign(MOB, o || {}); MOB.view = v; mobRender(); }
+function mobAfter() {
+  const v = MOB.view;
+  if (v === 'scan' && !MOB.form && !MOB.cam) mobCamStart(c => mobScanCode(c)); else if (v === 'live' && !MOB.cam) mobCamStart(c => mobLiveCode(c)); else if (v === 'speed') mobCamKeep();
+  if (!['scan', 'live', 'speed'].includes(v)) mobCamStop();
+  if (v === 'carte') { const el = $m('#mobMap'); if (el && !el.firstChild) { try { mapUI(el, { search: true, slot: 'page' }); } catch (e) { el.innerHTML = '<p class="mmpty">Carte indisponible.</p>'; } } }
+  if (MOB.flash) { const id = MOB.flash; MOB.flash = ''; document.querySelectorAll('#mob [data-id="' + CSS.escape(String(id)) + '"]').forEach(x => { x.classList.remove('mflash'); void x.offsetWidth; x.classList.add('mflash'); }); }
+}
+function mobOk(txt) { const e = mobEl(); const o = document.createElement('div'); o.className = 'mok'; o.innerHTML = '<span>' + mi('check', 44) + '</span><b>' + esc(txt || 'Fait') + '</b>'; e.appendChild(o); setTimeout(() => o.remove(), 1100); }
 
 // ---------- Accueil
-function mobTile(k, lab, ic, col, on) { return '<button class="mtl" data-a="tile" data-k="' + k + '" style="--c:' + col + '"><span class="mtc">' + mi(ic, 24) + '</span><span>' + lab + '</span></button>'; }
+function mobTile(k, lab, ic, col) { return '<button class="mtl" data-a="tile" data-k="' + k + '" style="--c:' + col + '"><span class="mtc">' + mi(ic, 32) + '</span><span>' + lab + '</span></button>'; }
 function mobHome() {
-  const tiles = [['CCTV', 'CCTV', 'cam', '#06b6d4'], ['OUTILS', 'Carte', 'map', '#22c55e'], ['LIBRARY', 'Biblio', 'book', '#6366f1'], ['ENTREPRISES', 'Entreprises', 'building', '#ec4899'], ['PR', 'Points relais', 'pin', '#f97316']]
-    .filter(t => t[0] === 'OUTILS' || ME.rights[t[0]]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
+  const T = [['cctv', 'CCTV', 'cam', '#06b6d4', ME.rights.CCTV], ['scms', 'SCMS', 'shield', '#ef4444', ME.rights.SECURITY], ['carte', 'Carte', 'map', '#22c55e', true], ['lib', 'Biblio', 'book', '#6366f1', ME.rights.LIBRARY], ['ent', 'Entreprises', 'building', '#ec4899', ME.rights.ENTREPRISES], ['pr', 'Points relais', 'pin', '#f97316', ME.rights.PR]];
+  const tiles = T.filter(t => t[4]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
   const nt = mobTodoRows().length, np = mobPpwkRows().length;
-  return mobHead('', false) + '<div class="mbody"><div class="mgrid">' + tiles + '</div></div><div class="mdock">' +
-    '<div class="mbig"><button data-a="tab" data-v="todo"><b>' + nt + '</b><span>Mes à terminer</span></button>' + (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk"><b>' + np + '</b><span>Mes PPWK</span></button>' : '') + '</div>' +
-    '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 24) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 24) + '<span>Speed</span></button><button data-a="open" data-v="live">' + mi('live', 24) + '<span>Live</span></button></div></div>' + mobNav();
+  return mobHead('', false) + '<div class="mbody"><div class="mgrid">' + tiles + '</div></div><div class="mdock"><div class="mbig">' +
+    '<button data-a="tab" data-v="todo">' + mi('list', 30) + '<span>Mes à terminer</span><b>' + nt + '</b></button>' +
+    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 30) + '<span>Mes PPWK</span><b>' + np + '</b></button>' : '') + '</div>' +
+    '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 30) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 30) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 30) + '<span>Live Scan</span></button></div></div>' + mobNav();
 }
 
 // ---------- Listes
-function mobCard(x) {
-  const m = x.m, r = x.r, wb = r.waybill || r.pid || '';
-  return '<button class="mc' + (r.alerte_le ? ' mal' : '') + '" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b>' +
-    '<span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (mobFinal(m, r) ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + '</span></button>';
+function mobStepBtn(m, r) { return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape">' + mi('step', 30) + '</button>'; }
+function mobRow(x) {
+  const m = x.m, r = x.r, wb = r.waybill || r.pid || '', fin = mobFinal(m, r);
+  return '<div class="mc' + (r.alerte_le ? ' mal' : '') + '" data-id="' + esc(r.id) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + (MOB.view === 'todo' ? ' · ' + (MOB_LAB[m] || m) : '') + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + '</span></button>' + mobStepBtn(m, r) + '</div>';
+}
+function mobGroups(m, items) {
+  const g = {}, ord = []; items.forEach(r => { const k = mobStepLab(m, r); if (!g[k]) { g[k] = []; ord.push(k); } g[k].push(r); });
+  return ord.map(k => '<h3 class="mgh">' + esc(k) + '<i>' + g[k].length + '</i></h3>' + g[k].map(r => mobRow({ m: m, r: r })).join('')).join('');
 }
 function mobList(kind) {
-  const isP = kind === 'ppwk', rows = isP ? mobPpwkRows() : mobTodoRows();
-  let chips, cur, items;
-  if (isP) {
-    const cats = mobCats().filter(c => rows.some(x => String(x.r.categorie_id) === String(c.id)));
-    if (!MOB.cat || !cats.some(c => String(c.id) === MOB.cat)) MOB.cat = cats[0] ? String(cats[0].id) : '';
-    chips = cats.map(c => [String(c.id), String(c.libelle || ''), rows.filter(x => String(x.r.categorie_id) === String(c.id)).length]); cur = MOB.cat;
-    items = rows.filter(x => String(x.r.categorie_id) === cur).map(x => x.r); items = mobSort('PPWK', items).map(r => ({ m: 'PPWK', r: r }));
-  } else {
-    const ms = MOB_TD.filter(m => rows.some(x => x.m === m));
-    if (!MOB.mod || !ms.includes(MOB.mod)) MOB.mod = ms[0] || '';
-    chips = ms.map(m => [m, MOB_LAB[m], rows.filter(x => x.m === m).length]); cur = MOB.mod;
-    items = mobSort(cur, rows.filter(x => x.m === cur).map(x => x.r)).map(r => ({ m: cur, r: r }));
+  const isP = kind === 'ppwk';
+  if (!isP) {
+    const all = mobTodoRows(), mods = mobMods().filter(m => all.some(x => x.m === m));
+    if (!MOB.mod || !mods.includes(MOB.mod)) MOB.mod = mods[0] || '';
+    const chips = mods.map(m => '<button data-a="chip" data-k="' + m + '" class="' + (MOB.mod === m ? 'mon' : '') + '">' + (MOB_LAB[m] || m) + '<i>' + all.filter(x => x.m === m).length + '</i></button>').join('');
+    const rows = all.filter(x => x.m === MOB.mod).map(x => x.r);
+    return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Mes à terminer</h2>' + (chips ? '<div class="mchips">' + chips + '</div>' : '') + (rows.length ? mobGroups(MOB.mod, mobSort(MOB.mod, rows)) : '<p class="mmpty">Rien à terminer. Bravo !</p>') + '</div>';
   }
-  let body = '', last = null;
-  items.forEach(x => { const l = mobStepLab(x.m, x.r); if (l !== last) { body += '<div class="msec">' + esc(l) + '</div>'; last = l; } body += mobCard(x); });
-  return mobHead('', false) + '<h2 class="mpt mp0">' + (isP ? 'Mes PPWK' : 'Mes à terminer') + '</h2><div class="mchips">' + chips.map(c => '<button data-a="chip" data-k="' + esc(c[0]) + '" class="' + (c[0] === cur ? 'mon' : '') + '">' + esc(c[1]) + ' <i>' + c[2] + '</i></button>').join('') + '</div>' +
-    '<div class="mbody">' + (body || '<p class="mmpty">Rien à terminer ici.</p>') + '</div>' + mobNav();
+  const all = mobPpwkRows(), cats = mobCats().filter(c => all.some(x => String(x.r.categorie_id) === String(c.id)));
+  if (!MOB.cat || !cats.some(c => String(c.id) === String(MOB.cat))) MOB.cat = cats[0] ? cats[0].id : '';
+  const chips = cats.map(c => '<button data-a="chip" data-k="' + esc(c.id) + '" class="' + (String(MOB.cat) === String(c.id) ? 'mon' : '') + '">' + esc(c.libelle) + '<i>' + all.filter(x => String(x.r.categorie_id) === String(c.id)).length + '</i></button>').join('');
+  const rows = all.filter(x => String(x.r.categorie_id) === String(MOB.cat)).map(x => x.r);
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Mes PPWK</h2>' + (chips ? '<div class="mchips">' + chips + '</div>' : '') + (rows.length ? mobGroups('PPWK', mobSort('PPWK', rows)) : '<p class="mmpty">Aucun PPWK en cours.</p>') + '</div>' + '';
+}
+// liste générique CCTV / SCMS
+function mobModList() {
+  const m = MOB.lm, q = mobNorm(MOB.q), L = (cache[m] || []).filter(r => r.archive !== true && (!q || mobNorm([r.waybill, mobName(m, r), r.demande, r.motif_cb].join(' ')).includes(q)));
+  const rows = L.slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le))).slice(0, 80);
+  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody"><div class="msr">' + mi('search', 24) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
+}
+async function mobOpenMod(m) {
+  MOB.lm = m; MOB.q = ''; MOB.back = 'home'; MOB.loading = !cache[m]; mobGo('mod');
+  if (!cache[m]) { try { cache[m] = await api('list', { module: m, archives: false }); } catch (e) { cache[m] = []; toast(e.message); } MOB.loading = false; if (MOB.view === 'mod') mobRender(); }
 }
 
-// ---------- Détail et étape
-const MOB_FL = { nom_client: 'Client', nom_dest: 'Destinataire', pid: 'PID', adresse: 'Adresse', remarque: 'Remarque', commentaire: 'Commentaire', location: 'Location', problemes: 'Problèmes', ctc_details: 'Contact', ctc_commercial: 'Commercial', waybill_atr: 'AWB ATR', waybill_rt: 'AWB RTO' };
-function mobFind(m, id) { return (cache[m] || []).find(r => String(r.id) === String(id)); }
+// ---------- Détail
 function mobDetail() {
   const m = MOB.dm, r = mobFind(m, MOB.did); if (!r) return mobHead('', true) + '<div class="mbody"><p class="mmpty">Introuvable.</p></div>';
-  const wb = r.waybill || '', rows = Object.keys(MOB_FL).filter(k => r[k]).map(k => '<div class="mdr"><span>' + MOB_FL[k] + '</span><b>' + esc(r[k]) + '</b></div>').join('') +
-    (r.categorie_id ? '<div class="mdr"><span>Catégorie</span><b>' + esc(mobCatName(r.categorie_id)) + '</b></div>' : '') +
-    '<div class="mdr"><span>Créé par</span><b>' + esc(who(r.cree_par)) + ' · ' + esc(fdate(r.cree_le, true)) + '</b></div>';
-  return mobHead(mobName(m, r) || wb, true) + '<div class="mbody"><div class="mdn">' + (wb ? '<a href="https://sherloc.dhl.com/#/hwb/' + encodeURIComponent(wb) + '" target="_blank" rel="noopener">' + esc(wb) + '</a><button data-a="copy" data-v="' + esc(wb) + '" aria-label="Copier">' + mi('copy', 18) + '</button>' : '') + '</div>' +
-    '<button class="mstep" data-a="stepsheet"><span>Étape</span><b>' + esc(mobStepLab(m, r)) + '</b>' + mi('step', 20) + '</button>' + rows +
-    '<button class="mfull" data-a="full">Fiche complète</button></div>';
+  const wb = r.waybill || '';
+  const rows = Object.keys(MOB_FL).filter(k => r[k]).map(k => '<div class="mdr"><span>' + MOB_FL[k] + '</span><b>' + esc(r[k]) + '</b></div>').join('') + (r.categorie_id ? '<div class="mdr"><span>Catégorie</span><b>' + esc(mobCatName(r.categorie_id)) + '</b></div>' : '') + '<div class="mdr"><span>Créé par</span><b>' + esc(who(r.cree_par)) + ' · ' + esc(fdate(r.cree_le, true)) + '</b></div>';
+  return mobHead(mobName(m, r) || wb, true) + '<div class="mbody" data-id="' + esc(r.id) + '"><div class="mdn">' + (wb ? '<a href="' + SHERLOC + encodeURIComponent(wb) + '" target="_blank" rel="noopener">' + esc(wb) + '</a><button data-a="copy" data-v="' + esc(wb) + '" aria-label="Copier">' + mi('copy', 24) + '</button>' : '') + '</div>' +
+    '<button class="mstep" data-a="stepsheet"><span>Étape</span><b>' + esc(mobStepLab(m, r)) + '</b>' + mi('step', 28) + '</button>' + '<div class="mdl">' + rows + '</div><button class="mfull" data-a="full">Fiche complète</button></div>';
 }
-function mobStepSheet() {
-  const m = MOB.dm, r = mobFind(m, MOB.did); if (!r) return;
-  const st = stepsOf(m, r), ci = st.findIndex(s => s.code === r.etape), c = st[ci];
-  let nx = null; if (c && c.final !== true) { if (r.etape === 'EN_ATTENTE') nx = st.find(x => x.code === 'A_FAIRE') || null; nx = nx || st[ci + 1] || null; }
-  const o = document.createElement('div'); o.className = 'msheet'; o.id = 'mobSheet';
-  o.innerHTML = '<div class="mshb"></div><div class="msh"><div class="msht"><b>Étape</b><button data-a="shx" aria-label="Fermer">' + mi('x', 20) + '</button></div>' +
-    (nx ? '<button class="mnx" data-a="setstep" data-c="' + nx.code + '">Prochaine étape : ' + esc(nx.libelle_bouton || nx.libelle_etat) + '</button>' : '') +
-    '<div class="msl">' + st.map((s, i) => '<button data-a="setstep" data-c="' + s.code + '" class="' + (i === ci ? 'mcur ' : '') + (s.final === true ? 'mfin' : '') + '"><span class="mdot">' + (s.final === true ? mi('check', 16) : (i + 1)) + '</span>' + esc(s.libelle_bouton || s.libelle_etat) + '</button>').join('') + '</div></div>';
-  document.getElementById('mob').appendChild(o);
+// feuille des étapes
+function mobSheetClose() { const s = document.getElementById('mobSheet'); if (s) s.remove(); }
+function mobNext(m, r) { const st = stepsOf(m, r), ci = st.findIndex(s => s.code === r.etape), c = st[ci]; if (!c || c.final === true) return null; if (r.etape === 'EN_ATTENTE') { const a = st.find(x => x.code === 'A_FAIRE'); if (a) return a; } return st[ci + 1] || null; }
+function mobSheetHtml(m, r) {
+  const st = stepsOf(m, r), ci = st.findIndex(s => s.code === r.etape), nx = mobNext(m, r), pc = cur; cur = m;
+  const rows = st.map((s, i) => { let l = null; try { l = lastBy(r, s.code); } catch (e) {} const ico = (typeof stepIc === 'function') ? stepIc(s.code) : '';
+    return '<button class="msp ' + (i < ci ? 'done' : '') + ' ' + (i === ci ? 'cur' : '') + ' ' + (s.final === true ? 'fin' : '') + '" data-a="setstep" data-c="' + s.code + '"><span class="mdot">' + ico + '</span><span class="mspl">' + esc(s.libelle_bouton || s.libelle_etat) + '</span><span class="msw">' + (l ? '<b>' + esc(who(l.u)) + '</b>' + esc(fdate(l.d, true)) : (H[r.id] === undefined ? '…' : '—')) + '</span></button>'; }).join('');
+  cur = pc;
+  return '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobName(m, r) || r.waybill || '') + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 26) + '</button></div>' + (nx ? '<button class="mnx" data-a="setstep" data-c="' + nx.code + '">Prochaine étape : ' + esc(nx.libelle_bouton || nx.libelle_etat) + '</button>' : '') + '<div class="msl">' + rows + '</div></div>';
+}
+async function mobStepSheet(m, id) {
+  m = m || MOB.dm; id = id || MOB.did; const r = mobFind(m, id); if (!r) return; MOB.dm = m; MOB.did = id;
+  let s = document.getElementById('mobSheet'); if (!s) { s = document.createElement('div'); s.id = 'mobSheet'; s.onclick = mobClick; document.body.appendChild(s); }
+  s.innerHTML = mobSheetHtml(m, r);
+  if (H[r.id] === undefined && !String(r.id).startsWith('tmp_')) { try { H[r.id] = (await api('history', { module: m, id: r.id })).sort((a, b) => String(b.date_heure).localeCompare(String(a.date_heure))); } catch (e) { H[r.id] = null; } const s2 = document.getElementById('mobSheet'); if (s2) s2.innerHTML = mobSheetHtml(m, r); }
 }
 async function mobStep(m, r, code) {
   const prev = { etape: r.etape, etape_par: r.etape_par, etape_le: r.etape_le, alerte_le: r.alerte_le };
-  r.etape = code; r.etape_par = ME.email; r.etape_le = new Date().toISOString(); r.alerte_le = ''; mobRender();
-  try {
-    await api('step', { module: m, id: r.id, etape: code });
-    if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); }
-    toast('Étape : ' + mobStepLab(m, r));
-  } catch (e) { Object.assign(r, prev); toast(e.message); }
+  const fin = (stepsOf(m, r).find(s => s.code === code) || {}).final === true, listView = MOB.view === 'todo' || MOB.view === 'ppwk';
+  if (listView && fin) { const el = $m('.mc[data-id="' + CSS.escape(String(r.id)) + '"]'); if (el) { el.classList.add('mout'); await mobSleep(280); } }
+  r.etape = code; r.etape_par = ME.email; r.etape_le = new Date().toISOString(); r.alerte_le = ''; if (H[r.id]) H[r.id].unshift({ action: 'etape', nouvelle_valeur: code, utilisateur: ME.email, date_heure: r.etape_le });
+  MOB.flash = r.id; mobRender(); mobOk(mobStepLab(m, r));
+  try { await api('step', { module: m, id: r.id, etape: code }); if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); } } catch (e) { Object.assign(r, prev); toast(e.message); MOB.flash = r.id; }
   mobRender();
 }
 
 // ---------- Notifs
-function mobAgo(v) { const d = (Date.now() - new Date(v).getTime()) / 60000; if (isNaN(d)) return ''; if (d < 1) return 'à l\'instant'; if (d < 60) return Math.round(d) + ' min'; if (d < 1440) return Math.round(d / 60) + ' h'; return Math.round(d / 1440) + ' j'; }
+function mobAgo(d) { const s = Math.max(0, (Date.now() - new Date(d).getTime()) / 1000); if (s < 60) return 'à l\'instant'; if (s < 3600) return Math.floor(s / 60) + ' min'; if (s < 86400) return Math.floor(s / 3600) + ' h'; return Math.floor(s / 86400) + ' j'; }
 function mobNotifs() {
   const items = (NOT.items || []).slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le)));
   return mobHead('', false) + '<div class="mbody"><div class="mptr"><h2 class="mpt">Notifications</h2>' + (items.length ? '<button class="mall mdk" data-a="nall">Tout valider</button>' : '') + '</div>' +
-    (items.map(n => '<div class="mnt' + (n.lu === 'oui' ? '' : ' mun') + '" data-id="' + esc(n.id) + '"><button class="mnb" data-a="ntap" data-id="' + esc(n.id) + '"><b>' + esc(n.titre) + '</b><span>' + esc(n.texte) + '</span><i>' + mobAgo(n.cree_le) + '</i></button><button class="mck" data-a="nok" data-id="' + esc(n.id) + '" aria-label="Valider">' + mi('check', 20) + '</button></div>').join('') || '<p class="mmpty">Aucune notification.</p>') + '</div>' + mobNav();
+    (items.map(n => '<div class="mnt' + (n.lu === 'oui' ? '' : ' mun') + '" data-id="' + esc(n.id) + '"><button class="mnb" data-a="ntap" data-id="' + esc(n.id) + '"><b>' + esc(n.titre) + '</b><span>' + esc(n.texte) + '</span><i>' + mobAgo(n.cree_le) + '</i></button><button class="mck" data-a="nok" data-id="' + esc(n.id) + '" aria-label="Valider">' + mi('check', 28) + '</button></div>').join('') || '<p class="mmpty">Aucune notification.</p>') + '</div>' + mobNav();
 }
-
 // ---------- Plus
 function mobMore() {
-  const row = (a, ic, l, x) => '<button class="mr" data-a="' + a + '">' + mi(ic, 22) + '<span>' + l + '</span>' + (x || '') + '</button>';
-  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Plus</h2><div class="mlst">' + row('msgs', 'mail', 'Messages', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : '') + row('envoi', 'send', 'Envoyer à un mobile') + row('params', 'gear', 'Paramètres') +
-    row('pc', 'monitor', 'Version PC') + row('out', 'logout', 'Déconnexion') + '</div></div>' + mobNav();
+  const R = (a, ic, lab, extra) => '<button class="mrw" data-a="' + a + '">' + mi(ic, 28) + '<span>' + lab + '</span>' + (extra || '') + mi('chev', 22) + '</button>';
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Plus</h2><div class="mrows">' + R('msgs', 'mail', 'Messages', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : '') + (ME.rights.PPWK ? R('tab" data-v="ppwk', 'file', 'Mes PPWK') : '') + R('envoi', 'send', 'Envoyer à un mobile') + R('params', 'gear', 'Paramètres') + R('pc', 'monitor', 'Version PC') + R('out', 'logout', 'Déconnexion') + '</div></div>' + mobNav();
 }
 
-// ---------- Caméra
-async function mobCamStart(onCode) {
-  mobCamStop();
-  try {
-    MOB.cam = new ZXing.BrowserMultiFormatReader();
-    await MOB.cam.decodeFromConstraints({ video: { facingMode: 'environment' } }, 'mobVid', res => {
-      if (!res) return; const t = String(res.getText() || '').trim(), n = Date.now(); if (!t || (t === MOB.last && n - MOB.lastT < 2500)) return;
-      MOB.last = t; MOB.lastT = n; onCode(t);
-    });
-  } catch (e) { toast('Caméra indisponible'); }
+// ---------- Caméra (le flux reste ouvert : une seule demande d'autorisation)
+async function mobStream() {
+  if (MOB.stream && MOB.stream.getTracks().some(t => t.readyState === 'live')) { MOB.stream.getTracks().forEach(t => { t.enabled = true; }); return MOB.stream; }
+  MOB.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); mobLs('wcam', '1'); return MOB.stream;
 }
-function mobCamStop() { try { if (MOB.cam) MOB.cam.reset(); } catch (e) {} MOB.cam = null; }
+async function mobCamStart(onCode) {
+  mobCamStop(); const v = document.getElementById('mobVid'); if (!v) return; const tok = MOB.camTok = (MOB.camTok || 0) + 1;
+  try {
+    const st = await mobStream(); if (tok !== MOB.camTok) return; v.srcObject = st; v.muted = true; v.setAttribute('playsinline', ''); await v.play().catch(() => {});
+    if (tok !== MOB.camTok) return; const rd = new ZXing.BrowserMultiFormatReader(); MOB.cam = rd;
+    const loop = () => { if (tok !== MOB.camTok) return; if (v.videoWidth > 0 && !v.paused) { try { const res = rd.decode(v), t = String(res.getText() || '').trim(), n = Date.now(); if (t && !(t === MOB.last && n - MOB.lastT < 2500)) { MOB.last = t; MOB.lastT = n; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} onCode(t); } } catch (e) {} } MOB.camT = setTimeout(loop, 220); }; loop();
+  } catch (e) { toast('Caméra indisponible : autorise-la dans les réglages du navigateur'); }
+}
+function mobCamStop(release) {
+  MOB.camTok = (MOB.camTok || 0) + 1;
+  clearTimeout(MOB.camT); MOB.cam = null;
+  if (MOB.stream) { if (release) { MOB.stream.getTracks().forEach(t => t.stop()); MOB.stream = null; } else MOB.stream.getTracks().forEach(t => { t.enabled = false; }); }
+}
 function mobVid() { return '<div class="mvid"><video id="mobVid" muted playsinline></video><i></i></div>'; }
 function mobManual(ph) { return '<div class="mman"><input id="mobIn" inputmode="text" autocomplete="off" placeholder="' + ph + '"><button data-a="manual">OK</button></div>'; }
+function mobCamKeep() { if (MOB.view === 'speed' && MOB.speed && MOB.speed.step === 2 && !MOB.speed.done && !MOB.cam) mobCamStart(c => mobSpeedAdd(c)); }
 
 // ---------- Scan
+function mobLast(k) { return mobLs('wmoblast_' + k) || ''; }
 function mobScan() {
   const f = MOB.form;
   if (!f) return mobHead('Scan', true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '</div>';
-  if (!f.type) return mobHead('Scan', true) + '<div class="mbody"><div class="mcode">' + esc(f.code) + '</div><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="ftype" data-v="todo">' + mi('list', 26) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="ftype" data-v="ppwk">' + mi('list', 26) + '<b>PPWK</b></button>' : '') + '</div></div>';
-  const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr);
-  const mod = isP ? 'PPWK' : (f.mod || ms[0]), M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).includes(k);
-  return mobHead(isP ? 'Nouveau PPWK' : 'Nouvelle Todo', true) + '<div class="mbody mform">' +
-    '<label>Numéro<input id="fWb" value="' + esc(f.code) + '"></label>' +
-    (isP ? '<label>Catégorie<select id="fCat">' + mobCats().map(c => '<option value="' + esc(c.id) + '"' + (String(f.cat) === String(c.id) ? ' selected' : '') + '>' + esc(c.libelle) + '</option>').join('') + '</select></label>'
-      : '<label>Type<select id="fMod">' + ms.map(m => '<option value="' + m + '"' + (m === mod ? ' selected' : '') + '>' + MOB_LAB[m] + '</option>').join('') + '</select></label>') +
-    (has('nom_client') ? '<label>Nom du client<input id="fNom" value="' + esc(f.nom || '') + '"></label>' : '') +
-    (has('remarque') ? '<label>Remarque<textarea id="fRem" rows="3">' + esc(f.rem || '') + '</textarea></label>' : '') +
-    '<button class="mgo" data-a="fsave">Créer</button></div>';
+  if (!f.type) return mobHead('Scan', true) + '<div class="mbody"><div class="mcode">' + esc(f.code) + '</div><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="ftype" data-v="todo">' + mi('list', 32) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="ftype" data-v="ppwk">' + mi('file', 32) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr), mod = isP ? 'PPWK' : (f.mod || ms[0]), M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).some(f => (f && f.k || f) === k);
+  const opts = isP ? mobCats().map(c => [String(c.id), c.libelle]) : ms.map(m => [m, MOB_LAB[m] || m]);
+  const sel = isP ? String(f.cat || '') : String(mod || '');
+  return mobHead(isP ? 'Nouveau PPWK' : 'Nouvelle Todo', true) + '<div class="mbody mform"><label>Numéro<input id="fWb" value="' + esc(f.code) + '"></label>' +
+    '<div class="mlab">Catégorie</div><div class="mcats">' + opts.map(o => '<button data-a="fcat" data-v="' + esc(o[0]) + '" class="' + (sel === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
+    (has('nom_client') ? '<label>Nom client<input id="fNom" value="' + esc(f.nom || '') + '"></label>' : '') + (has('remarque') ? '<label>Remarque<textarea id="fRem" rows="3">' + esc(f.rem || '') + '</textarea></label>' : '') + '<button class="mgo" data-a="fsave">Créer</button></div>';
 }
 function mobScanCode(code) { MOB.form = { code: code, type: '' }; mobCamStop(); mobRender(); }
+function mobFormRead() { const f = MOB.form; if (!f) return; const g = s => { const e = $m(s); return e ? e.value : undefined; }; const c = g('#fWb'), n = g('#fNom'), r = g('#fRem'); if (c !== undefined) f.code = c; if (n !== undefined) f.nom = n; if (r !== undefined) f.rem = r; }
 function mobData(mod, o) {
-  const M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).includes(k), d = { waybill: o.code };
+  const M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).some(f => (f && f.k || f) === k), d = { waybill: o.code };
   if (has('nom_client') && o.nom) d.nom_client = o.nom; if (has('remarque') && o.rem) d.remarque = o.rem; if (o.cat) d.categorie_id = o.cat;
-  if (has('visibilite')) d.visibilite = (mod === 'AWB' || mod === 'RTO') ? 'prive' : 'agence';
-  return d;
+  d.visibilite = (mod === 'AWB' || mod === 'RTO') ? 'prive' : 'agence'; return d;
 }
-async function mobCreate(mod, o) { const id = await api('save', { module: mod, id: null, data: mobData(mod, o) }); try { cache[mod] = await api('list', { module: mod, archives: false }); } catch (e) {} return id; }
+async function mobCreate(mod, o) {
+  const d = mobData(mod, o), df = (stepsOf(mod, { categorie_id: o.cat || '' }).find(s => s.defaut === true) || {}).code || 'A_FAIRE', tmp = 'tmp_' + Date.now() + Math.random().toString(36).slice(2, 5);
+  const row = Object.assign({ id: tmp, etape: df, archive: false, cree_par: ME.email, cree_le: new Date().toISOString() }, d); (cache[mod] = cache[mod] || []).unshift(row); MOB.flash = tmp;
+  let id; try { id = await api('save', { module: mod, id: null, data: d }); } catch (e) { cache[mod] = cache[mod].filter(x => x !== row); throw e; }
+  if (id && typeof id === 'string') row.id = id; MOB.flash = ''; return id;
+}
+async function mobFormSave() {
+  const f = MOB.form; if (!f || MOB.busy) return; mobFormRead(); const code = String(f.code || '').trim(); if (!code) return toast('Numéro manquant');
+  const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr), mod = isP ? 'PPWK' : (f.mod || ms[0]);
+  if (isP && !f.cat) return toast('Choisis une catégorie');
+  MOB.busy = true;
+  try { await mobCreate(mod, { code: code, nom: f.nom, rem: f.rem, cat: isP ? f.cat : '' }); mobLs('wmoblast_' + (isP ? 'ppwk' : 'todo'), isP ? String(f.cat) : mod); MOB.form = null; mobOk('Créé'); MOB.view = 'scan'; MOB.busy = false; mobRender(); try { cache[mod] = await api('list', { module: mod, archives: false }); } catch (e) {} }
+  catch (e) { toast(e.message || 'Création impossible'); MOB.busy = false; }
+}
 
 // ---------- Live
-function mobHistGet() { try { return JSON.parse(localStorage.getItem('wmobhist') || '[]'); } catch (e) { return []; } }
-function mobHistSet(a) { try { localStorage.setItem('wmobhist', JSON.stringify(a.slice(0, 60))); } catch (e) {} }
+function mobHistGet() { try { return JSON.parse(mobLs('wmobhist') || '[]'); } catch (e) { return []; } }
+function mobHistSet(a) { mobLs('wmobhist', JSON.stringify(a.slice(0, 60))); }
 function mobLive() {
-  return mobHead('Live', true, '<button class="mall" data-a="lhist">' + mi('hist', 18) + ' Historique</button>') + '<div class="mbody mlive">' + mobVid() +
-    '<div class="mnum"><b id="mobNum">' + esc(MOB.liveQ || 'Scanne un code…') + '</b>' + (MOB.liveQ ? '<button data-a="lclear" aria-label="Annuler">' + mi('x', 20) + '</button>' : '') + '</div><div id="mobRes" class="mres">' + (MOB.liveHtml || '') + '</div></div>';
+  return mobHead('Live', true).replace('<span class="mag">', '<button class="mhh" data-a="lhist">' + mi('hist', 24) + 'Historique</button><span class="mag">') + '<div class="mbody">' + mobVid() + '<div class="mnumw"><div class="mnum" id="mobNum">' + (MOB.liveQ ? esc(MOB.liveQ) : 'Scanne un code…') + '</div>' + (MOB.liveQ ? '<button class="mnx2" data-a="lclear" aria-label="Effacer">' + mi('x', 26) + '</button>' : '') + '</div><div id="mobRes" class="mres">' + (MOB.liveHtml || '') + '</div></div>';
 }
-async function mobLiveCode(code) {
-  MOB.liveQ = code; const h = mobHistGet().filter(x => x.c !== code); h.unshift({ c: code, t: Date.now() }); mobHistSet(h); mobLiveSearch(code);
-}
+function mobLiveCode(code) { MOB.liveQ = code; const h = mobHistGet().filter(x => x.c !== code); h.unshift({ c: code, t: Date.now() }); mobHistSet(h); const n = $m('#mobNum'); if (n) n.textContent = code; mobLiveSearch(code); mobRender(); }
 async function mobLiveSearch(code) {
-  const n = $m('#mobNum'); if (n) n.textContent = code; const rs = $m('#mobRes'); if (rs) rs.innerHTML = '<p class="mmpty">Recherche…</p>';
-  let html = '';
+  const rs = $m('#mobRes'); if (rs) rs.innerHTML = '<p class="mmpty">Recherche…</p>'; let html = '';
   try { const srv = await api('search', { q: code.toLowerCase() }); html = srv.map(x => { let s = ''; try { s = sxHtml(x); } catch (e) {} return s ? '<div class="mxr" data-m="' + esc(x.module) + '" data-id="' + esc(x.id) + '">' + s + '</div>' : ''; }).join(''); } catch (e) { html = '<p class="mmpty">' + esc(e.message) + '</p>'; }
   MOB.liveHtml = html || '<p class="mmpty">Aucun résultat.</p>'; if (MOB.liveQ === code) { const r2 = $m('#mobRes'); if (r2) r2.innerHTML = MOB.liveHtml; }
 }
 function mobHistSheet() {
-  const h = mobHistGet(), o = document.createElement('div'); o.className = 'msheet'; o.id = 'mobSheet';
-  o.innerHTML = '<div class="mshb"></div><div class="msh"><div class="msht"><b>Historique</b>' + (h.length ? '<button class="mall mdk" data-a="hall">Tout vider</button>' : '') + '<button data-a="shx" aria-label="Fermer">' + mi('x', 20) + '</button></div><div class="msl">' +
-    (h.map((x, i) => '<div class="mhr"><button data-a="hpick" data-i="' + i + '"><b>' + esc(x.c) + '</b><i>' + mobAgo(x.t) + '</i></button><button data-a="hdel" data-i="' + i + '" aria-label="Supprimer">' + mi('trash', 18) + '</button></div>').join('') || '<p class="mmpty">Historique vide.</p>') + '</div></div>';
-  const old = document.getElementById('mobSheet'); if (old) old.remove(); document.getElementById('mob').appendChild(o);
+  const h = mobHistGet(); let s = document.getElementById('mobSheet'); if (!s) { s = document.createElement('div'); s.id = 'mobSheet'; s.onclick = mobClick; document.body.appendChild(s); }
+  s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>Historique</b>' + (h.length ? '<button class="mall" data-a="hall">Tout vider</button>' : '') + '<button data-a="shx" aria-label="Fermer">' + mi('x', 26) + '</button></div><div class="mhl">' + (h.map((x, i) => '<div class="mhr"><button data-a="hpick" data-i="' + i + '"><b>' + esc(x.c) + '</b><i>' + mobAgo(x.t) + '</i></button><button class="mhd" data-a="hdel" data-i="' + i + '" aria-label="Supprimer">' + mi('trash', 24) + '</button></div>').join('') || '<p class="mmpty">Historique vide.</p>') + '</div></div>';
 }
 
 // ---------- Speed Scan
 function mobSpeed() {
-  const s = MOB.speed || (MOB.speed = { step: 0, type: '', mod: '', cat: '', codes: [], done: null });
-  if (s.done) return mobHead('Speed Scan', true) + '<div class="mbody"><div class="msum"><b>' + s.done.ok + '</b><span>créé' + (s.done.ok > 1 ? 's' : '') + '</span>' + (s.done.ko ? '<p class="mko">' + s.done.ko + ' en échec : ' + esc(s.done.errs.join(' · ')) + '</p>' : '') + '</div><button class="mgo" data-a="sfin">Terminé</button></div>';
-  if (!s.step) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">Série de codes pour…</p><div class="mchoice"><button data-a="stype" data-v="todo">' + mi('list', 26) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="stype" data-v="ppwk">' + mi('list', 26) + '<b>PPWK</b></button>' : '') + '</div></div>';
-  if (s.step === 1) { const opts = s.type === 'ppwk' ? mobCats().map(c => [String(c.id), String(c.libelle)]) : mobMods().filter(mobWr).map(m => [m, MOB_LAB[m]]);
-    return mobHead('Catégorie', true) + '<div class="mbody"><div class="mpick">' + opts.map(o => '<button data-a="scat" data-v="' + esc(o[0]) + '">' + esc(o[1]) + '</button>').join('') + '</div></div>'; }
-  return mobHead((s.type === 'ppwk' ? mobCatName(s.cat) : MOB_LAB[s.mod]), true) + '<div class="mbody mlive">' + mobVid() + mobManual('ou saisis un numéro') +
-    '<div class="mcodes">' + (s.codes.map((c, i) => '<div class="mhr"><span><b>' + esc(c) + '</b></span><button data-a="sdel" data-i="' + i + '" aria-label="Supprimer">' + mi('trash', 18) + '</button></div>').join('') || '<p class="mmpty">Scanne les codes un par un.</p>') + '</div></div>' +
-    '<div class="mdock"><button class="mgo" data-a="sdone"' + (s.codes.length ? '' : ' disabled') + '>Terminer (' + s.codes.length + ')</button></div>';
+  const S = MOB.speed || (MOB.speed = { step: 0, type: '', mod: '', cat: '', codes: [], done: null });
+  if (S.done) return mobHead('Speed Scan', true) + '<div class="mbody"><div class="msum">' + mi('check', 56) + '<h2>' + S.done.ok + ' créé' + (S.done.ok > 1 ? 's' : '') + '</h2>' + (S.done.ko ? '<p class="mko">' + S.done.ko + ' en erreur</p>' + S.done.errs.map(e => '<p class="mko">' + esc(e) + '</p>').join('') : '') + '<button class="mgo" data-a="sfin">Terminé</button></div></div>';
+  if (S.step === 0) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="stype" data-v="todo">' + mi('list', 32) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="stype" data-v="ppwk">' + mi('file', 32) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  if (S.step === 1) { const opts = S.type === 'ppwk' ? mobCats().map(c => [String(c.id), c.libelle]) : mobMods().filter(mobWr).map(m => [m, MOB_LAB[m] || m]); const last = mobLast(S.type); return mobHead('Catégorie', true) + '<div class="mbody"><div class="mcats big">' + opts.map(o => '<button data-a="scat" data-v="' + esc(o[0]) + '" class="' + (last === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div></div>'; }
+  const lab = S.type === 'ppwk' ? mobCatName(S.cat) : (MOB_LAB[S.mod] || S.mod);
+  return mobHead(lab, true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '<div class="mcl">' + S.codes.map((c, i) => '<div class="mcr" data-id="' + esc(c) + '"><b>' + esc(c) + '</b><button data-a="sdel" data-i="' + i + '" aria-label="Retirer">' + mi('trash', 24) + '</button></div>').join('') + '</div>' + (S.codes.length ? '<button class="mgo" data-a="sdone">Terminer (' + S.codes.length + ')</button>' : '') + '</div>';
 }
-function mobSpeedAdd(c) { const s = MOB.speed; if (!s || s.step !== 2 || !c || s.codes.includes(c)) return; s.codes.push(c); mobRender(); }
+function mobSpeedAdd(code) { const S = MOB.speed; if (!S) return; if (S.codes.includes(code)) { toast('Déjà ajouté'); return; } S.codes.unshift(code); MOB.flash = code; mobRender(); }
 async function mobSpeedDone() {
-  const s = MOB.speed; if (!s || !s.codes.length || MOB.busy) return; MOB.busy = true; mobCamStop();
-  const done = { ok: 0, ko: 0, errs: [] };
-  for (const c of s.codes) { try { await mobCreate(s.type === 'ppwk' ? 'PPWK' : s.mod, { code: c, cat: s.type === 'ppwk' ? s.cat : '' }); done.ok++; } catch (e) { done.ko++; done.errs.push(c + ' (' + e.message + ')'); } }
-  s.done = done; MOB.busy = false; mobRender();
+  const S = MOB.speed; if (!S || MOB.busy) return; MOB.busy = true; mobCamStop(); const isP = S.type === 'ppwk', mod = isP ? 'PPWK' : S.mod; let ok = 0, ko = 0; const errs = [];
+  for (const c of S.codes.slice().reverse()) { try { await mobCreate(mod, { code: c, cat: isP ? S.cat : '' }); ok++; } catch (e) { ko++; errs.push(c + ' : ' + (e.message || 'erreur')); } }
+  mobLs('wmoblast_' + S.type, isP ? String(S.cat) : S.mod); S.done = { ok: ok, ko: ko, errs: errs }; MOB.busy = false; mobRender(); try { cache[mod] = await api('list', { module: mod, archives: false }); } catch (e) {}
 }
 
-// ---------- caméra selon la vue + événements
-function mobCamKeep() { if (MOB.view === 'speed' && MOB.speed && MOB.speed.step === 2 && !MOB.cam) mobCamStart(c => mobSpeedAdd(c)); }
-function mobAfter() {
+// ---------- Biblio, Entreprises, Points relais, Carte
+function mobGen() {
+  const g = MOB.gd; if (!g) return mobHead('', true);
+  return mobHead(g.title, true) + '<div class="mbody"><div class="mdl">' + g.lines.map(l => '<div class="mdr"><span>' + esc(l[0]) + '</span><b>' + (l[2] ? l[1] : esc(l[1])) + '</b></div>').join('') + '</div>' + (g.btns || []).map(b => '<a class="mfull" href="' + esc(b[1]) + '" target="_blank" rel="noopener">' + mi('ext', 22) + esc(b[0]) + '</a>').join('') + '</div>';
+}
+function mobSearchBox(ph) { return '<div class="msr">' + mi('search', 24) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="' + ph + '" autocomplete="off"></div>'; }
+function mobLibRows() { const q = mobNorm(MOB.q); return (cache.LIBRARY || []).filter(r => !q || mobNorm([r.titre, r.texte, r.mots_cles].join(' ')).includes(q)).map(r => '<button class="mli" data-a="libopen" data-id="' + esc(r.id) + '"><b>' + esc(r.titre) + '</b><span>' + esc(String(r.texte || '').slice(0, 110)) + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>'; }
+function mobLibList() { return mobHead('Bibliothèque', true) + '<div class="mbody">' + mobSearchBox('Rechercher…') + '<div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : mobLibRows()) + '</div></div>'; }
+function mobEntRows() {
+  const q = mobNorm(MOB.q); const L = cache.ENTREPRISES || []; if (q.length < 2) return '<p class="mmpty">Tape au moins 2 lettres (nom, adresse ou compte).</p>';
+  const out = []; for (const r of L) { if (mobNorm([r.nom, r.adresse, r.comptes].join(' ')).includes(q)) { out.push(r); if (out.length >= 40) break; } }
+  return out.map(r => '<button class="mli" data-a="entopen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.adresse || '') + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>';
+}
+function mobEntList() { return mobHead('Entreprises', true) + '<div class="mbody">' + mobSearchBox('Nom, adresse ou compte…') + '<div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : mobEntRows()) + '</div></div>'; }
+function mobPrRows() {
+  const w = mobNorm(MOB.q).split(/\s+/).filter(Boolean), rt = MOB.route || ''; const L = (cache.PR || []).filter(r => (!rt || String(r.route || '') === rt) && (() => { const h = mobNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.instructions, r.route].join(' ')); return w.every(x => h.includes(x)); })()).slice(0, 60);
+  return L.map(r => '<button class="mli' + (r.absent_le ? ' mabs' : '') + '" data-a="propen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.code_pr) + ' · ' + esc(r.code_relais) + (r.route ? ' · ' + esc(r.route) : '') + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>';
+}
+function mobPrList() {
+  const routes = [...new Set((cache.PR || []).map(r => String(r.route || '')).filter(Boolean))].sort();
+  return mobHead('Points relais', true) + '<div class="mbody">' + mobSearchBox('Nom, code, adresse…') + (routes.length ? '<div class="mchips"><button data-a="proute" data-k="" class="' + (!MOB.route ? 'mon' : '') + '">Toutes</button>' + routes.map(x => '<button data-a="proute" data-k="' + esc(x) + '" class="' + (MOB.route === x ? 'mon' : '') + '">' + esc(x) + '</button>').join('') + '</div>' : '') + '<div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : mobPrRows()) + '</div></div>';
+}
+function mobCarte() { return mobHead('Carte', true) + '<div class="mbody mmapw"><div id="mobMap" class="mmap"></div></div>'; }
+async function mobOpenSpecial(k) {
+  MOB.q = ''; MOB.back = 'home'; MOB.route = '';
+  if (k === 'carte') return mobGo('carte');
+  if (k === 'lib') { MOB.loading = !cache.LIBRARY; mobGo('lib'); if (!cache.LIBRARY) { try { cache.LIBRARY = await api('lib_list'); } catch (e) { cache.LIBRARY = []; toast(e.message); } MOB.loading = false; if (MOB.view === 'lib') mobRender(); } }
+  else if (k === 'ent') { MOB.loading = !cache.ENTREPRISES; mobGo('ent'); if (!cache.ENTREPRISES) { try { cache.ENTREPRISES = await api('ent_list'); } catch (e) { cache.ENTREPRISES = []; toast(e.message); } MOB.loading = false; if (MOB.view === 'ent') mobRender(); } }
+  else if (k === 'pr') { MOB.loading = !cache.PR; mobGo('pr'); if (!cache.PR) { try { cache.PR = await api('pr_list', {}); } catch (e) { cache.PR = []; toast(e.message); } MOB.loading = false; if (MOB.view === 'pr') mobRender(); } }
+}
+function mobShowGen(title, lines, btns, back) { MOB.gd = { title: title, lines: lines, btns: btns }; MOB.back = back; MOB.view = 'gen'; mobRender(); }
+
+// ---------- Barre de progression (haut de l'écran) + rechargement
+function mobProg(p) {
+  let b = document.getElementById('mobProg'); if (!b) { b = document.createElement('div'); b.id = 'mobProg'; b.innerHTML = '<i></i>'; document.body.appendChild(b); }
+  clearTimeout(mobProg.t); clearInterval(mobProg.i); const bar = b.firstChild;
+  if (p === 'start') { b.className = 'on'; bar.style.width = '8%'; let w = 8; mobProg.i = setInterval(() => { w += (88 - w) * 0.08; bar.style.width = w + '%'; }, 120); }
+  else { bar.style.width = '100%'; mobProg.t = setTimeout(() => { b.className = ''; bar.style.width = '0'; }, 450); }
+}
+async function mobReload() {
+  if (MOB.rl) return; MOB.rl = true; mobProg('start');
+  try { await reloadAll(); await mobLoad(true); } catch (e) {}
+  MOB.rl = false; mobProg('end'); MOB.pull = 0; const b = $m('.mbody'); if (b) { b.style.transition = 'transform .25s'; b.style.transform = ''; } const r = $m('.mrf'); if (r) r.classList.remove('on'); mobRender(); mobOk('À jour');
+}
+function mobPtr() {
+  let y0 = null, dy = 0, bd = null; const ok = e => { const b = e.target.closest && e.target.closest('.mbody'); return b && !['scan', 'live', 'speed', 'carte'].includes(MOB.view) && b.scrollTop <= 0 ? b : null; };
+  document.addEventListener('touchstart', e => { if (!MOB.on || MOB.rl) return; bd = ok(e); y0 = bd ? e.touches[0].clientY : null; dy = 0; if (bd) bd.style.transition = 'none'; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (y0 === null || !bd) return; dy = e.touches[0].clientY - y0; if (dy <= 0) { bd.style.transform = ''; return; } const t = Math.min(110, dy * 0.5); bd.style.transform = 'translateY(' + t + 'px)'; const r = $m('.mrf'); if (r) { r.classList.add('on'); r.style.setProperty('--t', t); r.dataset.rdy = t > 45 ? '1' : ''; } }, { passive: true });
+  document.addEventListener('touchend', () => { if (y0 === null || !bd) return; const b = bd, go = dy > 90; y0 = null; bd = null; const r = $m('.mrf');
+    if (go) { b.style.transition = 'transform .2s'; b.style.transform = 'translateY(64px)'; mobReload(); } else { b.style.transition = 'transform .25s'; b.style.transform = ''; if (r) r.classList.remove('on'); } }, { passive: true });
+}
+
+// ---------- clics
+function mobModRows() { const m = MOB.lm, q = mobNorm(MOB.q); const rows = (cache[m] || []).filter(r => r.archive !== true && (!q || mobNorm([r.waybill, mobName(m, r), r.demande, r.motif_cb].join(' ')).includes(q))).sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le))).slice(0, 80); return rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>'; }
+function mobBack() {
   const v = MOB.view;
-  if (v === 'scan' && !MOB.form && !MOB.cam) mobCamStart(c => mobScanCode(c));
-  else if (v === 'live' && !MOB.cam) mobCamStart(c => mobLiveCode(c));
-  else if (v === 'speed') mobCamKeep();
-  if (!['scan', 'live', 'speed'].includes(v)) mobCamStop();
+  if (v === 'scan' && MOB.form) { if (MOB.form.type) MOB.form.type = ''; else MOB.form = null; return mobRender(); }
+  if (v === 'speed' && MOB.speed && !MOB.speed.done && MOB.speed.step > 0) { MOB.speed.step--; if (MOB.speed.step < 2) MOB.speed.codes = []; mobCamStop(); return mobRender(); }
+  if (v === 'detail' || v === 'gen') return mobGo(MOB.back || 'todo');
+  mobGo('home');
 }
-function mobPcPage(k) {
-  document.documentElement.setAttribute('data-mobpc', '1');
-  const b = [...document.querySelectorAll('[data-m="' + k + '"]')].find(x => x.tagName === 'BUTTON' || x.tagName === 'A' || x.closest('nav')); if (b) b.click();
-  let f = document.getElementById('mobBack'); if (!f) { f = document.createElement('button'); f.id = 'mobBack'; f.innerHTML = mi('back', 18) + ' Mobile'; f.onclick = () => { document.documentElement.removeAttribute('data-mobpc'); f.remove(); mobRender(); }; document.body.appendChild(f); }
-}
-async function mobReload() { try { await reloadAll(); await mobLoad(true); } catch (e) {} mobRender(); }
 function mobClick(e) {
-  const b = e.target.closest('[data-a]'); if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { MOB.dm = sx.dataset.m; MOB.did = sx.dataset.id; MOB.back = 'live'; mobCamStop(); MOB.view = 'detail'; mobRender(); } } return; }
+  const b = e.target.closest('[data-a]');
+  if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { MOB.dm = sx.dataset.m; MOB.did = sx.dataset.id; MOB.back = 'live'; mobCamStop(); MOB.view = 'detail'; mobRender(); } } return; }
   const a = b.dataset.a, d = b.dataset;
-  if (a === 'tab') { mobGo(d.v); }
+  if (a === 'tab') { if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
   else if (a === 'open') { if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
-  else if (a === 'back') { if (MOB.view === 'scan' && MOB.form && MOB.form.type) { MOB.form.type = ''; mobRender(); } else if (MOB.view === 'speed' && MOB.speed && MOB.speed.step && !MOB.speed.done) { MOB.speed.step--; MOB.speed.codes = MOB.speed.step ? MOB.speed.codes : []; mobCamStop(); mobRender(); } else { const bk = MOB.view === 'detail' ? (MOB.back || 'todo') : 'home'; mobGo(bk); } }
-  else if (a === 'tile') mobPcPage(d.k);
+  else if (a === 'back') mobBack();
+  else if (a === 'tile') { if (d.k === 'cctv') mobOpenMod('CCTV'); else if (d.k === 'scms') mobOpenMod('SECURITY'); else mobOpenSpecial(d.k); }
   else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
   else if (a === 'card') { MOB.dm = d.m; MOB.did = d.id; MOB.back = MOB.view; mobCamStop(); MOB.view = 'detail'; mobRender(); }
+  else if (a === 'rowstep') mobStepSheet(d.m, d.id)
   else if (a === 'copy') { try { navigator.clipboard.writeText(d.v); toast('Copié'); } catch (x) { toast(d.v); } }
-  else if (a === 'stepsheet') mobStepSheet();
-  else if (a === 'shx') { const s = document.getElementById('mobSheet'); if (s) s.remove(); }
-  else if (a === 'setstep') { const s = document.getElementById('mobSheet'); if (s) s.remove(); const r = mobFind(MOB.dm, MOB.did); if (r && r.etape !== d.c) mobStep(MOB.dm, r, d.c); }
+  else if (a === 'stepsheet') mobStepSheet()
+  else if (a === 'shx') mobSheetClose()
+  else if (a === 'setstep') { mobSheetClose(); const r = mobFind(MOB.dm, MOB.did); if (r && r.etape !== d.c) mobStep(MOB.dm, r, d.c); }
   else if (a === 'full') { const r = mobFind(MOB.dm, MOB.did); if (r) { cur = MOB.dm; openDetail(r); } }
   else if (a === 'ntap') { const n = NOT.items.find(x => x.id === d.id); if (n) { setRead(n); const r = n.module && mobFind(n.module, n.ref_id); if (r) { MOB.dm = n.module; MOB.did = n.ref_id; MOB.back = 'notifs'; MOB.view = 'detail'; } mobRender(); } }
-  else if (a === 'nok') { const n = NOT.items.find(x => x.id === d.id); if (n) { delNotif(n); mobRender(); } }
-  else if (a === 'nall') { ask('Tout valider ?', 'Toutes les notifications seront supprimées définitivement.', 'Tout valider').then(ok => { if (!ok) return; NOT.items = []; NOT.unread = 0; drawBadges(); mobRender(); enqueue(() => api('notif_clear'), () => pollNotifs()); }); }
+  else if (a === 'nok') { const n = NOT.items.find(x => x.id === d.id); if (n) { const el = b.closest('.mnt'); if (el) el.classList.add('mout'); setTimeout(() => { delNotif(n); mobRender(); }, 260); } }
+  else if (a === 'nall') { ask('Tout valider ?', 'Toutes les notifications seront supprimées définitivement.', 'Tout valider').then(ok => { if (!ok) return; document.querySelectorAll('#mob .mnt').forEach(x => x.classList.add('mout')); setTimeout(() => { NOT.items = []; NOT.unread = 0; drawBadges(); mobRender(); enqueue(() => api('notif_clear'), () => pollNotifs()); }, 260); }); }
   else if (a === 'msgs') document.getElementById('bMsg').click();
   else if (a === 'envoi') envOuvrir();
-  else if (a === 'params') document.getElementById('bSet').click();
-  else if (a === 'pc') { mobSetPref('0'); }
+  else if (a === 'params') mobOpenSet();
+  else if (a === 'pc') mobSetPref('0');
   else if (a === 'out') logout();
   else if (a === 'manual') { const i = document.getElementById('mobIn'), v = i ? i.value.trim() : ''; if (!v) return; i.value = ''; if (MOB.view === 'scan') mobScanCode(v); else if (MOB.view === 'speed') mobSpeedAdd(v); }
-  else if (a === 'ftype') { MOB.form.type = d.v; MOB.form.mod = ''; MOB.form.cat = (mobCats()[0] || {}).id || ''; mobRender(); }
-  else if (a === 'fsave') mobFormSave();
+  else if (a === 'ftype') { MOB.form.type = d.v; const L = mobLast(d.v); if (d.v === 'ppwk') { const cs = mobCats(); MOB.form.cat = cs.some(c => String(c.id) === L) ? L : (cs[0] ? String(cs[0].id) : ''); } else { const ms = mobMods().filter(mobWr); MOB.form.mod = ms.includes(L) ? L : ms[0] || ''; } mobRender(); }
+  else if (a === 'fcat') { mobFormRead(); if (MOB.form.type === 'ppwk') MOB.form.cat = d.v; else MOB.form.mod = d.v; mobRender(); }
+  else if (a === 'fsave') mobFormSave()
   else if (a === 'lclear') { MOB.liveQ = ''; MOB.liveHtml = ''; MOB.last = ''; mobRender(); }
-  else if (a === 'lhist') mobHistSheet();
-  else if (a === 'hpick') { const h = mobHistGet()[Number(d.i)]; const s = document.getElementById('mobSheet'); if (s) s.remove(); if (h) { MOB.liveQ = h.c; mobRender(); mobLiveSearch(h.c); } }
+  else if (a === 'lhist') mobHistSheet()
+  else if (a === 'hpick') { const h = mobHistGet()[Number(d.i)]; mobSheetClose(); if (h) { MOB.liveQ = h.c; mobRender(); mobLiveSearch(h.c); } }
   else if (a === 'hdel') { const h = mobHistGet(); h.splice(Number(d.i), 1); mobHistSet(h); mobHistSheet(); }
   else if (a === 'hall') { mobHistSet([]); mobHistSheet(); }
   else if (a === 'stype') { MOB.speed.type = d.v; MOB.speed.step = 1; mobRender(); }
-  else if (a === 'scat') { if (MOB.speed.type === 'ppwk') MOB.speed.cat = d.v; else MOB.speed.mod = d.v; MOB.speed.step = 2; mobRender(); }
+  else if (a === 'scat') { if (MOB.speed.type === 'ppwk') MOB.speed.cat = d.v; else MOB.speed.mod = d.v; MOB.speed.step = 2; MOB.speed.codes = []; mobRender(); }
   else if (a === 'sdel') { MOB.speed.codes.splice(Number(d.i), 1); mobRender(); }
-  else if (a === 'sdone') mobSpeedDone();
+  else if (a === 'sdone') mobSpeedDone()
   else if (a === 'sfin') { MOB.speed = null; mobGo('home'); }
+  else if (a === 'libopen') { const r = (cache.LIBRARY || []).find(x => String(x.id) === d.id); if (!r) return; const lk = mobJ(r.liens).filter(x => x && x.url).map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.titre || x.url) + '</a>').join('<br>'); const L = [['Texte', r.texte || '—']]; if (lk) L.push(['Liens', lk, true]); if (r.mots_cles) L.push(['Mots-clés', r.mots_cles]); mobShowGen(r.titre, L, [], 'lib'); }
+  else if (a === 'entopen') { const r = (cache.ENTREPRISES || []).find(x => String(x.id) === d.id); if (!r) return; const cp = mobJ(r.comptes).map(x => esc(x.numero) + (x.commentaire ? ' <small>(' + esc(x.commentaire) + ')</small>' : '')).join('<br>'); const rt = mobJ(r.routes).map(x => esc(x.nom) + [x.m13 ? ' M13' : '', x.m20 ? ' M20' : '', x.pu ? ' PU' : '', x.del ? ' DEL' : ''].join('')).join('<br>'); const L = []; if (r.adresse) L.push(['Adresse', r.adresse]); if (cp) L.push(['Comptes', cp, true]); if (rt) L.push(['Routes', rt, true]); if (r.commentaire) L.push(['Commentaire', r.commentaire]); mobShowGen(r.nom, L, r.adresse ? [['Itinéraire', mobMapLink(r.adresse)]] : [], 'ent'); }
+  else if (a === 'propen') { const r = (cache.PR || []).find(x => String(x.id) === d.id); if (!r) return; const L = [['Code PR', r.code_pr], ['Code relais', r.code_relais]]; if (r.route) L.push(['Route', r.route]); if (r.adresse) L.push(['Adresse', r.adresse]); if (r.instructions) L.push(['Instructions', r.instructions]); if (r.absent_le) L.push(['Absent le', fdate(r.absent_le)]); mobShowGen(r.nom, L, r.adresse ? [['Itinéraire', mobMapLink(r.adresse)]] : [], 'pr'); }
+  else if (a === 'proute') { MOB.route = d.k; mobRender(); }
 }
-async function mobFormSave() {
-  if (MOB.busy) return; const f = MOB.form, g = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
-  const isP = f.type === 'ppwk', mod = isP ? 'PPWK' : (g('fMod') || mobMods()[0]), o = { code: g('fWb'), cat: isP ? g('fCat') : '', nom: g('fNom'), rem: g('fRem') };
-  if (!o.code) return toast('Numéro obligatoire'); if (isP && !o.cat) return toast('Catégorie obligatoire');
-  MOB.busy = true;
-  try { await mobCreate(mod, o); toast('Créé'); MOB.form = null; MOB.view = 'scan'; MOB.last = ''; } catch (e) { toast(e.message); }
-  MOB.busy = false; mobRender();
-}
-document.addEventListener('change', e => { if (e.target && e.target.id === 'fMod' && MOB.form) { MOB.form.mod = e.target.value; MOB.form.code = (document.getElementById('fWb') || {}).value || MOB.form.code; mobRender(); } });
-document.addEventListener('keydown', e => { if (MOB.on && e.key === 'Enter' && e.target && e.target.id === 'mobIn') { const b = document.querySelector('#mob [data-a="manual"]'); if (b) b.click(); } });
+document.addEventListener('input', e => {
+  if (!MOB.on) return; const i = e.target; if (!i || !i.id) return;
+  if (i.id === 'mobQ') { MOB.q = i.value; const r = $m('#mobRes'); if (!r) return; const v = MOB.view; r.innerHTML = v === 'mod' ? mobModRows() : v === 'lib' ? mobLibRows() : v === 'ent' ? mobEntRows() : v === 'pr' ? mobPrRows() : r.innerHTML; }
+});
+document.addEventListener('keydown', e => { if (!MOB.on || e.key !== 'Enter') return; if (e.target && e.target.id === 'mobIn') { const b = $m('[data-a="manual"]'); if (b) b.click(); } });
+document.addEventListener('visibilitychange', () => { if (!MOB.on) return; if (document.hidden) mobCamStop(true); else if (['scan', 'live', 'speed'].includes(MOB.view)) mobRender(); });
 
-// glisser vers le bas pour recharger (toutes les pages, sans indication)
-(function () {
-  let y0 = null, ok = false;
-  document.addEventListener('touchstart', e => { if (!MOB.on || document.documentElement.hasAttribute('data-mobpc')) return; const b = e.target.closest('#mob .mbody'); ok = !!b && b.scrollTop <= 0 && !['scan', 'live', 'speed'].includes(MOB.view); y0 = ok ? e.touches[0].clientY : null; }, { passive: true });
-  document.addEventListener('touchend', e => { if (y0 === null || !ok) return; const dy = (e.changedTouches[0] || {}).clientY - y0; y0 = null; if (dy > 90) mobReload(); }, { passive: true });
-})();
-
+// ---------- bascule PC / mobile
 function mobApply() {
   const want = mobWanted() && !!window.ME;
   if (want === MOB.on) { if (want) mobRender(); mobSw(); return; }
   MOB.on = want; if (want) document.documentElement.setAttribute('data-mob', '1'); else document.documentElement.removeAttribute('data-mob');
   const e = mobEl(); e.onclick = mobClick;
-  if (want) { MOB.view = 'home'; mobRender(); mobLoad().then(mobRender); } else { mobCamStop(); e.innerHTML = ''; document.documentElement.removeAttribute('data-mobpc'); }
+  if (want) { MOB.view = 'home'; mobRender(); mobLoad().then(mobRender); } else { mobCamStop(true); e.innerHTML = ''; }
   mobSw();
 }
 function mobSw() {
@@ -6711,7 +6890,17 @@ function mobSw() {
   if (!show) { if (s) s.remove(); return; }
   if (!s) { s = document.createElement('button'); s.id = 'mobSw'; s.textContent = 'Version mobile'; s.onclick = () => mobSetPref('1'); document.body.appendChild(s); }
 }
-(function waitMe() { if (window.ME && window.ME.etapes && typeof NOT !== 'undefined') { mobApply(); window.addEventListener('resize', () => { try { if (localStorage.getItem('wmob') === null) mobApply(); } catch (e) {} }); setInterval(() => { if (MOB.on && !['scan', 'live', 'speed', 'detail'].includes(MOB.view) && !document.documentElement.hasAttribute('data-mobpc')) mobRender(); }, 20000); } else setTimeout(waitMe, 600); })();
+(function waitMe() { if (window.ME && window.ME.etapes && typeof NOT !== 'undefined') { mobApply(); window.addEventListener('resize', () => { if (localStorage.getItem('wmob') === null) mobApply(); }); mobPtr(); } else setTimeout(waitMe, 300); })();
+
+// ---------- Paramètres : version téléphone (liste des sections, puis la section)
+function mobOpenSet() { MOB.setPane = false; document.getElementById('bSet').click(); setTimeout(mobSetFix, 60); }
+function mobSetFix() {
+  if (!MOB.on) return; const set = document.querySelector('#sSet .set'); if (!set) return; set.classList.toggle('mp', !!MOB.setPane);
+  const tt = document.querySelector('#sSet .sh .tt'); let bk = document.getElementById('mobSetBk');
+  if (MOB.setPane && tt && !bk) { bk = document.createElement('button'); bk.id = 'mobSetBk'; bk.className = 'ico sm'; bk.setAttribute('aria-label', 'Retour'); bk.innerHTML = mi('back', 26); bk.onclick = () => { MOB.setPane = false; document.getElementById('mobSetBk') && document.getElementById('mobSetBk').remove(); mobSetFix(); }; tt.insertBefore(bk, tt.firstChild); }
+  if (!MOB.setPane && bk) bk.remove();
+}
+(function mobSetWatch() { const s = document.getElementById('sSet'); if (!s) return; new MutationObserver(() => mobSetFix()).observe(s, { childList: true }); document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#sSet .snav button'); if (b && MOB.on) MOB.setPane = true; }, true); })();
 
 function itpOut(dl){
   if (!itpReady()) return;
