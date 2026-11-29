@@ -2080,10 +2080,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 #bUpd.hide{display:none}
 footer #sync{display:none!important}
 #bRef .sdot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--green);pointer-events:none;box-sizing:border-box;transition:background .3s,opacity .2s}
-#bRef.sw .sdot{opacity:0}
-#bRef.sw:not(.spin):not(.ok) .rfr{opacity:1;animation:rfspin .9s linear infinite}
-#bRef.sw:not(.spin):not(.ok) .rfp{stroke-dashoffset:72}
-#bRef.sw svg:not(.rfr){animation:none}
+#bRef.sy .sdot{opacity:0}
+#bRef.sy:not(.spin):not(.ok) .rfr{opacity:1;animation:rfspin .9s linear infinite}
+#bRef.sy:not(.spin):not(.ok) .rfp{stroke-dashoffset:72}
+#bRef.sy svg:not(.rfr){animation:none}
 #bRef .rft{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:5px;font:700 11px var(--disp);color:#cfd6e6;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 #bRef.spin .rft,#bRef.ok .rft{opacity:1}
 #bRef.er .sdot{background:var(--red)}
@@ -2167,8 +2167,11 @@ html[data-envbox="0"] #envBox{display:none!important}
 .mrgpv{width:100%;height:min(62vh,640px);min-height:380px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
 .itp2 #mrgN{width:100%}
 .flow.vt{flex-direction:column;align-items:stretch;gap:5px;overflow-x:visible;overflow-y:auto;max-height:60vh;padding:6px 2px}
-.flow.vt .stp{flex:none;min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:7px 12px}
-.flow.vt .stp .wh{margin-left:auto;text-align:right}
+.flow.vt .stp{flex:none;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;justify-items:start;column-gap:12px;text-align:left;padding:7px 8px}
+.flow.vt .stp .wh{grid-column:1;grid-row:1;justify-self:end;text-align:right;min-height:0}
+.flow.vt .stp .dot{grid-column:2;grid-row:1}
+.flow.vt .stp .nm{grid-column:3;grid-row:1}
+#mBand .sheet:has(.flow.vt){max-width:470px}
 .flow.vt .stp::before,.flow.vt .stp::after{display:none}
 .flow.vt .stp.fin .dot{background:#2e9d5b;color:#fff;border-color:#2e9d5b}
 .flow.vt .stp.fin{border-color:#2e9d5b}
@@ -2177,55 +2180,55 @@ html[data-envbox="0"] #envBox{display:none!important}
 .card.etal::after{content:"Alerte";position:absolute;top:3px;right:6px;font-size:10px;font-weight:800;color:#f08a00;letter-spacing:.3px}
 html[data-mob="1"] body{overflow:hidden}
 #mob,#mobProg,#mobSheet{display:none}
-html[data-mob="1"] #mob{display:flex;flex-direction:column;position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--ink);font:17px/1.35 var(--body);-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
-html[data-mob="1"] #mobSheet{display:block;position:fixed;inset:0;z-index:16;color:var(--ink);font:17px/1.35 var(--body)}
+html[data-mob="1"] #mob{display:flex;flex-direction:column;position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--ink);font:19px/1.35 var(--body);-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+html[data-mob="1"] #mobSheet{display:block;position:fixed;inset:0;z-index:16;color:var(--ink);font:19px/1.35 var(--body)}
 html[data-mob="1"] #mobProg{display:block;position:fixed;top:0;left:0;right:0;height:5px;z-index:17;opacity:0;pointer-events:none;transition:opacity .25s}
 #mobProg.on{opacity:1}#mobProg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffb089);transition:width .25s}
 html[data-mob="1"] #ntoasts{display:none!important}
-html[data-mob="1"] #toast{font-size:17px}
+html[data-mob="1"] #toast{font-size:19px}
 #mob button,#mobSheet button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 #mob .mic,#mobSheet .mic{flex:none}
 #mob .mh{flex:none;box-sizing:content-box;height:60px;padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;gap:12px;background:#2a2d33;color:#fff;position:relative;z-index:2}
 #mob .mhb{width:44px;height:44px;margin-left:-8px;display:grid;place-items:center;color:#fff}
-#mob .mlogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:#fff}
-#mob .mht{flex:1;font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mob .mag{font-size:14px;opacity:.55;white-space:nowrap}
-#mob .mhh{display:flex;align-items:center;gap:6px;color:#ffb089;font-weight:700;font-size:16px}
+#mob .mlogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:25px;color:#fff}
+#mob .mht{flex:1;font-size:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mob .mag{font-size:16px;opacity:.55;white-space:nowrap}
+#mob .mhh{display:flex;align-items:center;gap:6px;color:#ffb089;font-weight:700;font-size:18px}
 #mob .mrf{flex:none;height:0;position:relative;z-index:1}
 #mob .mrf::before{content:"";position:absolute;left:50%;top:14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--orange);opacity:0;animation:mspin .8s linear infinite}
 #mob .mrf.on::before{opacity:1}
 @keyframes mspin{to{transform:rotate(360deg)}}
 #mob .mbody{flex:1;overflow:auto;padding:14px 14px 22px;-webkit-overflow-scrolling:touch;background:var(--bg);position:relative}
-#mob .mpt{font-size:27px;margin:4px 0 14px;font-weight:800}
-#mob .mmpty{text-align:center;color:var(--mut);padding:30px 10px;font-size:17px}
+#mob .mpt{font-size:30px;margin:4px 0 14px;font-weight:800}
+#mob .mmpty{text-align:center;color:var(--mut);padding:30px 10px;font-size:19px}
 #mob .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-#mob .mtl{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:700;text-align:center}
+#mob .mtl{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-size:17px;font-weight:700;text-align:center}
 #mob .mtc{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
 #mob .mdock{flex:none;padding:10px 14px 12px}
-#mob .mbig button{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-size:19px;font-weight:800;margin-bottom:10px;text-align:left}
+#mob .mbig button{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-size:21px;font-weight:800;margin-bottom:10px;text-align:left}
 #mob .mbig button span{flex:1}
-#mob .mbig b{font-size:19px;background:var(--orange);color:#fff;min-width:38px;height:38px;border-radius:19px;display:grid;place-items:center;padding:0 10px}
+#mob .mbig b{font-size:21px;background:var(--orange);color:#fff;min-width:38px;height:38px;border-radius:19px;display:grid;place-items:center;padding:0 10px}
 #mob .mbar{display:flex;border-radius:18px;background:#2a2d33;color:#fff;overflow:hidden}
-#mob .mbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 2px;font-size:14px;font-weight:700;color:#fff}
+#mob .mbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 2px;font-size:16px;font-weight:700;color:#fff}
 #mob .mbar button svg{color:#ffb089}
 #mob .mnav{flex:none;display:flex;background:#2a2d33;padding-bottom:env(safe-area-inset-bottom)}
-#mob .mnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;font-size:13px;color:#aeb4bf;position:relative}
+#mob .mnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;font-size:15px;color:#aeb4bf;position:relative}
 #mob .mnav button.mon{color:#fff;background:none;border:0}
 #mob .mnav button.mon svg{color:var(--orange)}
-#mob .mbd{position:absolute;top:4px;left:calc(50% + 6px);background:var(--orange);color:#fff;font:700 12px/1 var(--body);font-style:normal;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+#mob .mbd{position:absolute;top:4px;left:calc(50% + 6px);background:var(--orange);color:#fff;font:700 13px/1 var(--body);font-style:normal;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
 #mob .mdt{position:absolute;top:8px;left:calc(50% + 8px);width:11px;height:11px;border-radius:50%;background:#e5484d}
 #mob .mchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:4px}
-#mob .mchips button{flex:none;padding:11px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:16px;font-weight:700}
+#mob .mchips button{flex:none;padding:11px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:18px;font-weight:700}
 #mob .mchips button.mon{background:var(--blue);color:#fff;border-color:var(--blue)}
 #mob .mchips i{font-style:normal;opacity:.7;margin-left:6px}
-#mob .mgh{font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin:16px 4px 8px;display:flex;justify-content:space-between}
+#mob .mgh{font-size:17px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin:16px 4px 8px;display:flex;justify-content:space-between}
 #mob .mgh i{font-style:normal}
 #mob .mc,#mob .mnt{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;max-height:300px;transition:opacity .26s,transform .26s,max-height .26s,margin .26s,border-width .26s}
 #mob .mout{opacity:0;transform:translateX(40px);max-height:0!important;margin:0!important;border-width:0!important}
 #mob .mcb,#mob .mnb{flex:1;text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
-#mob .mcb b,#mob .mnb b{font-size:18px;line-height:1.25}
-#mob .mw{font-size:15px;color:var(--mut)}
-#mob .mst{align-self:flex-start;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+#mob .mcb b,#mob .mnb b{font-size:20px;line-height:1.25}
+#mob .mw{font-size:17px;color:var(--mut)}
+#mob .mst{align-self:flex-start;font-size:16px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
 #mob .mst[data-k="wait"]{background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--mut)}
 #mob .mst[data-k="ok"]{background:color-mix(in srgb,#2e9d5b 18%,transparent);color:#2e9d5b}
 #mob .mse{flex:none;width:68px;display:grid;place-items:center;border-left:1px solid var(--line);color:var(--blue)}
@@ -2234,23 +2237,23 @@ html[data-mob="1"] #toast{font-size:17px}
 @keyframes mfl{0%{background:color-mix(in srgb,var(--orange) 38%,var(--panel));transform:scale(1.03)}100%{transform:none}}
 #mob .mflash{animation:mfl 1.3s ease}
 #mob .mdn{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-#mob .mdn a{flex:1;font:800 25px var(--mono,monospace);color:var(--blue);text-decoration:none;word-break:break-all}
+#mob .mdn a{flex:1;font:800 28px var(--mono,monospace);color:var(--blue);text-decoration:none;word-break:break-all}
 #mob .mdn button{width:50px;height:50px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
-#mob .mstep{display:flex;align-items:center;gap:12px;width:100%;padding:17px 18px;border-radius:16px;background:var(--blue);color:#fff;font-size:19px;text-align:left}
+#mob .mstep{display:flex;align-items:center;gap:12px;width:100%;padding:17px 18px;border-radius:16px;background:var(--blue);color:#fff;font-size:21px;text-align:left}
 #mob .mstep span{opacity:.8}#mob .mstep b{flex:1}
 #mob .mdl{margin-top:8px}
 #mob .mdr{display:flex;flex-direction:column;gap:2px;padding:12px 4px;border-bottom:1px solid var(--line)}
-#mob .mdr span{font-size:14px;color:var(--mut);font-weight:700}
-#mob .mdr b{font-size:17px;font-weight:600;word-break:break-word;white-space:pre-wrap}
+#mob .mdr span{font-size:16px;color:var(--mut);font-weight:700}
+#mob .mdr b{font-size:19px;font-weight:600;word-break:break-word;white-space:pre-wrap}
 #mob .mdr a{color:var(--blue)}
-#mob .mfull{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:16px;border-radius:16px;border:2px solid var(--line);font-weight:700;font-size:18px;width:100%;text-decoration:none;color:inherit;box-sizing:border-box}
+#mob .mfull{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:16px;border-radius:16px;border:2px solid var(--line);font-weight:700;font-size:20px;width:100%;text-decoration:none;color:inherit;box-sizing:border-box}
 #mobSheet .msh-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
 #mobSheet .msh{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));animation:msu .25s ease}
 @keyframes msu{from{transform:translateY(40px);opacity:0}}
 #mobSheet .msh-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-#mobSheet .msh-t b{font-size:20px;flex:1}
-#mobSheet .mall{padding:8px 12px;border-radius:12px;color:var(--orange);font-weight:800;font-size:16px}
-#mobSheet .mnx{width:100%;padding:16px;border-radius:16px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;margin-bottom:12px}
+#mobSheet .msh-t b{font-size:22px;flex:1}
+#mobSheet .mall{padding:8px 12px;border-radius:12px;color:var(--orange);font-weight:800;font-size:18px}
+#mobSheet .mnx{width:100%;padding:16px;border-radius:16px;background:var(--blue);color:#fff;font-size:20px;font-weight:800;margin-bottom:12px}
 #mobSheet .msp{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:14px;margin-bottom:6px;text-align:left}
 #mobSheet .mdot{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--mut);background:var(--bg)}
 #mobSheet .mdot svg{width:24px;height:24px}
@@ -2259,80 +2262,80 @@ html[data-mob="1"] #toast{font-size:17px}
 #mobSheet .msp.cur .mdot{background:var(--blue);border-color:var(--blue);color:#fff}
 #mobSheet .msp.fin .mdot{border-color:#2e9d5b;color:#2e9d5b}
 #mobSheet .msp.fin.cur .mdot{background:#2e9d5b;color:#fff}
-#mobSheet .mspl{flex:1;font-size:17px;font-weight:600}
-#mobSheet .msw{font-size:13px;text-align:right;color:var(--mut);line-height:1.3}
+#mobSheet .mspl{flex:1;font-size:19px;font-weight:600}
+#mobSheet .msw{font-size:15px;text-align:right;color:var(--mut);line-height:1.3}
 #mobSheet .msw b{display:block;color:var(--ink)}
 #mobSheet .mhr{display:flex;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
 #mobSheet .mhr>button:first-child{flex:1;display:flex;justify-content:space-between;align-items:center;padding:16px;text-align:left}
-#mobSheet .mhr b{font:700 18px var(--mono,monospace)}#mobSheet .mhr i{font-size:13px;color:var(--mut);font-style:normal}
+#mobSheet .mhr b{font:700 20px var(--mono,monospace)}#mobSheet .mhr i{font-size:15px;color:var(--mut);font-style:normal}
 #mobSheet .mhd{width:58px;color:#e5484d}
 #mobSheet .mmpty{text-align:center;color:var(--mut);padding:20px}
 #mob .mptr{display:flex;align-items:center;justify-content:space-between}
-#mob .mall{padding:10px 14px;border-radius:12px;color:var(--orange);font-weight:800;font-size:16px}
+#mob .mall{padding:10px 14px;border-radius:12px;color:var(--orange);font-weight:800;font-size:18px}
 #mob .mun{border-left:5px solid var(--orange)}
-#mob .mnb span{font-size:15px}#mob .mnb i{font-size:13px;color:var(--mut);font-style:normal}
+#mob .mnb span{font-size:17px}#mob .mnb i{font-size:15px;color:var(--mut);font-style:normal}
 #mob .mck{width:68px;border-left:1px solid var(--line);color:#2e9d5b;display:grid;place-items:center}
-#mob .mrows .mrw{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px;font-size:19px;font-weight:700;text-align:left}
+#mob .mrows .mrw{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px;font-size:21px;font-weight:700;text-align:left}
 #mob .mrw span{flex:1}#mob .mrw .mbd{position:static}#mob .mrw svg:last-child{opacity:.4}
 #mob .mvid{position:relative;border-radius:18px;overflow:hidden;background:#0a0b0d;aspect-ratio:4/3}
 #mob .mvid video{width:100%;height:100%;object-fit:cover}
 #mob .mvid i{position:absolute;inset:18% 12%;border:2px solid rgba(255,255,255,.6);border-radius:14px}
 #mob .mman{display:flex;gap:8px;margin-top:12px}
-#mob .mman input,#mob .msr input,#mob .mform input,#mob .mform textarea{font:inherit;font-size:18px;color:var(--ink)}
+#mob .mman input,#mob .msr input,#mob .mform input,#mob .mform textarea{font:inherit;font-size:20px;color:var(--ink)}
 #mob .mman input{flex:1;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);min-width:0}
-#mob .mman button{padding:0 24px;border-radius:14px;background:var(--orange);color:#fff;font-weight:800;font-size:18px}
-#mob .mcode{font:800 32px var(--mono,monospace);text-align:center;margin:22px 0;word-break:break-all}
-#mob .mq{text-align:center;font-weight:700;font-size:19px;margin:14px 0}
+#mob .mman button{padding:0 24px;border-radius:14px;background:var(--orange);color:#fff;font-weight:800;font-size:20px}
+#mob .mcode{font:800 36px var(--mono,monospace);text-align:center;margin:22px 0;word-break:break-all}
+#mob .mq{text-align:center;font-weight:700;font-size:21px;margin:14px 0}
 #mob .mchoice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#mob .mchoice button{padding:28px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:20px}
-#mob .mform label,#mob .mlab{display:block;font-size:14px;color:var(--mut);font-weight:700;margin-bottom:12px}
+#mob .mchoice button{padding:28px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:22px}
+#mob .mform label,#mob .mlab{display:block;font-size:16px;color:var(--mut);font-weight:700;margin-bottom:12px}
 #mob .mform input,#mob .mform textarea{display:block;width:100%;margin-top:6px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);box-sizing:border-box}
 #mob .mcats{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
-#mob .mcats button{padding:14px 20px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-size:18px;font-weight:700}
+#mob .mcats button{padding:14px 20px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-size:20px;font-weight:700}
 #mob .mcats button.mon{background:var(--blue);border-color:var(--blue);color:#fff}
-#mob .mcats.big button{width:100%;padding:22px;font-size:20px}
-#mob .mgo{width:100%;padding:18px;border-radius:16px;background:var(--orange);color:#fff;font-size:20px;font-weight:800;margin-top:14px}
+#mob .mcats.big button{width:100%;padding:22px;font-size:22px}
+#mob .mgo{width:100%;padding:18px;border-radius:16px;background:var(--orange);color:#fff;font-size:22px;font-weight:800;margin-top:14px}
 #mob .mnumw{display:flex;align-items:center;margin-top:12px;background:#2a2d33;border-radius:14px;color:#fff}
-#mob .mnum{flex:1;font:700 22px var(--mono,monospace);padding:16px;word-break:break-all}
+#mob .mnum{flex:1;font:700 25px var(--mono,monospace);padding:16px;word-break:break-all}
 #mob .mnx2{width:56px;height:56px;color:#fff;display:grid;place-items:center}
 #mob .mres{margin-top:12px}
 #mob .mxr{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:10px;overflow:hidden}
-#mob .mcr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:8px;font:700 19px var(--mono,monospace)}
+#mob .mcr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:8px;font:700 21px var(--mono,monospace)}
 #mob .mcr button{color:#e5484d;width:44px;height:44px;display:grid;place-items:center}
 #mob .msum{text-align:center;padding-top:30px}#mob .msum svg{color:#2e9d5b}#mob .mko{color:#e5484d}
 #mob .msr{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:12px}
 #mob .msr input{flex:1;border:0;background:none;padding:15px 0;outline:0;min-width:0}
 #mob .mli{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
-#mob .mli b{font-size:18px}#mob .mli span{font-size:15px;color:var(--mut)}#mob .mli.mabs{opacity:.55}
+#mob .mli b{font-size:20px}#mob .mli span{font-size:17px;color:var(--mut)}#mob .mli.mabs{opacity:.55}
 #mob .mmapw{padding:0;display:flex}#mob .mmap{flex:1;min-height:60vh}
 #mob .mok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;z-index:5;animation:mokf 1.1s forwards}
 #mob .mok span{width:100px;height:100px;border-radius:50%;background:#2e9d5b;color:#fff;display:grid;place-items:center;animation:mokp .35s ease}
-#mob .mok b{background:rgba(42,45,51,.92);color:#fff;padding:8px 18px;border-radius:999px;font-size:17px}
+#mob .mok b{background:rgba(42,45,51,.92);color:#fff;padding:8px 18px;border-radius:999px;font-size:19px}
 @keyframes mokp{from{transform:scale(.4)}60%{transform:scale(1.12)}}
 @keyframes mokf{0%,70%{opacity:1}100%{opacity:0}}
-#mobSw{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:14;padding:13px 18px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:16px;border:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-html[data-mob="1"] #mSet .sheet,html[data-mob="1"] #mMsg .sheet{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;padding:0;font-size:17px;transform:none}
+#mobSw{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:14;padding:13px 18px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:18px;border:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html[data-mob="1"] #mSet .sheet,html[data-mob="1"] #mMsg .sheet{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;padding:0;font-size:19px;transform:none}
 html[data-mob="1"] #mSet,html[data-mob="1"] #mMsg{align-items:stretch}
 html[data-mob="1"] #sSet{display:flex;flex-direction:column}
 html[data-mob="1"] #sSet .sh{padding:14px 14px 10px;padding-top:calc(14px + env(safe-area-inset-top))}
-html[data-mob="1"] #sSet .sh h3{font-size:22px}
+html[data-mob="1"] #sSet .sh h3{font-size:25px}
 html[data-mob="1"] #sSet .tt{display:flex;align-items:center;gap:8px}
 html[data-mob="1"] #sSet .set{display:block;overflow:auto;flex:1;padding:0 14px 20px}
 html[data-mob="1"] #sSet .snav{display:flex;flex-direction:column;gap:10px;width:auto;border:0;padding:6px 0}
-html[data-mob="1"] #sSet .snav button{font-size:19px;font-weight:700;padding:18px;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+html[data-mob="1"] #sSet .snav button{font-size:21px;font-weight:700;padding:18px;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 html[data-mob="1"] #sSet .snav .sep{display:none}
 html[data-mob="1"] #sSet .set:not(.mp) .spane{display:none}
 html[data-mob="1"] #sSet .set.mp .snav{display:none}
-html[data-mob="1"] #sSet .spane{padding:4px 0;font-size:17px}
-html[data-mob="1"] #sSet input,html[data-mob="1"] #sSet select,html[data-mob="1"] #sSet textarea{font-size:17px}
+html[data-mob="1"] #sSet .spane{padding:4px 0;font-size:19px}
+html[data-mob="1"] #sSet input,html[data-mob="1"] #sSet select,html[data-mob="1"] #sSet textarea{font-size:19px}
 html[data-mob="1"] #sSet .spane button{min-height:46px}
 html[data-mob="1"] #mMsg.mm{align-items:stretch;justify-content:stretch;background:var(--bg)}
-html[data-mob="1"] #mMsg.mm .drawer.mmd{width:100%;max-width:none;height:100%;border-radius:0;border:0;font-size:17px}
-html[data-mob="1"] #mMsg{font-size:17px}
-html[data-mob="1"] #mMsg input,html[data-mob="1"] #mMsg select,html[data-mob="1"] #mMsg textarea{font-size:17px}
-html[data-mob="1"] #mMsg .mt b{font-size:18px}
+html[data-mob="1"] #mMsg.mm .drawer.mmd{width:100%;max-width:none;height:100%;border-radius:0;border:0;font-size:19px}
+html[data-mob="1"] #mMsg{font-size:19px}
+html[data-mob="1"] #mMsg input,html[data-mob="1"] #mMsg select,html[data-mob="1"] #mMsg textarea{font-size:19px}
+html[data-mob="1"] #mMsg .mt b{font-size:20px}
 
-/* v4.11.245 : étapes terminées = contour fin ; modales PC moins larges */
+/* v4.11.246 : étapes terminées = contour fin ; modales PC moins larges */
 .flow.vt .stp.fin .dot{background:transparent;color:#2e9d5b;border:1px solid #2e9d5b}
 #mob .msl>button.mfin .mdot{background:transparent;color:#2e9d5b;box-shadow:inset 0 0 0 1px #2e9d5b}
 @media(min-width:800px){
@@ -2360,13 +2363,22 @@ html[data-mob="1"] #mMsg .mt b{font-size:18px}
 #mUsr .sheet.xl{max-width:880px}
 #mSearch .sheet{max-width:740px}
 }
-/* v4.11.245 : étapes PC = icônes ; faites = gris plein, en cours = couleur pleine */
+/* v4.11.246 : étapes PC = icônes ; faites = gris plein, en cours = couleur pleine */
 .flow .stp .dot svg{width:20px;height:20px}
 .flow .stp.done .dot{background:#8a93a3;border-color:#8a93a3;color:#fff}
 .flow .stp.cur .dot{background:var(--blue);border-color:var(--blue);color:#fff}
 .flow.vt .stp.fin .dot{background:transparent;color:#2e9d5b;border:2px solid #2e9d5b}
 .flow.vt .stp.fin.cur .dot{background:#2e9d5b;color:#fff;border-color:#2e9d5b;box-shadow:0 0 0 6px rgba(46,157,91,.22)}
 .flow.vt .stp.cur .dot{box-shadow:0 0 0 5px rgba(58,140,255,.22)}
+
+#mob .mh{height:68px}
+#mob .mag{font-size:18px;opacity:.8}
+#mob .mlogo{background:none;border:0;padding:0;font-family:inherit;font-size:26px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mob .mnav button{font-size:15px;gap:4px;padding:11px 0 9px;white-space:nowrap}
+#mob .mse{width:78px}
+#mob .mse svg{width:38px;height:38px}
+#mobSheet .mdot{width:54px;height:54px}
+#mobSheet .mdot svg{width:30px;height:30px}
 </style>
 </head>
 <body>
@@ -2382,10 +2394,10 @@ html[data-mob="1"] #mMsg .mt b{font-size:18px}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.245</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.246</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.245</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.246</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2701,7 +2713,7 @@ function sdot(){ rfRing(); const b = $('#bRef'); if (!b.querySelector('.sdot')) 
 function setSync(){
   const s = $('#sync'); s.classList.remove('hide'); s.classList.toggle('work', pending > 0); s.classList.toggle('err', failed && pending === 0);
   $('#syncT').textContent = pending > 0 ? 'Synchronisation' : failed ? 'Erreur de synchro' : 'Synchronisé';
-  { const b = sdot(); b.classList.toggle('sw', pending > 0); b.classList.toggle('er', !!failed && pending === 0); let rl = false; try { rl = reloading; } catch (e) {} if (!rl) b.title = pending > 0 ? 'Synchronisation en cours…' : failed ? 'Erreur de synchro : clique pour voir' : 'Synchronisé · Recharger les données'; }
+  { const b = sdot(); b.classList.toggle('sy', pending > 0); b.classList.toggle('er', !!failed && pending === 0); let rl = false; try { rl = reloading; } catch (e) {} if (!rl) b.title = pending > 0 ? 'Synchronisation en cours…' : failed ? 'Erreur de synchro : clique pour voir' : 'Synchronisé · Recharger les données'; }
 }
 function syncUi(){}
 function syncOn(r){ r._n = (r._n || 0) + 1; r._sync = true; hintRec = r.id; queueMicrotask(() => { hintRec = null; }); syncUi(r); }
@@ -4322,7 +4334,7 @@ function lastBy(r, code){
   if (r.etape === code && r.etape_par) return {u: r.etape_par, d: r.etape_le};
   const h = (H[r.id] || []).find(x => x.action === 'etape' && x.nouvelle_valeur === code);
   if (h) return {u: h.utilisateur, d: h.date_heure};
-  const st = stepsOf(cur), f0 = st.find(x => x.code === 'A_FAIRE') || st[0]; if (f0 && f0.code === code && r.cree_par) return {u: r.cree_par, d: r.cree_le};
+  const st = stepsOf(cur, r), f0 = st.find(x => x.code === 'A_FAIRE') || st[0]; if (f0 && f0.code === code && r.cree_par) return {u: r.cree_par, d: r.cree_le};
   return null;
 }
 const STEP_IC = (() => {
@@ -4354,9 +4366,8 @@ function drawBand(){
 const nxt = (() => { const c = st[ci]; if (!c || c.final === true) return null; if (r.etape === 'EN_ATTENTE') { const a = st.find(x => x.code === 'A_FAIRE'); if (a) return a; } return st[ci + 1] || null; })();
   const title = String(M.name(r) || '').toUpperCase() || r.waybill || r.pid || M.label;
   $('#band').innerHTML = `<div class="bt"><b>${esc(title)}</b><span>Choisis l'étape</span><button class="ico sm" id="bandX" aria-label="Fermer" title="Fermer">${IC.close}</button></div>
-    ${nxt ? `<button class="s go nxt" data-e="${nxt.code}">Prochaine étape : ${esc(nxt.libelle_bouton || nxt.libelle_etat)}</button>` : ''}<div class="flow vt">${st.map((s, i) => { const l = lastBy(r, s.code);
-      return `<button class="stp ${i < ci ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${stepIc(s.code)}</span>${esc(s.libelle_bouton || s.libelle_etat)}
-      <span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined ? '…' : '—')}</span></button>`; }).join('')}</div>`;
+    <div class="flow vt">${st.map((s, i) => { const l = lastBy(r, s.code);
+      return `<button class="stp ${i < ci ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${stepIc(s.code)}</span><span class="nm">${esc(s.libelle_bouton || s.libelle_etat)}</span><span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined ? '…' : '—')}</span></button>`; }).join('')}</div>`;
   $('#bandX').onclick = closePop;
   $('#band').onclick = e => { const o = e.target.closest('.stp, .nxt'); if (!o || o.classList.contains('cur')) return; const code = o.dataset.e; closePop(); doStep(r, code); };
 }
@@ -6502,7 +6513,7 @@ const MOB_IC = {
   logout: '<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>', map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', building: '<path d="M4 21V5l8-2v18M12 9l8 2v10M2 21h20M8 9h1M8 13h1M8 17h1M16 14h1M16 18h1"/>',
   pin: '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>', cam: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
-  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', step: '<path d="M5 12h14M13 6l6 6-6 6"/>', hist: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/>'
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', step: '<path d="M10 20.777a8.942 8.942 0 0 1-2.48-.969"/><path d="M14 3.223a9.003 9.003 0 0 1 0 17.554"/><path d="M4.579 17.093a8.961 8.961 0 0 1-1.227-2.592"/><path d="M3.124 10.5c.16-.95.468-1.85.9-2.675l.169-.305"/><path d="M6.907 4.579a8.954 8.954 0 0 1 3.093-1.356"/><path d="M9 12l2 2l4-4"/>', hist: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/>'
 };
 const mi = (n, s) => '<svg class="mic" viewBox="0 0 24 24" width="' + (s || 22) + '" height="' + (s || 22) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MOB_IC[n] || '') + '</svg>';
 
@@ -6551,12 +6562,12 @@ function mobAgence() { const a = document.getElementById('agz'); return a ? a.te
 // ---------- rendu général
 function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
 function mobHead(title, back) {
-  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 28) + '</button>' : '<span class="mlogo">' + mobLogo() + '</span>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag">' + esc(mobAgence()) + '</span></div><div class="mrf" id="mobRf"></div>';
+  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 34) + '</button>' : '<button class="mlogo" data-a="logo" aria-label="Recharger Watson">' + mobLogo() + '</button>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag">' + esc(mobAgence()) + '</span></div><div class="mrf" id="mobRf"></div>';
 }
 function mobNav() {
-  const it = [['home', 'Accueil', 'home'], ['todo', 'À terminer', 'list'], ['notifs', 'Notifs', 'bell'], ['more', 'Plus', 'dots']];
-  const on = MOB.view === 'ppwk' ? 'todo' : MOB.view;
-  return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '">' + mi(x[2], 28) + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
+  const it = [['home', 'Accueil', 'home'], ['todo', 'À terminer', 'list']].concat(ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], [['notifs', 'Notifs', 'bell'], ['more', 'Plus', 'dots']]);
+  const on = MOB.view;
+  return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '">' + mi(x[2], 34) + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
 function mobRender() {
   if (!MOB.on) return; const e = mobEl(), v = MOB.view; let h = '', nav = false;
@@ -6578,22 +6589,22 @@ function mobAfter() {
   if (v === 'carte') { const el = $m('#mobMap'); if (el && !el.firstChild) { try { mapUI(el, { search: true, slot: 'page' }); } catch (e) { el.innerHTML = '<p class="mmpty">Carte indisponible.</p>'; } } }
   if (MOB.flash) { const id = MOB.flash; MOB.flash = ''; document.querySelectorAll('#mob [data-id="' + CSS.escape(String(id)) + '"]').forEach(x => { x.classList.remove('mflash'); void x.offsetWidth; x.classList.add('mflash'); }); }
 }
-function mobOk(txt) { const e = mobEl(); const o = document.createElement('div'); o.className = 'mok'; o.innerHTML = '<span>' + mi('check', 44) + '</span><b>' + esc(txt || 'Fait') + '</b>'; e.appendChild(o); setTimeout(() => o.remove(), 1100); }
+function mobOk(txt) { const e = mobEl(); const o = document.createElement('div'); o.className = 'mok'; o.innerHTML = '<span>' + mi('check', 53) + '</span><b>' + esc(txt || 'Fait') + '</b>'; e.appendChild(o); setTimeout(() => o.remove(), 1100); }
 
 // ---------- Accueil
-function mobTile(k, lab, ic, col) { return '<button class="mtl" data-a="tile" data-k="' + k + '" style="--c:' + col + '"><span class="mtc">' + mi(ic, 32) + '</span><span>' + lab + '</span></button>'; }
+function mobTile(k, lab, ic, col) { return '<button class="mtl" data-a="tile" data-k="' + k + '" style="--c:' + col + '"><span class="mtc">' + mi(ic, 38) + '</span><span>' + lab + '</span></button>'; }
 function mobHome() {
   const T = [['cctv', 'CCTV', 'cam', '#06b6d4', ME.rights.CCTV], ['scms', 'SCMS', 'shield', '#ef4444', ME.rights.SECURITY], ['carte', 'Carte', 'map', '#22c55e', true], ['lib', 'Biblio', 'book', '#6366f1', ME.rights.LIBRARY], ['ent', 'Entreprises', 'building', '#ec4899', ME.rights.ENTREPRISES], ['pr', 'Points relais', 'pin', '#f97316', ME.rights.PR]];
   const tiles = T.filter(t => t[4]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
   const nt = mobTodoRows().length, np = mobPpwkRows().length;
   return mobHead('', false) + '<div class="mbody"><div class="mgrid">' + tiles + '</div></div><div class="mdock"><div class="mbig">' +
-    '<button data-a="tab" data-v="todo">' + mi('list', 30) + '<span>Mes à terminer</span><b>' + nt + '</b></button>' +
-    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 30) + '<span>Mes PPWK</span><b>' + np + '</b></button>' : '') + '</div>' +
-    '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 30) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 30) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 30) + '<span>Live Scan</span></button></div></div>' + mobNav();
+    '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Mes à terminer</span><b>' + nt + '</b></button>' +
+    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span><b>' + np + '</b></button>' : '') + '</div>' +
+    '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 36) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 36) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 36) + '<span>Live Scan</span></button></div></div>' + mobNav();
 }
 
 // ---------- Listes
-function mobStepBtn(m, r) { return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape">' + mi('step', 30) + '</button>'; }
+function mobStepBtn(m, r) { return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape">' + mi('step', 36) + '</button>'; }
 function mobRow(x) {
   const m = x.m, r = x.r, wb = r.waybill || r.pid || '', fin = mobFinal(m, r);
   return '<div class="mc' + (r.alerte_le ? ' mal' : '') + '" data-id="' + esc(r.id) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + (MOB.view === 'todo' ? ' · ' + (MOB_LAB[m] || m) : '') + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + '</span></button>' + mobStepBtn(m, r) + '</div>';
@@ -6621,7 +6632,7 @@ function mobList(kind) {
 function mobModList() {
   const m = MOB.lm, q = mobNorm(MOB.q), L = (cache[m] || []).filter(r => r.archive !== true && (!q || mobNorm([r.waybill, mobName(m, r), r.demande, r.motif_cb].join(' ')).includes(q)));
   const rows = L.slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le))).slice(0, 80);
-  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody"><div class="msr">' + mi('search', 24) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
+  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody"><div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
 }
 async function mobOpenMod(m) {
   MOB.lm = m; MOB.q = ''; MOB.back = 'home'; MOB.loading = !cache[m]; mobGo('mod');
@@ -6633,8 +6644,8 @@ function mobDetail() {
   const m = MOB.dm, r = mobFind(m, MOB.did); if (!r) return mobHead('', true) + '<div class="mbody"><p class="mmpty">Introuvable.</p></div>';
   const wb = r.waybill || '';
   const rows = Object.keys(MOB_FL).filter(k => r[k]).map(k => '<div class="mdr"><span>' + MOB_FL[k] + '</span><b>' + esc(r[k]) + '</b></div>').join('') + (r.categorie_id ? '<div class="mdr"><span>Catégorie</span><b>' + esc(mobCatName(r.categorie_id)) + '</b></div>' : '') + '<div class="mdr"><span>Créé par</span><b>' + esc(who(r.cree_par)) + ' · ' + esc(fdate(r.cree_le, true)) + '</b></div>';
-  return mobHead(mobName(m, r) || wb, true) + '<div class="mbody" data-id="' + esc(r.id) + '"><div class="mdn">' + (wb ? '<a href="' + SHERLOC + encodeURIComponent(wb) + '" target="_blank" rel="noopener">' + esc(wb) + '</a><button data-a="copy" data-v="' + esc(wb) + '" aria-label="Copier">' + mi('copy', 24) + '</button>' : '') + '</div>' +
-    '<button class="mstep" data-a="stepsheet"><span>Étape</span><b>' + esc(mobStepLab(m, r)) + '</b>' + mi('step', 28) + '</button>' + '<div class="mdl">' + rows + '</div><button class="mfull" data-a="full">Fiche complète</button></div>';
+  return mobHead(mobName(m, r) || wb, true) + '<div class="mbody" data-id="' + esc(r.id) + '"><div class="mdn">' + (wb ? '<a href="' + SHERLOC + encodeURIComponent(wb) + '" target="_blank" rel="noopener">' + esc(wb) + '</a><button data-a="copy" data-v="' + esc(wb) + '" aria-label="Copier">' + mi('copy', 29) + '</button>' : '') + '</div>' +
+    '<button class="mstep" data-a="stepsheet"><span>Étape</span><b>' + esc(mobStepLab(m, r)) + '</b>' + mi('step', 34) + '</button>' + '<div class="mdl">' + rows + '</div><button class="mfull" data-a="full">Fiche complète</button></div>';
 }
 // feuille des étapes
 function mobSheetClose() { const s = document.getElementById('mobSheet'); if (s) s.remove(); }
@@ -6644,7 +6655,7 @@ function mobSheetHtml(m, r) {
   const rows = st.map((s, i) => { let l = null; try { l = lastBy(r, s.code); } catch (e) {} const ico = (typeof stepIc === 'function') ? stepIc(s.code) : '';
     return '<button class="msp ' + (i < ci ? 'done' : '') + ' ' + (i === ci ? 'cur' : '') + ' ' + (s.final === true ? 'fin' : '') + '" data-a="setstep" data-c="' + s.code + '"><span class="mdot">' + ico + '</span><span class="mspl">' + esc(s.libelle_bouton || s.libelle_etat) + '</span><span class="msw">' + (l ? '<b>' + esc(who(l.u)) + '</b>' + esc(fdate(l.d, true)) : (H[r.id] === undefined ? '…' : '—')) + '</span></button>'; }).join('');
   cur = pc;
-  return '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobName(m, r) || r.waybill || '') + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 26) + '</button></div>' + (nx ? '<button class="mnx" data-a="setstep" data-c="' + nx.code + '">Prochaine étape : ' + esc(nx.libelle_bouton || nx.libelle_etat) + '</button>' : '') + '<div class="msl">' + rows + '</div></div>';
+  return '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobName(m, r) || r.waybill || '') + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + (nx ? '<button class="mnx" data-a="setstep" data-c="' + nx.code + '">Prochaine étape : ' + esc(nx.libelle_bouton || nx.libelle_etat) + '</button>' : '') + '<div class="msl">' + rows + '</div></div>';
 }
 async function mobStepSheet(m, id) {
   m = m || MOB.dm; id = id || MOB.did; const r = mobFind(m, id); if (!r) return; MOB.dm = m; MOB.did = id;
@@ -6656,6 +6667,8 @@ async function mobStep(m, r, code) {
   const prev = { etape: r.etape, etape_par: r.etape_par, etape_le: r.etape_le, alerte_le: r.alerte_le };
   const fin = (stepsOf(m, r).find(s => s.code === code) || {}).final === true, listView = MOB.view === 'todo' || MOB.view === 'ppwk';
   if (listView && fin) { const el = $m('.mc[data-id="' + CSS.escape(String(r.id)) + '"]'); if (el) { el.classList.add('mout'); await mobSleep(280); } }
+  if (m === 'SECURITY' && code === 'SCMS_CREE') r.scms_le = new Date().toISOString();
+  if (m === 'HP' && code === 'PAYE') { r.paye = true; r.paye_le = r.paye_le || todayISO(); }
   r.etape = code; r.etape_par = ME.email; r.etape_le = new Date().toISOString(); r.alerte_le = ''; if (H[r.id]) H[r.id].unshift({ action: 'etape', nouvelle_valeur: code, utilisateur: ME.email, date_heure: r.etape_le });
   MOB.flash = r.id; mobRender(); mobOk(mobStepLab(m, r));
   try { await api('step', { module: m, id: r.id, etape: code }); if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); } } catch (e) { Object.assign(r, prev); toast(e.message); MOB.flash = r.id; }
@@ -6667,12 +6680,12 @@ function mobAgo(d) { const s = Math.max(0, (Date.now() - new Date(d).getTime()) 
 function mobNotifs() {
   const items = (NOT.items || []).slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le)));
   return mobHead('', false) + '<div class="mbody"><div class="mptr"><h2 class="mpt">Notifications</h2>' + (items.length ? '<button class="mall mdk" data-a="nall">Tout valider</button>' : '') + '</div>' +
-    (items.map(n => '<div class="mnt' + (n.lu === 'oui' ? '' : ' mun') + '" data-id="' + esc(n.id) + '"><button class="mnb" data-a="ntap" data-id="' + esc(n.id) + '"><b>' + esc(n.titre) + '</b><span>' + esc(n.texte) + '</span><i>' + mobAgo(n.cree_le) + '</i></button><button class="mck" data-a="nok" data-id="' + esc(n.id) + '" aria-label="Valider">' + mi('check', 28) + '</button></div>').join('') || '<p class="mmpty">Aucune notification.</p>') + '</div>' + mobNav();
+    (items.map(n => '<div class="mnt' + (n.lu === 'oui' ? '' : ' mun') + '" data-id="' + esc(n.id) + '"><button class="mnb" data-a="ntap" data-id="' + esc(n.id) + '"><b>' + esc(n.titre) + '</b><span>' + esc(n.texte) + '</span><i>' + mobAgo(n.cree_le) + '</i></button><button class="mck" data-a="nok" data-id="' + esc(n.id) + '" aria-label="Valider">' + mi('check', 34) + '</button></div>').join('') || '<p class="mmpty">Aucune notification.</p>') + '</div>' + mobNav();
 }
 // ---------- Plus
 function mobMore() {
-  const R = (a, ic, lab, extra) => '<button class="mrw" data-a="' + a + '">' + mi(ic, 28) + '<span>' + lab + '</span>' + (extra || '') + mi('chev', 22) + '</button>';
-  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Plus</h2><div class="mrows">' + R('msgs', 'mail', 'Messages', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : '') + (ME.rights.PPWK ? R('tab" data-v="ppwk', 'file', 'Mes PPWK') : '') + R('envoi', 'send', 'Envoyer à un mobile') + R('params', 'gear', 'Paramètres') + R('pc', 'monitor', 'Version PC') + R('out', 'logout', 'Déconnexion') + '</div></div>' + mobNav();
+  const R = (a, ic, lab, extra) => '<button class="mrw" data-a="' + a + '">' + mi(ic, 34) + '<span>' + lab + '</span>' + (extra || '') + mi('chev', 26) + '</button>';
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Plus</h2><div class="mrows">' + R('msgs', 'mail', 'Messages', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : '') + R('envoi', 'send', 'Envoyer à un mobile') + R('params', 'gear', 'Paramètres') + R('pc', 'monitor', 'Version PC') + R('out', 'logout', 'Déconnexion') + '</div></div>' + mobNav();
 }
 
 // ---------- Caméra (le flux reste ouvert : une seule demande d'autorisation)
@@ -6702,7 +6715,7 @@ function mobLast(k) { return mobLs('wmoblast_' + k) || ''; }
 function mobScan() {
   const f = MOB.form;
   if (!f) return mobHead('Scan', true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '</div>';
-  if (!f.type) return mobHead('Scan', true) + '<div class="mbody"><div class="mcode">' + esc(f.code) + '</div><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="ftype" data-v="todo">' + mi('list', 32) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="ftype" data-v="ppwk">' + mi('file', 32) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  if (!f.type) return mobHead('Scan', true) + '<div class="mbody"><div class="mcode">' + esc(f.code) + '</div><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="ftype" data-v="todo">' + mi('list', 38) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="ftype" data-v="ppwk">' + mi('file', 38) + '<b>PPWK</b></button>' : '') + '</div></div>';
   const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr), mod = isP ? 'PPWK' : (f.mod || ms[0]), M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).some(f => (f && f.k || f) === k);
   const opts = isP ? mobCats().map(c => [String(c.id), c.libelle]) : ms.map(m => [m, MOB_LAB[m] || m]);
   const sel = isP ? String(f.cat || '') : String(mod || '');
@@ -6736,7 +6749,7 @@ async function mobFormSave() {
 function mobHistGet() { try { return JSON.parse(mobLs('wmobhist') || '[]'); } catch (e) { return []; } }
 function mobHistSet(a) { mobLs('wmobhist', JSON.stringify(a.slice(0, 60))); }
 function mobLive() {
-  return mobHead('Live', true).replace('<span class="mag">', '<button class="mhh" data-a="lhist">' + mi('hist', 24) + 'Historique</button><span class="mag">') + '<div class="mbody">' + mobVid() + '<div class="mnumw"><div class="mnum" id="mobNum">' + (MOB.liveQ ? esc(MOB.liveQ) : 'Scanne un code…') + '</div>' + (MOB.liveQ ? '<button class="mnx2" data-a="lclear" aria-label="Effacer">' + mi('x', 26) + '</button>' : '') + '</div><div id="mobRes" class="mres">' + (MOB.liveHtml || '') + '</div></div>';
+  return mobHead('Live', true).replace('<span class="mag">', '<button class="mhh" data-a="lhist">' + mi('hist', 29) + 'Historique</button><span class="mag">') + '<div class="mbody">' + mobVid() + '<div class="mnumw"><div class="mnum" id="mobNum">' + (MOB.liveQ ? esc(MOB.liveQ) : 'Scanne un code…') + '</div>' + (MOB.liveQ ? '<button class="mnx2" data-a="lclear" aria-label="Effacer">' + mi('x', 31) + '</button>' : '') + '</div><div id="mobRes" class="mres">' + (MOB.liveHtml || '') + '</div></div>';
 }
 function mobLiveCode(code) { MOB.liveQ = code; const h = mobHistGet().filter(x => x.c !== code); h.unshift({ c: code, t: Date.now() }); mobHistSet(h); const n = $m('#mobNum'); if (n) n.textContent = code; mobLiveSearch(code); mobRender(); }
 async function mobLiveSearch(code) {
@@ -6746,17 +6759,17 @@ async function mobLiveSearch(code) {
 }
 function mobHistSheet() {
   const h = mobHistGet(); let s = document.getElementById('mobSheet'); if (!s) { s = document.createElement('div'); s.id = 'mobSheet'; s.onclick = mobClick; document.body.appendChild(s); }
-  s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>Historique</b>' + (h.length ? '<button class="mall" data-a="hall">Tout vider</button>' : '') + '<button data-a="shx" aria-label="Fermer">' + mi('x', 26) + '</button></div><div class="mhl">' + (h.map((x, i) => '<div class="mhr"><button data-a="hpick" data-i="' + i + '"><b>' + esc(x.c) + '</b><i>' + mobAgo(x.t) + '</i></button><button class="mhd" data-a="hdel" data-i="' + i + '" aria-label="Supprimer">' + mi('trash', 24) + '</button></div>').join('') || '<p class="mmpty">Historique vide.</p>') + '</div></div>';
+  s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>Historique</b>' + (h.length ? '<button class="mall" data-a="hall">Tout vider</button>' : '') + '<button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div><div class="mhl">' + (h.map((x, i) => '<div class="mhr"><button data-a="hpick" data-i="' + i + '"><b>' + esc(x.c) + '</b><i>' + mobAgo(x.t) + '</i></button><button class="mhd" data-a="hdel" data-i="' + i + '" aria-label="Supprimer">' + mi('trash', 29) + '</button></div>').join('') || '<p class="mmpty">Historique vide.</p>') + '</div></div>';
 }
 
 // ---------- Speed Scan
 function mobSpeed() {
   const S = MOB.speed || (MOB.speed = { step: 0, type: '', mod: '', cat: '', codes: [], done: null });
-  if (S.done) return mobHead('Speed Scan', true) + '<div class="mbody"><div class="msum">' + mi('check', 56) + '<h2>' + S.done.ok + ' créé' + (S.done.ok > 1 ? 's' : '') + '</h2>' + (S.done.ko ? '<p class="mko">' + S.done.ko + ' en erreur</p>' + S.done.errs.map(e => '<p class="mko">' + esc(e) + '</p>').join('') : '') + '<button class="mgo" data-a="sfin">Terminé</button></div></div>';
-  if (S.step === 0) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="stype" data-v="todo">' + mi('list', 32) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="stype" data-v="ppwk">' + mi('file', 32) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  if (S.done) return mobHead('Speed Scan', true) + '<div class="mbody"><div class="msum">' + mi('check', 67) + '<h2>' + S.done.ok + ' créé' + (S.done.ok > 1 ? 's' : '') + '</h2>' + (S.done.ko ? '<p class="mko">' + S.done.ko + ' en erreur</p>' + S.done.errs.map(e => '<p class="mko">' + esc(e) + '</p>').join('') : '') + '<button class="mgo" data-a="sfin">Terminé</button></div></div>';
+  if (S.step === 0) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="stype" data-v="todo">' + mi('list', 38) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="stype" data-v="ppwk">' + mi('file', 38) + '<b>PPWK</b></button>' : '') + '</div></div>';
   if (S.step === 1) { const opts = S.type === 'ppwk' ? mobCats().map(c => [String(c.id), c.libelle]) : mobMods().filter(mobWr).map(m => [m, MOB_LAB[m] || m]); const last = mobLast(S.type); return mobHead('Catégorie', true) + '<div class="mbody"><div class="mcats big">' + opts.map(o => '<button data-a="scat" data-v="' + esc(o[0]) + '" class="' + (last === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div></div>'; }
   const lab = S.type === 'ppwk' ? mobCatName(S.cat) : (MOB_LAB[S.mod] || S.mod);
-  return mobHead(lab, true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '<div class="mcl">' + S.codes.map((c, i) => '<div class="mcr" data-id="' + esc(c) + '"><b>' + esc(c) + '</b><button data-a="sdel" data-i="' + i + '" aria-label="Retirer">' + mi('trash', 24) + '</button></div>').join('') + '</div>' + (S.codes.length ? '<button class="mgo" data-a="sdone">Terminer (' + S.codes.length + ')</button>' : '') + '</div>';
+  return mobHead(lab, true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '<div class="mcl">' + S.codes.map((c, i) => '<div class="mcr" data-id="' + esc(c) + '"><b>' + esc(c) + '</b><button data-a="sdel" data-i="' + i + '" aria-label="Retirer">' + mi('trash', 29) + '</button></div>').join('') + '</div>' + (S.codes.length ? '<button class="mgo" data-a="sdone">Terminer (' + S.codes.length + ')</button>' : '') + '</div>';
 }
 function mobSpeedAdd(code) { const S = MOB.speed; if (!S) return; if (S.codes.includes(code)) { toast('Déjà ajouté'); return; } S.codes.unshift(code); MOB.flash = code; mobRender(); }
 async function mobSpeedDone() {
@@ -6768,9 +6781,9 @@ async function mobSpeedDone() {
 // ---------- Biblio, Entreprises, Points relais, Carte
 function mobGen() {
   const g = MOB.gd; if (!g) return mobHead('', true);
-  return mobHead(g.title, true) + '<div class="mbody"><div class="mdl">' + g.lines.map(l => '<div class="mdr"><span>' + esc(l[0]) + '</span><b>' + (l[2] ? l[1] : esc(l[1])) + '</b></div>').join('') + '</div>' + (g.btns || []).map(b => '<a class="mfull" href="' + esc(b[1]) + '" target="_blank" rel="noopener">' + mi('ext', 22) + esc(b[0]) + '</a>').join('') + '</div>';
+  return mobHead(g.title, true) + '<div class="mbody"><div class="mdl">' + g.lines.map(l => '<div class="mdr"><span>' + esc(l[0]) + '</span><b>' + (l[2] ? l[1] : esc(l[1])) + '</b></div>').join('') + '</div>' + (g.btns || []).map(b => '<a class="mfull" href="' + esc(b[1]) + '" target="_blank" rel="noopener">' + mi('ext', 26) + esc(b[0]) + '</a>').join('') + '</div>';
 }
-function mobSearchBox(ph) { return '<div class="msr">' + mi('search', 24) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="' + ph + '" autocomplete="off"></div>'; }
+function mobSearchBox(ph) { return '<div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="' + ph + '" autocomplete="off"></div>'; }
 function mobLibRows() { const q = mobNorm(MOB.q); return (cache.LIBRARY || []).filter(r => !q || mobNorm([r.titre, r.texte, r.mots_cles].join(' ')).includes(q)).map(r => '<button class="mli" data-a="libopen" data-id="' + esc(r.id) + '"><b>' + esc(r.titre) + '</b><span>' + esc(String(r.texte || '').slice(0, 110)) + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>'; }
 function mobLibList() { return mobHead('Bibliothèque', true) + '<div class="mbody">' + mobSearchBox('Rechercher…') + '<div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : mobLibRows()) + '</div></div>'; }
 function mobEntRows() {
@@ -6826,6 +6839,14 @@ function mobBack() {
   if (v === 'detail' || v === 'gen') return mobGo(MOB.back || 'todo');
   mobGo('home');
 }
+async function mobLogoGo() {
+  if (pending > 0) return toast('Des modifications sont en cours d’envoi, réessaie dans un instant');
+  mobProg('start');
+  let nv = false;
+  try { const r = await fetch('index.html', { cache: 'no-cache' }); const m = (await r.text()).match(/id="verBtn"[^>]*>(v[0-9.]+)</); nv = !!(m && m[1] !== $('#verBtn').textContent.trim()); } catch (e) {}
+  if (nv && $('#bUpd') && $('#bUpd').onclick) { $('#bUpd').onclick(); return; }
+  location.reload();
+}
 function mobClick(e) {
   const b = e.target.closest('[data-a]');
   if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { MOB.dm = sx.dataset.m; MOB.did = sx.dataset.id; MOB.back = 'live'; mobCamStop(); MOB.view = 'detail'; mobRender(); } } return; }
@@ -6833,6 +6854,7 @@ function mobClick(e) {
   if (a === 'tab') { if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
   else if (a === 'open') { if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
   else if (a === 'back') mobBack();
+  else if (a === 'logo') mobLogoGo();
   else if (a === 'tile') { if (d.k === 'cctv') mobOpenMod('CCTV'); else if (d.k === 'scms') mobOpenMod('SECURITY'); else mobOpenSpecial(d.k); }
   else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
   else if (a === 'card') { MOB.dm = d.m; MOB.did = d.id; MOB.back = MOB.view; mobCamStop(); MOB.view = 'detail'; mobRender(); }
@@ -6897,7 +6919,7 @@ function mobOpenSet() { MOB.setPane = false; document.getElementById('bSet').cli
 function mobSetFix() {
   if (!MOB.on) return; const set = document.querySelector('#sSet .set'); if (!set) return; set.classList.toggle('mp', !!MOB.setPane);
   const tt = document.querySelector('#sSet .sh .tt'); let bk = document.getElementById('mobSetBk');
-  if (MOB.setPane && tt && !bk) { bk = document.createElement('button'); bk.id = 'mobSetBk'; bk.className = 'ico sm'; bk.setAttribute('aria-label', 'Retour'); bk.innerHTML = mi('back', 26); bk.onclick = () => { MOB.setPane = false; document.getElementById('mobSetBk') && document.getElementById('mobSetBk').remove(); mobSetFix(); }; tt.insertBefore(bk, tt.firstChild); }
+  if (MOB.setPane && tt && !bk) { bk = document.createElement('button'); bk.id = 'mobSetBk'; bk.className = 'ico sm'; bk.setAttribute('aria-label', 'Retour'); bk.innerHTML = mi('back', 31); bk.onclick = () => { MOB.setPane = false; document.getElementById('mobSetBk') && document.getElementById('mobSetBk').remove(); mobSetFix(); }; tt.insertBefore(bk, tt.firstChild); }
   if (!MOB.setPane && bk) bk.remove();
 }
 (function mobSetWatch() { const s = document.getElementById('sSet'); if (!s) return; new MutationObserver(() => mobSetFix()).observe(s, { childList: true }); document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#sSet .snav button'); if (b && MOB.on) MOB.setPane = true; }, true); })();
