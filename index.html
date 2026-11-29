@@ -2063,13 +2063,29 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 .mmd .mb small .rs.ok{font-weight:700}
 .mmd .m.ld{display:grid;place-items:center;padding:34px 0}
 @media(max-width:760px){#mMsg.mm .drawer.mmd{width:100vw;height:100dvh;border-radius:0;border:0}.mmd .mml{width:100%;border-right:0}.mmd .mmr{display:none}#msgp.th .mml{display:none}#msgp.th .mmr{display:flex}.mmd .back,.mmd .mxm{display:grid}}
+
+#agz,#agz select{color:var(--orange);font-weight:400}
+#agz{border-left:2px solid rgba(222,228,240,.7)}
+#bRef{position:relative}
+#bRef .rfr{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;opacity:0;transition:opacity .25s;animation:none!important}
+#bRef .rfr circle{fill:none;stroke-width:2.6}
+#bRef .rfb{stroke:rgba(150,160,180,.3)}
+#bRef .rfp{stroke:var(--orange);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--rf,0) * 100);transition:stroke-dashoffset .3s ease,stroke .3s}
+#bRef.spin .rfr,#bRef.ok .rfr{opacity:1}
+#bRef.ok .rfp{stroke:#2fb36b}
+#bRef.spin svg{animation:none}
+#bUpd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;border:1px solid var(--orange);background:transparent;color:var(--orange);font:700 12px var(--disp);cursor:pointer}
+#bUpd svg{width:14px;height:14px}
+#bUpd:hover{background:var(--orange);color:#fff}
+#bUpd.hide{display:none}
 </style>
 </head>
 <body>
 <header>
   <div class="logo"><span class="wlg" style="--lw:38px" role="img" aria-label="Watson"></span>Watson<span id="agz" class="hide"></span></div>
   <div class="hmid">
-  <button id="bQR" class="ico hide" title="Mes identifiants" aria-label="Mes identifiants"></button>
+  <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button>
+<button id="bQR" class="ico hide" title="Mes identifiants" aria-label="Mes identifiants"></button>
   <button id="bLib" class="ico hide" title="Bibliothèque" aria-label="Bibliothèque"></button>
 <button id="bSearch" class="ico hide" title="Rechercher (Ctrl+K)" aria-label="Rechercher"></button></div>
   <div class="hrt"><div id="envBox" class="hide"><input id="envIn" type="text" placeholder="Lien ou numéro…" aria-label="Lien ou numéro à envoyer sur un mobile" autocomplete="off"><button id="envGo" class="ico" title="Envoyer sur un mobile" aria-label="Envoyer sur un mobile"></button></div><button id="bMsg" class="ico hide" title="Messagerie (conversations non lues)" aria-label="Messagerie"></button>
@@ -2077,10 +2093,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.233</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.234</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
-  <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.233</span></div>
+  </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.234</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -3530,24 +3546,58 @@ let reloading = false;
 async function reloadAll(){
   if (reloading) return;
   if (pending > 0) return toast('Des modifications sont en cours d’envoi, réessaie dans un instant');
-  reloading = true; $('#bRef').classList.add('spin');
+  reloading = true; rfStart();
   try {
     const old = JSON.stringify(ME.rights), me = await api('me', {refresh:true, device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'Smartphone' : 'Navigateur', ua: navigator.userAgent});
-    ME = me; window.ME = me; applyDisplay();
+    ME = me; window.ME = me; applyDisplay(); rfStep();
     const mods = Object.keys(MODS).filter(m => ME.rights[m]);
     if (JSON.stringify(ME.rights) !== old) buildNav();
     const keys = Object.keys(cache); keys.forEach(k => delete cache[k]);
-    await Promise.all([...mods.map(async m => { try { cache[m] = await fetchList(m, false); } catch (e) {} }), pollNotifs(), warm(true)]);
+    rfTot = rfDn + mods.length + 3; try { if (window.svRefresh) svRefresh(); } catch (e) {}
+    await Promise.all([...mods.map(async m => { try { cache[m] = await fetchList(m, false); } catch (e) {} rfStep(); }), Promise.resolve(pollNotifs()).then(rfStep, rfStep), Promise.resolve(warm(true)).then(rfStep, rfStep), Promise.resolve(typeof mmPreload === 'function' ? mmPreload() : 0).then(rfStep, rfStep)]);
     if (cur === '_home') renderHome();
     else if (todoOn()) renderTodo('VIEW');
     else if (cur === 'LIBRARY') renderLib();
     else if (cur === 'ENTREPRISES') renderEnt();
     else if (cur && MODS[cur]) { if (showArch) { try { cache[key()] = await api('list', {module:cur, archives:true}); } catch (e) {} } rows = cache[key()] || rows; relinkDet(); renderList(); }
-    drawTiles(); toast('Données rechargées');
+    drawTiles(); rfDone(); toast('Données rechargées');
   } catch (e) { toast(e.message || 'Rechargement impossible'); }
-  reloading = false; $('#bRef').classList.remove('spin');
+  reloading = false; rfEnd();
 }
-$('#bRef').onclick = () => { try { sessionStorage.setItem('wback', JSON.stringify({m: cur, a: showArch})); } catch (e) {} location.reload(); };
+let rfTot = 4, rfDn = 0, rfTm = 0;
+function rfSet(p){ $('#bRef').style.setProperty('--rf', String(Math.max(0, Math.min(1, p)))); }
+function rfStart(){ clearTimeout(rfTm); rfRing(); const b = $('#bRef'); b.classList.remove('ok'); b.classList.add('spin'); rfDn = 0; rfTot = 4; b.title = 'Rechargement… 0 %'; rfSet(0.04); }
+function rfStep(){ rfRing(); rfDn++; const p = Math.min(0.96, rfDn / Math.max(rfTot, 1)); rfSet(p); $('#bRef').title = 'Rechargement… ' + Math.round(p * 100) + ' %'; }
+function rfDone(){ rfRing(); rfSet(1); const b = $('#bRef'); b.classList.add('ok'); b.title = 'Données à jour'; }
+function rfEnd(){ const b = $('#bRef'); b.classList.remove('spin'); rfTm = setTimeout(() => { b.classList.remove('ok'); rfSet(0); b.title = 'Recharger les données'; }, 1500); }
+function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfr')) b.insertAdjacentHTML('beforeend', '<svg class="rfr" viewBox="0 0 36 36" aria-hidden="true"><circle class="rfb" cx="18" cy="18" r="16"></circle><circle class="rfp" cx="18" cy="18" r="16" pathLength="100"></circle></svg>'); }
+// ------------------------------------------------------------ Nouvelle version disponible
+(function(){
+  const bu = $('#bUpd'); bu.innerHTML = IC.refresh + '<span>Mettre à jour</span>';
+  if (/[?&]u=\d+/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  let busy = false, last = 0;
+  async function chk(){
+    if (busy || document.hidden || typeof ME === 'undefined' || !ME) return;
+    busy = true; last = Date.now();
+    try {
+      const r = await fetch('index.html', {cache: 'no-cache'}); if (!r.ok) throw 0;
+      const m = (await r.text()).match(/id="verBtn"[^>]*>(v[0-9.]+)</), cur = $('#verBtn').textContent.trim();
+      if (m && m[1] !== cur) { bu.classList.remove('hide'); bu.title = 'Nouvelle version ' + m[1] + ' disponible'; }
+    } catch (e) {}
+    busy = false;
+  }
+  bu.onclick = async () => {
+    if (pending > 0) return toast('Des modifications sont en cours d’envoi, réessaie dans un instant');
+    try { sessionStorage.setItem('wback', JSON.stringify({m: cur, a: showArch})); } catch (e) {}
+    try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k !== 'watson-push').map(k => caches.delete(k))); const reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) {}
+    location.replace(location.pathname + '?u=' + Date.now());
+  };
+  setInterval(chk, 300000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 60000) chk(); });
+  setTimeout(chk, 20000);
+  window.wChkVer = chk;
+})();
+$('#bRef').onclick = () => reloadAll();
 
 // ------------------------------------------------------------ Liste
 async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
