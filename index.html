@@ -476,7 +476,7 @@ html[data-menu] #nav .mod[data-n]::after{display:inline-flex!important;align-ite
 html[data-navpos="l"]:root:root:root:root:root:root:root:root #nav .mods>.mod{height:38px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
 html[data-navpos="l"][data-dense="1"]:root:root:root:root:root:root:root:root #nav .mods>.mod{height:35px!important}
 html[data-navpos="l"][data-ultra="1"]:root:root:root:root:root:root:root:root:root #nav .mods>.mod{height:32px!important}
-/* v4.11.228 : RoadMap et Administration vivent dans le bandeau du bas (boutons du menu masqués mais conservés) */
+/* v4.11.229 : RoadMap et Administration vivent dans le bandeau du bas (boutons du menu masqués mais conservés) */
 #app #nav #seg>.mod[data-m=ADMIN],#app #nav #seg>.mod[data-m=ROADMAP]{display:none!important}
 footer .fr{gap:6px}
 :root:root:root:root:root:root:root:root:root:root footer .fr #bAdm.on{background:rgb(238,70,80)!important;border-color:rgb(238,70,80)!important;color:#fff!important}
@@ -2039,6 +2039,11 @@ html.fitpg .home>.hv5{flex:1 1 0;min-height:0}
 html.fitpg .home .hbtns{flex:none}
 html.fitpg .home .hcal{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
 html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
+.lkm{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:.75rem;opacity:.75;white-space:nowrap}
+.lkm svg{width:13px;height:13px}
+.wbl li.wblk{opacity:.8}
+#sug button.sulk{cursor:default;opacity:.7}
+#sug button.sulk .st small{display:block}
 </style>
 </head>
 <body>
@@ -2053,10 +2058,10 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.228</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.229</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button></div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.228</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.229</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2510,7 +2515,7 @@ function buildNav(){
   const inGrp = new Set();
   const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin') : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
   const gh = '';
-  const rest = (() => { const out = []; let done = false; const plus = `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>CCTV</b></span></button>`; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) out.push(`<button class="mod" data-m="LSR"><span class="mi">${IC.CCTV}</span><span><b>LSR</b></span></button>`); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
+  const rest = (() => { const out = []; let done = false; const plus = `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>`; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) out.push(`<button class="mod" data-m="LSR"><span class="mi">${IC.CCTV}</span><span><b>LSR</b></span></button>`); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
   $('#nav').innerHTML = `<div class="mods" id="seg">${io('_home', 'Accueil', IC.home)}${gh}${rest}${mods.includes('LIBRARY') ? '<button class="mod" data-m="LIBRARY"><span class="mi">' + IC.LIBRARY + '</span><span><b>Bibliothèque</b></span></button>' : ''}${isAdmin() ? '<button class="mod" data-m="ADMIN"><span class="mi">' + IC.admin + '</span><span><b>Administration</b></span></button>' : ''}${window.rmOk && window.rmOk() ? '<button class="mod" data-m="ROADMAP"><span class="mi">' + ic('<circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v3"/><path d="M5 14v3"/><path d="M11 5h10"/><path d="M11 12h7"/><path d="M11 19h9"/>') + '</span><span><b>RoadMap</b></span></button>' : ''}</div>`;
   $('#bLib').innerHTML = IC.LIBRARY; $('#bLib').classList.add('hide');
   $('#seg').onclick = e => {
@@ -3125,6 +3130,7 @@ function wbLocal(w){
 const wbLabel = x => x.module === 'SECURITY' ? 'SCMS' : x.module === 'SUIVI' ? 'Suivi Spark' : x.module === 'SPARK' ? 'Spark à ouvrir' : (MODS[x.module] || {}).label || x.module;
 const wbWho = c => `<b>${esc(c.par)}</b><small>${fdate(c.le, true)}</small>`;
 function wbItem(x, i){
+  if (x.locked) return `<li class="wblk" style="--c:${WB_COL[x.module] || '#7d8696'}"><div class="wbt"><b>${esc(wbLabel(x))}</b>${x.archive ? '<em>Archivé</em>' : ''}<span class="lkm" title="Dossier privé : ouverture impossible">${IC.lock}Privé</span></div>${x.nom ? `<div class="wbn">${esc(x.nom)}</div>` : ''}<div class="wbs">${esc(lockInfo(x))}</div></li>`;
   const cat = x.categorie_id ? ((ME.categories_awb || []).find(c => c.id === x.categorie_id) || {}).libelle : '';
   const st = x.module === 'SUIVI' ? x.etat : x.etape ? stLabel(x.etape, x.module) : '';
   const det = (x.det || []).map(([l, v]) => `<div class="wbd" title="${esc(v)}"><b>${esc(l)}</b> ${esc(v)}</div>`).join('');
@@ -3132,6 +3138,8 @@ function wbItem(x, i){
   const more = (x.ncom || 0) - (x.com || []).length;
   return `<li style="--c:${WB_COL[x.module] || '#7d8696'}"><div class="wbt"><b>${esc(wbLabel(x))}</b>${cat ? `<span>${esc(cat)}</span>` : ''}${x.archive ? '<em>Archivé</em>' : ''}<button type="button" class="ico sm wbo" data-peek="${i}" title="Ouvrir le dossier" aria-label="Ouvrir le dossier">${IC.open}</button></div>${x.nom ? `<div class="wbn">${esc(x.nom)}</div>` : ''}<div class="wbs">${[st ? esc(st) : '', x.cree_le ? fdate(x.cree_le) : ''].filter(Boolean).join(' · ')}</div>${det}${com}${more > 0 ? `<div class="wbm">+ ${more} autre${more > 1 ? 's' : ''} commentaire${more > 1 ? 's' : ''}</div>` : ''}</li>`;
 }
+// Dossier privé d'un collègue : étape, créateur et date seulement
+const lockInfo = x => [x.etape ? stLabel(x.etape, x.module) : '', x.par ? 'par ' + x.par : '', x.cree_le ? fdate(x.cree_le) : ''].filter(Boolean).join(' · ');
 function wbShow(box, items, state){
   if (!box) return;
   const n = items.length;
@@ -3801,13 +3809,16 @@ document.addEventListener('click', function (e) {
   try { navigator.clipboard.writeText(c.getAttribute('data-cp')).then(done, done); } catch (_) {}
 }, true);
 function drawSug(items, loading, hint){ items = (items || []).filter(function (x) { return x.kind !== 'user'; }); if (!hint) items = userHits(sQ).concat(items); var dl = function (x) { return x && x.kind === 'hist' && !x.alive; }; items = (items || []).filter(function (x) { return !dl(x); }).concat((items || []).filter(dl)); try { return drawSug0(items, loading, hint); } finally { sxDecorate(); sxSep(); } }
+function lockRow(x, i){
+  return `<button data-i="${i}" class="sulk" aria-disabled="true" title="Dossier privé : ouverture impossible"><span class="si">${IC[x.module] || IC.lock}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${esc([wbLabel(x), x.sub, x.archive ? 'archivé' : ''].filter(Boolean).join(' · '))}</small><small>${esc(lockInfo(x))}</small></span><span class="lkm">${IC.lock}Privé</span></button>`;
+}
 function drawSug0(items, loading, hint){
   sItems = items; sHl = -1; const box = $('#sug');
-  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'user' ? userRow(x, i) : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${(MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? '<div class="none"><span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span></div>' : '')
+  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'user' ? userRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${(MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? '<div class="none"><span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span></div>' : '')
     : `<div class="none">${hint ? 'Écris au moins 2 lettres : nom, bordereau, PID, remarque…' : loading ? '<span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span>' : 'Aucun résultat'}</div>`;
 }
 async function pickSug(it){
-  if (!it) return; if (it.kind === 'user') return pickUser(it); closeSearch();
+  if (!it || it.kind === 'locked') return; if (it.kind === 'user') return pickUser(it); closeSearch();
   if (it.module === 'PR') return openPr(it.id);
   if (it.ro) return openScmsRO(it);
   if (it.kind === 'hist' && !it.alive) return openGhost(it);
