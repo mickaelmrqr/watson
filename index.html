@@ -2482,6 +2482,9 @@ html[data-mob="1"] #mobProg{display:none!important}
 #mob .mgo .mspin,#mob .mgo.mbusy .mspin{display:inline-block;width:20px;height:20px;margin-right:10px;vertical-align:-3px;border-radius:50%;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;animation:mspin .8s linear infinite}
 #mob .mgo.mbusy{opacity:.85}
 #mob .mhome .mhlist{max-height:none;overflow:visible;margin:0}
+/* v252 : onglets Outils avec icône */
+.pgtab .i{width:16px;height:16px;vertical-align:-3px;margin-right:7px;flex:none}
+.pgtabs .pgtab{display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -2497,10 +2500,10 @@ html[data-mob="1"] #mobProg{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.251</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.252</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.251</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.252</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -3435,7 +3438,7 @@ async function preload(mods){
 }
 
 // ------------------------------------------------------------ Pages en colonnes : « Todo » (AWB, DOM, HP, RTO, Spark à ouvrir) et « PPWK » (une colonne par catégorie)
-const TD_MODS = ['AWB', 'RTO', 'DOM', 'HP', 'SPARK'];
+const TD_MODS = ['AWB', 'DOM', 'HP', 'SPARK'];   // v252 : RTO supprimé
 const TD_COL = {AWB: '#2F6FDE', DOM: '#9668f0', HP: '#ff8a1f', RTO: '#00aabe', SPARK: '#2fb36b'};
 const isAwb = m => m === 'AWB' || m === 'PPWK';                 // un dossier PPWK a les mêmes champs et étapes qu'un AWB
 const isPpwkCat = c => String(c.groupe || '').toUpperCase() === 'PPWK';
@@ -3908,7 +3911,7 @@ function frameMain(label){
   const ab = w.querySelector('.abh .abr');
   ['#eXls', '#eNew'].forEach(s => { const b = w.querySelector(s); if (b) { b.classList.remove('p'); b.classList.add('s'); ab.appendChild(b); } });
 }
-{ const _re = renderEnt; renderEnt = function () { const r = _re.apply(this, arguments); frameMain('Entreprises'); return r; }; }
+{ const _re = renderEnt; renderEnt = function () { const r = _re.apply(this, arguments); frameMain('Outils'); const h = document.querySelector('#main .pg > .abh'); if (h) { h.insertAdjacentHTML('afterend', outTabs('ent')); outBind(); } outSel(); return r; }; }
 { const _dc = drawCards; drawCards = function () {
     const prev = new Set(), prevSync = new Set(); let hadTmp = false;
     document.querySelectorAll('.card[data-id]').forEach(c => { prev.add(c.dataset.id); if (c.classList.contains('sync')) prevSync.add(c.dataset.id); if (c.classList.contains('tmpc')) hadTmp = true; });
@@ -4028,7 +4031,7 @@ $('#bRef').onclick = () => { if (failed && pending === 0 && SERR.length) return 
 sdot(); setSync();
 
 // ------------------------------------------------------------ Liste
-async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
+async function openMod(m){ if (m === 'ENTREPRISES' || m === 'PR') { PGT.OUTILS = m === 'PR' ? 'pr' : 'ent'; m = 'OUTILS'; } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? 'TODO' : (m === 'SECURITY' || m === 'CCTV') && lsrOk() ? 'LSR' : m) && !b.dataset.new));
@@ -4142,7 +4145,7 @@ function card(r){
   const M = MODS[cur], kind = kindOf(r), name = String(M.name(r) || '').toUpperCase();
   const tmp = r._tmp === true, w = canWrite();
   const tag = `<span class="tag ${kind}">${esc(stLabR(r))}</span>`;
-  const k2 = cur === 'PPWK' ? wb2Key(r.categorie_id) : '', v2 = k2 ? r[k2] : '';
+  const k2 = cur === 'PPWK' ? (wb2Key(r.categorie_id) && r[wb2Key(r.categorie_id)] ? wb2Key(r.categorie_id) : (r.waybill_rt ? 'waybill_rt' : '')) : '', v2 = k2 ? r[k2] : '';
   const refs = r.waybill || r.pid || v2
     ? `<div class="refs ${name ? '' : 'solo'}">${lnkc(r.waybill, (r.pid || v2) && r.waybill ? 'AWB' : '')}${lnkc(r.pid, r.waybill ? 'PID' : '')}${v2 ? lnkc(v2, WB2[k2]) : ''}</div>` : '';
   const bub = r.location ? `<span class="bub" title="Étagère">${IC.pin}${esc(r.location)}</span>` : '';
@@ -4568,6 +4571,8 @@ function drawHist(r, m = cur){
 
 // PPWK : certains types ont un second bordereau, un champ distinct pour chacun (la valeur reste si le dossier change de type)
 const WB2 = {waybill_atr: 'ATR', waybill_rt: 'RT'};
+// v252 : le bordereau de retour (RT) est proposé dans toutes les catégories PPWK ; l'ATR reste propre à sa catégorie
+const wb2On = (cat, k) => k === 'waybill_rt' || wb2Key(cat) === k;
 const wb2Key = id => { const c = catsFor('PPWK').find(x => x.id === id), l = c ? String(c.libelle).toUpperCase() : ''; return /A(TR|CR)\b.*SIGN/.test(l) ? 'waybill_atr' : /PPWK\s*RTO/.test(l) ? 'waybill_rt' : ''; };
 function viewCell(x, r){
   const v = r[x.k];
@@ -4600,7 +4605,7 @@ function editCell(x, v){
   return `<input id="${id}" class="${x.up ? 'up' : ''}" value="${esc(val)}" autocomplete="off">`;
 }
 
-document.addEventListener('click', e => { const b = e.target.closest('.cch'); if (!b) return; const p = b.closest('.catp'), h = $('#f_categorie_id'); if (!h) return; h.value = b.dataset.cv; p.classList.remove('err'); p.querySelectorAll('.cch').forEach(x => x.classList.toggle('on', x === b)); const k = cur === 'PPWK' ? wb2Key(h.value) : ''; document.querySelectorAll('#sDet [data-wb2]').forEach(x => x.hidden = x.dataset.wb2 !== k); });
+document.addEventListener('click', e => { const b = e.target.closest('.cch'); if (!b) return; const p = b.closest('.catp'), h = $('#f_categorie_id'); if (!h) return; h.value = b.dataset.cv; p.classList.remove('err'); p.querySelectorAll('.cch').forEach(x => x.classList.toggle('on', x === b)); const k = cur === 'PPWK' ? wb2Key(h.value) : ''; document.querySelectorAll('#sDet [data-wb2]').forEach(x => x.hidden = !wb2On(h.value, x.dataset.wb2)); });
 function renderDet(){
   if (!det) return;
   const M = MODS[cur], r = det.r, ed = det.editing, el = $('#sDet'), w = canWrite(); 
@@ -4630,13 +4635,13 @@ function renderDet(){
   const fields = M.fields.map(x => {
     if (x.t === 'photos' || x.t === 'file') return '';
     if (WB2[x.k]) {
-      const on = wb2Key(v.categorie_id) === x.k;
+      const on = wb2On(v.categorie_id, x.k);
       if (ed) return `<dt data-wb2="${x.k}"${on ? '' : ' hidden'}>${x.l}</dt><dd class="ed" data-wb2="${x.k}"${on ? '' : ' hidden'}>${editCell(x, v)}</dd>`;
       if (!on) return '';
       const h2 = viewCell(x, r);
       if (h2) return `<dt>${x.l}</dt><dd>${h2}</dd>`;
       // pas encore renseigné : saisie ou scan directement dans la fiche
-      if (!w || showArch || String(r.id).startsWith('tmp_')) return '';
+      if (!w || showArch || String(r.id).startsWith('tmp_') || x.k !== (wb2Key(v.categorie_id) || 'waybill_rt')) return '';
       return `<dt>${x.l}</dt><dd class="wb2q"><input id="q_wb2" data-k="${x.k}" value="${esc(det.wb2Draft || '')}" placeholder="Numéro du bordereau" autocomplete="off"><button type="button" class="s" data-scan="q_wb2">${IC.scan}Scanner</button><button type="button" class="ico sm ok" id="wb2Ok" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button></dd>`;
     }
     if (ed) return `<dt>${x.l}</dt><dd class="ed">${editCell(x, v)}</dd>`;
@@ -4803,7 +4808,7 @@ function photosBlock(r){
   const list = r ? FILES[r.id] : ((det.staged && det.staged.photos) || []);
   const w = !r || (canWrite() && !showArch), main = r ? mainOf(r) : null;
   const items = list === undefined ? '' : list.map((f, i) => f.err ? `<div class="ph" title="Photo indisponible"><span class="m" style="margin:auto">Indisponible</span></div>`
-    : `<div class="ph ${f._sync ? 'sync' : ''}" ${r ? `data-pid="${f.id}"` : `data-sidx="${i}"`}><img alt="Photo" src="data:${f.mime || 'image/jpeg'};base64,${f.b64}">${r && w && !f._sync ? `<button class="st ${f.id === main ? 'on' : ''}" data-pmain="${f.id}" aria-label="Photo principale" title="${f.id === main ? 'Photo principale (affichée sur la carte)' : 'Définir comme photo principale'}">${IC.star}</button>` : ''}${w && !f._sync ? `<button class="x" data-pdel="${r ? f.id : i}" aria-label="Supprimer la photo" title="Supprimer">${IC.close}</button>` : ''}</div>`).join('');
+    : `<div class="ph ${f._sync ? 'sync' : ''}" ${r ? `data-pid="${f.id}"` : `data-sidx="${i}"`}><img alt="Photo" src="data:${f.mime || 'image/jpeg'};base64,${f.b64}">${r && w && !f._sync && (cur === 'SECURITY' || cur === 'CCTV') ? `<button class="st ${f.id === main ? 'on' : ''}" data-pmain="${f.id}" aria-label="Photo principale" title="${f.id === main ? 'Photo principale (affichée sur la carte)' : 'Définir comme photo principale'}">${IC.star}</button>` : ''}${w && !f._sync ? `<button class="x" data-pdel="${r ? f.id : i}" aria-label="Supprimer la photo" title="Supprimer">${IC.close}</button>` : ''}</div>`).join('');
   const add = w ? `<label class="ph add" title="Ajouter des photos">${IC.camera}Ajouter<input type="file" id="phIn" accept="image/*" multiple hidden></label>` : '';
   const n = list ? list.length : 0;
   return `<div class="xh">Photos${n ? ` <small>${n}</small>` : ''}</div>` + (list === undefined ? '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>' : (items || add) ? `<div class="pgrid">${items}${add}</div>` : '<div class="m">Aucune photo.</div>');
@@ -4859,12 +4864,14 @@ function scmsLayout(r, cm){
     <div class="dph">${IC.DOCUMENTS}<div>Document « Découverte de contenu interdit »<small style="display:block">Bientôt disponible.</small></div></div><div>${photosBlock(r)}</div></div>
     <div class="scr">${contactBox(r)}${cm || ''}${hist}</div></div>`;
 }
+const PHM = ['AWB', 'PPWK', 'DOM', 'HP', 'SPARK'];
 function extraBlocks(r, ed){
   const cm = CMMODS.includes(cur) && r && !ed ? cmtBlock(r) : '';
   if (cur === 'SECURITY' && r && !ed) return scmsLayout(r, cm);
   if (cur === 'SECURITY') return (r && !ed ? contactBox(r) : '') + photosBlock(r) + (r && !ed ? `<div class="dph">${IC.DOCUMENTS}<div>Document « Découverte de contenu interdit »<small style="display:block">Bientôt disponible.</small></div></div>` : '') + cm;
   if (cur === 'DOCUMENTS') return fileBox(r);
   if (cur === 'CCTV') return r && !ed ? '<div class="cctp">' + photosBlock(r) + '</div><div class="cctc">' + cm + '</div>' : photosBlock(r) + cm;
+  if (PHM.includes(cur)) return photosBlock(r) + cm;   // v252 : photos des Todo et PPWK
   return cm;
 }
 function drawX(){ if (!det || !$('#xBlocks')) return; $('#xBlocks').innerHTML = extraBlocks(det.r, det.editing); bindX(); }
@@ -4874,7 +4881,7 @@ function afterExtra(r, ed){
     const id = r.id; CMLOAD[id] = true;
     api('comments_list', {module:cur, ref_id:id}).then(l => { CMT[id] = l; }).catch(() => { CMT[id] = []; }).finally(() => { delete CMLOAD[id]; if (det && det.r && det.r.id === id) drawX(); });
   }
-  if ((cur === 'SECURITY' || cur === 'CCTV') && r && !String(r.id).startsWith('tmp_')) {
+  if ((cur === 'SECURITY' || cur === 'CCTV' || PHM.includes(cur)) && r && !String(r.id).startsWith('tmp_')) {
     const id = r.id;
     if (FILES[id] === undefined && !FLOAD[id]) {
       FLOAD[id] = true;
@@ -5930,7 +5937,7 @@ IC.link = ic('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
 const PGS = {
   TODO: {label: 'Todo', tabs: null},
   CARTE: {label: 'Carte', tabs: null},
-  OUTILS: {label: 'Outils', tabs: ['Carte et routes', 'Conversion image vers PDF', 'Envoyer un numéro ou un lien à un portable', 'Fusionner des PDF']},
+  OUTILS: {label: 'Outils', tabs: null},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']}
@@ -5945,7 +5952,7 @@ IC.PR = ic('<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circl
 MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', show: ['categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'waybill' ? [f, {k: 'waybill_atr', l: 'Waybill envoi ATR', t: 'scan'}, {k: 'waybill_rt', l: 'Waybill RT', t: 'scan'}] : f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
 IC.PPWK = ic('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>');
 function navOrder(list) {
-  const base = list.filter(m => !PGS[m]), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && p !== 'CARTE' && ME.rights[p]);
+  const base = list.filter(m => !PGS[m] && m !== 'ENTREPRISES' && m !== 'RTO'), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && p !== 'CARTE' && p !== 'PR' && ME.rights[p]);
   let at = -1; base.forEach((m, i) => { if (['AWB', 'SPARK', 'DOM', 'SECURITY'].includes(m)) at = i; });
   base.splice(at + 1, 0, ...pg); const dbi = base.indexOf('DEBRIEF'); if (dbi >= 0) base.push(base.splice(dbi, 1)[0]); { const ei = base.indexOf('ENTREPRISES'), pi = base.indexOf('PR'); if (ei > pi && pi >= 0) base.splice(pi, 0, base.splice(ei, 1)[0]); }
   // « Suivi Spark » à la place qui suivait les anciennes pages de suivi
@@ -6635,7 +6642,7 @@ function mrgInit(host){
 }
 // ===================== VERSION MOBILE =====================
 const MOB = { on: false, view: 'home', mod: '', cat: '', stack: [], cam: null, last: '', lastT: 0, busy: false, form: null, speed: null, liveQ: '' };
-const MOB_TD = ['HP', 'RTO', 'SPARK', 'AWB', 'DOM'];
+const MOB_TD = ['HP', 'SPARK', 'AWB', 'DOM'];
 const MOB_LAB = { HP: 'HP', RTO: 'RTO', SPARK: 'Spark à ouvrir', AWB: 'AWB', DOM: 'DOM', PPWK: 'PPWK' };
 const MOB_IC = {
   plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
@@ -7387,7 +7394,24 @@ function itpOut(dl){
   } else if (!window.open(url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise Télécharger');
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
+// v252 : Outils = Cartes et routes, Entreprises, Points relais, Envoyer à un mobile, Images → PDF, Fusionner PDF
+const OUT_TABS = () => [['carte', 'Cartes et routes', IC.CARTE, ME.rights.CARTE], ['ent', 'Entreprises', IC.ENTREPRISES, ME.rights.ENTREPRISES], ['pr', 'Points relais', IC.PR, ME.rights.PR], ['env', 'Envoyer à un mobile', IC.send, true], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true]].filter(x => x[3]);
+function outTabs(k){
+  return '<div class="pgtabs" role="tablist">' + OUT_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ok="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>';
+}
+function outBind(){ document.querySelectorAll('#main .pgtab[data-ok]').forEach(b => b.onclick = () => { PGT.OUTILS = b.dataset.ok; openMod('OUTILS'); }); }
+function outSel(){ document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === 'OUTILS')); try { moveInd(); } catch (e) {} }
+function renderOutils(){
+  const T = OUT_TABS(); let k = PGT.OUTILS; if (!T.some(x => x[0] === k)) k = PGT.OUTILS = T[0][0];
+  if (k === 'ent') return renderEnt();
+  cur = 'OUTILS'; closePop(); closeDet(); $('#bSet').classList.remove('on'); outSel();
+  const body = k === 'carte' ? '<div class="cbox" id="cBox"></div>' : k === 'pr' ? '<div id="prBox"></div>' : k === 'env' ? '<div id="envTool"></div>' : k === 'mrg' ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>';
+  $('#main').innerHTML = '<div class="pg absb" data-m="OUTILS"><div class="abh"><h3>Outils</h3></div>' + outTabs(k) + '<div class="pgbody" data-t="' + k + '">' + body + '</div></div>';
+  outBind();
+  if (k === 'carte') carteInit(); else if (k === 'pr') prInit(); else if (k === 'env') envToolInit(document.getElementById('envTool')); else if (k === 'mrg') mrgInit(document.getElementById('mrgBox')); else itpInit(document.getElementById('itpBox'));
+}
 function renderPg(m) {
+  if (m === 'OUTILS') return renderOutils();
   cur = m; closePop(); closeDet();
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#bSet').classList.remove('on');
@@ -7628,7 +7652,7 @@ function openPrImport() {
     $('#piOk').disabled = true;
     try {
       const r = await wait(function () { return api('pr_sync', { add: add, replace: repl, absent: absent, present: D.present.map(function (x) { return x.id; }) }); });
-      await prLoad(true); if (cur === 'PR') { prDrawChips(); prDrawList(); }
+      await prLoad(true); if ($('#prBox')) { prDrawChips(); prDrawList(); }
       closeAbs(); toast('Points relais : ' + r.ajoutes + ' ajoutés, ' + r.remplaces + ' remplacés, ' + r.absents + ' absents');
     } catch (e) { $('#piOk').disabled = false; toast(e.message || 'Échec de la mise à jour'); }
   };
