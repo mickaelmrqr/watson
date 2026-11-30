@@ -2565,7 +2565,11 @@ html[data-theme=light] .upc{background:#c9d3e6;color:#22304a}
 /* menu PC : nombre dans une bulle en haut à droite de l'icône, plus rien à droite du texte */
 html:root #nav .mod[data-n]::after,html[data-menu] #nav .mod[data-n]::after,html[data-menu="v"] #nav .mod[data-n]::after{display:none!important;content:none!important}
 #nav .mod .mi{position:relative;overflow:visible}
-#nav .mod .mi[data-n]::after{content:attr(data-n);position:absolute;top:-8px;right:-11px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff8a1f;color:#fff;font:700 11px/18px var(--body);text-align:center;box-shadow:0 0 0 2px var(--bg,#121620);pointer-events:none}
+/* v254 : une seule bulle orange avec le nombre, en haut à droite de l'icône (plus de points rouges) */
+html body #app #nav .mod[data-n]::after,html[data-menu] body #app #nav .mod[data-n]::after{display:none!important;content:none!important}
+html body #app #nav .tdn{display:none!important}
+html body #app #nav .mod .mi{position:relative!important;overflow:visible!important}
+html body #app #nav .mod .mi .nbub{position:absolute;top:calc(50% - 15px);left:calc(50% + 3px);z-index:2;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#ff8a1f;color:#fff;font:700 10px/16px var(--body);text-align:center;box-shadow:0 0 0 2px var(--panel);pointer-events:none;box-sizing:border-box;white-space:nowrap}
 /* cases : icône privé / partagé sur la ligne du bouton Étape */
 .card .act .cvi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--mut);margin-right:auto;flex:none}
 .card .act .cvi .i{width:16px;height:16px}.card .act .cvi.pv{color:#f0a020}
@@ -2627,10 +2631,10 @@ html:root #nav .mod[data-n]::after,html[data-menu] #nav .mod[data-n]::after,html
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.253</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.254</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.253</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.254</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -9104,7 +9108,19 @@ function meDraw(){
 }
 
 // ---------- menu PC : le nombre passe dans une bulle en haut à droite de l'icône
-function navBub(){ document.querySelectorAll('#nav .mod').forEach(b => { const mi2 = b.querySelector('.mi'); if (!mi2) return; const n = b.dataset.n || ''; if ((mi2.dataset.n || '') !== n) { if (n) mi2.dataset.n = n; else delete mi2.dataset.n; } }); }
+function navBub(){
+  const tdN = ms => { let a = 0; ms.filter(m => ME && ME.rights[m]).forEach(m => (cache[m] || []).forEach(r => { if (r.archive !== true && (r.etape === 'A_FAIRE' || tdRank(m, r) < 2)) a++; })); return a; };
+  document.querySelectorAll('#nav .mod').forEach(b => {
+    const mi2 = b.querySelector('.mi'); if (!mi2) return;
+    let n = b.dataset.n || '';
+    if (b.dataset.m === 'TODO') n = String(tdN(TD_MODS) || ''); else if (b.dataset.m === 'PPWK' && !b.classList.contains('gi')) n = String(tdN(['PPWK']) || '');
+    if (+n > 99) n = '99+';
+    let e = mi2.querySelector(':scope > .nbub');
+    if (!n || n === '0') { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('b'); e.className = 'nbub'; mi2.appendChild(e); }
+    if (e.textContent !== n) e.textContent = n;
+  });
+}
 
 // ---------- dossier privé d'un collègue (recherche) : petite fiche en lecture
 function lockPeek(x){
@@ -9135,10 +9151,10 @@ function v253Boot(){
   if (!PRO) api('profile_get').then(p => { if (!PRO) PRO = p; meDraw(); }).catch(() => {});
   const mn = document.getElementById('main'); if (mn) new MutationObserver(helpSync).observe(mn, {childList: true, subtree: true});
   const mb = document.getElementById('mob'); if (mb) new MutationObserver(helpSync).observe(mb, {childList: true});
-  const nv = document.getElementById('nav'); if (nv) new MutationObserver(navBub).observe(nv, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-n']});
+  const nv = document.getElementById('nav'); if (nv) { let nq = 0; new MutationObserver(() => { cancelAnimationFrame(nq); nq = requestAnimationFrame(navBub); }).observe(nv, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-n']}); }
   navBub(); meDraw(); helpSync();
 }
-setInterval(() => { if (!ME) return; v253Boot(); meDraw(); if (!PRO && !v253Boot.p) { v253Boot.p = 1; api('profile_get').then(p => { PRO = p; }).catch(() => {}).then(() => { v253Boot.p = 0; }); } }, 1500);
+setInterval(() => { if (!ME) return; v253Boot(); meDraw(); try { navBub(); } catch (e) {} if (!PRO && !v253Boot.p) { v253Boot.p = 1; api('profile_get').then(p => { PRO = p; }).catch(() => {}).then(() => { v253Boot.p = 0; }); } }, 1500);
 </script>
 <script>
 // Hauteur des cadres : du haut du cadre au bandeau du bas (le zoom des paramètres est compensé)
