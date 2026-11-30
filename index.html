@@ -3,7 +3,7 @@
 <head>
 <script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom');if(t)d.dataset.theme=t;d.dataset.menu='v';if(z)d.style.zoom=z;var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15181F">
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -300,7 +300,7 @@ label{display:block;font-weight:500;color:var(--mut);margin:14px 0 6px;font-size
 .chk{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:500;margin:10px 0;cursor:pointer;font-size:16px}
 .chk input{width:20px;height:20px;accent-color:var(--blue);padding:0}
 .multi{display:grid;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
-.det{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;margin-top:10px}
+.det{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;margin-top:10px}
 .det .pr{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:7px 0;border-bottom:1px solid var(--hair)}
 .det .pr small{display:block;color:var(--mut);font-size:var(--fs);margin-bottom:2px}
 .det dt{color:var(--mut);font-size:var(--fs);padding:7px 0;border-bottom:1px solid var(--hair)}
@@ -2424,6 +2424,40 @@ html[data-mob="1"] #sDet .ico{width:48px;height:48px}
 html[data-mob="1"] #sDet .ico svg{width:26px;height:26px}
 html[data-mob="1"] #spane[data-s="aff"] .prow:nth-of-type(n+3){display:none}
 html[data-mob="1"] #sSet .snav button[data-s="archi"],html[data-mob="1"] #sSet .snav button[data-s="sec"],html[data-mob="1"] #sSet .snav button[data-s="dom"],html[data-mob="1"] #sSet .snav button[data-s="suivi"],html[data-mob="1"] #sSet .snav button[data-s="etal"],html[data-mob="1"] #sSet .snav button[data-s="trait"],html[data-mob="1"] #sSet .snav button[data-s="histo"]{display:none}
+/* v249 : zoom bloqué sur téléphone (la « Taille du texte » des paramètres reste le réglage) */
+html[data-mob="1"]{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* v249 : caméra mobile : flash, mise au point au toucher, vidéo coupée pendant la saisie */
+#mob .mvid.mvoff{display:none}
+#mob .mtorch{position:absolute;top:10px;right:10px;z-index:2;width:54px;height:54px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center}
+#mob .mtorch.mon{background:#ffd34d;color:#111}
+#mob .mfr{position:absolute;z-index:1;width:76px;height:76px;margin:-38px 0 0 -38px;border:2px solid #ffd34d;border-radius:14px;pointer-events:none;animation:mfrA .9s ease-out forwards}
+@keyframes mfrA{0%{transform:scale(1.35);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+/* v249 : modale (Spark…) : les bulles longues passent à la ligne au lieu de glisser sous « Commentaires » */
+.det>dd{min-width:0}
+.det dd .tag{white-space:normal;flex:0 1 auto;max-width:100%;overflow-wrap:anywhere;height:auto;min-height:0;line-height:1.3;padding-top:3px;padding-bottom:3px}
+/* v249 : nom du client à saisir dans la fiche */
+.det dd.ncq{display:flex;gap:6px;align-items:center}
+.det dd.ncq input{flex:1;min-width:0}
+/* v249 : Suivi Spark (PC) : 4 colonnes, « En cours » sur toute la hauteur, « Bloqués » tout à droite */
+.svg.svg4{grid-template-columns:repeat(4,minmax(190px,1fr))!important}
+@media(max-width:900px){.svg.svg4{grid-template-columns:repeat(4,minmax(210px,1fr))!important}}
+/* v249 : photos du téléphone (outil de conversion) */
+.itpph{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--raised);font-size:12.5px;color:var(--mut);line-height:1.35}
+.itpph i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;background:#9aa3b2}
+.itpph i.ok{background:#2fb36b}.itpph i.ko{background:#E5484D}
+.itpph b{color:var(--ink)}
+#mob .mphb{display:flex;gap:10px}
+#mob .mphb button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+#mob .mphb .mph2,#mob .mph2{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+#mob .mphl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#mob .mphi{position:relative;border-radius:12px;overflow:hidden;background:#0a0b0d;aspect-ratio:3/4}
+#mob .mphi img{width:100%;height:100%;object-fit:cover;display:block}
+#mob .mphi b{position:absolute;left:6px;top:6px;min-width:24px;height:24px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;display:grid;place-items:center;padding:0 6px}
+#mob .mphi button{position:absolute;right:4px;top:4px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center}
+#mob .mphr{display:flex;gap:10px;margin-top:10px}
+#mob .mphr>*{flex:1;margin:0;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#mob .mphp{margin-top:10px;font-size:16px;color:var(--mut);text-align:center;min-height:1.3em}
+#mob .mph .mgo{width:100%;margin-top:10px}
 </style>
 </head>
 <body>
@@ -2439,10 +2473,10 @@ html[data-mob="1"] #sSet .snav button[data-s="archi"],html[data-mob="1"] #sSet .
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.248</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.249</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.248</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.249</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2715,13 +2749,31 @@ const API_W = /(_(add|set|save|del|delete|create|update|archive|unarchive|purge|
 const API_R = /^(list|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
 async function api(action, p = {}) {
   if (API_W.test(action)) { // un envoi de fichier, long, ne fait pas patienter les listes
-    const f = /file_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f; try { return await apiRaw(action, p); } finally { WSEQ++; WFLY -= f; } }
-  if (!API_R.test(action)) return apiRaw(action, p);
+    const f = /(file|cvt)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f; try { return await apiRaw(action, p); } finally { WSEQ++; WFLY -= f; } }
+  if (!API_R.test(action)) { const d = await apiRaw(action, p); if (action === 'me') todoMask(d); return d; }
   for (let n = 0; ; n++) {
     const seq = WSEQ, busy = WFLY > 0, data = await apiRaw(action, p);
-    if ((!busy && seq === WSEQ) || n >= 3) return data;
+    if ((!busy && seq === WSEQ) || n >= 3) { if (action === 'list') sdHook(p, data); return data; }
     for (let t = 0; WFLY > 0 && t < 300; t++) await new Promise(r => setTimeout(r, 100));
   }
+}
+// v249 : sans le droit « Todo », les pages Todo (AWB, RTO, DOM, HP, Spark à ouvrir) sont retirées de cet écran
+function todoMask(m){ try { if (m && m.rights && m.rights.SANS_TODO && !m.rights.PARTENAIRE) ['AWB', 'RTO', 'DOM', 'HP', 'SPARK', 'UNDELS'].forEach(k => { delete m.rights[k]; }); } catch (e) {} }
+// v249 : dates des étapes de toute une liste en une seule demande (affichées tout de suite dans le choix d'étape)
+const SD = {}, SDQ = {};
+function sdHook(p, data){
+  try { const m = p && p.module; if (!m || p.archives || !Array.isArray(data) || !MODS[m] || MODS[m].noSteps || !canHist(m)) return; clearTimeout(SDQ[m]); SDQ[m] = setTimeout(() => sdLoad(m, data), 400); } catch (e) {}
+}
+async function sdLoad(m, list){
+  const sig = r => String(r.etape || '') + '|' + String(r.etape_le || ''), map = {};
+  list.forEach(r => { if (r && r.id) map[r.id] = r; });
+  const ids = list.filter(r => r && r.id && !String(r.id).startsWith('tmp_') && r.archive !== true && (!SD[r.id] || SD[r.id]._s !== sig(r))).map(r => String(r.id)).slice(0, 400);
+  if (!ids.length) return;
+  let res; try { res = await apiRaw('step_dates', {module: m, ids}); } catch (e) { return; }
+  if (!res || typeof res !== 'object') return;
+  ids.forEach(id => { SD[id] = Object.assign({}, res[id] || {}, {_s: map[id] ? sig(map[id]) : ''}); });
+  try { if (bandR && SD[bandR.id] && $('#mBand').classList.contains('on')) drawBand(); } catch (e) {}
+  try { const sh = document.getElementById('mobSheet'); if (sh && sh.querySelector('.msl') && MOB.dm === m && SD[MOB.did]) { const r = mobFind(m, MOB.did); if (r) sh.innerHTML = mobSheetHtml(m, r); } } catch (e) {}
 }
 async function apiRaw(action, p = {}) {
   let j;
@@ -3181,7 +3233,7 @@ function navBadges(){
   const col=key=>{const [k,l,c]=stl(key),L=S.items.filter(i=>k==='REPORTE'?isRp(i):(i.etat===k&&!isRp(i)));return `<div class="svcol" data-st="${k}" style="--c:${c}"><div class="svh">${l} <small>${L.length}</small></div><div class="svls">${L.map(card).join('')}</div></div>`};
   const keep=[...h.querySelectorAll('.svls')].map(x=>[x.parentNode.dataset.st,x.scrollTop]);
   const body=S.arch?`<div class="svl">${S.items.map(card).join('')||'<div class="empty">Aucune archive</div>'}</div>`
-   :`<div class="svg"><div class="svstack">${col('A_FAIRE')}${col('REPORTE')}</div><div class="svstack">${col('EN_COURS')}${col('BLOQUE')}</div>${col('TERMINE')}<div class="svvoid" aria-hidden="true"></div></div>`;
+   :`<div class="svg svg4"><div class="svstack">${col('A_FAIRE')}${col('REPORTE')}</div>${col('EN_COURS')}${col('TERMINE')}${col('BLOQUE')}</div>`;
   h.innerHTML=note+body;
   keep.forEach(([k,y])=>{const x=h.querySelector('.svcol[data-st="'+k+'"] .svls');if(x)x.scrollTop=y});
   if(!h._sv){h._sv=1;
@@ -4381,6 +4433,7 @@ function lastBy(r, code){
   if (r.etape === code && r.etape_par) return {u: r.etape_par, d: r.etape_le};
   const h = (H[r.id] || []).find(x => x.action === 'etape' && x.nouvelle_valeur === code);
   if (h) return {u: h.utilisateur, d: h.date_heure};
+  const sd = SD[r.id] && SD[r.id][code]; if (sd && sd.d) return {u: sd.u, d: sd.d};
   const st = stepsOf(cur, r), f0 = st.find(x => x.code === 'A_FAIRE') || st[0]; if (f0 && f0.code === code && r.cree_par) return {u: r.cree_par, d: r.cree_le};
   return null;
 }
@@ -4414,7 +4467,7 @@ const nxt = (() => { const c = st[ci]; if (!c || c.final === true) return null; 
   const title = String(M.name(r) || '').toUpperCase() || r.waybill || r.pid || M.label;
   $('#band').innerHTML = `<div class="bt"><b>${esc(title)}</b><span>Choisis l'étape</span><button class="ico sm" id="bandX" aria-label="Fermer" title="Fermer">${IC.close}</button></div>
     <div class="flow vt">${st.map((s, i) => { const l = lastBy(r, s.code);
-      return `<button class="stp ${i < ci && l ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${stepIc(s.code)}</span><span class="nm">${esc(s.libelle_bouton || s.libelle_etat)}</span><span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined ? '…' : '—')}</span></button>`; }).join('')}</div>`;
+      return `<button class="stp ${i !== ci && l ? 'done' : ''} ${i === ci ? 'cur' : ''} ${s.final === true ? 'fin' : ''} ${l ? '' : 'none'}" data-e="${s.code}"><span class="dot">${stepIc(s.code)}</span><span class="nm">${esc(s.libelle_bouton || s.libelle_etat)}</span><span class="wh">${l ? `<b>${esc(who(l.u))}</b>${fdate(l.d, true)}` : (H[r.id] === undefined && !SD[r.id] && canHist(cur) ? '…' : '—')}</span></button>`; }).join('')}</div>`;
   $('#bandX').onclick = closePop;
   $('#band').onclick = e => { const o = e.target.closest('.stp, .nxt'); if (!o || o.classList.contains('cur')) return; const code = o.dataset.e; closePop(); doStep(r, code); };
 }
@@ -4564,6 +4617,8 @@ function renderDet(){
     }
     if (ed) return `<dt>${x.l}</dt><dd class="ed">${editCell(x, v)}</dd>`;
     if (hideView(x.k)) return '';
+    if ((x.k === 'nom_client' || x.k === 'nom_dest') && TD_MODS.includes(cur) && !String(r[x.k] || '').trim() && w && !showArch && r.archive !== true && !String(r.id).startsWith('tmp_'))
+      return `<dt>${x.l}</dt><dd class="ncq"><input id="q_nom" data-k="${x.k}" value="${esc(det.nomDraft || '')}" placeholder="À renseigner" autocomplete="off" maxlength="120"><button type="button" class="ico sm ok" id="nomOk" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button></dd>`;
     if (x.k === 'pid' && M.fields.some(f => f.k === 'waybill')) return '';
     if (x.k === 'waybill' && M.fields.some(f => f.k === 'pid')) {
       const a = viewCell(x, r), b = viewCell(M.fields.find(f => f.k === 'pid'), r);
@@ -4595,6 +4650,14 @@ function renderDet(){
   const src = r && !ed && document.querySelector('#main [data-id="' + (window.CSS && CSS.escape ? CSS.escape(String(r.id)) : r.id) + '"]');
   if (src && (src.classList.contains('al-late') || src.classList.contains('al-warn') || src.classList.contains('alh'))) el.querySelectorAll('.dstat .tag, .bbs .bb.u').forEach(x => x.classList.add('dal', src.classList.contains('al-warn') ? 'w' : 'l'));
   if ($('#dHist')) $('#dHist').onclick = () => openHist(r);
+  const qn = el.querySelector('#q_nom');
+  if (qn) {
+    const fx = M.fields.find(f => f.k === qn.dataset.k) || {};
+    const save = () => { let v = qn.value.replace(/\s+/g, ' ').trim(); if (!v) return toast('Saisis le nom du client'); if (fx.up) v = v.toUpperCase(); det.nomDraft = ''; saveLocal(r, {[qn.dataset.k]: v}); renderDet(); };
+    qn.oninput = () => det.nomDraft = qn.value;
+    qn.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); save(); } };
+    el.querySelector('#nomOk').onclick = save;
+  }
   const q2 = el.querySelector('#q_wb2');
   if (q2) {
     const save = () => { const v = q2.value.replace(/\s+/g, '').toUpperCase(); if (!v) return toast('Saisis ou scanne le bordereau'); det.wb2Draft = ''; saveLocal(r, {[q2.dataset.k]: v}); renderDet(); };
@@ -5526,8 +5589,8 @@ async function renderAdminPage(){
   main.innerHTML = `${head}<div class="adm"><div class="adg">
     <section class="at" id="atArch"><h3><span class="mi">${IC.archive}</span>Archives</h3>
       <table><thead><tr><th>Page</th><th>À archiver</th><th>Archivés depuis plus de ${dj} j</th></tr></thead>
-      <tbody>${ADM_MODS.map(([m, l]) => `<tr><td>${l}</td><td>${c(n(m).a_archiver)}</td><td>${c(n(m).a_supprimer)}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td>Total</td><td>${ADM ? totA : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
+      <tbody>${ADM_MODS.map(([m, l]) => `<tr><td>${l}</td><td>${c(n(m).a_archiver)}</td><td>${c(n(m).a_supprimer)}</td></tr>`).join('')}${(window.rmOk && window.rmOk()) || rmN ? `<tr><td>RoadMap</td><td>${rmN ? `<b>${rmN}</b>` : '<span class="z">0</span>'}</td><td><span class="z">—</span></td></tr>` : ''}</tbody>
+      <tfoot><tr><td>Total</td><td>${ADM ? totA + rmN : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
     <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
@@ -5780,7 +5843,7 @@ async function renderUsers(el){
         ${u.email === ME.email ? '' : `<button class="s warn" data-udel="${esc(u.email)}">${IC.trash}Supprimer le compte</button>`}</div>
       <div class="ubd">
         ${AGS.length > 1 ? `<div class="usec"><h5>Agences</h5><div class="chips" id="uAgs">${agCases(u.agences || [])}</div><label class="agmain">Agence principale, ouverte par défaut <select id="uAgMain">${agOpts(u.agences || [], (u.agences || [])[0])}</select></label></div>` : ''}
-        <div class="usec"><h5>Accès aux pages</h5><div class="ugrid">${MU.map(([m, l]) => `<div class="umod"><b>${l}</b>${seg(u, m)}</div>`).join('')}</div></div>
+        <div class="usec"><h5>Accès aux pages</h5><div class="ugrid">${u.rights.PARTENAIRE ? '' : `<div class="umod"><b>Todo</b><label class="chk"><input type="checkbox" data-tdo="${esc(u.email)}"${u.rights.SANS_TODO ? '' : ' checked'}>Peut utiliser Todo</label></div>`}${MU.map(([m, l]) => `<div class="umod"><b>${l}</b>${seg(u, m)}</div>`).join('')}</div></div>
         <div class="urow">
           <div class="usec"><h5>Peut voir l’historique</h5><div class="chips">${[['AWB', 'AWB'], ['SPARK', 'Spark à ouvrir'], ['DOM', 'DOM'], ['SECURITY', 'LSR']].map(([m, l]) => { const adm = u.rights[m] === 'admin'; return `<label class="tchip" title="${adm ? 'Administrateur : accès toujours autorisé' : ''}"><input type="checkbox" data-hu="${esc(u.email)}" data-hm="${m}" ${adm || u.rights['HIST_' + m] === 'lecture' ? 'checked' : ''} ${adm ? 'disabled' : ''}><span>${l}</span></label>`; }).join('')}</div></div>
         </div></div></section>`;
@@ -5804,6 +5867,7 @@ async function renderUsers(el){
     else if (t.dataset.hm) saveUs({email:t.dataset.hu, rights:{['HIST_' + t.dataset.hm]: t.checked ? 'lecture' : ''}});
     else if (t.dataset.cm) saveUs({email:t.dataset.cu, rights:{[t.dataset.cm]: t.checked ? 'lecture' : ''}});
     else if (t.dataset.act) { const cd = t.closest('.ucard'); if (cd) cd.classList.toggle('off', !t.checked); saveUs({email:t.dataset.act, actif:t.checked}); }
+    else if (t.dataset.tdo) saveUs({email:t.dataset.tdo, rights:{SANS_TODO: t.checked ? '' : 'lecture'}});
     else if (t.dataset.pt) saveUs({email:t.dataset.pt, rights:{PARTENAIRE: t.checked ? 'lecture' : ''}});
     else if (t.dataset.u) saveUs({email:t.dataset.u, rights:{[t.dataset.m]: t.value}});
   };
@@ -6104,7 +6168,7 @@ function itpInit(host){
   const POS = id => '<select id="' + id + '" aria-label="Position"><option value="l">À gauche</option><option value="c">Au centre</option><option value="r">À droite</option></select>';
   host.innerHTML = '<div class="itp2">'
     + '<div class="itx-c1"><div class="itxst" id="itpSt"></div>'
-    + '<section class="itxc itxs" data-s="0"><h4><i>1</i>Images</h4><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden><div id="itpL" class="itpl"></div><div id="itpE" class="itxe">Aucune image pour l’instant.</div></section>'
+    + '<section class="itxc itxs" data-s="0"><h4><i>1</i>Images</h4><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden><div id="itpL" class="itpl"></div><div id="itpE" class="itxe">Aucune image pour l’instant.</div><div class="itpph" id="itpPh"></div></section>'
     + '<section class="itxc itxs" data-s="1" id="itpO"></section>'
     + '<section class="itxc itxs" data-s="2" id="itpC"><h4><i>3</i>Page de couverture</h4><label class="itpck"><input type="checkbox" id="itpCk"> Ajouter une page de couverture</label>'
     + '<div class="itpcf" id="itpCf" hidden><input id="itpCt" type="text" placeholder="Titre" maxlength="120" aria-label="Titre">'
@@ -6152,8 +6216,8 @@ function itpInit(host){
     const a = b.dataset.a, i = +b.dataset.i;
     if (a === 'up' && i > 0) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i - 1, 0, x); }
     else if (a === 'down' && i < ITP.items.length - 1) { const x = ITP.items.splice(i, 1)[0]; ITP.items.splice(i + 1, 0, x); }
-    else if (a === 'del') ITP.items.splice(i, 1);
-    else if (a === 'clr') { ITP.items = []; ITP.step = 0; }
+    else if (a === 'del') { const x = ITP.items.splice(i, 1)[0]; if (x && x.cvt) itpPhoneDel([x.cvt]); }
+    else if (a === 'clr') { itpPhoneDel(ITP.items.map(x => x.cvt).filter(Boolean)); ITP.items = []; ITP.step = 0; }
     else if (a === 'lvl') ITP.lvl = +b.dataset.l;
     else if (a === 'pg') ITP.page = b.dataset.p;
     else if (a === 'next') ITP.step = Math.min(3, (ITP.step || 0) + 1);
@@ -6176,9 +6240,9 @@ function itpInit(host){
     if (e.type === 'change') itpDraw();
   };
   host.oninput = onEdit; host.onchange = onEdit;
-  sync(); itpDraw(); itpRun();
+  sync(); itpDraw(); itpRun(); itpPhone();
 }
-async function itpAdd(files){
+async function itpAdd(files, cvt){
   const all = [...files], list = all.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));
   let bad = all.length - list.length;
   for (const f of list) {
@@ -6186,7 +6250,7 @@ async function itpAdd(files){
       const b = await createImageBitmap(f), sc = Math.min(1, 120 / Math.max(b.width, b.height)), c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(b.width * sc)); c.height = Math.max(1, Math.round(b.height * sc));
       const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0, c.width, c.height);
-      ITP.items.push({id: ++ITP.seq, file: f, name: f.name, size: f.size, w: b.width, h: b.height, thumb: c.toDataURL('image/jpeg', 0.7), enc: [null, null, null]});
+      ITP.items.push({id: ++ITP.seq, cvt: cvt || '', file: f, name: f.name, size: f.size, w: b.width, h: b.height, thumb: c.toDataURL('image/jpeg', 0.7), enc: [null, null, null]});
       try { b.close(); } catch (e) {}
     } catch (e) { bad++; }
   }
@@ -6550,6 +6614,9 @@ const MOB = { on: false, view: 'home', mod: '', cat: '', stack: [], cam: null, l
 const MOB_TD = ['HP', 'RTO', 'SPARK', 'AWB', 'DOM'];
 const MOB_LAB = { HP: 'HP', RTO: 'RTO', SPARK: 'Spark à ouvrir', AWB: 'AWB', DOM: 'DOM', PPWK: 'PPWK' };
 const MOB_IC = {
+  qr: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2"/><path d="M21 15v.01"/><path d="M15 21h2"/><path d="M21 19v2"/><path d="M12 3v6"/><path d="M12 13v2"/><path d="M3 12h2"/><path d="M12 21v-4"/><path d="M17 12h4"/>',
+  flash: '<path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><path d="M6 6h12"/><path d="M12 12v.01"/>',
+  img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
   home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
   bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>', dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
@@ -6610,7 +6677,7 @@ function mobAgence() { const a = document.getElementById('agz'); return a ? a.te
 // ---------- rendu général
 function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
 function mobHead(title, back) {
-  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 34) + '</button>' : '<button class="mlogo" data-a="logo" aria-label="Recharger Watson">' + mobLogo() + '</button>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag">' + esc(mobAgence()) + '</span><button class="mhn" data-a="tab" data-v="notifs" aria-label="Notifications">' + mi('bell', 34) + (NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + '</button></div><div class="mrf" id="mobRf"></div>';
+  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 34) + '</button>' : '<button class="mlogo" data-a="logo" aria-label="Recharger Watson">' + mobLogo() + '</button>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag">' + esc(mobAgence()) + '</span><button class="mhn" data-a="creds" aria-label="Mes identifiants">' + mi('qr', 32) + '</button></div><div class="mrf" id="mobRf"></div>';
 }
 function mobNavB(v) {
   let h = '';
@@ -6622,7 +6689,7 @@ function mobNavB(v) {
   return h ? '<em class="mnb">' + h + '</em>' : '';
 }
 function mobNav() {
-  const it = [['home', 'Accueil', 'home'], ['todo', 'À terminer', 'list']].concat(ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], ME.rights.SUIVI ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
+  const it = [['home', 'Accueil', 'home']].concat(mobMods().length ? [['todo', 'À terminer', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], ME.rights.SUIVI ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
   const on = MOB.view;
   return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '"><span class="mnw">' + mi(x[2], 34) + mobNavB(x[0]) + '</span>' + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
@@ -6632,7 +6699,7 @@ function mobRender() {
   if (v === 'home') h = mobHome(); else if (v === 'todo' || v === 'ppwk') { h = mobList(v); nav = true; }
   else if (v === 'notifs') { h = mobNotifs(); } else if (v === 'more') { h = mobMore(); }
   else if (v === 'detail') h = mobDetail(); else if (v === 'scan') h = mobScan(); else if (v === 'live') h = mobLive(); else if (v === 'speed') h = mobSpeed();
-  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
+  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'photos') h = mobPhotos(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
   const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
   e.dataset.v = v; e.innerHTML = h + (nav ? mobNav() : '');
   const nv = e.querySelector('.mvid'); if (ov && nv) { nv.replaceWith(ov); try { const pv = ov.querySelector('video'); if (pv && pv.paused) pv.play(); } catch (x) {} }
@@ -6643,6 +6710,7 @@ function mobAfter() {
   const v = MOB.view;
   if (v === 'scan' && !MOB.form && !MOB.cam) mobCamStart(c => mobScanCode(c)); else if (v === 'live' && !MOB.cam) mobCamStart(c => mobLiveCode(c)); else if (v === 'speed') mobCamKeep();
   if (!['scan', 'live', 'speed'].includes(v)) mobCamStop();
+  if (v === 'home' && !mobDetP) setTimeout(() => { if (MOB.on) mobDetector().catch(() => {}); }, 2500);
   if (v === 'carte') { const el = $m('#mobMap'); if (el && !el.firstChild) { try { mapUI(el, { search: true, slot: 'page' }); } catch (e) { el.innerHTML = '<p class="mmpty">Carte indisponible.</p>'; } } }
   if (MOB.flash) { const id = MOB.flash; MOB.flash = ''; document.querySelectorAll('#mob [data-id="' + CSS.escape(String(id)) + '"]').forEach(x => { x.classList.remove('mflash'); void x.offsetWidth; x.classList.add('mflash'); }); }
 }
@@ -6656,8 +6724,8 @@ function mobHome() {
   if (ME.rights.SUIVI && !MOB.svBusy && Date.now() - (MOB.svAt || 0) > 90000) mobSuiviLoad();
   const nt = mobTodoRows().length, np = mobPpwkRows().length;
   return mobHead('', false) + '<div class="mbody"><div class="mgrid">' + tiles + '</div></div><div class="mdock">' + mobHomeNots() + '<div class="mbig' + ((NOT.items || []).length ? ' mhid' : '') + '">' +
-    '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Mes à terminer</span><b>' + nt + '</b></button>' +
-    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span><b>' + np + '</b></button>' : '') + (ME.rights.SUIVI ? '<button data-a="open" data-v="suivi">' + mi('suivi', 36) + '<span>Suivi Spark</span><em class="msbs">' + mobSvBubbles() + '</em></button>' : '') + '</div>' +
+    (mobMods().length ? '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Mes à terminer</span>' + (nt > 0 ? '<b>' + nt + '</b>' : '') + '</button>' : '') +
+    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span>' + (np > 0 ? '<b>' + np + '</b>' : '') + '</button>' : '') + (ME.rights.SUIVI ? '<button data-a="open" data-v="suivi">' + mi('suivi', 36) + '<span>Suivi Spark</span><em class="msbs">' + mobSvBubbles() + '</em></button>' : '') + '</div>' +
     '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 36) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 36) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 36) + '<span>Live Scan</span></button></div></div>' + mobNav();
 }
 
@@ -6711,7 +6779,7 @@ function mobNext(m, r) { const st = stepsOf(m, r), ci = st.findIndex(s => s.code
 function mobSheetHtml(m, r) {
   const st = stepsOf(m, r), ci = st.findIndex(s => s.code === r.etape), nx = mobNext(m, r), pc = cur; cur = m;
   const rows = st.map((s, i) => { let l = null; try { l = lastBy(r, s.code); } catch (e) {} const ico = (typeof stepIc === 'function') ? stepIc(s.code) : '';
-    return '<button class="msp ' + (i < ci && l ? 'done' : '') + ' ' + (i === ci ? 'cur' : '') + ' ' + (s.final === true ? 'fin' : '') + '" data-a="setstep" data-c="' + s.code + '"><span class="mdot">' + ico + '</span><span class="mspl">' + esc(s.libelle_bouton || s.libelle_etat) + '</span><span class="msw">' + (l ? '<b>' + esc(who(l.u)) + '</b>' + esc(fdate(l.d, true)) : (H[r.id] === undefined ? '…' : '—')) + '</span></button>'; }).join('');
+    return '<button class="msp ' + (i !== ci && l ? 'done' : '') + ' ' + (i === ci ? 'cur' : '') + ' ' + (s.final === true ? 'fin' : '') + '" data-a="setstep" data-c="' + s.code + '"><span class="mdot">' + ico + '</span><span class="mspl">' + esc(s.libelle_bouton || s.libelle_etat) + '</span><span class="msw">' + (l ? '<b>' + esc(who(l.u)) + '</b>' + esc(fdate(l.d, true)) : (H[r.id] === undefined && !SD[r.id] && canHist(m) ? '…' : '—')) + '</span></button>'; }).join('');
   cur = pc;
   return '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobName(m, r) || r.waybill || '') + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + (nx ? '<button class="mnx" data-a="setstep" data-c="' + nx.code + '">Prochaine étape : ' + esc(nx.libelle_bouton || nx.libelle_etat) + '</button>' : '') + '<div class="msl">' + rows + '</div></div>';
 }
@@ -6743,25 +6811,163 @@ function mobNotifs() {
 // ---------- Plus
 function mobMore() {
   const R = (a, ic, lab, extra) => '<button class="mrw" data-a="' + a + '">' + mi(ic, 34) + '<span>' + lab + '</span>' + (extra || '') + mi('chev', 26) + '</button>';
-  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Plus</h2><div class="mrows">' + R('msgs', 'mail', 'Messages', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : '') + R('envoi', 'send', 'Envoyer à un mobile') + R('params', 'gear', 'Paramètres') + R('pc', 'monitor', 'Version PC') + R('out', 'logout', 'Déconnexion') + '</div></div>' + mobNav();
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Plus</h2><div class="mrows">' + R('msgs', 'mail', 'Messages', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : '') + R('photos', 'cam', 'Photos → PDF') + R('envoi', 'send', 'Envoyer à un mobile') + R('params', 'gear', 'Paramètres') + R('pc', 'monitor', 'Version PC') + R('out', 'logout', 'Déconnexion') + '</div></div>' + mobNav();
 }
 
+// ---------- Photos → PDF (v249) : prendre des photos, les envoyer sur l'ordinateur (même compte) ou faire le PDF sur le téléphone
+function mobPhotos() {
+  const L = MOB.ph || (MOB.ph = []), n = L.length, busy = !!MOB.phBusy;
+  return mobHead('Photos → PDF', true) + '<div class="mbody mph">' +
+    '<div class="mphb"><button class="mgo" data-a="phcam"' + (busy ? ' disabled' : '') + '>' + mi('cam', 30) + 'Photo</button><button class="mgo mph2" data-a="phgal"' + (busy ? ' disabled' : '') + '>' + mi('img', 30) + 'Galerie</button></div>' +
+    '<input type="file" id="mobPhC" accept="image/*" capture="environment" hidden><input type="file" id="mobPhG" accept="image/*" multiple hidden>' +
+    (n ? '<div class="mphl">' + L.map((p, i) => '<div class="mphi"><img src="' + p.thumb + '" alt=""><b>' + (i + 1) + '</b>' + (busy ? '' : '<button data-a="phdel" data-i="' + i + '" aria-label="Retirer">' + mi('x', 24) + '</button>') + '</div>').join('') + '</div>'
+      : '<p class="mmpty">Prends une ou plusieurs photos. Tu pourras les envoyer sur ton ordinateur (Outils › Conversion image vers PDF) ou faire le PDF directement ici.</p>') +
+    (n ? '<button class="mgo" data-a="phsend"' + (busy ? ' disabled' : '') + '>' + mi('monitor', 30) + ' Envoyer au PC (' + n + ')</button><button class="mgo mph2" data-a="phpdf"' + (busy ? ' disabled' : '') + '>' + mi('file', 30) + ' Faire le PDF ici</button>' : '') +
+    (MOB.phUrl && !busy ? '<div class="mphr"><a class="mgo" href="' + MOB.phUrl + '" target="_blank" rel="noopener" download="' + esc(MOB.phName || 'Photos.pdf') + '">Ouvrir le PDF</a>' + (navigator.canShare ? '<button class="mgo mph2" data-a="phshare">Partager</button>' : '') + '</div>' : '') +
+    (n && !busy ? '<button class="mgo mph2" data-a="phclr">Tout effacer</button>' : '') +
+    '<div id="mobPhP" class="mphp">' + esc(MOB.phMsg || '') + '</div></div>';
+}
+function mobPhReset() { if (MOB.phUrl) { try { URL.revokeObjectURL(MOB.phUrl); } catch (e) {} } MOB.phUrl = ''; MOB.phBlob = null; MOB.phMsg = ''; }
+function mobPhMsg(t) { MOB.phMsg = t; const e = document.getElementById('mobPhP'); if (e) e.textContent = t; }
+async function mobPhAdd(files) {
+  const l = [...(files || [])].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)); if (!l.length) return;
+  MOB.ph = MOB.ph || []; mobPhReset();
+  for (const f of l) {
+    try {
+      const b = await createImageBitmap(f), k = Math.min(1, 240 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0, c.width, c.height);
+      MOB.ph.push({ file: f, thumb: c.toDataURL('image/jpeg', 0.7) }); try { b.close(); } catch (e) {}
+    } catch (e) { toast('Image illisible : ' + (f.name || 'photo')); }
+  }
+  if (MOB.view === 'photos') mobRender();
+}
+// photo réduite (2400 px au plus) avant l'envoi : plus rapide et assez nette pour un document
+async function mobPhJpeg(f) {
+  const b = await createImageBitmap(f), k = Math.min(1, 2400 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(b, 0, 0, c.width, c.height); try { b.close(); } catch (e) {}
+  const t = document.createElement('canvas'), q = Math.min(1, 160 / Math.max(c.width, c.height)); t.width = Math.max(1, Math.round(c.width * q)); t.height = Math.max(1, Math.round(c.height * q)); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+  const u = c.toDataURL('image/jpeg', 0.85); return { b64: u.slice(u.indexOf(',') + 1), thumb: t.toDataURL('image/jpeg', 0.7) };
+}
+async function mobPhSend() {
+  const L = MOB.ph || []; if (!L.length || MOB.phBusy) return; MOB.phBusy = true; mobRender();
+  const left = []; let ok = 0;
+  for (let i = 0; i < L.length; i++) {
+    mobPhMsg('Envoi ' + (i + 1) + ' / ' + L.length + '…');
+    try { const j = await mobPhJpeg(L[i].file), nm = 'Photo_' + itpToday() + '_' + (i + 1) + '.jpg'; await api('cvt_add', { name: nm, mime: 'image/jpeg', b64: j.b64, thumb: j.thumb }); ok++; } catch (e) { left.push(L[i]); MOB.phErr = e.message; }
+  }
+  MOB.phBusy = false; MOB.ph = left; mobPhReset();
+  if (ok) mobOk(ok + ' envoyée' + (ok > 1 ? 's' : ''));
+  MOB.phMsg = left.length ? left.length + ' photo(s) non envoyée(s) : ' + (MOB.phErr || 'erreur') : (ok ? 'Sur ton ordinateur : Outils › Conversion image vers PDF (elles y arrivent toutes seules).' : '');
+  mobRender();
+}
+async function mobPhPdf() {
+  const L = MOB.ph || []; if (!L.length || MOB.phBusy) return; MOB.phBusy = true; mobPhReset(); mobRender(); mobPhMsg('Préparation du PDF…');
+  try {
+    ITP.items = []; ITP.cov.on = false; ITP.ft.on = false; ITP.name = 'Photos_' + itpToday();
+    await itpAdd(L.map(p => p.file));
+    for (let t = 0; t < 600 && !itpReady(); t++) { mobPhMsg('Préparation du PDF… ' + ITP.items.filter(x => x.enc[2]).length + ' / ' + ITP.items.length); await new Promise(r => setTimeout(r, 200)); }
+    if (!itpReady()) throw new Error('Préparation trop longue');
+    MOB.phBlob = itpPdf(); MOB.phName = ITP.name + '.pdf'; MOB.phUrl = URL.createObjectURL(MOB.phBlob);
+    MOB.phMsg = 'PDF prêt · ' + itpMo(MOB.phBlob.size) + ' · ' + ITP.items.length + ' page' + (ITP.items.length > 1 ? 's' : '');
+  } catch (e) { MOB.phMsg = 'PDF impossible : ' + e.message; }
+  MOB.phBusy = false; mobRender();
+}
+async function mobPhShare() {
+  if (!MOB.phBlob) return;
+  const f = new File([MOB.phBlob], MOB.phName || 'Photos.pdf', { type: 'application/pdf' });
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: MOB.phName }); else toast('Partage indisponible : utilise « Ouvrir le PDF »'); } catch (e) {}
+}
+document.addEventListener('change', e => { const t = e.target; if (!t || (t.id !== 'mobPhC' && t.id !== 'mobPhG')) return; const f = [...(t.files || [])]; t.value = ''; mobPhAdd(f); });
+
 // ---------- Caméra (le flux reste ouvert : une seule demande d'autorisation)
+// v249 : image en haute définition, lecture sur la zone du cadre seulement, lecteur natif (BarcodeDetector) ou zxing-wasm (iPhone), flash et mise au point au toucher
 async function mobStream() {
   if (MOB.stream && MOB.stream.getTracks().some(t => t.readyState === 'live')) { MOB.stream.getTracks().forEach(t => { t.enabled = true; }); return MOB.stream; }
-  MOB.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); mobLs('wcam', '1'); return MOB.stream;
+  try { MOB.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }); }
+  catch (e) { if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw e; MOB.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
+  mobLs('wcam', '1');
+  try { const tr = MOB.stream.getVideoTracks()[0], c = tr.getCapabilities ? tr.getCapabilities() : {}; if ((c.focusMode || []).includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
+  return MOB.stream;
+}
+const MOB_BC = ['code_128', 'code_39', 'code_93', 'codabar', 'itf', 'ean_13', 'ean_8', 'upc_a', 'upc_e', 'qr_code', 'data_matrix', 'pdf417'];
+const MOB_LIN = /^(code_|codabar|itf|ean|upc)/;
+let mobDetP = null;
+function mobDetector() {
+  if (mobDetP) return mobDetP;
+  mobDetP = (async () => {
+    const mk = async (C, kind) => { let f = MOB_BC; try { const sp = await C.getSupportedFormats(); f = MOB_BC.filter(x => sp.includes(x)); } catch (e) {} if (!f.some(x => MOB_LIN.test(x))) throw new Error('formats'); const d = new C({ formats: f }); return { kind: kind, detect: async src => (await d.detect(src)).map(x => ({ t: x.rawValue, f: x.format, box: x.boundingBox })) }; };
+    if ('BarcodeDetector' in window) { try { return await mk(window.BarcodeDetector, 'natif'); } catch (e) {} }
+    try { const m = await import('https://cdn.jsdelivr.net/npm/barcode-detector@2.3.1/+esm'); const C = m.BarcodeDetector || (m.default && m.default.BarcodeDetector); if (C) { const d = await mk(C, 'wasm'); return d; } } catch (e) {}
+    // dernier recours : ZXing en JavaScript (plus lent)
+    const H = new Map(), F = ZXing.BarcodeFormat; H.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.CODE_128, F.CODE_39, F.CODE_93, F.CODABAR, F.ITF, F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.QR_CODE, F.DATA_MATRIX]);
+    const rd = new ZXing.MultiFormatReader(); rd.setHints(H);
+    return { kind: 'zxing', detect: async cv => { try { const r = rd.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)))); return [{ t: r.getText(), f: 'x' }]; } catch (e) { return []; } finally { try { rd.reset(); } catch (e) {} } } };
+  })();
+  mobDetP.catch(() => { mobDetP = null; });
+  return mobDetP;
+}
+// partie de l'image vidéo réellement visible (object-fit: cover)
+function mobVis(v) { const vw = v.videoWidth, vh = v.videoHeight, ew = v.clientWidth || vw, eh = v.clientHeight || vh, k = Math.max(ew / vw, eh / vh), w = ew / k, h = eh / k; return { x: (vw - w) / 2, y: (vh - h) / 2, w: w, h: h, k: k, vw: vw, vh: vh }; }
+function mobCrop(v, cv, cx) {
+  const z = mobVis(v), sx = z.x + z.w * 0.04, sy = z.y + z.h * 0.1, sw = z.w * 0.92, sh = z.h * 0.8, q = Math.min(1, 1280 / sw), W = Math.max(1, Math.round(sw * q)), Hh = Math.max(1, Math.round(sh * q));
+  if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
+  cx.drawImage(v, sx, sy, sw, sh, 0, 0, W, Hh);
+}
+// plusieurs codes dans l'image : un code-barres (1D) plutôt qu'un code 2D, et le plus proche du centre du cadre
+function mobPick(l, cv) {
+  if (!l || !l.length) return null;
+  const mx = cv.width / 2, my = cv.height / 2, sc = b => (MOB_LIN.test(b.f || '') || b.f === 'x' ? 0 : 1e6) + (b.box ? Math.hypot(b.box.x + b.box.width / 2 - mx, b.box.y + b.box.height / 2 - my) : 0);
+  const best = l.filter(b => b && b.t).sort((a, b) => sc(a) - sc(b))[0]; return best ? best.t : null;
+}
+function mobFocusRing(box, x, y) { const o = document.createElement('span'); o.className = 'mfr'; o.style.left = x + 'px'; o.style.top = y + 'px'; box.appendChild(o); setTimeout(() => o.remove(), 950); }
+function mobCamTools(st) {
+  const box = document.querySelector('#mob .mvid'); if (!box || !st) return;
+  const tr = st.getVideoTracks()[0]; if (!tr) return; let c = {}; try { c = tr.getCapabilities ? tr.getCapabilities() : {}; } catch (e) {}
+  let tb = box.querySelector('.mtorch');
+  if (c.torch) {
+    if (!tb) { tb = document.createElement('button'); tb.type = 'button'; tb.className = 'mtorch'; tb.setAttribute('aria-label', 'Flash'); tb.innerHTML = mi('flash', 28); box.appendChild(tb); }
+    tb.onclick = async e => { e.stopPropagation(); const on = !MOB.torch; try { await tr.applyConstraints({ advanced: [{ torch: on }] }); MOB.torch = on; } catch (x) { MOB.torch = false; toast('Flash indisponible'); } tb.classList.toggle('mon', !!MOB.torch); };
+    tb.classList.toggle('mon', !!MOB.torch);
+  } else if (tb) tb.remove();
+  const sc = (navigator.mediaDevices && navigator.mediaDevices.getSupportedConstraints) ? navigator.mediaDevices.getSupportedConstraints() : {}, fms = c.focusMode || [];
+  const can = !!sc.pointsOfInterest && fms.some(m => m === 'single-shot' || m === 'manual' || m === 'continuous');
+  box.onclick = !can ? null : async e => {
+    if (e.target.closest('.mtorch')) return;
+    const v = box.querySelector('video'); if (!v || !v.videoWidth) return;
+    const r = box.getBoundingClientRect(), ex = e.clientX - r.left, ey = e.clientY - r.top, vr = v.getBoundingClientRect(), z = mobVis(v);
+    const px = Math.min(1, Math.max(0, (z.x + (e.clientX - vr.left) / z.k) / z.vw)), py = Math.min(1, Math.max(0, (z.y + (e.clientY - vr.top) / z.k) / z.vh));
+    mobFocusRing(box, ex, ey);
+    const fm = fms.includes('single-shot') ? 'single-shot' : fms.includes('continuous') ? 'continuous' : fms[0];
+    try { await tr.applyConstraints({ advanced: [{ pointsOfInterest: [{ x: px, y: py }], focusMode: fm }] }); } catch (x) {}
+    clearTimeout(MOB.focT); if (fm !== 'continuous' && fms.includes('continuous')) MOB.focT = setTimeout(() => { try { tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {}); } catch (x) {} }, 5000);
+  };
 }
 async function mobCamStart(onCode) {
   mobCamStop(); const v = document.getElementById('mobVid'); if (!v) return; const tok = MOB.camTok = (MOB.camTok || 0) + 1;
   try {
+    const dp = mobDetector().catch(() => null);
     const st = await mobStream(); if (tok !== MOB.camTok) return; v.srcObject = st; v.muted = true; v.setAttribute('playsinline', ''); await v.play().catch(() => {});
-    if (tok !== MOB.camTok) return; const rd = new ZXing.BrowserMultiFormatReader(); MOB.cam = rd;
-    const loop = () => { if (tok !== MOB.camTok) return; if (v.videoWidth > 0 && !v.paused) { try { const res = rd.decode(v), t = String(res.getText() || '').trim(), n = Date.now(); if (t && !(t === MOB.last && n - MOB.lastT < 2500)) { MOB.last = t; MOB.lastT = n; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} onCode(t); } } catch (e) {} } MOB.camT = setTimeout(loop, 220); }; loop();
+    if (tok !== MOB.camTok) return; MOB.cam = true; mobCamTools(st);
+    const det = await dp; if (tok !== MOB.camTok) return;
+    if (!det) { toast('Lecteur de codes indisponible : saisis le numéro'); return; }
+    MOB.camKind = det.kind;
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: det.kind === 'zxing' });
+    const loop = async () => {
+      if (tok !== MOB.camTok) return; let t = null;
+      if (v.videoWidth > 0 && !v.paused && v.readyState >= 2) { try { mobCrop(v, cv, cx); t = mobPick(await det.detect(cv), cv); } catch (e) {} }
+      if (tok !== MOB.camTok) return;
+      if (t) { t = String(t).trim(); const n = Date.now(); if (t && !(t === MOB.last && n - MOB.lastT < 2500)) { MOB.last = t; MOB.lastT = n; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} onCode(t); } }
+      if (tok === MOB.camTok) MOB.camT = setTimeout(loop, det.kind === 'zxing' ? 150 : 40);
+    };
+    loop();
   } catch (e) { toast('Caméra indisponible : autorise-la dans les réglages du navigateur'); }
 }
 function mobCamStop(release) {
   MOB.camTok = (MOB.camTok || 0) + 1;
-  clearTimeout(MOB.camT); MOB.cam = null;
+  clearTimeout(MOB.camT); clearTimeout(MOB.focT); MOB.cam = null;
+  if (MOB.stream && MOB.torch) { MOB.torch = false; try { MOB.stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: false }] }).catch(() => {}); } catch (e) {} }
   if (MOB.stream) { if (release) { MOB.stream.getTracks().forEach(t => t.stop()); MOB.stream = null; } else MOB.stream.getTracks().forEach(t => { t.enabled = false; }); }
 }
 function mobVid() { return '<div class="mvid"><video id="mobVid" muted playsinline></video><i></i></div>'; }
@@ -6773,7 +6979,7 @@ function mobLast(k) { return mobLs('wmoblast_' + k) || ''; }
 function mobScan() {
   const f = MOB.form;
   if (!f) return mobHead('Scan', true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '</div>';
-  if (!f.type) return mobHead('Scan', true) + '<div class="mbody"><div class="mcode">' + esc(f.code) + '</div><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="ftype" data-v="todo">' + mi('list', 38) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="ftype" data-v="ppwk">' + mi('file', 38) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  if (!f.type) return mobHead('Scan', true) + '<div class="mbody"><div class="mcode">' + esc(f.code) + '</div><p class="mq">C\'est pour…</p><div class="mchoice">' + (mobMods().some(mobWr) ? '<button data-a="ftype" data-v="todo">' + mi('list', 38) + '<b>Todo</b></button>' : '') + (mobWr('PPWK') ? '<button data-a="ftype" data-v="ppwk">' + mi('file', 38) + '<b>PPWK</b></button>' : '') + '</div></div>';
   const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr), mod = isP ? 'PPWK' : (f.mod || ms[0]), M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).some(f => (f && f.k || f) === k);
   const opts = isP ? mobCats().map(c => [String(c.id), c.libelle]) : ms.map(m => [m, MOB_LAB[m] || m]);
   const sel = isP ? String(f.cat || '') : String(mod || '');
@@ -6826,7 +7032,7 @@ function mobHistSheet() {
 function mobSpeed() {
   const S = MOB.speed || (MOB.speed = { step: 0, type: '', mod: '', cat: '', codes: [], done: null });
   if (S.done) return mobHead('Speed Scan', true) + '<div class="mbody"><div class="msum">' + mi('check', 67) + '<h2>' + S.done.ok + ' créé' + (S.done.ok > 1 ? 's' : '') + '</h2>' + (S.done.ko ? '<p class="mko">' + S.done.ko + ' en erreur</p>' + S.done.errs.map(e => '<p class="mko">' + esc(e) + '</p>').join('') : '') + '<button class="mgo" data-a="sfin">Terminé</button></div></div>';
-  if (S.step === 0) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">C\'est pour…</p><div class="mchoice"><button data-a="stype" data-v="todo">' + mi('list', 38) + '<b>Todo</b></button>' + (mobWr('PPWK') ? '<button data-a="stype" data-v="ppwk">' + mi('file', 38) + '<b>PPWK</b></button>' : '') + '</div></div>';
+  if (S.step === 0) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">C\'est pour…</p><div class="mchoice">' + (mobMods().some(mobWr) ? '<button data-a="stype" data-v="todo">' + mi('list', 38) + '<b>Todo</b></button>' : '') + (mobWr('PPWK') ? '<button data-a="stype" data-v="ppwk">' + mi('file', 38) + '<b>PPWK</b></button>' : '') + '</div></div>';
   if (S.step === 1) { const opts = S.type === 'ppwk' ? mobCats().map(c => [String(c.id), c.libelle]) : mobMods().filter(mobWr).map(m => [m, MOB_LAB[m] || m]); const last = mobLast(S.type); return mobHead('Catégorie', true) + '<div class="mbody"><div class="mcats big">' + opts.map(o => '<button data-a="scat" data-v="' + esc(o[0]) + '" class="' + (last === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div></div>'; }
   const lab = S.type === 'ppwk' ? mobCatName(S.cat) : (MOB_LAB[S.mod] || S.mod);
   return mobHead(lab, true) + '<div class="mbody">' + mobVid() + mobManual('ou saisis un numéro') + '<div class="mcl">' + S.codes.map((c, i) => '<div class="mcr" data-id="' + esc(c) + '"><b>' + esc(c) + '</b><button data-a="sdel" data-i="' + i + '" aria-label="Retirer">' + mi('trash', 29) + '</button></div>').join('') + '</div>' + (S.codes.length ? '<button class="mgo" data-a="sdone">Terminer (' + S.codes.length + ')</button>' : '') + '</div>';
@@ -6897,6 +7103,7 @@ function mobBack() {
   if (v === 'scan' && MOB.form) { if (MOB.form.type) MOB.form.type = ''; else MOB.form = null; return mobRender(); }
   if (v === 'speed' && MOB.speed && !MOB.speed.done && MOB.speed.step > 0) { MOB.speed.step--; if (MOB.speed.step < 2) MOB.speed.codes = []; mobCamStop(); return mobRender(); }
   if (v === 'detail' || v === 'gen') return mobGo(MOB.back || 'todo');
+  if (v === 'photos') { if (MOB.phBusy) return; return mobGo('more'); }
   mobGo('home');
 }
 // ---------- Suivi Spark (mobile), fiche, formulaire Spark
@@ -6990,6 +7197,7 @@ function mobClick(e) {
   else if (a === 'open') { if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
   else if (a === 'back') mobBack();
   else if (a === 'logo') mobLogoGo();
+  else if (a === 'creds') document.getElementById('bQR').click();
   else if (a === 'tile') { if (d.k === 'cctv') mobOpenMod('CCTV'); else if (d.k === 'scms') mobOpenMod('SECURITY'); else mobOpenSpecial(d.k); }
   else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
   else if (a === 'card') { mobCamStop(); mobOpenDet(d.m, d.id); }
@@ -7007,6 +7215,13 @@ function mobClick(e) {
   else if (a === 'nall') { ask('Tout valider ?', 'Toutes les notifications seront supprimées définitivement.', 'Tout valider').then(ok => { if (!ok) return; document.querySelectorAll('#mob .mnt').forEach(x => x.classList.add('mout')); setTimeout(() => { NOT.items = []; NOT.unread = 0; drawBadges(); mobRender(); enqueue(() => api('notif_clear'), () => pollNotifs()); }, 260); }); }
   else if (a === 'msgs') document.getElementById('bMsg').click();
   else if (a === 'envoi') envOuvrir();
+  else if (a === 'photos') mobGo('photos');
+  else if (a === 'phcam' || a === 'phgal') { const i = document.getElementById(a === 'phcam' ? 'mobPhC' : 'mobPhG'); if (i) i.click(); }
+  else if (a === 'phdel') { if (MOB.phBusy) return; (MOB.ph || []).splice(+d.i, 1); mobPhReset(); mobRender(); }
+  else if (a === 'phclr') { if (MOB.phBusy) return; MOB.ph = []; mobPhReset(); mobRender(); }
+  else if (a === 'phsend') mobPhSend();
+  else if (a === 'phpdf') mobPhPdf();
+  else if (a === 'phshare') mobPhShare();
   else if (a === 'params') mobOpenSet();
   else if (a === 'pc') mobSetPref('0');
   else if (a === 'out') logout();
@@ -7035,6 +7250,8 @@ document.addEventListener('input', e => {
   if (!MOB.on) return; const i = e.target; if (!i || !i.id) return;
   if (i.id === 'mobQ') { MOB.q = i.value; const r = $m('#mobRes'); if (!r) return; const v = MOB.view; r.innerHTML = v === 'mod' ? mobModRows() : v === 'lib' ? mobLibRows() : v === 'ent' ? mobEntRows() : v === 'pr' ? mobPrRows() : r.innerHTML; }
 });
+document.addEventListener('focusin', e => { if (!MOB.on || !e.target || e.target.id !== 'mobIn') return; clearTimeout(MOB.manT); mobCamStop(); const vb = document.querySelector('#mob .mvid'); if (vb) vb.classList.add('mvoff'); });
+document.addEventListener('focusout', e => { if (!MOB.on || !e.target || e.target.id !== 'mobIn') return; clearTimeout(MOB.manT); MOB.manT = setTimeout(() => { if (!MOB.on || document.activeElement && document.activeElement.id === 'mobIn') return; const vb = document.querySelector('#mob .mvid'); if (vb) vb.classList.remove('mvoff'); if (['scan', 'speed'].includes(MOB.view) && !MOB.cam) mobAfter(); }, 250); });
 document.addEventListener('keydown', e => { if (!MOB.on || e.key !== 'Enter') return; if (e.target && e.target.id === 'mobIn') { const b = $m('[data-a="manual"]'); if (b) b.click(); } });
 document.addEventListener('visibilitychange', () => { if (!MOB.on) return; if (document.hidden) mobCamStop(); else if (['scan', 'live', 'speed'].includes(MOB.view)) mobRender(); });
 
@@ -7064,12 +7281,42 @@ function mobSetFix() {
 }
 (function mobSetWatch() { const s = document.getElementById('sSet'); if (!s) return; new MutationObserver(() => mobSetFix()).observe(s, { childList: true }); document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#sSet .snav button'); if (b && MOB.on) MOB.setPane = true; }, true); })();
 
+// v249 : photos prises avec le téléphone (Watson mobile › Plus › Photos → PDF › Envoyer au PC) : elles arrivent ici toutes seules
+const ITPM = {seen: new Set(), t: null, busy: false, ok: null, n: 0};
+function itpPhone(){ clearInterval(ITPM.t); ITPM.t = setInterval(itpPhoneTick, 6000); itpPhoneTick(); }
+function itpPhoneSt(){
+  const e = ITP.host && ITP.host.querySelector('#itpPh'); if (!e) return;
+  e.innerHTML = '<i class="' + (ITPM.ok === true ? 'ok' : ITPM.ok === false ? 'ko' : '') + '"></i><span><b>Photos du téléphone</b> : sur ton téléphone, ouvre Watson › Plus › Photos → PDF, puis « Envoyer au PC ». Elles s’ajoutent ici toutes seules' + (ITPM.n ? ' (' + ITPM.n + ' reçue' + (ITPM.n > 1 ? 's' : '') + ')' : '') + (ITPM.ok === false ? ' · connexion impossible pour l’instant' : '') + '.</span>';
+}
+async function itpPhoneTick(){
+  const h = ITP.host;
+  if (!h || !h.isConnected || (typeof MOB !== 'undefined' && MOB.on)) { clearInterval(ITPM.t); ITPM.t = null; return; }
+  itpPhoneSt();
+  if (document.hidden || ITPM.busy) return; ITPM.busy = true;
+  try {
+    const l = (await api('cvt_list')) || []; ITPM.ok = true;
+    const nw = l.filter(x => x && x.id && !ITPM.seen.has(x.id));
+    let got = 0;
+    for (const x of nw) {
+      ITPM.seen.add(x.id);
+      try {
+        const o = await api('cvt_get', {id: x.id}), bin = atob(o.b64), u = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        await itpAdd([new File([u], o.nom || 'photo.jpg', {type: o.mime || 'image/jpeg'})], x.id); got++; ITPM.n++;
+      } catch (e) { ITPM.seen.delete(x.id); }
+    }
+    if (got) toast(got + ' photo' + (got > 1 ? 's' : '') + ' reçue' + (got > 1 ? 's' : '') + ' du téléphone');
+  } catch (e) { ITPM.ok = false; }
+  finally { ITPM.busy = false; itpPhoneSt(); }
+}
+function itpPhoneDel(ids){ ids = (ids || []).filter(Boolean); if (ids.length) api('cvt_del', {ids}).catch(() => {}); }
 function itpOut(dl){
   if (!itpReady()) return;
   const blob = itpPdf(), url = URL.createObjectURL(blob);
   if (dl) {
     const nm = (String(ITP.name || '').trim().replace(/[\\/:*?"<>|]+/g, '_') || 'Images').replace(/\.pdf$/i, '') + '.pdf';
     const a = document.createElement('a'); a.href = url; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
+    const cv = ITP.items.map(x => x.cvt).filter(Boolean); if (cv.length) { itpPhoneDel(cv); ITP.items.forEach(x => { x.cvt = ''; }); }   // PDF fait : les photos du téléphone sont effacées du serveur
   } else if (!window.open(url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise Télécharger');
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
