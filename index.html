@@ -2485,6 +2485,133 @@ html[data-mob="1"] #mobProg{display:none!important}
 /* v252 : onglets Outils avec icône */
 .pgtab .i{width:16px;height:16px;vertical-align:-3px;margin-right:7px;flex:none}
 .pgtabs .pgtab{display:inline-flex;align-items:center}
+/* ===== v253 ===== */
+/* rond de profil (PC) : Paramètres et Déconnexion quittent le bandeau */
+html body header #bSet,html body header #bOut,html body header #hs2{display:none!important}
+.upc{--s:22px;flex:none;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;background:#3a4560;color:#fff;font:700 calc(var(--s)*.4)/1 var(--body);letter-spacing:.02em;vertical-align:middle}
+.upc img{width:100%;height:100%;object-fit:cover;display:block}
+html[data-theme=light] .upc{background:#c9d3e6;color:#22304a}
+.mew{position:relative;margin-left:6px}
+.meb{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer}
+.meb:hover .upc,.mew.open .meb .upc{box-shadow:0 0 0 2px var(--blue,#2f6fde)}
+.mem{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:250px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:8px;z-index:400}
+.mew.open .mem{display:block}
+.memh{display:flex;gap:10px;align-items:center;padding:8px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.memh span{display:flex;flex-direction:column;min-width:0}.memh b{font-size:15px}.memh small{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mem button:hover,.mem button:focus-visible{background:rgba(128,138,158,.14)}
+.mem button .i{width:18px;height:18px}.mem button.warn{color:#ff6b5a}
+/* icône d'aide et fenêtre d'aide */
+.hlpb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#3a8cff;cursor:pointer;flex:none;margin-left:8px;padding:0}
+.hlpb .i{width:20px;height:20px}.hlpb:hover{background:#3a8cff;color:#fff;border-color:#3a8cff}
+.hlpb.fx{position:absolute;top:2px;right:4px;z-index:30;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.hlpb.mob{position:absolute;right:12px;z-index:60;margin:0;width:40px;height:40px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.hlpb.mob .i{width:24px;height:24px}
+.hlpov{position:fixed;inset:0;z-index:900;display:none;place-items:center;padding:16px;background:rgba(6,10,20,.55)}
+.hlpov.on{display:grid}
+.hlpbox{width:min(640px,100%);max-height:min(80vh,760px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
+.hlpbox.mob{width:100%;max-height:86vh;border-radius:18px}
+.hlph{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.hlph b{flex:1;font-size:17px}.hlpi{color:#3a8cff;display:inline-grid}.hlpi .i{width:22px;height:22px}
+.hlph .s .i{width:16px;height:16px;margin-right:6px}
+.hlpc{padding:16px 18px;overflow-y:auto;line-height:1.55;font-size:15px}
+.hlpbox.mob .hlpc{font-size:17px}
+.hlpc h3{font-size:1.2em;margin:.6em 0 .35em}.hlpc h4{font-size:1.05em;margin:.6em 0 .3em}.hlpc h3:first-child,.hlpc h4:first-child,.hlpc p:first-child{margin-top:0}
+.hlpc p{margin:.4em 0}.hlpc ul,.hlpc ol{margin:.4em 0;padding-left:1.4em}.hlpc li{margin:.2em 0}
+.hlpc blockquote{margin:.6em 0;padding:10px 14px;border-left:4px solid #3a8cff;border-radius:0;background:rgba(58,140,255,.1)}
+/* éditeur de l'aide */
+.hlpe{width:min(1100px,100%);height:min(86vh,820px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
+.hlpeh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.hlpeh h3{flex:1;margin:0;display:flex;align-items:center;gap:8px;font-size:17px}.hlpeh h3 .i{width:20px;height:20px;color:#3a8cff}
+.hlpeh select{max-width:240px}
+.hlpeb{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr)}
+.hlpen{border-right:1px solid var(--line);overflow-y:auto;padding:10px}
+.hlseg{display:flex;gap:4px;padding:3px;border-radius:10px;background:rgba(128,138,158,.14);margin-bottom:10px}
+.hlseg button{flex:1;border:0;border-radius:8px;padding:7px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.hlseg button.on{background:#3a8cff;color:#fff}
+#heL button{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:8px;padding:8px 10px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#heL button span{flex:1}#heL button:hover{background:rgba(128,138,158,.12)}#heL button.on{background:rgba(58,140,255,.16);color:#3a8cff;font-weight:600}
+.hldot{width:8px;height:8px;border-radius:50%;background:#2fb36b;flex:none}
+.hlper{display:flex;flex-direction:column;min-height:0}
+.hlpet{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.hlpet>i{width:1px;height:22px;background:var(--line);margin:0 4px}
+.hlpet button{border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);padding:5px 8px;font:inherit;font-size:13px;cursor:pointer}
+.hlpet button:hover{background:rgba(128,138,158,.14);border-color:var(--line)}
+.hlsw{display:inline-flex;gap:3px}.hlsw button{width:20px;height:20px;padding:0;border-radius:50%;background:var(--c)!important;border:1px solid rgba(128,138,158,.5)}
+.hlsw.bg button{border-radius:5px}
+.hled{flex:1;outline:none;background:rgba(128,138,158,.06)}
+.hled:focus{box-shadow:inset 0 0 0 2px rgba(58,140,255,.35)}
+.hlpef{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+#heSt{flex:1;color:var(--mut);font-size:13px}
+@media(max-width:760px){.hlpeb{grid-template-columns:1fr}.hlpen{max-height:170px;border-right:0;border-bottom:1px solid var(--line)}}
+/* dossier privé d'un collègue */
+.lkbox{width:min(420px,100%)}.lkdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;padding:16px 18px 6px}
+.lkdl dt{color:var(--mut)}.lkdl dd{margin:0;font-weight:600}.lkown{display:flex;align-items:center;gap:8px}
+.lkbox .m{padding:0 18px 16px;margin:0}
+#sug button.sulk{cursor:pointer;opacity:1}
+.sulk .lkw{display:inline-flex;align-items:center;gap:6px;margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+/* historique de l'accueil mobile */
+#mob .mjn{margin:14px 0 8px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+#mob .mjh{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#mob .mjh b{font-size:18px}#mob .mjh span{flex:1;color:var(--mut);font-size:14px}
+#mob .mjc{border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);padding:7px 12px;font:inherit;font-size:15px}
+#mob .mjr{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font:inherit}
+#mob .mjr:first-of-type{border-top:0}
+#mob .mji{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(58,140,255,.15);color:#3a8cff;flex:none}
+#mob .mjx{flex:1;min-width:0;display:flex;flex-direction:column}#mob .mjx b{font-size:16px;font-weight:600}
+#mob .mjx em{font-style:normal;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mob .mjr>i{font-style:normal;color:var(--mut);font-size:14px}
+/* bulles du menu mobile un peu plus haut */
+#mob .mnb{top:-15px!important}
+/* menu PC : nombre dans une bulle en haut à droite de l'icône, plus rien à droite du texte */
+html:root #nav .mod[data-n]::after,html[data-menu] #nav .mod[data-n]::after,html[data-menu="v"] #nav .mod[data-n]::after{display:none!important;content:none!important}
+#nav .mod .mi{position:relative;overflow:visible}
+#nav .mod .mi[data-n]::after{content:attr(data-n);position:absolute;top:-8px;right:-11px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff8a1f;color:#fff;font:700 11px/18px var(--body);text-align:center;box-shadow:0 0 0 2px var(--bg,#121620);pointer-events:none}
+/* cases : icône privé / partagé sur la ligne du bouton Étape */
+.card .act .cvi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--mut);margin-right:auto;flex:none}
+.card .act .cvi .i{width:16px;height:16px}.card .act .cvi.pv{color:#f0a020}
+.card .act{justify-content:flex-end}
+.card .act .cav{margin-right:auto;display:inline-flex}.card .act .cvi+.cav{margin-left:-4px}
+/* photos : messages, historique, notifications, envois */
+.mt .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.mt .av{overflow:hidden}
+.hist .upc{margin-right:5px}
+.nit .upc,.nt .upc{float:left;margin:2px 8px 0 0}
+.evc .m .upc{margin-right:6px}
+#mob .mnh .upc{flex:none}
+#mob .mst .upc{margin-left:6px;vertical-align:-6px}
+/* bibliothèque : cases 1,5 fois plus larges, icône privé / partagé à gauche */
+@media(min-width:800px){html .lgrid,html[data-dense="1"] .lgrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))!important}}
+.card.lib .lfoot .lvi{color:var(--mut)}.card.lib .lfoot .lvi.pv{color:#f0a020}
+/* page Utilisateurs (tableau) */
+#admPg .upg{flex:1 1 0;min-height:0;overflow:auto;padding-bottom:12px}
+.upbk{margin-right:12px;padding:4px 10px}
+.uhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}.uhead h3{flex:1;margin:0}.uhead input{max-width:240px}
+.utw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.utab{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.utab th,.utab td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.utab thead th{position:sticky;top:0;z-index:2;background:var(--panel);font-weight:600;font-size:12.5px;color:var(--mut);cursor:help}
+.utab thead th span{border-bottom:1px dotted currentColor}
+.utab th.unm,.utab td.unm{text-align:left;position:sticky;left:0;z-index:1;background:var(--panel);padding-left:12px;min-width:200px}
+.utab thead th.unm{z-index:3;cursor:default}.utab thead th.unm span,.utab thead th:last-child span{border:0}
+.utab tbody tr:last-child td{border-bottom:0}
+.utab tbody tr:hover td{background:rgba(58,140,255,.06)}
+.utab tr.off td{opacity:.55}.utab tr.off td.ucb:first-of-type{opacity:1}
+.utab .sepr{border-right:1px solid var(--line)}
+.unw{display:flex;align-items:center;gap:10px}.unw>span{display:flex;flex-direction:column;min-width:0}.unw b{font-weight:600}.unw small{color:var(--mut);font-size:12px}
+.avp.sm{width:32px;height:32px}.avp.sm .i{width:16px;height:16px}
+.uck{display:inline-grid;cursor:pointer}.uck input{position:absolute;opacity:0;pointer-events:none}
+.uck span{width:20px;height:20px;border-radius:6px;border:2px solid rgba(128,138,158,.6);display:grid;place-items:center;transition:background .12s,border-color .12s}
+.uck input:checked+span{background:#2fb36b;border-color:#2fb36b}
+.uck input:checked+span::after{content:'';width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.uck input:focus-visible+span{box-shadow:0 0 0 3px rgba(58,140,255,.45)}
+.uck input:disabled+span{opacity:.5;cursor:not-allowed}
+.uz{color:var(--mut)}
+.ulv{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;border:1.5px solid rgba(128,138,158,.45);background:transparent;color:transparent;font:700 13px/1 var(--body);cursor:pointer;padding:0}
+.ulv:hover{border-color:#3a8cff}
+.ulv.l{background:rgba(58,140,255,.15);border-color:rgba(58,140,255,.55);color:#3a8cff}
+.ulv.e{background:#7fb2ff;border-color:#5b9cff;color:#0b2a55}
+.ulv.a{background:#2f6fde;border-color:#2f6fde;color:#fff}
+.ulg{color:var(--mut);font-size:13px;margin:10px 2px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ulg .ulv{width:22px;height:22px;font-size:11px;cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -2500,10 +2627,10 @@ html[data-mob="1"] #mobProg{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.252</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.253</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.252</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.253</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
@@ -2996,16 +3123,16 @@ function buildNav(){
   const order = navOrder(mods).filter(m => m !== 'DOCUMENTS' && m !== 'LIBRARY' && !TD_MODS.includes(m));
   const lbl = m => MODS[m] ? MODS[m].label : PGS[m].label;
   const inGrp = new Set();
-  const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin') : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
+  const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin' && cctvDem()) : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
   const gh = '';
-  const rest = (() => { const out = []; let done = false; const plus = `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>`; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) out.push(`<button class="mod" data-m="LSR"><span class="mi">${IC.CCTV}</span><span><b>LSR</b></span></button>`); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
+  const rest = (() => { const out = []; let done = false; const plus = cctvDem() ? `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>` : ''; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) out.push(`<button class="mod" data-m="LSR"><span class="mi">${IC.CCTV}</span><span><b>LSR</b></span></button>`); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
   $('#nav').innerHTML = `<div class="mods" id="seg">${io('_home', 'Accueil', IC.home)}${gh}${rest}${mods.includes('LIBRARY') ? '<button class="mod" data-m="LIBRARY"><span class="mi">' + IC.LIBRARY + '</span><span><b>Bibliothèque</b></span></button>' : ''}${isAdmin() ? '<button class="mod" data-m="ADMIN"><span class="mi">' + IC.admin + '</span><span><b>Administration</b></span></button>' : ''}${window.rmOk && window.rmOk() ? '<button class="mod" data-m="ROADMAP"><span class="mi">' + ic('<circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v3"/><path d="M5 14v3"/><path d="M11 5h10"/><path d="M11 12h7"/><path d="M11 19h9"/>') + '</span><span><b>RoadMap</b></span></button>' : ''}</div>`;
   $('#bLib').innerHTML = IC.LIBRARY; $('#bLib').classList.add('hide');
   $('#seg').onclick = e => {
     const gb = e.target.closest('.gb');
     if (gb) { const w = gb.parentElement, was = w.classList.contains('open'); closeGm(); if (!was) { w.classList.add('open'); gb.setAttribute('aria-expanded', 'true'); } return; }
     const b = e.target.closest('button');
-    if (b && b.dataset.m) { closeGm(); showArch = false; const nw = b.dataset.new || (b.dataset.m === 'CCTV' && ME.rights.CCTV !== 'admin'); Promise.resolve(openMod(b.dataset.m)).then(() => { if (nw) openDetail(null, true); }); }
+    if (b && b.dataset.m) { closeGm(); showArch = false; const nw = b.dataset.new || (b.dataset.m === 'CCTV' && ME.rights.CCTV !== 'admin' && cctvDem()); Promise.resolve(openMod(b.dataset.m)).then(() => { if (nw) openDetail(null, true); }); }
   };
   if (window.__navMO) window.__navMO.disconnect();
   window.__navMO = new MutationObserver(navSync); window.__navMO.observe($('#seg'), {subtree:true, attributes:true, attributeFilter:['class']});
@@ -3616,7 +3743,7 @@ function wbLocal(w){
 const wbLabel = x => x.module === 'SECURITY' ? 'SCMS' : x.module === 'SUIVI' ? 'Suivi Spark' : x.module === 'SPARK' ? 'Spark à ouvrir' : (MODS[x.module] || {}).label || x.module;
 const wbWho = c => `<b>${esc(c.par)}</b><small>${fdate(c.le, true)}</small>`;
 function wbItem(x, i){
-  if (x.locked) return `<li class="wblk" style="--c:${WB_COL[x.module] || '#7d8696'}"><div class="wbt"><b>${esc(wbLabel(x))}</b>${x.archive ? '<em>Archivé</em>' : ''}<span class="lkm" title="Dossier privé : ouverture impossible">${IC.lock}Privé</span></div>${x.nom ? `<div class="wbn">${esc(x.nom)}</div>` : ''}<div class="wbs">${esc(lockInfo(x))}</div></li>`;
+  if (x.locked) return `<li class="wblk" style="--c:${WB_COL[x.module] || '#7d8696'}"><div class="wbt"><b>${esc(wbLabel(x))}</b>${x.archive ? '<em>Archivé</em>' : ''}<span class="lkm" title="Dossier privé : ouverture impossible">${IC.lock}Privé</span></div>${x.nom ? `<div class="wbn">${esc(x.nom)}</div>` : ''}<div class="wbs">${esc([x.wb, x.etape ? stLabel(x.etape, x.module) : ''].filter(Boolean).join(' · '))}</div><div class="wbs">${x.pe ? upic(x.pe, 20) + ' ' : ''}${esc(x.par || lockInfo(x))}</div></li>`;
   const cat = x.categorie_id ? ((ME.categories_awb || []).find(c => c.id === x.categorie_id) || {}).libelle : '';
   const st = x.module === 'SUIVI' ? x.etat : x.etape ? stLabel(x.etape, x.module) : '';
   const det = (x.det || []).map(([l, v]) => `<div class="wbd" title="${esc(v)}"><b>${esc(l)}</b> ${esc(v)}</div>`).join('');
@@ -3817,7 +3944,7 @@ async function renderLsrPage(want){
     if (!cache[key()]) { try { cache[key()] = await wait(() => api('list', {module: mm, archives: showArch})); } catch (e) { return toast(e.message); } }
   }
   if (!lsrPage) return;
-  const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]);
+  const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && (m !== 'CCTV' || cctvDem());
   $('#main').innerHTML = `<div class="lsr${ms.length > 1 ? '' : ' one'}" id="lsr">${ms.includes('SECURITY') ? `<section class="lcol absb" id="col_SECURITY"><div class="abh"><h3>SCMS</h3><div class="abr">${lsrOk() ? `<button class="s" id="bArchL">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>` : ''}${canNew('SECURITY') && !showArch ? `<button class="s" id="bNewS">${IC.plus}Nouveau</button>` : ''}</div></div><div class="grid" id="list_SECURITY"></div></section>` : ''}${ms.includes('CCTV') ? `<section class="lcol absb" id="col_CCTV"><div class="abh"><h3>Demandes de CCTV</h3><div class="abr">${canNew('CCTV') && !showArch ? `<button class="s" id="bNewC">${IC.CCTVplus}Demander une CCTV</button>` : ''}</div></div><div class="grid" id="list_CCTV"></div></section>` : ''}</div>`;
   ms.forEach(mm => { $('#col_' + mm).addEventListener('click', () => focusMod(mm), true); $('#list_' + mm).onclick = onListClick; });
   if ($('#bArchL')) $('#bArchL').onclick = () => { showArch = !showArch; openMod(want); };
@@ -3946,7 +4073,7 @@ function lsrHomeTile(){
     return '<div class="ht nc hal" data-m="LSR">' + head + '<div class="htn"><span class="d3s"><i></i><i></i><i></i></span></div></div>';
   }
   const items = rc.filter(x => !x.archive);
-  const canNew = ['ecriture', 'admin'].includes(ME.rights.CCTV);
+  const canNew = ['ecriture', 'admin'].includes(ME.rights.CCTV) && cctvDem();
   const list = items.length ? '<div class="hls"><div class="hlt">CCTV demandées<span>· ' + items.length + '</span></div>' + items.slice(0, 6).map(x => '<button class="hli" data-m="CCTV" data-id="' + esc(x.id) + '"><span class="hn">' + esc(dossName('CCTV', x)) + '</span></button>').join('') + '</div>' : '';
   return '<div class="ht nc hal" data-m="LSR">' + list + (canNew ? '<div class="haf"><button class="s" id="hCctvNew">' + IC.plus + 'Demander une CCTV</button></div>' : '') + '</div>';
 }
@@ -4073,7 +4200,7 @@ function renderList(){ if (todoOn() && boardOf(cur)) return renderTodo(cur); if 
   $('#main').innerHTML = `<div class="pg absb" data-m="${cur}"><div class="abh"><h3>${(MODS[cur] && MODS[cur].label) || cur}</h3><div class="abr"></div></div>${cur === 'DOM' ? '<div class="advice"><span class="ai" title="Conseil">' + IC.bulb + '</span><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>' : ''}<div class="bar">
     <span style="flex:1"></span>
     ${cur === 'DOCUMENTS' || (cur === 'CCTV' && ME.rights.CCTV !== 'admin') ? '' : `<button class="s" id="bArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>`}
-    ${canWrite() && !showArch ? `<button class="s" id="bNew">${IC.plus}Nouveau</button>` : ''}</div><div class="grid" id="list"></div></div>`;
+    ${canWrite() && !showArch && (cur !== 'CCTV' || cctvDem()) ? `<button class="s" id="bNew">${IC.plus}Nouveau</button>` : ''}</div><div class="grid" id="list"></div></div>`;
   frameBar();
   if ($('#bArch')) $('#bArch').onclick = () => { showArch = !showArch; openMod(cur); };
   if ($('#bNew')) $('#bNew').onclick = () => openDetail(null, true);
@@ -4086,7 +4213,7 @@ function frameBar(){
   bar.querySelectorAll('button').forEach(b => abr.appendChild(b));
   bar.remove();
 }
-function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c => { if (c.querySelector('.cvis') || c.querySelector('.dvis')) return; const r = (rows || []).find(x => x.id === c.dataset.id); if (!r || !r.visibilite) return; const p = r.visibilite === 'prive'; const s = document.createElement('span'); s.className = 'cvis ' + (p ? 'pv' : 'sh'); s.innerHTML = (p ? IC.lock + 'Privé' : IC.users + 'Partagé'); c.appendChild(s); const n = c.querySelector('.r1, .r2'); if (n) { const cr = c.getBoundingClientRect(), d = (n.getBoundingClientRect().left - cr.left) / (cr.width / c.offsetWidth || 1); if (d > 0) s.style.left = d + 'px'; } }); } catch (e) {} }
+function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c => { if (c.querySelector('.cvis') || c.querySelector('.cvi') || c.querySelector('.dvis')) return; const r = (rows || []).find(x => x.id === c.dataset.id); if (!r || !r.visibilite) return; const p = r.visibilite === 'prive'; const a = c.querySelector('.act'); if (a && a.querySelector('.cvi')) return; const s = document.createElement('span'); s.className = (a ? 'cvi ' : 'cvis ') + (p ? 'pv' : 'sh'); s.dataset.tip = p ? 'Privé' : 'Partagé'; s.setAttribute('aria-label', p ? 'Privé' : 'Partagé'); s.innerHTML = p ? IC.lock : IC.users; if (a) { a.style.padding = ''; a.prepend(s); } else c.appendChild(s); }); } catch (e) {} }
 function drawCards(...a){ const x = drawCards0(...a); visTag(); return x; }
 function drawCards0(){
   if (todoOn()) { tdDraw(); drawTiles(); return; }
@@ -4123,7 +4250,7 @@ function cardSec(r){
   const kind = kindOf(r), tmp = r._tmp === true, w = canWrite(), mt = motifTxt(r);
   const cbub = r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
     : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
-  const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
+  const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : (ecAv(r) ? `<div class="act">${ecAv(r)}</div>` : '<div class="act" style="padding:0"></div>');
   return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span></div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
     <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
 }
@@ -4159,7 +4286,7 @@ function card(r){
   const wk = cur === 'SPARK' && r.wrong_ok === true ? `<div class="rowb"><span class="bb wk">${IC.check}Wrong OK</span></div>` : '';
   const lines = M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
   const rb = '';
-  const acts = w && !showArch ? `<div class="act">${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
+  const acts = w && !showArch ? `<div class="act">${ecAv(r)}${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : (ecAv(r) ? `<div class="act">${ecAv(r)}</div>` : '<div class="act" style="padding:0"></div>');
   const al = cur === 'DOM' ? domAlert(r) : null, rk = cur === 'HP' ? tdRank('HP', r) : 2;
   const alc = al ? (['J1', 'J4', 'J10'].some(k => al[k] === 'late') ? ' al-late' : ['J1', 'J4', 'J10'].some(k => al[k] === 'warn') ? ' al-warn' : '') : rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
@@ -4353,7 +4480,7 @@ document.addEventListener('click', function (e) {
 }, true);
 function drawSug(items, loading, hint){ items = (items || []).filter(function (x) { return x.kind !== 'user'; }); if (!hint) items = userHits(sQ).concat(items); var dl = function (x) { return x && x.kind === 'hist' && !x.alive; }; items = (items || []).filter(function (x) { return !dl(x); }).concat((items || []).filter(dl)); try { return drawSug0(items, loading, hint); } finally { sxDecorate(); sxSep(); sxRoLoad(); sxLoad(loading); } }
 function lockRow(x, i){
-  return `<button data-i="${i}" class="sulk" aria-disabled="true" title="Dossier privé : ouverture impossible"><span class="si">${IC[x.module] || IC.lock}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${esc([wbLabel(x), x.sub, x.archive ? 'archivé' : ''].filter(Boolean).join(' · '))}</small><small>${esc(lockInfo(x))}</small></span><span class="lkm">${IC.lock}Privé</span></button>`;
+  return `<button data-i="${i}" class="sulk" data-tip="Dossier privé : petite fiche en lecture"><span class="si">${IC[x.module] || IC.lock}</span><span class="st"><b>${esc(x.nom || x.title || '—')}</b><small>${esc([wbLabel(x), x.wb || x.sub, x.etape ? stLabel(x.etape, x.module) : '', x.archive ? 'archivé' : ''].filter(Boolean).join(' · '))}</small></span><span class="lkw">${x.pe ? upic(x.pe, 22) : ''}${esc(x.par || '')}<span class="lkm">${IC.lock}Privé</span></span></button>`;
 }
 function drawSug0(items, loading, hint){
   sItems = items; sHl = -1; const box = $('#sug');
@@ -4552,7 +4679,7 @@ function histHtml(h, m){
       default: return '';
     }
     const auto = String(x.utilisateur).toLowerCase() === 'auto';
-    return `<li><div class="hd">${fdate(x.date_heure)}<br><b>${ftime(x.date_heure)}</b></div><div>${auto ? '' : `<b class="hwho">${esc(SYS(x.utilisateur))}</b> `}${act}${det2 ? `<div class="hch">${det2}</div>` : ''}</div></li>`;
+    return `<li><div class="hd">${fdate(x.date_heure)}<br><b>${ftime(x.date_heure)}</b></div><div>${auto ? '' : `${upic(x.utilisateur, 20)}<b class="hwho">${esc(SYS(x.utilisateur))}</b> `}${act}${det2 ? `<div class="hch">${det2}</div>` : ''}</div></li>`;
   }).filter(Boolean);
   return items.length ? `<ul class="hist">${items.join('')}</ul>` : '<div class="m">Aucun historique.</div>';
 }
@@ -5050,7 +5177,7 @@ function showToasts(){
   want.slice().reverse().forEach(n => {
     if (box.querySelector('[data-id="' + n.id + '"]')) return;
     const el = document.createElement('div'); el.className = 'nt ' + (n.categorie === 'todo' ? 'todo' : ''); el.dataset.id = n.id;
-    el.innerHTML = `<b>${esc(n.titre)}</b><span>${esc(n.texte)}</span><button class="ico sm" aria-label="Vu : supprimer la notification" title="Vu : supprimer la notification">${IC.check}</button>`;
+    el.innerHTML = `${nBy(n) ? upic(nBy(n), 28) : ''}<b>${esc(n.titre)}</b><span>${esc(n.texte)}</span><button class="ico sm" aria-label="Vu : supprimer la notification" title="Vu : supprimer la notification">${IC.check}</button>`;
     el.onclick = e => { if (e.target.closest('button')) { clearTimeout(el._t); FX.out('vu', el); delNotif(n); } else openNotif(n); };
     box.prepend(el); el._t = setTimeout(() => { dismissed.add(n.id); saveDis(); if (el.isConnected) el.remove(); }, 20000);
     FX.on('notif', '#ntoasts [data-id="' + n.id + '"]');
@@ -5106,7 +5233,7 @@ $('#bBell').onclick = () => openDrawer();
 function ntItem(n){
   if (n.type === 'suppression' && n.fait !== 'oui') return `<div class="nit unread${gcl(n)}" ${gst(n)} data-id="${n.id}"><b>${esc(n.titre)}</b><div class="tx">${esc(n.texte)}</div><div class="tm">${ftime(n.cree_le)}</div>
     <div class="na"><button data-a="dv" class="dng">${IC.trash}Valider la suppression</button><button data-a="dn">${IC.close}Ne pas supprimer</button></div></div>`;
-  return `<div class="nit nn${n.type === 'rappel' ? ' rap' : ''} ${n.lu !== 'oui' ? 'unread' : ''}${gcl(n)}" ${gst(n)} data-id="${n.id}"><b>${esc(n.titre)}</b>${n.type === 'rappel' ? '' : '<div class="tx">' + esc(n.texte) + '</div>'}<div class="tm">${n.type === 'rappel' ? esc(n.texte) + ' · ' : ''}${ftime(n.cree_le)}</div>
+  return `<div class="nit nn${n.type === 'rappel' ? ' rap' : ''} ${n.lu !== 'oui' ? 'unread' : ''}${gcl(n)}" ${gst(n)} data-id="${n.id}">${nBy(n) ? upic(nBy(n), 28) : ''}<b>${esc(n.titre)}</b>${n.type === 'rappel' ? '' : '<div class="tx">' + esc(n.texte) + '</div>'}<div class="tm">${n.type === 'rappel' ? esc(n.texte) + ' · ' : ''}${ftime(n.cree_le)}</div>
     <div class="na"><button data-a="rm" class="nvu" title="Vu : retirer la notification" aria-label="Vu : retirer la notification">${IC.check}</button></div></div>`;
 }
 const IC_DBL = ic('<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>');
@@ -5274,7 +5401,7 @@ function mmLeft(){
   const box = $('#mLeft'); if (!box) return;
   let h;
   if (!MSG.cache) h = MSG.err ? '<div class="m">Impossible de charger les conversations. <button class="s" id="mRetry">Réessayer</button></div>' : mmSpin;
-  else h = (MSG.threads || []).length ? MSG.threads.map(t => `<button class="mt ${MSG.view === 'thread' && t.with === MSG.w && (t.conv || '') === MSG.conv ? 'on' : ''}" data-w="${esc(t.with)}" data-c="${esc(t.conv || '')}"><span class="av">${esc((who(t.with) || '?')[0].toUpperCase())}</span><span class="mx"><b>${esc(mTitle(t))}</b>${t.titre ? `<span class="who">${esc(t.with === ME.email ? 'Moi' : who(t.with))}</span>` : ''}<span>${t.de === ME.email ? 'Toi : ' : ''}${esc(t.texte)}</span>${t.unread ? `<span class="sinc">Non lu${ago(t.since) ? ' depuis ' + ago(t.since) : ''}</span>` : ''}</span><small>${fdate(t.le, true)}</small>${t.unread ? `<span class="un">${t.unread}</span>` : ''}</button>`).join('')
+  else h = (MSG.threads || []).length ? MSG.threads.map(t => `<button class="mt ${MSG.view === 'thread' && t.with === MSG.w && (t.conv || '') === MSG.conv ? 'on' : ''}" data-w="${esc(t.with)}" data-c="${esc(t.conv || '')}"><span class="av">${UPH(t.with) ? '<img src="' + esc(UPH(t.with)) + '" alt="">' : esc((who(t.with) || '?')[0].toUpperCase())}</span><span class="mx"><b>${esc(mTitle(t))}</b>${t.titre ? `<span class="who">${esc(t.with === ME.email ? 'Moi' : who(t.with))}</span>` : ''}<span>${t.de === ME.email ? 'Toi : ' : ''}${esc(t.texte)}</span>${t.unread ? `<span class="sinc">Non lu${ago(t.since) ? ' depuis ' + ago(t.since) : ''}</span>` : ''}</span><small>${fdate(t.le, true)}</small>${t.unread ? `<span class="un">${t.unread}</span>` : ''}</button>`).join('')
     : '<div class="m">Aucune conversation. Clique sur « Nouveau » pour écrire à quelqu\'un.</div>';
   if (box._h === h) return; box._h = h; const st = box.scrollTop; box.innerHTML = h; box.scrollTop = st;
 }
@@ -5554,7 +5681,7 @@ function envCarte(x){
   const lien = x.type === 'lien' && /^https?:\/\//i.test(x.valeur), num = x.valeur.replace(/\(0\)/, '').replace(/[^\d+]/g, '');
   const actions = lien ? `<a class="s go" href="${esc(x.valeur)}" target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>`
     : `<a class="s go" href="tel:${esc(num)}">${IC.phone}Appeler</a><a class="s" href="sms:${esc(num)}">SMS</a>`;
-  return `<div class="evc${x.vu ? '' : ' new'}"><div class="m">${esc(x.de)} · ${esc(fdate(x.le, true))}</div>${x.mot ? `<p>${esc(x.mot)}</p>` : ''}<div class="evv">${esc(x.valeur)}</div><div class="eva">${actions}<button type="button" class="s" data-evcp="${esc(x.valeur)}">${IC.copy}Copier</button></div></div>`;
+  return `<div class="evc${x.vu ? '' : ' new'}"><div class="m">${upicBy(x.de, 22)}${esc(x.de)} · ${esc(fdate(x.le, true))}</div>${x.mot ? `<p>${esc(x.mot)}</p>` : ''}<div class="evv">${esc(x.valeur)}</div><div class="eva">${actions}<button type="button" class="s" data-evcp="${esc(x.valeur)}">${IC.copy}Copier</button></div></div>`;
 }
 async function envRecus(deja){
   const draw = l => {
@@ -5624,14 +5751,15 @@ async function renderAdminPage(){
       <tfoot><tr><td>Total</td><td>${ADM ? totA + rmN : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
-    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
+    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
   $('#admGrp').onclick = () => openGrp();
   if ($('#admAg')) $('#admAg').onclick = () => openAgences();
   if ($('#admPpl')) $('#admPpl').onclick = async () => { try { if (!ABS.rows || Date.now() - ABS.t > 60000) { ABS.rows = await wait(() => absLoad()); ABS.t = Date.now(); } openAbsMgr(); } catch (e) { toast(e.message); } };
   if ($('#admMot')) $('#admMot').onclick = () => window.svMotifs();
   if ($('#admPr')) $('#admPr').onclick = () => openPrImport();
-  $('#admUsr').onclick = () => { setSec = 'users'; $('#mSet').classList.add('on'); renderAdmin(); };
+  $('#admUsr').onclick = () => openUsersPage();
+  $('#admAide').onclick = () => helpEditor();
   const after = async msg => {
     Object.keys(cache).forEach(k => delete cache[k]);
     ADM = null; ADMP = null; toast(msg); preload(Object.keys(MODS).filter(m => ME.rights[m])); await renderAdminPage();
@@ -5649,7 +5777,7 @@ async function renderAdminPage(){
   draw();
   const before = JSON.stringify(ADM);
   try { await admFetch(); } catch (e) { return toast(e.message); }
-  if (admOpen() && JSON.stringify(ADM) !== before) draw();
+  if (admOpen() && !$('#upgBody') && JSON.stringify(ADM) !== before) draw();
 }
 
 async function renderEtAlert(el){
@@ -5829,7 +5957,7 @@ async function renderUsers(el){
   let AGS = await api('agences_list').catch(() => []);
   const agCases = (sel) => AGS.map(a => `<label class="tchip"><input type="checkbox" data-ag="${esc(a.id)}"${sel.includes(a.id) ? ' checked' : ''}><span>${esc(a.code)}</span></label>`).join('');
   const agOpts = (sel, main) => AGS.filter(a => sel.includes(a.id)).map(a => `<option value="${esc(a.id)}"${a.id === main ? ' selected' : ''}>${esc(a.code)}</option>`).join('');
-  let us = US; if (us) api('users_list').then(x => { const ch = JSON.stringify(x) !== JSON.stringify(us); us = US = x; if (ch && el.isConnected && setSec === 'users') grid(); }).catch(() => {}); else { try { us = US = await wait(() => api('users_list')); } catch (e) { return toast(e.message); } }
+  let us = US; if (us) api('users_list').then(x => { const ch = JSON.stringify(x) !== JSON.stringify(us); us = US = x; if (ch && el.isConnected) grid(); }).catch(() => {}); else { try { us = US = await wait(() => api('users_list')); } catch (e) { return toast(e.message); } }
   const MU = [['AWB', 'AWB'], ['PPWK', 'PPWK'], ['HP', 'HP'], ['UNDELS', 'Undels (Spark à ouvrir + DOM)'], ['SECURITY', 'LSR'], ['ENTREPRISES', 'Entreprises + Carte'], ['DEBRIEF', 'Debrief'], ['ABSENCES', 'Absences'], ['PARTENAIRE', 'Partenaire (Suivi + lecture)'], ['PR', 'PR'], ['DOCUMENTS', 'Bibliothèque'], ['PARAMETRES', 'Paramètres']];
   const CC = {CLASSIQUES: '#3a8cff', CCTV: '#ee4650', PPWK: '#a66a3e', UNDELS: '#22b070'};
   const seg = (u, m) => { const cur = u.rights[m] || ''; if (m === 'PARTENAIRE') return `<label class="chk"><input type="checkbox" data-pt="${esc(u.email)}"${cur ? ' checked' : ''}>Partenaire</label>`; const  opts = m === 'PARTENAIRE' ? [['', 'Non'], ['lecture', 'Oui']] : m === 'PARAMETRES' ? [['', 'Aucun'], ['admin', 'Admin']] : m === 'DOCUMENTS' ? [['', 'Standard'], ['admin', 'Admin']] : (m === 'ABSENCES' || m === 'PR') ? [['', 'Aucun'], ['lecture', 'Lecture'], ['admin', 'Admin']] : [['', 'Aucun'], ['lecture', 'Lecture'], ['ecriture', 'Écriture'], ['admin', 'Admin']];
@@ -5837,12 +5965,60 @@ async function renderUsers(el){
   const ini = u => (((u.prenom || '')[0] || '') + ((u.nom || '')[0] || '')).toUpperCase() || (u.email || '?')[0].toUpperCase();
   const full = u => ((u.prenom || '') + ' ' + (u.nom || '')).trim() || u.email;
   const list = () => us.slice().sort((a, b) => (b.actif ? 1 : 0) - (a.actif ? 1 : 0) || full(a).localeCompare(full(b), 'fr'));
+  // v253 : tableau, une ligne par personne ; cases à cocher et cases de niveau (clic = niveau suivant)
+  const UCOLS = [
+    ['AWB', 'AWB', ['', 'lecture', 'ecriture', 'admin'], 'AWB (Todo). L : voir · É : créer et modifier · A : tout, y compris archiver et supprimer'],
+    ['PPWK', 'PPWK', ['', 'lecture', 'ecriture', 'admin'], 'PPWK. L : voir · É : créer et modifier · A : tout'],
+    ['HP', 'HP', ['', 'lecture', 'ecriture', 'admin'], 'HP (Todo). L : voir · É : créer et modifier · A : tout'],
+    ['UNDELS', 'Undels', ['', 'lecture', 'ecriture', 'admin'], 'Undels : Spark à ouvrir, DOM et Suivi Spark. L : voir · É : créer et modifier · A : tout'],
+    ['SECURITY', 'LSR', ['', 'lecture', 'ecriture', 'admin'], 'LSR : SCMS et CCTV. L : voir · É : créer et modifier · A : tout'],
+    ['CCTV_DEM', 'Dem. CCTV', ['', 'ecriture'], 'Demande CCTV : lien du menu et bouton pour créer une demande'],
+    ['ENTREPRISES', 'Entr.', ['', 'lecture', 'ecriture', 'admin'], 'Entreprises et Carte. L : voir · É : modifier · A : tout'],
+    ['DEBRIEF', 'Debrief', ['', 'lecture', 'ecriture', 'admin'], 'Debrief. L : Perf dialog · É ou A : aussi l’Analyse'],
+    ['ABSENCES', 'Abs.', ['', 'lecture', 'admin'], 'Absences. L : voir · A : gérer'],
+    ['PR', 'PR', ['', 'lecture', 'admin'], 'Points relais. L : voir · A : importer et modifier'],
+    ['DOCUMENTS', 'Biblio', ['', 'admin'], 'Bibliothèque. Vide : utilisation normale · A : gère tous les documents'],
+    ['AIDE', 'Aide', ['', 'ecriture'], 'Aide : peut modifier les textes d’aide des pages']];
+  const LEVEL = {lecture: 1, ecriture: 2, admin: 3};
+  const LVL = {'': '', lecture: 'L', ecriture: 'É', admin: 'A'}, LCL = {'': 'n', lecture: 'l', ecriture: 'e', admin: 'a'};
+  const hiLv = (a, b) => ((LEVEL[a] || 0) >= (LEVEL[b] || 0) ? a : b) || '';
+  const rv = (u, m) => m === 'UNDELS' ? (u.rights.UNDELS || hiLv(u.rights.SPARK, u.rights.DOM)) : m === 'ENTREPRISES' ? (u.rights.ENTREPRISES || u.rights.CARTE || '') : (u.rights[m] || '');
+  let uq = '';
+  const put = (u, p) => {
+    if (p.rights) Object.entries(p.rights).forEach(([m, v]) => { if (v) u.rights[m] = v; else delete u.rights[m]; if (m === 'UNDELS') { delete u.rights.SPARK; delete u.rights.DOM; } if (m === 'ENTREPRISES') delete u.rights.CARTE; });
+    if (p.actif !== undefined) u.actif = p.actif;
+    toast('Enregistré');
+    enqueue(() => api('users_set', Object.assign({email: u.email}, p)), async () => { try { us = US = await api('users_list'); grid(); } catch (e) {} });
+  };
+  const ck = (on, attrs, dis) => `<label class="uck"><input type="checkbox" ${attrs}${on ? ' checked' : ''}${dis ? ' disabled' : ''}><span></span></label>`;
   const grid = () => {
-    el.innerHTML = `<div class="uhead"><h3>Gestion des utilisateurs</h3><button class="p" id="uAdd">${IC.plus}Ajouter</button></div>
-      <div class="ugr">${list().map(u => `<section class="utile${u.actif ? '' : ' off'}">${avatar(u.photo, 'xl')}<b>${esc(full(u))}</b><span class="utel">${esc(u.tel || '—')}</span>${u.actif ? '' : '<small>Compte désactivé</small>'}<button class="s" data-ud="${esc(u.email)}">Détails et droits</button></section>`).join('')}</div>`;
+    const me = u => u.email === ME.email, q = uq.trim().toLowerCase();
+    const L = list().filter(u => !q || (full(u) + ' ' + u.email + ' ' + (u.tel || '')).toLowerCase().includes(q));
+    const th = (l, tip, cls) => `<th class="uth${cls ? ' ' + cls : ''}" data-tip="${esc(tip)}" tabindex="0"><span>${l}</span></th>`;
+    el.innerHTML = `<div class="uhead"><h3>Gestion des utilisateurs</h3><input id="uQ" type="search" placeholder="Rechercher" aria-label="Rechercher un utilisateur" value="${esc(uq)}" autocomplete="off"><button class="p" id="uAdd">${IC.plus}Ajouter</button></div>
+      <div class="utw"><table class="utab"><thead><tr><th class="uth unm">Utilisateur</th>${th('Actif', 'Compte actif : la personne peut se connecter', 'ucb')}${th('Admin', 'Administrateur : Paramètres et Administration', 'ucb')}${th('Part.', 'Partenaire : Suivi Spark et lecture des dossiers partagés', 'ucb')}${th('Todo', 'Peut utiliser Todo (AWB, DOM, HP, Spark à ouvrir)', 'ucb sepr')}${UCOLS.map(c => th(c[1], c[3])).join('')}<th class="uth"><span class="sr">Plus</span></th></tr></thead><tbody>
+      ${L.map(u => { const pt = !!u.rights.PARTENAIRE; return `<tr class="${u.actif ? '' : 'off'}"><td class="unm"><span class="unw">${avatar(u.photo, 'sm')}<span><b>${esc(full(u))}</b><small>${esc(u.tel || u.email)}</small></span></span></td>
+        <td class="ucb">${ck(u.actif, `data-xa="${esc(u.email)}"`, me(u))}</td><td class="ucb">${ck(u.rights.PARAMETRES === 'admin', `data-xp="${esc(u.email)}"`, me(u))}</td><td class="ucb">${ck(pt, `data-xt="${esc(u.email)}"`)}</td><td class="ucb sepr">${pt ? '<span class="uz">—</span>' : ck(!u.rights.SANS_TODO, `data-xo="${esc(u.email)}"`)}</td>
+        ${UCOLS.map(c => { const v = rv(u, c[0]); return `<td><button type="button" class="ulv ${LCL[v] || 'n'}" data-lu="${esc(u.email)}" data-lm="${c[0]}" aria-label="${esc(c[1] + ' : ' + ({'': 'aucun', lecture: 'lecture', ecriture: 'écriture', admin: 'admin'}[v] || v))}">${LVL[v] || ''}</button></td>`; }).join('')}
+        <td><button type="button" class="ico sm" data-ud="${esc(u.email)}" data-tip="Plus : agences, historique, photo, connexions, suppression" aria-label="Plus de réglages">${mi('dots', 18)}</button></td></tr>`; }).join('') || `<tr><td colspan="${6 + UCOLS.length}" class="m">Aucun utilisateur ne correspond.</td></tr>`}
+      </tbody></table></div><p class="ulg">Cliquer sur une case pour passer au niveau suivant : vide → <b class="ulv l">L</b> lecture → <b class="ulv e">É</b> écriture → <b class="ulv a">A</b> admin. Survoler un titre pour le détail.</p>`;
     $('#uAdd').onclick = addForm;
-    el.onchange = null;
-    el.onclick = e => { const b = e.target.closest('[data-ud]'); if (b) details(b.dataset.ud); };
+    const qi = $('#uQ'); qi.oninput = () => { uq = qi.value; const p = qi.selectionStart; grid(); const n = $('#uQ'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} };
+    el.onchange = e => {
+      const t = e.target, fu = em => us.find(x => x.email === em); let u;
+      if (t.dataset.xa && (u = fu(t.dataset.xa))) { put(u, {actif: t.checked}); t.closest('tr').classList.toggle('off', !t.checked); }
+      else if (t.dataset.xp && (u = fu(t.dataset.xp))) put(u, {rights: {PARAMETRES: t.checked ? 'admin' : ''}});
+      else if (t.dataset.xt && (u = fu(t.dataset.xt))) { put(u, {rights: {PARTENAIRE: t.checked ? 'lecture' : ''}}); grid(); }
+      else if (t.dataset.xo && (u = fu(t.dataset.xo))) put(u, {rights: {SANS_TODO: t.checked ? '' : 'lecture'}});
+    };
+    el.onclick = e => {
+      const d = e.target.closest('[data-ud]'); if (d) return details(d.dataset.ud);
+      const b = e.target.closest('[data-lu]'); if (!b) return;
+      const u = us.find(x => x.email === b.dataset.lu), c = UCOLS.find(x => x[0] === b.dataset.lm); if (!u || !c) return;
+      const o = c[2], nv = o[(o.indexOf(rv(u, c[0])) + 1) % o.length];
+      b.className = 'ulv ' + LCL[nv]; b.textContent = LVL[nv];
+      put(u, {rights: {[c[0]]: nv}});
+    };
   };
   const addForm = () => {
     $('#sUsr').className = 'sheet';
@@ -5881,7 +6057,7 @@ async function renderUsers(el){
     $('#uX').onclick = usrClose;
     // la fiche garde ses réglages à jour pour la prochaine ouverture
     const saveUs = p => { if (p.rights) Object.entries(p.rights).forEach(([m, v]) => { if (v) u.rights[m] = v; else delete u.rights[m]; }); if (p.actif !== undefined) { u.actif = p.actif; grid(); }
-      toast('Enregistré'); enqueue(() => api('users_set', p), async () => { try { us = US = await api('users_list'); grid(); if (usrModal.classList.contains('on')) details(email); } catch (e) {} }); };
+      toast('Enregistré'); grid(); enqueue(() => api('users_set', p), async () => { try { us = US = await api('users_list'); grid(); if (usrModal.classList.contains('on')) details(email); } catch (e) {} }); };
   const setPhoto = async photo => { try { await wait(() => api('users_set', {email: u.email, photo}), true); u.photo = photo; const x = us.find(y => y.email === u.email); if (x) x.photo = photo; ANU.t = 0; if (u.email === ME.email) PRO = null; grid(); if (usrModal.classList.contains('on')) details(u.email); toast(photo ? 'Photo enregistrée' : 'Photo retirée'); } catch (e) { toast(e.message); } };
   box.onchange = async e => {
     const t = e.target;
@@ -5956,7 +6132,7 @@ function navOrder(list) {
   let at = -1; base.forEach((m, i) => { if (['AWB', 'SPARK', 'DOM', 'SECURITY'].includes(m)) at = i; });
   base.splice(at + 1, 0, ...pg); const dbi = base.indexOf('DEBRIEF'); if (dbi >= 0) base.push(base.splice(dbi, 1)[0]); { const ei = base.indexOf('ENTREPRISES'), pi = base.indexOf('PR'); if (ei > pi && pi >= 0) base.splice(pi, 0, base.splice(ei, 1)[0]); }
   // « Suivi Spark » à la place qui suivait les anciennes pages de suivi
-  if (ME.rights.SUIVI && !ME.rights.PARTENAIRE) { const sp = base.indexOf('SPARK'); base.splice(sp >= 0 ? sp + 1 : at + 1, 0, 'SUIVI'); }
+  if (svOk() && !ME.rights.PARTENAIRE) { const sp = base.indexOf('SPARK'); base.splice(sp >= 0 ? sp + 1 : at + 1, 0, 'SUIVI'); }
   // « Todo » juste sous « Accueil » (pas pour les partenaires)
   if (!ME.rights.PARTENAIRE && TD_MODS.some(m => ME.rights[m])) base.unshift('TODO');
   // « PPWK » juste après « Todo »
@@ -6721,7 +6897,7 @@ function mobNavB(v) {
   return h ? '<em class="mnb">' + h + '</em>' : '';
 }
 function mobNav() {
-  const it = [['home', 'Accueil', 'home']].concat(mobMods().length ? [['todo', 'À terminer', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], ME.rights.SUIVI ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
+  const it = [['home', 'Accueil', 'home']].concat(mobMods().length ? [['todo', 'À terminer', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], svOk() ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
   const on = MOB.view;
   return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '"><span class="mnw">' + mi(x[2], 34) + mobNavB(x[0]) + '</span>' + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
@@ -6755,9 +6931,9 @@ function mobHome() {
   const tiles = T.filter(t => t[4]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
   if (ME.rights.SUIVI && !MOB.svBusy && Date.now() - (MOB.svAt || 0) > 90000) mobSuiviLoad();
   const nt = mobTodoRows().length, np = mobPpwkRows().length;
-  return mobHead('', false) + '<div class="mbody mhome">' + mobHomeNots() + '</div><div class="mdock">' + '<div class="mbig' + ((NOT.items || []).length ? ' mhid' : '') + '">' +
+  return mobHead('', false) + '<div class="mbody mhome">' + mobHomeNots() + mobJn() + '</div><div class="mdock">' + '<div class="mbig' + ((NOT.items || []).length ? ' mhid' : '') + '">' +
     (mobMods().length ? '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Mes à terminer</span>' + (nt > 0 ? '<b>' + nt + '</b>' : '') + '</button>' : '') +
-    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span>' + (np > 0 ? '<b>' + np + '</b>' : '') + '</button>' : '') + (ME.rights.SUIVI ? '<button data-a="open" data-v="suivi">' + mi('suivi', 36) + '<span>Suivi Spark</span><em class="msbs">' + mobSvBubbles() + '</em></button>' : '') + '</div>' +
+    (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span>' + (np > 0 ? '<b>' + np + '</b>' : '') + '</button>' : '') + (svOk() ? '<button data-a="open" data-v="suivi">' + mi('suivi', 36) + '<span>Suivi Spark</span><em class="msbs">' + mobSvBubbles() + '</em></button>' : '') + '</div>' +
     '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 36) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 36) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 36) + '<span>Live Scan</span></button></div></div>' + mobNav();
 }
 
@@ -6767,7 +6943,7 @@ const MOB_SKC = { A_FAIRE: '#f08a00', EN_COURS: '#2F6FDE', EN_ATTENTE: '#8a93a3'
 function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_SKC[code]; let h = 0; for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return MOB_SKP[h % MOB_SKP.length]; }
 function mobRow(x) {
   const m = x.m, r = x.r, wb = r.waybill || r.pid || '', fin = mobFinal(m, r);
-  return '<div class="mc' + (r.alerte_le ? ' mal' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + (MOB.view === 'todo' ? ' · ' + (MOB_LAB[m] || m) : '') + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + '</span></button>' + mobStepBtn(m, r) + '</div>';
+  return '<div class="mc' + (r.alerte_le ? ' mal' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + (MOB.view === 'todo' ? ' · ' + (MOB_LAB[m] || m) : '') + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + (r.etape === 'EN_COURS' && r.etape_par ? upic(r.etape_par, 24) : '') + '</span></button>' + mobStepBtn(m, r) + '</div>';
 }
 function mobGroups(m, items) {
   const g = {}, ord = []; items.forEach(r => { const k = mobStepLab(m, r); if (!g[k]) { g[k] = []; ord.push(k); } g[k].push(r); });
@@ -6846,7 +7022,7 @@ function mobNotifs() {
 function mobMore() {
   const rt = ME.rights, T = (a, k, lab, ic, col, extra) => '<button class="mtl" data-a="' + a + '"' + (k ? ' data-k="' + k + '"' : '') + ' style="--c:' + col + '"><span class="mtc">' + mi(ic, 38) + '</span><span>' + lab + '</span>' + (extra || '') + '</button>';
   const L = [
-    rt.CCTV ? T('tile', 'cctv', 'CCTV', 'cam', '#06b6d4') : '', mobWr('CCTV') ? T('cctvnew', '', 'Demande de CCTV', 'plus', '#0891b2') : '',
+    rt.CCTV ? T('tile', 'cctv', 'CCTV', 'cam', '#06b6d4') : '', cctvDem() ? T('cctvnew', '', 'Demande de CCTV', 'plus', '#0891b2') : '',
     rt.SECURITY ? T('tile', 'scms', 'SCMS', 'shield', '#ef4444') : '', T('tile', 'carte', 'Carte', 'map', '#22c55e'),
     rt.LIBRARY ? T('tile', 'lib', 'Bibliothèque', 'book', '#6366f1') : '', rt.ENTREPRISES ? T('tile', 'ent', 'Entreprises', 'building', '#ec4899') : '',
     rt.PR ? T('tile', 'pr', 'Points relais', 'pin', '#f97316') : '',
@@ -7229,7 +7405,7 @@ document.addEventListener('click', e => { if (!MOB.on) return; const b = e.targe
 function mobHomeNots() {
   const it = (NOT.items || []).slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le)));
   if (!it.length) return '';
-  return '<div class="mhlist"><p class="mhint">Glissez vers la gauche pour supprimer</p>' + it.map(n => '<button class="mnh' + (n.lu === 'oui' ? '' : ' mun') + '" data-a="ntap" data-id="' + esc(n.id) + '">' + mi('bell', 30) + '<span class="mnx"><b>' + esc(n.titre) + '</b><em>' + esc(n.texte) + '</em><i>' + mobAgo(n.cree_le) + '</i></span></button>').join('') + '</div>';
+  return '<div class="mhlist"><p class="mhint">Glissez vers la gauche pour supprimer</p>' + it.map(n => '<button class="mnh' + (n.lu === 'oui' ? '' : ' mun') + '" data-a="ntap" data-id="' + esc(n.id) + '">' + (nBy(n) ? upic(nBy(n), 34) : mi('bell', 30)) + '<span class="mnx"><b>' + esc(n.titre) + '</b><em>' + esc(n.texte) + '</em><i>' + mobAgo(n.cree_le) + '</i></span></button>').join('') + '</div>';
 }
 (function mobNtSwipe() {
   let st = null;
@@ -7416,8 +7592,10 @@ function renderPg(m) {
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#bSet').classList.remove('on');
   if (m === 'OUTILS' && PGT[m] === undefined && !ME.rights.CARTE) PGT[m] = 1;
+  if (m === 'DEBRIEF' && !dbfW()) PGT[m] = 1;   // v253 : Analyse réservée à Écriture / Admin
   const p = PGS[m], t = PGT[m] || 0;
   $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : t === 3 ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
+  if (m === 'DEBRIEF' && !dbfW()) { const b0 = document.querySelector('#main .pgtab[data-i="0"]'); if (b0) b0.remove(); }
   document.querySelectorAll('#main .pgtab').forEach(b => b.onclick = () => { PGT[m] = +b.dataset.i; renderPg(m); });
   if (m === 'CARTE') carteInit();
   if (m === 'OUTILS' && t === 0 && ME.rights.CARTE) carteInit();
@@ -7431,7 +7609,7 @@ function renderPg(m) {
 // ===== Debrief > Analyse (code dans debrief.js, chargé à la première ouverture ; admins Debrief) =====
 let dbfLib = null;
 function dbfOpen(box) {
-  if (ME.rights.DEBRIEF !== 'admin') { box.innerHTML = '<p class="mpb">L’analyse est réservée aux administrateurs du Debrief.</p>'; return; }
+  if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = '<p class="mpb">Chargement…</p>';
   dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=230'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
@@ -8379,7 +8557,7 @@ function libCard(it){
   const hasTxt = !!htmlText(it.texte);
   return `<div class="card lib ${String(it.id).startsWith('tmp_') ? 'tmpc' : ''}" style="--rail:${libCol(nl > 0, hasTxt, nd + np > 0)}" data-id="${esc(it.id)}">
     <div class="ltt" title="${esc(it.titre)}">${esc(it.titre)}</div>
-    <div class="lfoot">${nl ? `<span title="Liens">${IC.link}${nl}</span>` : ''}${np ? `<span title="Photos">${IC.camera}${np}</span>` : ''}${nd ? `<span title="Documents">${IC.DOCUMENTS}${nd}</span>` : ''}${hasTxt ? `<span title="Contient du texte">${IC_TXT}</span>` : ''}<span class="ld" title="Dernière mise à jour">${fdate(it.modifie_le || it.cree_le)}</span></div>${it.visibilite === 'prive' ? `<span class="cvis pv">${IC.lock}Privé</span>` : `<span class="cvis sh">${IC.users}Partagé</span>`}</div>`;
+    <div class="lfoot"><span class="lvi ${it.visibilite === 'prive' ? 'pv' : 'sh'}" title="${it.visibilite === 'prive' ? 'Privé' : 'Partagé'}">${it.visibilite === 'prive' ? IC.lock : IC.users}</span>${nl ? `<span title="Liens">${IC.link}${nl}</span>` : ''}${np ? `<span title="Photos">${IC.camera}${np}</span>` : ''}${nd ? `<span title="Documents">${IC.DOCUMENTS}${nd}</span>` : ''}${hasTxt ? `<span title="Contient du texte">${IC_TXT}</span>` : ''}<span class="ld" title="Dernière mise à jour">${fdate(it.modifie_le || it.cree_le)}</span></div></div>`;
 }
 async function reloadLib(){
   try { cache.LIBRARY = await api('lib_list'); } catch (e) { return; }
@@ -8711,6 +8889,256 @@ async function openAbsReq(pre){
   document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[title],[data-tip]'); if (el) { arm(el); if (e.target.matches(':focus-visible')) show(el); } });   // au clavier seulement : un clic ne laisse pas de bulle
   ['focusout', 'mousedown', 'click', 'scroll', 'keydown'].forEach(ev => document.addEventListener(ev, hide, true));
 })();
+
+// =====================================================================================================
+// v253 : aide par page, historique mobile, rond de profil, photos, droits « Demande CCTV » et « Aide »
+// =====================================================================================================
+IC.help = ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/>');
+IC.gear2 = ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>');
+IC.out2 = ic('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>');
+IC.edit2 = ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>');
+
+// ---------- droits
+const cctvDem = () => !!(ME && ME.rights && (ME.rights.CCTV_DEM || ME.rights.CCTV === 'admin'));
+const helpCan = () => !!(ME && ME.rights && (ME.rights.AIDE || ME.rights.PARAMETRES === 'admin'));
+const svOk = () => !!(ME && ME.rights && ME.rights.SUIVI && (ME.rights.UNDELS || ME.rights.PARTENAIRE));
+const dbfW = () => !!(ME && ME.rights && ['ecriture', 'admin'].includes(ME.rights.DEBRIEF));
+
+// ---------- photos de profil (annuaire : photo de chacun ; la sienne vient du profil)
+const UPH = e => { e = String(e || '').toLowerCase(); if (!e) return ''; if (ME && e === ME.email && PRO && PRO.photo) return PRO.photo; const u = (ANU.l || []).find(x => x.email === e); return (u && u.photo) || ''; };
+const uName = e => { e = String(e || '').toLowerCase(); const u = (ANU.l || []).find(x => x.email === e); if (u) return ((u.prenom || '') + ' ' + (u.nom || '')).trim() || e; if (ME && e === ME.email) return ((ME.prenom || '') + ' ' + (ME.nom || '')).trim(); return typeof who === 'function' ? who(e) : e; };
+const uIni = n => String(n || '?').split(/[\s.@_-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
+function upic(e, sz, cls){
+  if (!e || String(e).toLowerCase() === 'auto') return '';
+  const ph = UPH(e), nm = uName(e);
+  return '<span class="upc' + (cls ? ' ' + cls : '') + '" style="--s:' + (sz || 22) + 'px" title="' + esc(nm) + '">' + (/^data:image\//.test(ph) ? '<img src="' + esc(ph) + '" alt="">' : esc(uIni(nm))) + '</span>';
+}
+// envois reçus : l'expéditeur peut être donné par son nom
+function upicBy(x, sz){
+  const v = String(x || ''); if (!v) return '';
+  if (v.includes('@')) return upic(v, sz);
+  const l = v.toLowerCase(), u = (ANU.l || []).find(a => [a.prenom, ((a.prenom || '') + ' ' + (a.nom || '')).trim()].some(n => String(n || '').toLowerCase() === l));
+  return u ? upic(u.email, sz) : '<span class="upc" style="--s:' + (sz || 22) + 'px">' + esc(uIni(v)) + '</span>';
+}
+const nBy = n => { try { const d = typeof n.detail === 'string' ? JSON.parse(n.detail || '{}') : (n.detail || {}); return String(d.by || '').toLowerCase(); } catch (e) { return ''; } };
+const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="cav">' + upic(r.etape_par, 22) + '</span>' : '';
+
+// ---------- aide : textes par page (PC / mobile), propres à l'agence
+const HELP = { d: {}, t: 0 };
+const HELP_PC = [['_home', 'Accueil'], ['TODO', 'Todo'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'LSR (SCMS et CCTV)'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
+const HELP_MOB = [['home', 'Accueil'], ['todo', 'À terminer'], ['ppwk', 'Mes PPWK'], ['suivi', 'Suivi Spark'], ['detail', "Fiche d'un dossier"], ['scan', 'Scan'], ['speed', 'Speed Scan'], ['live', 'Live Scan'], ['more', 'Plus'], ['cctv', 'CCTV'], ['scms', 'SCMS'], ['carte', 'Carte'], ['lib', 'Bibliothèque'], ['ent', 'Entreprises'], ['pr', 'Points relais'], ['photos', 'Photos → PDF'], ['notifs', 'Notifications']];
+const helpKeyLS = () => 'whelp:' + (ME && ME.agence || '');
+function helpLoad(){
+  try { const c = JSON.parse(localStorage.getItem(helpKeyLS()) || 'null'); if (c) { HELP.d = c; helpSync(); } } catch (e) {}
+  apiRaw('help_get').then(d => { HELP.d = d || {}; HELP.t = Date.now(); try { localStorage.setItem(helpKeyLS(), JSON.stringify(HELP.d)); } catch (e) {} helpSync(); }).catch(() => {});
+}
+// nettoyage du texte mis en forme : balises et styles simples seulement
+function hlpClean(html){
+  const d = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html'), root = d.body.firstChild;
+  const OK = {B:1, STRONG:1, I:1, EM:1, U:1, S:1, P:1, DIV:1, BR:1, UL:1, OL:1, LI:1, H3:1, H4:1, SPAN:1, FONT:1, BLOCKQUOTE:1, HR:1};
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) return;
+    if (c.nodeType !== 1) { c.remove(); return; }
+    if (!OK[c.tagName]) { if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|TEMPLATE|LINK|META|IMG|VIDEO|AUDIO|FORM|INPUT|BUTTON|TEXTAREA|SELECT)$/.test(c.tagName)) c.remove(); else { walk(c); c.replaceWith(...c.childNodes); } return; }
+    const st = c.getAttribute('style') || '', col = c.tagName === 'FONT' ? c.getAttribute('color') : '';
+    [...c.attributes].forEach(a => c.removeAttribute(a.name));
+    const keep = [];
+    st.split(';').forEach(x => { const i = x.indexOf(':'); if (i < 0) return; const k = x.slice(0, i).trim().toLowerCase(), v = x.slice(i + 1).trim().toLowerCase();
+      if (/^(color|background-color|text-align|font-weight|font-style|text-decoration|text-decoration-line)$/.test(k) && /^[#a-z0-9(),.%\s-]+$/.test(v) && !/url|expression|var\(/.test(v)) keep.push(k + ':' + v); });
+    if (col && /^#?[a-z0-9]{3,20}$/i.test(col)) keep.push('color:' + col);
+    if (keep.length) c.setAttribute('style', keep.join(';'));
+    walk(c);
+  });
+  walk(root);
+  return root.innerHTML;
+}
+const helpEmpty = h => !String(h || '').replace(/<[^>]*>|&nbsp;|\s/g, '');
+function helpPcKey(){
+  const mn = document.getElementById('main'); if (!mn || !ME) return '';
+  if (mn.querySelector('.home')) return '_home';
+  if (mn.querySelector('#lsr')) return 'LSR';
+  const p = mn.querySelector('.pg[data-m]'); if (p) return p.dataset.m;
+  return cur || '';
+}
+function helpMobKey(){ const v = MOB.view; if (v === 'mod') return MOB.lm === 'CCTV' ? 'cctv' : 'scms'; return v || ''; }
+function helpCurKey(){ return MOB.on ? 'mob:' + helpMobKey() : 'pc:' + helpPcKey(); }
+function helpBtn(){ const b = document.createElement('button'); b.type = 'button'; b.className = 'hlpb'; b.setAttribute('aria-label', 'Aide de cette page'); b.dataset.tip = 'Aide de cette page'; b.innerHTML = IC.help; b.onclick = e => { e.stopPropagation(); helpOpen(); }; return b; }
+let hlpQ = 0;
+function helpSync(){ cancelAnimationFrame(hlpQ); hlpQ = requestAnimationFrame(helpSync0); }
+function helpSync0(){
+  if (!ME) return;
+  const k = helpCurKey(), has = !helpEmpty(HELP.d[k]);
+  document.querySelectorAll('.hlpb').forEach(b => { if (!has || b.dataset.k !== k) b.remove(); });
+  if (!has) return;
+  if (MOB.on) {
+    const root = document.getElementById('mob'); if (!root) return;
+    let b = root.querySelector(':scope > .hlpb.mob'); if (!b) { b = helpBtn(); b.classList.add('mob'); b.dataset.k = k; root.appendChild(b); }
+    const h = root.querySelector('.mh'); b.style.top = ((h ? h.offsetTop + h.offsetHeight : 56) + 8) + 'px';
+    return;
+  }
+  const mn = document.getElementById('main'); if (!mn) return;
+  const ab = k === 'pc:_home' ? null : (mn.querySelector(':scope > .pg > .abh, :scope > .pg > div > .abh') || [...mn.querySelectorAll('#lsr .abh')].pop() || null);
+  if (ab) { if (!ab.querySelector(':scope > .hlpb')) { const b = helpBtn(); b.dataset.k = k; ab.appendChild(b); } return; }
+  const root = mn.firstElementChild; if (!root) return;
+  if (!root.querySelector(':scope > .hlpb.fx')) { if (getComputedStyle(root).position === 'static') root.style.position = 'relative'; const b = helpBtn(); b.classList.add('fx'); b.dataset.k = k; root.appendChild(b); }
+}
+function helpTitle(k){ const [s, p] = k.split(':'); const l = (s === 'mob' ? HELP_MOB : HELP_PC).find(x => x[0] === p); return l ? l[1] : (MODS[p] ? MODS[p].label : p); }
+function helpOpen(k){
+  k = k || helpCurKey(); const html = HELP.d[k]; if (helpEmpty(html)) return;
+  let ov = document.getElementById('hlpM'); if (!ov) { ov = document.createElement('div'); ov.id = 'hlpM'; ov.className = 'hlpov'; document.body.appendChild(ov); }
+  ov.innerHTML = '<div class="hlpbox' + (MOB.on ? ' mob' : '') + '" role="dialog" aria-modal="true" aria-label="Aide"><div class="hlph"><span class="hlpi">' + IC.help + '</span><b>' + esc(helpTitle(k)) + '</b>' + (helpCan() && !MOB.on ? '<button type="button" class="s" id="hlpEd">' + IC.edit2 + 'Modifier</button>' : '') + '<button type="button" class="ico sm" id="hlpX" aria-label="Fermer">' + IC.close + '</button></div><div class="hlpc">' + hlpClean(html) + '</div></div>';
+  ov.classList.add('on');
+  ov.onclick = e => { if (e.target === ov || e.target.closest('#hlpX')) ov.classList.remove('on'); else if (e.target.closest('#hlpEd')) { ov.classList.remove('on'); helpEditor(k); } };
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const o = document.getElementById('hlpM'); if (o && o.classList.contains('on')) { e.stopPropagation(); o.classList.remove('on'); } } }, true);
+addEventListener('resize', helpSync);
+
+// ---------- éditeur des textes d'aide (Administration, ou menu du profil pour le droit « Aide »)
+const HL_COL = ['#111827', '#e5484d', '#f08a00', '#2fb36b', '#2f6fde', '#8b5cf6', '#64748b'], HL_BG = ['#fff3b0', '#ffd6d6', '#d7f5e3', '#dbe8ff', '#efe3ff'];
+async function helpEditor(start){
+  if (!helpCan()) return toast('Droit « Aide » nécessaire');
+  let ags = [];
+  try { ags = await wait(() => api('help_agences')); } catch (e) { return toast(e.message); }
+  try { HELP.d = await api('help_get') || {}; } catch (e) {}
+  let sup = start && start.startsWith('mob:') ? 'mob' : 'pc', page = start ? start.split(':')[1] : '_home', dirty = false;
+  const agCode = ((ME.agences || []).find(a => a.id === ME.agence) || {}).code || '';
+  let ov = document.getElementById('hlpE'); if (!ov) { ov = document.createElement('div'); ov.id = 'hlpE'; ov.className = 'hlpov'; document.body.appendChild(ov); }
+  const tb = '<button type="button" data-c="formatBlock" data-v="h3" title="Titre">Titre</button><button type="button" data-c="formatBlock" data-v="h4" title="Sous-titre">Sous-titre</button><button type="button" data-c="formatBlock" data-v="p" title="Texte normal">Texte</button><i></i>' +
+    '<button type="button" data-c="bold" title="Gras"><b>G</b></button><button type="button" data-c="italic" title="Italique"><em>I</em></button><button type="button" data-c="underline" title="Souligné"><u>S</u></button><i></i>' +
+    '<button type="button" data-c="insertUnorderedList" title="Liste à puces">• Liste</button><button type="button" data-c="insertOrderedList" title="Liste numérotée">1. Liste</button><button type="button" data-c="formatBlock" data-v="blockquote" title="Encadré (procédure, rappel)">Encadré</button><i></i>' +
+    '<span class="hlsw" title="Couleur du texte">' + HL_COL.map(c => '<button type="button" data-c="foreColor" data-v="' + c + '" style="--c:' + c + '" aria-label="Couleur ' + c + '"></button>').join('') + '</span><i></i>' +
+    '<span class="hlsw bg" title="Surlignage">' + HL_BG.map(c => '<button type="button" data-c="hiliteColor" data-v="' + c + '" style="--c:' + c + '" aria-label="Surlignage ' + c + '"></button>').join('') + '</span><i></i>' +
+    '<button type="button" data-c="removeFormat" title="Effacer la mise en forme">Effacer</button><button type="button" data-c="undo" title="Annuler">↶</button><button type="button" data-c="redo" title="Rétablir">↷</button>';
+  ov.innerHTML = '<div class="hlpe" role="dialog" aria-modal="true" aria-label="Textes d\'aide"><div class="hlpeh"><h3>' + IC.help + 'Textes d’aide' + (agCode ? ' · agence ' + esc(agCode) : '') + '</h3><select id="heCp" aria-label="Copier les textes d\'une autre agence"><option value="">Copier d’une agence…</option>' + ags.filter(a => a.id !== ME.agence).map(a => '<option value="' + esc(a.id) + '"' + (a.n ? '' : ' disabled') + '>' + esc(a.code) + ' (' + a.n + ' texte' + (a.n > 1 ? 's' : '') + ')</option>').join('') + '</select><button type="button" class="ico sm" id="heX" aria-label="Fermer">' + IC.close + '</button></div>' +
+    '<div class="hlpeb"><div class="hlpen"><div class="hlseg"><button type="button" data-sup="pc">PC</button><button type="button" data-sup="mob">Mobile</button></div><div id="heL"></div></div>' +
+    '<section class="hlper"><div class="hlpet">' + tb + '</div><div id="heEd" class="hlpc hled" contenteditable="true" spellcheck="true"></div><div class="hlpef"><span id="heSt"></span><button type="button" class="s" id="heV">Aperçu</button><button type="button" class="s warn" id="heDel">Vider</button><button type="button" class="p" id="heOk">Enregistrer</button></div></section></div></div>';
+  ov.classList.add('on');
+  const ed = ov.querySelector('#heEd'), list = ov.querySelector('#heL');
+  const key = () => sup + ':' + page;
+  const draw = () => {
+    ov.querySelectorAll('[data-sup]').forEach(b => b.classList.toggle('on', b.dataset.sup === sup));
+    list.innerHTML = (sup === 'mob' ? HELP_MOB : HELP_PC).map(([k, l]) => '<button type="button" data-pg="' + k + '" class="' + (k === page ? 'on' : '') + '"><span>' + esc(l) + '</span>' + (helpEmpty(HELP.d[sup + ':' + k]) ? '' : '<i class="hldot" title="Texte présent"></i>') + '</button>').join('');
+    ed.innerHTML = hlpClean(HELP.d[key()] || ''); dirty = false; st();
+  };
+  const st = () => { ov.querySelector('#heSt').textContent = dirty ? 'Modifications non enregistrées' : (helpEmpty(HELP.d[key()]) ? 'Aucun texte : pas d’icône d’aide sur cette page' : 'Enregistré'); };
+  const leave = async () => !dirty || await ask('Abandonner les modifications ?', 'Le texte de cette page n’est pas enregistré.', 'Abandonner');
+  const save = async () => {
+    const html = hlpClean(ed.innerHTML), k = key();
+    try { await wait(() => api('help_set', {page, support: sup, html: helpEmpty(html) ? '' : html}), true); } catch (e) { return toast(e.message); }
+    if (helpEmpty(html)) delete HELP.d[k]; else HELP.d[k] = html;
+    try { localStorage.setItem(helpKeyLS(), JSON.stringify(HELP.d)); } catch (e) {}
+    dirty = false; toast('Aide enregistrée'); const sc = list.scrollTop; draw(); list.scrollTop = sc; helpSync();
+  };
+  try { document.execCommand('styleWithCSS', false, true); } catch (e) {}
+  ed.addEventListener('input', () => { dirty = true; st(); });
+  ov.querySelector('.hlpet').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+  ov.onclick = async e => {
+    const c = e.target.closest('[data-c]');
+    if (c) { ed.focus(); try { document.execCommand('styleWithCSS', false, true); document.execCommand(c.dataset.c, false, c.dataset.v || null); } catch (x) {} dirty = true; st(); return; }
+    const s = e.target.closest('[data-sup]'); if (s && s.dataset.sup !== sup) { if (!await leave()) return; sup = s.dataset.sup; page = (sup === 'mob' ? HELP_MOB : HELP_PC)[0][0]; return draw(); }
+    const p = e.target.closest('[data-pg]'); if (p && p.dataset.pg !== page) { if (!await leave()) return; page = p.dataset.pg; return draw(); }
+    if (e.target.closest('#heOk')) return save();
+    if (e.target.closest('#heDel')) { if (helpEmpty(ed.innerHTML) || await ask('Vider cette page ?', 'L’icône d’aide disparaîtra de cette page après l’enregistrement.', 'Vider')) { ed.innerHTML = ''; dirty = true; st(); } return; }
+    if (e.target.closest('#heV')) { const k = key(), old = HELP.d[k]; HELP.d[k] = hlpClean(ed.innerHTML); helpOpen(k); HELP.d[k] = old; return; }
+    if (e.target === ov || e.target.closest('#heX')) { if (!await leave()) return; ov.classList.remove('on'); }
+  };
+  ov.querySelector('#heCp').onchange = async e => {
+    const from = e.target.value; e.target.value = ''; if (!from) return; const a = ags.find(x => x.id === from);
+    if (!await ask('Copier les textes de ' + a.code + ' ?', 'Les ' + a.n + ' texte' + (a.n > 1 ? 's' : '') + ' de ' + a.code + ' remplaceront tous les textes d’aide de cette agence.', 'Copier')) return;
+    try { const n = await wait(() => api('help_copy', {from}), true); HELP.d = await api('help_get') || {}; try { localStorage.setItem(helpKeyLS(), JSON.stringify(HELP.d)); } catch (x) {} toast(n + ' texte' + (n > 1 ? 's' : '') + ' copié' + (n > 1 ? 's' : '')); draw(); helpSync(); } catch (x) { toast(x.message); }
+  };
+  draw();
+}
+
+// ---------- historique de l'accueil mobile (par appareil, 24 h)
+const JNK = { k: () => 'wjn:' + (ME && ME.email || '') };
+function jnGet(){ let l = []; try { l = JSON.parse(localStorage.getItem(JNK.k()) || '[]'); } catch (e) {} const lim = Date.now() - 864e5; return l.filter(x => x && x.t > lim); }
+function jnPut(l){ try { localStorage.setItem(JNK.k(), JSON.stringify(l.slice(0, 200))); } catch (e) {} }
+function jnAdd(o){ if (!ME) return; const l = jnGet(); l.unshift(Object.assign({t: Date.now()}, o)); jnPut(l); if (MOB.on && MOB.view === 'home') mobRender(); }
+function jnHook(action, p, d){
+  const m = p && p.module; if (!m || !ME) return;
+  const row = id => (cache[m] || []).find(r => String(r.id) === String(id)) || null;
+  const nm = (r, data) => { const x = r || data || {}; return { n: String(x.nom_client || x.nom_dest || x.titre || ''), w: String(x.waybill || x.pid || '') }; };
+  if (action === 'save') {
+    const id = p.id || d, r = row(id), o = nm(r, p.data);
+    if (!p.id) jnAdd(Object.assign({a: MOB.on && /^(scan|speed|live)$/.test(MOB.view) ? 'scan' : 'crea', m, id: String(d || '')}, o));
+    else jnAdd(Object.assign({a: 'modif', m, id: String(p.id)}, o));
+  } else if (action === 'step') { const r = row(p.id); jnAdd(Object.assign({a: 'etape', m, id: String(p.id), x: stLabel(p.etape, m)}, nm(r))); }
+  else if (action === 'delete_request') { const r = row(p.id); jnAdd(Object.assign({a: 'suppr', m, id: String(p.id)}, nm(r))); }
+  else if (action === 'file_add' && p.ref_id && !/^(DOCUMENTS|LIBRARY)$/.test(m)) { const r = row(p.ref_id); jnAdd(Object.assign({a: 'photo', m, id: String(p.ref_id)}, nm(r))); }
+  else if (action === 'comment_add' && p.ref_id) { const r = row(p.ref_id); jnAdd(Object.assign({a: 'comm', m, id: String(p.ref_id)}, nm(r))); }
+}
+{ const _api = api; api = async function (action, p = {}) { const d = await _api(action, p); try { jnHook(action, p, d); } catch (e) {} return d; }; }
+const JN_L = {scan: ['Scan', 'scan'], crea: ['Création', 'plus'], modif: ['Modification', 'list'], etape: ['Étape', 'step'], suppr: ['Suppression demandée', 'trash'], photo: ['Photo ajoutée', 'cam'], comm: ['Commentaire', 'mail']};
+function mobJn(){
+  const l = jnGet(); if (!l.length) return '';
+  const lab = m => (typeof MOB_LAB !== 'undefined' && MOB_LAB[m]) || (MODS[m] && MODS[m].label) || m;
+  const hm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  return '<div class="mjn"><div class="mjh"><b>Historique</b><span>dernières 24 h</span><button type="button" class="mjc" data-a="jnclear">Vider</button></div>' + l.map(x => {
+    const L = JN_L[x.a] || [x.a, 'list'], txt = L[0] + ' ' + lab(x.m) + (x.x ? ' : ' + x.x : ''), sub = [x.n, x.w].filter(Boolean).join(' · ');
+    const inner = '<span class="mji">' + mi(L[1], 22) + '</span><span class="mjx"><b>' + esc(txt) + '</b>' + (sub ? '<em>' + esc(sub) + '</em>' : '') + '</span><i>' + hm(x.t) + '</i>';
+    return x.a === 'suppr' || !x.id ? '<div class="mjr">' + inner + '</div>' : '<button type="button" class="mjr" data-a="card" data-m="' + esc(x.m) + '" data-id="' + esc(x.id) + '">' + inner + '</button>';
+  }).join('') + '</div>';
+}
+document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('#mob [data-a="jnclear"]'); if (!b) return; e.stopPropagation(); if (await ask('Vider l’historique ?', 'Les lignes de cet appareil seront effacées.', 'Vider')) { jnPut([]); mobRender(); } }, true);
+
+// ---------- rond de profil (PC) : Paramètres et Déconnexion
+function meDraw(){
+  if (!ME || MOB.on) return; const h = document.querySelector('header .hrt'); if (!h) return;
+  let w = document.getElementById('bMe');
+  if (!w) {
+    w = document.createElement('div'); w.id = 'bMe'; w.className = 'mew';
+    w.innerHTML = '<button type="button" class="meb" aria-haspopup="true" aria-expanded="false" aria-label="Mon profil"></button><div class="mem" role="menu"></div>';
+    h.appendChild(w);
+    w.querySelector('.meb').onclick = e => { e.stopPropagation(); const o = !w.classList.contains('open'); w.classList.toggle('open', o); w.querySelector('.meb').setAttribute('aria-expanded', o); };
+    w.querySelector('.mem').onclick = e => { const b = e.target.closest('[data-me]'); if (!b) return; w.classList.remove('open');
+      if (b.dataset.me === 'set') $('#bSet').click(); else if (b.dataset.me === 'help') helpEditor(helpCurKey().startsWith('pc:') ? helpCurKey() : ''); else if (b.dataset.me === 'out') $('#bOut').click(); };
+    document.addEventListener('click', e => { if (!e.target.closest('#bMe')) w.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') w.classList.remove('open'); });
+  }
+  const sig = UPH(ME.email) + '|' + ME.prenom + '|' + helpCan();
+  if (w.dataset.sig === sig) return; w.dataset.sig = sig;
+  w.querySelector('.meb').innerHTML = upic(ME.email, 34);
+  w.querySelector('.mem').innerHTML = '<div class="memh">' + upic(ME.email, 42) + '<span><b>' + esc(uName(ME.email)) + '</b><small>' + esc(ME.email) + '</small></span></div>' +
+    '<button type="button" role="menuitem" data-me="set">' + IC.gear2 + 'Paramètres</button>' + (helpCan() ? '<button type="button" role="menuitem" data-me="help">' + IC.help + 'Textes d’aide</button>' : '') + '<button type="button" role="menuitem" class="warn" data-me="out">' + IC.out2 + 'Déconnexion</button>';
+}
+
+// ---------- menu PC : le nombre passe dans une bulle en haut à droite de l'icône
+function navBub(){ document.querySelectorAll('#nav .mod').forEach(b => { const mi2 = b.querySelector('.mi'); if (!mi2) return; const n = b.dataset.n || ''; if ((mi2.dataset.n || '') !== n) { if (n) mi2.dataset.n = n; else delete mi2.dataset.n; } }); }
+
+// ---------- dossier privé d'un collègue (recherche) : petite fiche en lecture
+function lockPeek(x){
+  let ov = document.getElementById('lkM'); if (!ov) { ov = document.createElement('div'); ov.id = 'lkM'; ov.className = 'hlpov'; document.body.appendChild(ov); }
+  const st = x.etape ? stLabel(x.etape, x.module) : '';
+  ov.innerHTML = '<div class="hlpbox lkbox" role="dialog" aria-modal="true" aria-label="Dossier privé"><div class="hlph"><span class="hlpi">' + IC.lock + '</span><b>Dossier privé</b><button type="button" class="ico sm" id="lkX" aria-label="Fermer">' + IC.close + '</button></div>' +
+    '<dl class="lkdl"><dt>Type</dt><dd>' + esc(wbLabel(x)) + '</dd><dt>Client</dt><dd>' + esc(x.nom || '—') + '</dd><dt>Bordereau</dt><dd>' + esc(x.wb || String(x.sub || '').split(' · ')[0] || '—') + '</dd><dt>Étape</dt><dd>' + esc(st || '—') + (x.archive ? ' · archivé' : '') + '</dd><dt>Propriétaire</dt><dd class="lkown">' + (x.pe ? upic(x.pe, 26) : '') + esc(x.par || '—') + '</dd></dl>' +
+    '<p class="m">Seul son propriétaire peut l’ouvrir. Demande-lui de le passer en « Partagé » si besoin.</p></div>';
+  ov.classList.add('on');
+  ov.onclick = e => { if (e.target === ov || e.target.closest('#lkX')) ov.classList.remove('on'); };
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#sug button.sulk'); if (!b) return; e.preventDefault(); e.stopPropagation(); const x = sItems[+b.dataset.i]; if (x) lockPeek(x); }, true);
+
+// ---------- page Utilisateurs en pleine page (Administration)
+async function openUsersPage(){
+  if (cur !== 'ADMIN') { closeAdm(); await openMod('ADMIN'); }
+  const pg = $('#admPg'); if (!pg) return;
+  pg.innerHTML = '<div class="abh"><h3><button type="button" class="s upbk" id="upBack" aria-label="Retour à l’administration">‹ Administration</button>Utilisateurs</h3></div><div class="upg" id="upgBody"><div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div></div>';
+  $('#upBack').onclick = () => renderAdminPage();
+  await renderUsers($('#upgBody'));
+}
+
+// ---------- démarrage (dès que le profil est chargé) et suivi des écrans
+let V253 = false;
+function v253Boot(){
+  if (V253 || !ME || !ME.rights) return; V253 = true;
+  helpLoad(); try { anuLoad(); } catch (e) {}
+  if (!PRO) api('profile_get').then(p => { if (!PRO) PRO = p; meDraw(); }).catch(() => {});
+  const mn = document.getElementById('main'); if (mn) new MutationObserver(helpSync).observe(mn, {childList: true, subtree: true});
+  const mb = document.getElementById('mob'); if (mb) new MutationObserver(helpSync).observe(mb, {childList: true});
+  const nv = document.getElementById('nav'); if (nv) new MutationObserver(navBub).observe(nv, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-n']});
+  navBub(); meDraw(); helpSync();
+}
+setInterval(() => { if (!ME) return; v253Boot(); meDraw(); if (!PRO && !v253Boot.p) { v253Boot.p = 1; api('profile_get').then(p => { PRO = p; }).catch(() => {}).then(() => { v253Boot.p = 0; }); } }, 1500);
 </script>
 <script>
 // Hauteur des cadres : du haut du cadre au bandeau du bas (le zoom des paramètres est compensé)
