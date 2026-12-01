@@ -2616,27 +2616,29 @@ html body #app #nav .mod .mi .nbub{position:absolute;top:calc(50% - 15px);left:c
 .ulv.a{background:#2f6fde;border-color:#2f6fde;color:#fff}
 .ulg{color:var(--mut);font-size:13px;margin:10px 2px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ulg .ulv{width:22px;height:22px;font-size:11px;cursor:default}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* v255 : page de connexion, animation « chiffrement » + QR code vers l'appli */
-#login .lgx{display:inline-flex;flex-direction:column;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-bottom:6px}
-#login .lgh{font-size:13px;letter-spacing:.14em;color:var(--mut);opacity:.75;white-space:nowrap;height:18px}
-#login .lgt{display:flex;align-items:center;gap:14px;margin:8px 0}
-#login .lgt b{font-size:40px;font-weight:700;letter-spacing:.2em;color:#ff5a2b;min-width:7.4ch;text-align:left;transition:color .3s}
-#login .lgx.scr .lgt b{color:color-mix(in srgb,#ff5a2b 55%,var(--mut))}
-#login .lgs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin-top:6px;flex-wrap:wrap;justify-content:center}
-#login .lgs .i{width:16px;height:16px;color:#ff5a2b}
-#login .lgs .lgk{transition:transform .35s ease}
-#login .lgx.scr .lgs .lgk{transform:translateY(-3px)}
-#login .lgs #lgSt{color:#ff8a5c}
-#login .lgx.scr .lgs #lgSt{color:var(--mut)}
-#login .lgs .lgv{padding:1px 7px;border:1px solid var(--line);border-radius:6px}
-#login .lgs .ver{font-family:var(--body)}
+/* v256 : animation « chiffrement » dans l'écran de chargement pendant la connexion (le logo reste sur la page) */
+#busy .lgx{display:none;flex-direction:column;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d1dc}
+body:has(#login:not(.hide)) #busy .lg{display:none!important}
+body:has(#login:not(.hide)) #busy .lgx{display:flex}
+#busy .lgh{font-size:13px;letter-spacing:.14em;color:#8a94a6;white-space:nowrap;height:18px}
+#busy .lgt{margin:8px 0}
+#busy .lgt b{display:block;font-size:40px;font-weight:700;letter-spacing:.2em;color:#ff5a2b;min-width:7.4ch;text-align:left;transition:color .3s}
+#busy .lgx.scr .lgt b{color:#c9704f}
+#busy .lgs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#8a94a6;margin-top:8px}
+#busy .lgs .i{width:16px;height:16px;color:#ff5a2b;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#busy .lgs .lgk{transition:transform .35s ease}
+#busy .lgx.scr .lgs .lgk{transform:translateY(-3px)}
+#busy .lgs #lgSt{color:#ff8a5c}
+#busy .lgx.scr .lgs #lgSt{color:#8a94a6}
+#busy .lgs .lgv{padding:1px 7px;border:1px solid rgba(255,255,255,.18);border-radius:6px}
+@media(max-width:760px){#busy .lgt b{font-size:32px}}
 #login .lgq{display:inline-flex;align-items:center;gap:14px;margin:22px auto 0;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;max-width:360px}
 #login .lgq:empty,#login .lgq.off{display:none}
 #login .lgqc{flex:none;width:112px;height:112px;padding:6px;background:#fff;border-radius:8px;box-sizing:content-box}
 #login .lgqc img,#login .lgqc canvas{display:block;width:112px!important;height:112px!important}
 #login .lgqt b{display:block;font-size:15px;margin-bottom:4px}
 #login .lgqt small{color:var(--mut);font-size:12.5px;line-height:1.4}
-@media(max-width:760px){#login .lgq{display:none}#login .lgt b{font-size:32px}}
+@media(max-width:760px){#login .lgq{display:none}}
 /* ===== v255 ===== */
 /* mobile : « Mes identifiants » au milieu du bandeau, aide à droite */
 #mob .mh.mhc .mhn{position:absolute;left:50%;top:env(safe-area-inset-top);bottom:0;margin:auto 0 auto -24px}
@@ -2669,10 +2671,10 @@ html body header #bMsg{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.255</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.256</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="lgx"><div class="lgh" id="lgH1" aria-hidden="true">a3f9 07c1 e4b2 9d0f</div><div class="lgt"><b id="lgW" role="img" aria-label="Watson">WATSON</b></div><div class="lgh" id="lgH2" aria-hidden="true">5be8 c27a 13f6 d90e</div><div class="lgs" id="lgS"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="lgk" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="lgSt">Canal chiffré établi</span><span class="lgv">AES · TLS 1.3</span><span class="ver">v4.11.255</span></div></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.256</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -2715,7 +2717,7 @@ html body header #bMsg{display:none!important}
 <div class="modal" id="mBand"><div class="sheet" id="band"></div></div>
 <div class="modal" id="mAsk"><div class="sheet"><div class="sh"><div class="tt"><h3 id="askT"></h3></div></div><p id="askP"></p>
   <div class="foot"><button class="p" id="askOk" style="flex:1"></button><button class="s" id="askNo">Annuler</button></div></div></div>
-<div id="busy" aria-label="Chargement"><div class="lg"></div></div>
+<div id="busy" aria-label="Chargement"><div class="lg"></div><div class="lgx" aria-hidden="true"><div class="lgh" id="lgH1">a3f9 07c1 e4b2 9d0f</div><div class="lgt"><b id="lgW">WATSON</b></div><div class="lgh" id="lgH2">5be8 c27a 13f6 d90e</div><div class="lgs"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="lgk" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="lgSt">Connexion sécurisée…</span><span class="lgv">AES · TLS 1.3</span></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
@@ -9224,21 +9226,24 @@ setInterval(() => { if (!ME) return; v253Boot(); meDraw(); try { navBub(); } cat
 
 // ---------- v255 : page de connexion (animation « chiffrement » et QR code vers l'appli)
 (function lgInit(){
-  const box = document.querySelector('#login .lgx'), W = document.getElementById('lgW'), H1 = document.getElementById('lgH1'), H2 = document.getElementById('lgH2'), St = document.getElementById('lgSt'), lg = document.getElementById('login');
+  const box = document.querySelector('#busy .lgx'), W = document.getElementById('lgW'), H1 = document.getElementById('lgH1'), H2 = document.getElementById('lgH2'), St = document.getElementById('lgSt'), lg = document.getElementById('login');
   try { const q = document.getElementById('lgQc'), u = location.origin + location.pathname; if (q && window.QRCode) { new QRCode(q, {text: u, width: 224, height: 224, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.M}); q.title = u; } else if (q) document.getElementById('lgQ').classList.add('off'); } catch (e) { const g = document.getElementById('lgQ'); if (g) g.classList.add('off'); }
   if (!box || !W) return;
-  const HX = '0123456789abcdef', LT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@', T = 'WATSON';
+  const HX = '0123456789abcdef', LT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@', T = 'WATSON', bz = document.getElementById('busy');
   const rh = n => { let s = ''; for (let i = 0; i < n; i++) s += HX[Math.random() * 16 | 0]; return s; };
   const row = () => rh(4) + ' ' + rh(4) + ' ' + rh(4) + ' ' + rh(4);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let f = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let f = 0, was = false;
   setInterval(() => {
-    if (!lg || lg.classList.contains('hide') || document.hidden) return;
-    f = (f + 1) % 80;   // ~7 s : 3,2 s de décodage puis le mot reste affiché
+    const on = !!(bz && bz.classList.contains('on') && lg && !lg.classList.contains('hide') && !document.hidden);
+    if (!on) { was = false; return; }
+    if (!was) { was = true; f = 0; }
+    if (still) { W.textContent = T; box.classList.remove('scr'); St.textContent = 'Connexion sécurisée…'; return; }
+    f = (f + 1) % 60;   // ≈ 5,4 s : 2,2 s de décodage puis le mot reste affiché
     H1.textContent = row(); H2.textContent = row();
-    const k = f < 36 ? Math.floor(f / 6) : 6, scr = k < 6;
+    const k = f < 24 ? Math.floor(f / 4) : 6, scr = k < 6;
     W.textContent = T.split('').map((c, i) => i < k ? c : LT[Math.random() * LT.length | 0]).join('');
-    box.classList.toggle('scr', scr); const t = scr ? 'Chiffrement en cours…' : 'Canal chiffré établi'; if (St.textContent !== t) St.textContent = t;
+    box.classList.toggle('scr', scr); const t = scr ? 'Connexion sécurisée…' : 'Canal chiffré établi'; if (St.textContent !== t) St.textContent = t;
   }, 90);
 })();
 </script>
