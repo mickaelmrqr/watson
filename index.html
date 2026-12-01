@@ -2616,6 +2616,44 @@ html body #app #nav .mod .mi .nbub{position:absolute;top:calc(50% - 15px);left:c
 .ulv.a{background:#2f6fde;border-color:#2f6fde;color:#fff}
 .ulg{color:var(--mut);font-size:13px;margin:10px 2px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ulg .ulv{width:22px;height:22px;font-size:11px;cursor:default}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* v255 : page de connexion, animation « chiffrement » + QR code vers l'appli */
+#login .lgx{display:inline-flex;flex-direction:column;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-bottom:6px}
+#login .lgh{font-size:13px;letter-spacing:.14em;color:var(--mut);opacity:.75;white-space:nowrap;height:18px}
+#login .lgt{display:flex;align-items:center;gap:14px;margin:8px 0}
+#login .lgt b{font-size:40px;font-weight:700;letter-spacing:.2em;color:#ff5a2b;min-width:7.4ch;text-align:left;transition:color .3s}
+#login .lgx.scr .lgt b{color:color-mix(in srgb,#ff5a2b 55%,var(--mut))}
+#login .lgs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin-top:6px;flex-wrap:wrap;justify-content:center}
+#login .lgs .i{width:16px;height:16px;color:#ff5a2b}
+#login .lgs .lgk{transition:transform .35s ease}
+#login .lgx.scr .lgs .lgk{transform:translateY(-3px)}
+#login .lgs #lgSt{color:#ff8a5c}
+#login .lgx.scr .lgs #lgSt{color:var(--mut)}
+#login .lgs .lgv{padding:1px 7px;border:1px solid var(--line);border-radius:6px}
+#login .lgs .ver{font-family:var(--body)}
+#login .lgq{display:inline-flex;align-items:center;gap:14px;margin:22px auto 0;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;max-width:360px}
+#login .lgq:empty,#login .lgq.off{display:none}
+#login .lgqc{flex:none;width:112px;height:112px;padding:6px;background:#fff;border-radius:8px;box-sizing:content-box}
+#login .lgqc img,#login .lgqc canvas{display:block;width:112px!important;height:112px!important}
+#login .lgqt b{display:block;font-size:15px;margin-bottom:4px}
+#login .lgqt small{color:var(--mut);font-size:12.5px;line-height:1.4}
+@media(max-width:760px){#login .lgq{display:none}#login .lgt b{font-size:32px}}
+/* ===== v255 ===== */
+/* mobile : « Mes identifiants » au milieu du bandeau, aide à droite */
+#mob .mh.mhc .mhn{position:absolute;left:50%;top:env(safe-area-inset-top);bottom:0;margin:auto 0 auto -24px}
+#mob .mh .hlpb.mob{position:static;flex:none;margin:0 -8px 0 auto;width:46px;height:46px;border:0;background:transparent;color:#fff;box-shadow:none}
+#mob .mh .hlpb.mob .i{width:30px;height:30px}
+#mob .mh .hlpb.mob:active{background:rgba(255,255,255,.14)}
+#mob .mh:not(.mhc) .mhn{margin-right:0}
+/* PC : Messagerie sous la photo de profil, enveloppe retirée du bandeau, logo retiré du bandeau bas */
+html body header #bMsg{display:none!important}
+#foot .fl > .wlg{display:none!important}
+.meb{position:relative}
+.mebn{position:absolute;top:-3px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ff8a1f;color:#fff;font:700 11px/19px var(--body);text-align:center;box-shadow:0 0 0 2px #2a2d33;pointer-events:none}
+.mem .memn{margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:#ff8a1f;color:#fff;font-size:11.5px;line-height:20px;text-align:center}
+.mem .memn:empty{display:none}
+/* Annuaire */
+.mod[data-m="ANNUAIRE"],.pg[data-m="ANNUAIRE"]{--mc:240,170,60}
+.pg[data-m="ANNUAIRE"] .pgbody{min-height:0}
 </style>
 </head>
 <body>
@@ -2631,11 +2669,12 @@ html body #app #nav .mod .mi .nbub{position:absolute;top:calc(50% - 15px);left:c
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.254</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.255</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.254</span></div>
-  <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p></div>
+<div id="login"><div class="lgx"><div class="lgh" id="lgH1" aria-hidden="true">a3f9 07c1 e4b2 9d0f</div><div class="lgt"><b id="lgW" role="img" aria-label="Watson">WATSON</b></div><div class="lgh" id="lgH2" aria-hidden="true">5be8 c27a 13f6 d90e</div><div class="lgs" id="lgS"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="lgk" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="lgSt">Canal chiffré établi</span><span class="lgv">AES · TLS 1.3</span><span class="ver">v4.11.255</span></div></div>
+  <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
+  <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
 
 <div class="modal" id="mSet"><div class="sheet xl" id="sSet"></div></div>
@@ -3640,7 +3679,7 @@ async function renderTodo(want){
   cur = f || 'TODO'; rows = f ? cache[key()] || [] : [];
   const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && tdView !== 'arch';
   const title = (tdBoard === 'PPWK' ? 'PPWK' : 'Todo') + (tdView === 'arch' ? ' · Archives' : '');
-  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="tdArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${addChoices().length ? '<button class="p addbtn" id="bAdd">' + IC.plus + 'Ajouter</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
+  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="tdArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${addChoices().length ? '<button class="s" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
     const nv = c.cat ? 'dossier « ' + c.label + ' »' : (MODS[c.m].nv || MODS[c.m].label);
     return `<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
   const box = $('#main .tdp');
@@ -4042,7 +4081,7 @@ function frameMain(label){
   const ab = w.querySelector('.abh .abr');
   ['#eXls', '#eNew'].forEach(s => { const b = w.querySelector(s); if (b) { b.classList.remove('p'); b.classList.add('s'); ab.appendChild(b); } });
 }
-{ const _re = renderEnt; renderEnt = function () { const r = _re.apply(this, arguments); frameMain('Outils'); const h = document.querySelector('#main .pg > .abh'); if (h) { h.insertAdjacentHTML('afterend', outTabs('ent')); outBind(); } outSel(); return r; }; }
+{ const _re = renderEnt; renderEnt = function () { const r = _re.apply(this, arguments); frameMain('Annuaire'); const pg = document.querySelector('#main > .pg'); if (pg) pg.dataset.m = 'ANNUAIRE'; const h = document.querySelector('#main .pg > .abh'); if (h) { h.insertAdjacentHTML('afterend', annTabs('ent')); annBind(); } annSel(); return r; }; }
 { const _dc = drawCards; drawCards = function () {
     const prev = new Set(), prevSync = new Set(); let hadTmp = false;
     document.querySelectorAll('.card[data-id]').forEach(c => { prev.add(c.dataset.id); if (c.classList.contains('sync')) prevSync.add(c.dataset.id); if (c.classList.contains('tmpc')) hadTmp = true; });
@@ -4162,7 +4201,7 @@ $('#bRef').onclick = () => { if (failed && pending === 0 && SERR.length) return 
 sdot(); setSync();
 
 // ------------------------------------------------------------ Liste
-async function openMod(m){ if (m === 'ENTREPRISES' || m === 'PR') { PGT.OUTILS = m === 'PR' ? 'pr' : 'ent'; m = 'OUTILS'; } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
+async function openMod(m){ if (m === 'ENTREPRISES' || m === 'PR') { PGT.ANNUAIRE = m === 'PR' ? 'pr' : 'ent'; m = 'ANNUAIRE'; } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? 'TODO' : (m === 'SECURITY' || m === 'CCTV') && lsrOk() ? 'LSR' : m) && !b.dataset.new));
@@ -6118,10 +6157,12 @@ const PGS = {
   TODO: {label: 'Todo', tabs: null},
   CARTE: {label: 'Carte', tabs: null},
   OUTILS: {label: 'Outils', tabs: null},
+  ANNUAIRE: {label: 'Annuaire', tabs: null},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']}
 };
+IC.ANNUAIRE = ic('<path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z"/><path d="M5 3v18"/><circle cx="12" cy="10" r="2.6"/><path d="M8 17c.6-2.2 2.1-3.3 4-3.3s3.4 1.1 4 3.3"/><path d="M19 7h2M19 12h2M19 17h2"/>');
 IC.SUIVI = ic('<path d="M11 20l-8-4V8l8-4 8 4v2"/><path d="M3 8l8 4 8-4M11 12v3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l3 3"/>');
 const PGT = {};
 IC.TODO = ic('<path d="m3 6 2 2 3-3"/><path d="m3 14 2 2 3-3"/><path d="M11 7h10M11 15h10M11 20h7"/>');
@@ -6362,7 +6403,7 @@ document.addEventListener('click', e => {
   $('#f_adresse').value = a.label; $('#f_geo').value = geoStr(a); $('#f_adresse_sg').innerHTML = '';
 });
 // ------------------------------------------------------------ Outils : conversion image vers PDF (tout reste dans le navigateur, rien n'est enregistré)
-function ensureOutils(){ try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; } catch (e) {} }
+function ensureOutils(){ try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; if (ME && ME.rights) { if (ME.rights.ENTREPRISES || ME.rights.PR) ME.rights.ANNUAIRE = 'lecture'; else delete ME.rights.ANNUAIRE; } } catch (e) {} }
 const ITP = {items: [], lvl: 1, page: 'img', seq: 0, busy: 0, cur: null, host: null, name: '', drag: null, cov: {on: false, title: '', date: '', dateOn: true, text: ''}, ft: {on: false, text: '', num: true, tpos: 'l', npos: 'r', cover: false}};
 const ITP_LV = [{k: 'Faible', dim: 3000, q: 0.9}, {k: 'Moyenne', dim: 2000, q: 0.75}, {k: 'Forte', dim: 1280, q: 0.55}];
 const ITP_W = {'’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '–': 0x96, '—': 0x97, '€': 0x80, 'œ': 0x9c, 'Œ': 0x8c, '…': 0x85, '•': 0x95};
@@ -6889,7 +6930,7 @@ function mobAgence() { const a = document.getElementById('agz'); return a ? a.te
 // ---------- rendu général
 function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
 function mobHead(title, back) {
-  return '<div class="mh">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 34) + '</button>' : '<button class="mlogo" data-a="logo" aria-label="Recharger Watson">' + mobLogo() + '</button>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag"></span><button class="mhn" data-a="creds" aria-label="Mes identifiants">' + mi('qr', 32) + '</button><i class="mhp' + (MOB.hp ? ' on' : '') + '" style="width:' + Math.round((MOB.hp || 0) * 100) + '%"></i></div><div class="mrf" id="mobRf"></div>';
+  return '<div class="mh' + (title ? '' : ' mhc') + '">' + (back ? '<button class="mhb" data-a="back" aria-label="Retour">' + mi('back', 34) + '</button>' : '<button class="mlogo" data-a="logo" aria-label="Recharger Watson">' + mobLogo() + '</button>') + (title ? '<b class="mht">' + esc(title) + '</b>' : '<span class="mht"></span>') + '<span class="mag"></span><button class="mhn" data-a="creds" aria-label="Mes identifiants">' + mi('qr', 32) + '</button><i class="mhp' + (MOB.hp ? ' on' : '') + '" style="width:' + Math.round((MOB.hp || 0) * 100) + '%"></i></div><div class="mrf" id="mobRf"></div>';
 }
 function mobNavB(v) {
   let h = '';
@@ -7575,12 +7616,25 @@ function itpOut(dl){
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
 // v252 : Outils = Cartes et routes, Entreprises, Points relais, Envoyer à un mobile, Images → PDF, Fusionner PDF
-const OUT_TABS = () => [['carte', 'Cartes et routes', IC.CARTE, ME.rights.CARTE], ['ent', 'Entreprises', IC.ENTREPRISES, ME.rights.ENTREPRISES], ['pr', 'Points relais', IC.PR, ME.rights.PR], ['env', 'Envoyer à un mobile', IC.send, true], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true]].filter(x => x[3]);
+const OUT_TABS = () => [['carte', 'Cartes et routes', IC.CARTE, ME.rights.CARTE], ['env', 'Envoyer à un mobile', IC.send, true], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true]].filter(x => x[3]);
 function outTabs(k){
   return '<div class="pgtabs" role="tablist">' + OUT_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ok="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>';
 }
 function outBind(){ document.querySelectorAll('#main .pgtab[data-ok]').forEach(b => b.onclick = () => { PGT.OUTILS = b.dataset.ok; openMod('OUTILS'); }); }
 function outSel(){ document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === 'OUTILS')); try { moveInd(); } catch (e) {} }
+// v255 : Annuaire = Entreprises + Points relais (PC)
+const ANN_TABS = () => [['ent', 'Entreprises', IC.ENTREPRISES, ME.rights.ENTREPRISES], ['pr', 'Points relais', IC.PR, ME.rights.PR]].filter(x => x[3]);
+function annTabs(k){ return '<div class="pgtabs" role="tablist">' + ANN_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ak="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>'; }
+function annBind(){ document.querySelectorAll('#main .pgtab[data-ak]').forEach(b => b.onclick = () => { PGT.ANNUAIRE = b.dataset.ak; openMod('ANNUAIRE'); }); }
+function annSel(){ document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === 'ANNUAIRE')); try { moveInd(); } catch (e) {} }
+function renderAnnuaire(){
+  const T = ANN_TABS(); if (!T.length) return openMod('_home');
+  let k = PGT.ANNUAIRE; if (!T.some(x => x[0] === k)) k = PGT.ANNUAIRE = T[0][0];
+  if (k === 'ent') return renderEnt();
+  cur = 'ANNUAIRE'; closePop(); closeDet(); $('#bSet').classList.remove('on'); annSel();
+  $('#main').innerHTML = '<div class="pg absb" data-m="ANNUAIRE"><div class="abh"><h3>Annuaire</h3></div>' + annTabs(k) + '<div class="pgbody" data-t="pr"><div id="prBox"></div></div></div>';
+  annBind(); prInit();
+}
 function renderOutils(){
   const T = OUT_TABS(); let k = PGT.OUTILS; if (!T.some(x => x[0] === k)) k = PGT.OUTILS = T[0][0];
   if (k === 'ent') return renderEnt();
@@ -7592,6 +7646,7 @@ function renderOutils(){
 }
 function renderPg(m) {
   if (m === 'OUTILS') return renderOutils();
+  if (m === 'ANNUAIRE') return renderAnnuaire();
   cur = m; closePop(); closeDet();
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#bSet').classList.remove('on');
@@ -8904,7 +8959,7 @@ IC.edit2 = ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 
 
 // ---------- droits
 const cctvDem = () => !!(ME && ME.rights && (ME.rights.CCTV_DEM || ME.rights.CCTV === 'admin'));
-const helpCan = () => !!(ME && ME.rights && (ME.rights.AIDE || ME.rights.PARAMETRES === 'admin'));
+const helpCan = () => !!(ME && ME.rights && ME.rights.PARAMETRES === 'admin');   // v255 : textes d'aide modifiables seulement depuis Administration
 const svOk = () => !!(ME && ME.rights && ME.rights.SUIVI && (ME.rights.UNDELS || ME.rights.PARTENAIRE));
 const dbfW = () => !!(ME && ME.rights && ['ecriture', 'admin'].includes(ME.rights.DEBRIEF));
 
@@ -8929,7 +8984,7 @@ const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="c
 
 // ---------- aide : textes par page (PC / mobile), propres à l'agence
 const HELP = { d: {}, t: 0 };
-const HELP_PC = [['_home', 'Accueil'], ['TODO', 'Todo'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'LSR (SCMS et CCTV)'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
+const HELP_PC = [['_home', 'Accueil'], ['TODO', 'Todo'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'LSR (SCMS et CCTV)'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['ANNUAIRE', 'Annuaire'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
 const HELP_MOB = [['home', 'Accueil'], ['todo', 'À terminer'], ['ppwk', 'Mes PPWK'], ['suivi', 'Suivi Spark'], ['detail', "Fiche d'un dossier"], ['scan', 'Scan'], ['speed', 'Speed Scan'], ['live', 'Live Scan'], ['more', 'Plus'], ['cctv', 'CCTV'], ['scms', 'SCMS'], ['carte', 'Carte'], ['lib', 'Bibliothèque'], ['ent', 'Entreprises'], ['pr', 'Points relais'], ['photos', 'Photos → PDF'], ['notifs', 'Notifications']];
 const helpKeyLS = () => 'whelp:' + (ME && ME.agence || '');
 function helpLoad(){
@@ -8976,8 +9031,8 @@ function helpSync0(){
   if (!has) return;
   if (MOB.on) {
     const root = document.getElementById('mob'); if (!root) return;
-    let b = root.querySelector(':scope > .hlpb.mob'); if (!b) { b = helpBtn(); b.classList.add('mob'); b.dataset.k = k; root.appendChild(b); }
-    const h = root.querySelector('.mh'); b.style.top = ((h ? h.offsetTop + h.offsetHeight : 56) + 8) + 'px';
+    const h = root.querySelector('.mh'); if (!h) return;
+    let b = h.querySelector(':scope > .hlpb.mob'); if (!b) { b = helpBtn(); b.classList.add('mob'); b.dataset.k = k; const p = h.querySelector(':scope > .mhp'); h.insertBefore(b, p); }
     return;
   }
   const mn = document.getElementById('main'); if (!mn) return;
@@ -9096,16 +9151,27 @@ function meDraw(){
     h.appendChild(w);
     w.querySelector('.meb').onclick = e => { e.stopPropagation(); const o = !w.classList.contains('open'); w.classList.toggle('open', o); w.querySelector('.meb').setAttribute('aria-expanded', o); };
     w.querySelector('.mem').onclick = e => { const b = e.target.closest('[data-me]'); if (!b) return; w.classList.remove('open');
-      if (b.dataset.me === 'set') $('#bSet').click(); else if (b.dataset.me === 'help') helpEditor(helpCurKey().startsWith('pc:') ? helpCurKey() : ''); else if (b.dataset.me === 'out') $('#bOut').click(); };
+      if (b.dataset.me === 'set') $('#bSet').click(); else if (b.dataset.me === 'msg') openMsg(); else if (b.dataset.me === 'out') $('#bOut').click(); };
+    w.querySelector('.meb').addEventListener('mouseenter', () => { try { if (!mmOn() && !MSG.busy && (!MSG.cache || Date.now() - MSG.t > 30000)) mmPreload(); } catch (e) {} });
     document.addEventListener('click', e => { if (!e.target.closest('#bMe')) w.classList.remove('open'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') w.classList.remove('open'); });
   }
-  const sig = UPH(ME.email) + '|' + ME.prenom + '|' + helpCan();
-  if (w.dataset.sig === sig) return; w.dataset.sig = sig;
+  const sig = UPH(ME.email) + '|' + ME.prenom;
+  if (w.dataset.sig === sig) return meBadge(); w.dataset.sig = sig;
   w.querySelector('.meb').innerHTML = upic(ME.email, 34);
   w.querySelector('.mem').innerHTML = '<div class="memh">' + upic(ME.email, 42) + '<span><b>' + esc(uName(ME.email)) + '</b><small>' + esc(ME.email) + '</small></span></div>' +
-    '<button type="button" role="menuitem" data-me="set">' + IC.gear2 + 'Paramètres</button>' + (helpCan() ? '<button type="button" role="menuitem" data-me="help">' + IC.help + 'Textes d’aide</button>' : '') + '<button type="button" role="menuitem" class="warn" data-me="out">' + IC.out2 + 'Déconnexion</button>';
+    '<button type="button" role="menuitem" data-me="msg">' + IC.mail + 'Messagerie<b class="memn"></b></button><button type="button" role="menuitem" data-me="set">' + IC.gear2 + 'Paramètres</button><button type="button" role="menuitem" class="warn" data-me="out">' + IC.out2 + 'Déconnexion</button>';
+  meBadge();
 }
+// v255 : nombre de conversations non lues sur la photo et sur la ligne Messagerie
+function meBadge(){
+  const w = document.getElementById('bMe'); if (!w) return; const n = (typeof NOT !== 'undefined' && NOT.msgs) || 0, t = n ? (n > 99 ? '99+' : String(n)) : '';
+  const l = w.querySelector('.memn'); if (l && l.textContent !== t) l.textContent = t;
+  let b = w.querySelector('.meb > .mebn'); if (!n) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('b'); b.className = 'mebn'; w.querySelector('.meb').appendChild(b); } if (b.textContent !== t) b.textContent = t;
+  w.querySelector('.meb').setAttribute('aria-label', 'Mon profil · ' + n + ' conversation' + (n > 1 ? 's' : '') + ' non lue' + (n > 1 ? 's' : ''));
+}
+{ const _db = drawBadges; drawBadges = function () { const r = _db.apply(this, arguments); try { meBadge(); } catch (e) {} return r; }; }
 
 // ---------- menu PC : le nombre passe dans une bulle en haut à droite de l'icône
 function navBub(){
@@ -9155,6 +9221,26 @@ function v253Boot(){
   navBub(); meDraw(); helpSync();
 }
 setInterval(() => { if (!ME) return; v253Boot(); meDraw(); try { navBub(); } catch (e) {} if (!PRO && !v253Boot.p) { v253Boot.p = 1; api('profile_get').then(p => { PRO = p; }).catch(() => {}).then(() => { v253Boot.p = 0; }); } }, 1500);
+
+// ---------- v255 : page de connexion (animation « chiffrement » et QR code vers l'appli)
+(function lgInit(){
+  const box = document.querySelector('#login .lgx'), W = document.getElementById('lgW'), H1 = document.getElementById('lgH1'), H2 = document.getElementById('lgH2'), St = document.getElementById('lgSt'), lg = document.getElementById('login');
+  try { const q = document.getElementById('lgQc'), u = location.origin + location.pathname; if (q && window.QRCode) { new QRCode(q, {text: u, width: 224, height: 224, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.M}); q.title = u; } else if (q) document.getElementById('lgQ').classList.add('off'); } catch (e) { const g = document.getElementById('lgQ'); if (g) g.classList.add('off'); }
+  if (!box || !W) return;
+  const HX = '0123456789abcdef', LT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@', T = 'WATSON';
+  const rh = n => { let s = ''; for (let i = 0; i < n; i++) s += HX[Math.random() * 16 | 0]; return s; };
+  const row = () => rh(4) + ' ' + rh(4) + ' ' + rh(4) + ' ' + rh(4);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let f = 0;
+  setInterval(() => {
+    if (!lg || lg.classList.contains('hide') || document.hidden) return;
+    f = (f + 1) % 80;   // ~7 s : 3,2 s de décodage puis le mot reste affiché
+    H1.textContent = row(); H2.textContent = row();
+    const k = f < 36 ? Math.floor(f / 6) : 6, scr = k < 6;
+    W.textContent = T.split('').map((c, i) => i < k ? c : LT[Math.random() * LT.length | 0]).join('');
+    box.classList.toggle('scr', scr); const t = scr ? 'Chiffrement en cours…' : 'Canal chiffré établi'; if (St.textContent !== t) St.textContent = t;
+  }, 90);
+})();
 </script>
 <script>
 // Hauteur des cadres : du haut du cadre au bandeau du bas (le zoom des paramètres est compensé)
