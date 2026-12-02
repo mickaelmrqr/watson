@@ -2656,6 +2656,96 @@ html body header #bMsg{display:none!important}
 /* Annuaire */
 .mod[data-m="ANNUAIRE"],.pg[data-m="ANNUAIRE"]{--mc:240,170,60}
 .pg[data-m="ANNUAIRE"] .pgbody{min-height:0}
+/* ===== v257 ===== */
+/* photo de la personne de l'étape, en bas de la bande de couleur (PC) */
+.rcat:has(.rav){padding-bottom:30px}
+.rcat span.rav{position:absolute;left:50%;bottom:6px;transform:translateX(-50%)!important;writing-mode:horizontal-tb!important;display:inline-flex;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.25);opacity:1!important}
+.rcat span.rav *{writing-mode:horizontal-tb!important;transform:none!important}
+.rcat .rav .upc,.rcat .rav img{width:22px!important;height:22px!important;font:700 9.5px/22px var(--body)!important;letter-spacing:0!important;text-align:center}
+/* Suivi Spark : icône pause à côté du délai */
+.svr .svpz{display:inline-flex;vertical-align:middle;margin-top:5px;opacity:.95}
+.svr .svpz svg{width:11px;height:11px;transform:rotate(90deg)}
+/* Administration : tuiles à gauche (une par ligne), archives compactes à droite */
+.adm .adg{grid-template-columns:minmax(0,1fr) minmax(0,330px);align-items:start}
+.adm #atB{order:1;min-height:0}
+.adm #atArch{order:2;min-height:0;padding:10px 12px;gap:8px;font-size:12px}
+.adm #atB .adt{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.adm #atB .adtb{padding:10px 12px}
+.adm #atArch h3{font-size:14px}.adm #atArch h3 .mi{width:28px;height:28px;border-radius:8px}
+.adm #atArch th,.adm #atArch td{font-size:12px;padding:4px 5px}.adm #atArch td b{font-size:12.5px}
+.adm #atArch .acts{flex-direction:column;align-items:stretch;gap:6px}
+.adm #atArch .acts .s{font-size:12px;padding:6px 9px;min-height:0;justify-content:center}
+@media(max-width:900px){.adm .adg{grid-template-columns:minmax(0,1fr)}.adm #atArch{order:2}}
+/* Mobile : état de l'envoi des dossiers créés */
+#mobSync{position:fixed;z-index:60;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 14px;border-radius:999px;font:600 14px/1.25 var(--body);color:#fff;background:#2F6FDE;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#mobSync.mq-ok{background:#22a565}
+#mobSync.mq-err{background:#d9363e;border-radius:14px}
+#mobSync span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#mobSync button{flex:none;border:0;border-radius:999px;padding:6px 11px;font:700 13px var(--body);background:rgba(255,255,255,.22);color:#fff}
+#mobSync .mqsp{flex:none;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:mqsp .8s linear infinite}
+@keyframes mqsp{to{transform:rotate(360deg)}}
+/* Actions (Debrief) */
+.acw{display:flex;flex-direction:column;gap:12px}
+.acbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acbar input[type=search]{flex:1 1 240px;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.acbar select,.acf select{height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;max-width:100%}
+.acl{display:flex;flex-direction:column;gap:6px}
+.acr,.acsr{display:grid;grid-template-columns:118px minmax(0,1fr) auto 70px;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--sc);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.acr:hover,button.acsr:hover{border-color:var(--sc)}
+.acst{justify-self:start;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;color:var(--sc);background:color-mix(in srgb,var(--sc) 15%,transparent);white-space:nowrap}
+.acm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.acm b{font-weight:700}.acm>span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acm small{color:var(--mut);font-size:12px}
+.acrec{font-style:normal;font-size:11.5px;font-weight:700;color:#e5484d;background:rgba(229,72,77,.14);padding:1px 6px;border-radius:999px;margin-left:4px}
+.ack{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acd{color:var(--mut);font-size:12.5px;text-align:right;white-space:nowrap}
+.ackc{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:9px;background:rgba(127,127,127,.1);font-size:12.5px;white-space:nowrap}
+.ackc i{font-style:normal;font-weight:800;font-size:15px}
+.ackc.g i{color:#22a565}.ackc.b i{color:#e5484d}.ackc.n i{color:var(--mut)}
+.acsp{display:block;overflow:visible}
+.acempty{display:flex;flex-direction:column;gap:4px;padding:28px 18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mut)}.acempty b{color:var(--ink);font-size:15px}
+@media(max-width:760px){.acr,.acsr{grid-template-columns:minmax(0,1fr) auto}.acr .acst,.acsr .acst{grid-column:1/-1}.acd{display:none}}
+.acov .acbox{width:min(860px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--bg,#15181F);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.acov .acbox.sm{width:min(520px,100%)}
+.ach{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ach h3{margin:0;flex:1;font:700 18px var(--disp)}
+.ach .seg2 button.on{background:color-mix(in srgb,var(--sc) 22%,transparent);border-color:var(--sc);color:var(--ink)}
+.acf{padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.acf label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
+.acf textarea,.acf input:not([type=checkbox]){width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:400 14.5px/1.4 var(--body)}
+.aclab{font-weight:600;font-size:13.5px;margin-bottom:5px}
+.acg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.acg2{grid-template-columns:minmax(0,1fr)}}
+.acdim{color:var(--mut);font-size:12.5px;font-weight:400;margin:0}
+.acchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:40px;padding:5px 7px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:text}
+.acchips input{flex:1 1 120px;border:0!important;background:transparent!important;padding:4px!important;min-width:90px}
+.acchip{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 9px;border-radius:999px;background:rgba(255,138,31,.16);font-size:13px;font-weight:600}
+.acchip button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:12px;padding:2px 5px;border-radius:50%}
+.acprev{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35);font-size:13.5px}
+.acf .acprev label{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:start;gap:8px;font-weight:400;text-align:left}.acprev input[type=checkbox]{width:auto;margin:2px 0 0}
+.ach #aeSt button.on{background:color-mix(in srgb,var(--sc) 24%,transparent)!important;border-color:var(--sc)!important;color:var(--ink)!important}
+.ackpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.ackh{display:grid;grid-template-columns:minmax(0,1fr) 90px auto auto;gap:8px;align-items:center}
+@media(max-width:640px){.ackh{grid-template-columns:minmax(0,1fr) 80px auto}.ackh .ack-s{grid-column:1/-1;order:3}}
+.ackb{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
+@media(max-width:640px){.ackb{grid-template-columns:minmax(0,1fr)}}
+.ackg{display:flex;flex-direction:column;gap:6px;min-width:0}.ackg .acsp.big{width:100%;height:auto;max-width:100%}
+.acnog{display:grid;place-items:center;min-height:110px;border:1px dashed var(--line);border-radius:10px;color:var(--mut);font-size:13px;text-align:center;padding:10px}
+.ackt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.ackt i{font-style:normal;font-weight:800;font-size:17px}
+.ackt.g{color:#22a565}.ackt.b{color:#e5484d}.ackt.n{color:var(--mut)}
+.ackv{display:flex;flex-direction:column;gap:8px}
+.ackadd{display:flex;gap:6px;flex-wrap:wrap}.ackadd input{flex:1 1 110px;min-width:0}.ackadd .s{flex:none}
+.ackl{display:flex;flex-direction:column;max-height:150px;overflow:auto;border-radius:10px;border:1px solid var(--line)}
+.ackl>div{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:4px 8px;border-top:1px solid var(--line);font-size:13px}.ackl>div:first-child{border-top:0}
+.ackl b{text-align:right;font-variant-numeric:tabular-nums}.ackl button{border:0;background:transparent;color:var(--mut);cursor:pointer;padding:2px 6px}
+.acft{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.acft span{flex:1}
+.actl{display:flex;flex-direction:column;gap:6px}.actr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center}.actr.off input:not([type=checkbox]){opacity:.55}
+.acsw{flex-direction:row!important;align-items:center;gap:5px!important;font-weight:400!important;font-size:12.5px!important;white-space:nowrap}
+/* Résumé dans Suivi Spark */
+.acsum{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.acsum summary{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;font-size:14px}.acsum summary::-webkit-details-marker{display:none}
+.acsum summary::before{content:'▸';color:var(--mut);transition:transform .2s}.acsum[open] summary::before{transform:rotate(90deg)}
+.acsum summary span{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(255,138,31,.18)}
+.acsl{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}
+.acsr{grid-template-columns:118px minmax(0,1fr) auto;padding:7px 10px;cursor:default}button.acsr{cursor:pointer}
 </style>
 </head>
 <body>
@@ -2671,10 +2761,10 @@ html body header #bMsg{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.256</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.257</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.256</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.257</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -3069,7 +3159,7 @@ function applyDisplay(){
   let dn = '0'; try { dn = localStorage.getItem('wdense'); if (dn === null) dn = P.dense === true ? '1' : '0'; if (dn !== '1' && dn !== '2') dn = '0'; localStorage.setItem('wdense', dn); } catch (e) {}
   document.documentElement.dataset.dense = dn === '0' ? '' : '1';
   document.documentElement.dataset.ultra = dn === '2' ? '1' : '';
-  try { document.documentElement.dataset.envbox = localStorage.getItem('wenvbox') === '0' ? '0' : ''; } catch (e) {}
+  document.documentElement.dataset.envbox = envOn() ? '' : '0';   // v257 : réglage personnel, non par défaut
   let mn = P.menu; try { if (mn === undefined) mn = localStorage.getItem('wmenu') || ''; localStorage.setItem('wmenu', mn || ''); } catch (e) {}
   document.documentElement.dataset.navpos = navPosV(); document.documentElement.dataset.menu = 'v';
   $('meta[name=theme-color]').content = t === 'light' ? '#F2F4F8' : '#15181F';
@@ -3413,10 +3503,12 @@ function navBadges(){
   return {t:(p?'Prise en charge':'Réponse')+' · '+fm(v),c:c,v:v,p:p}}
  const alc=i=>{if(S.arch||done(i)||i.reporte)return '';const c=run(i).c;return c==='r'?'al-late':c==='o'?'al-warn':''};
  const repTxt=i=>'Remis à demain par '+e(i.reporte_prenom||pname(i.reporte_par))+(i.reporte_motif?' — « '+e(i.reporte_motif)+' »':'');
+ // v257 : délai en pause (hors heures ouvrées, jour non ouvré ou remis à demain)
+ const pz=(i,x)=>{if(done(i)||x.v==null)return '';const h=new Date().getHours();return (i.reporte||!S.ouvre||h<S.heures[0]||h>=S.heures[1])?'<i class="svpz" title="Délai en pause">'+IC.pz+'</i>':''};
  const barTxt=(i,x)=>{ const v=done(i)?i.d_res:x.v; const d=v==null?'':' · '+fm(v).replace(' min',' mn'); return (urg(i)?'URGENT · ':'')+stl(i.etat)[1]+d; };
  function card(i){
   const k=stl(i.etat)[2],x=run(i),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
-  return `<div class="svc ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}"><span>${e(bt)}</span></div>${i.nom_client||rt?`<div class="svt"><b>${e(i.nom_client||'')}</b><span>${rt}</span></div>`:''}<div class="svtit">${e(nom(i))}</div><div class="svft"><div class="svfl">${i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:''}<div class="svn">Commentaires : ${i.nc||0}</div></div>${canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`}
+  return `<div class="svc ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(bt)}${pz(i,x)}</span></div>${i.nom_client||rt?`<div class="svt"><b>${e(i.nom_client||'')}</b><span>${rt}</span></div>`:''}<div class="svtit">${e(nom(i))}</div><div class="svft"><div class="svfl">${i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:''}<div class="svn">Commentaires : ${i.nc||0}</div></div>${canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`}
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -3428,7 +3520,7 @@ function navBadges(){
   badge();
   const h=S.host;if(!h||!h.isConnected)return;
   bar();
-  const note=`<p class="m svnote">Délais comptés de ${S.heures[0]} h à ${S.heures[1]} h, du lundi au vendredi (hors jours fériés).${S.arch?' · Archives':''}</p>`;
+  const note=S.arch?'<p class="m svnote">Archives</p>':'';
   const col=key=>{const [k,l,c]=stl(key),L=S.items.filter(i=>k==='REPORTE'?isRp(i):(i.etat===k&&!isRp(i)));return `<div class="svcol" data-st="${k}" style="--c:${c}"><div class="svh">${l} <small>${L.length}</small></div><div class="svls">${L.map(card).join('')}</div></div>`};
   const keep=[...h.querySelectorAll('.svls')].map(x=>[x.parentNode.dataset.st,x.scrollTop]);
   const body=S.arch?`<div class="svl">${S.items.map(card).join('')||'<div class="empty">Aucune archive</div>'}</div>`
@@ -4295,8 +4387,8 @@ function cardSec(r){
   const kind = kindOf(r), tmp = r._tmp === true, w = canWrite(), mt = motifTxt(r);
   const cbub = r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
     : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
-  const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : (ecAv(r) ? `<div class="act">${ecAv(r)}</div>` : '<div class="act" style="padding:0"></div>');
-  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span></div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
+  const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
+  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span>${rav(r)}</div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
     <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
 }
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
@@ -4331,13 +4423,13 @@ function card(r){
   const wk = cur === 'SPARK' && r.wrong_ok === true ? `<div class="rowb"><span class="bb wk">${IC.check}Wrong OK</span></div>` : '';
   const lines = M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
   const rb = '';
-  const acts = w && !showArch ? `<div class="act">${ecAv(r)}${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : (ecAv(r) ? `<div class="act">${ecAv(r)}</div>` : '<div class="act" style="padding:0"></div>');
+  const acts = w && !showArch ? `<div class="act">${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
   const al = cur === 'DOM' ? domAlert(r) : null, rk = cur === 'HP' ? tdRank('HP', r) : 2;
   const alc = al ? (['J1', 'J4', 'J10'].some(k => al[k] === 'late') ? ' al-late' : ['J1', 'J4', 'J10'].some(k => al[k] === 'warn') ? ' al-warn' : '') : rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur));
-  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span>${rav(r)}</div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -5796,12 +5888,13 @@ async function renderAdminPage(){
       <tfoot><tr><td>Total</td><td>${ADM ? totA + rmN : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
-    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
+    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Liste des Actions (Debrief)', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
   $('#admGrp').onclick = () => openGrp();
   if ($('#admAg')) $('#admAg').onclick = () => openAgences();
   if ($('#admPpl')) $('#admPpl').onclick = async () => { try { if (!ABS.rows || Date.now() - ABS.t > 60000) { ABS.rows = await wait(() => absLoad()); ABS.t = Date.now(); } openAbsMgr(); } catch (e) { toast(e.message); } };
   if ($('#admMot')) $('#admMot').onclick = () => window.svMotifs();
+  if ($('#admActT')) $('#admActT').onclick = () => actTypesEdit();
   if ($('#admPr')) $('#admPr').onclick = () => openPrImport();
   $('#admUsr').onclick = () => openUsersPage();
   $('#admAide').onclick = () => helpEditor();
@@ -5881,9 +5974,9 @@ async function renderSec(){
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
       <div class="prow wide"><div><b>Densité de l'affichage</b><div class="m">Normal, condensé ou ultra condensé : réduit les marges et les espaces pour voir plus de choses à l'écran.</div></div><div class="seg2" id="aDense"><button data-v="0" class="${dnv === '0' ? 'on' : ''}">Normal</button><button data-v="1" class="${dnv === '1' ? 'on' : ''}">Condensé</button><button data-v="2" class="${dnv === '2' ? 'on' : ''}" title="Ultra condensé">Ultra</button></div></div>
       <div class="prow wide"><div><b>Position du menu</b><div class="m">À gauche ou en haut de la page. Sur petit écran, il est toujours en haut.</div></div><div class="seg2" id="aNavPos"><button data-v="t" class="${navPosPref() === 't' ? 'on' : ''}">En haut</button><button data-v="l" class="${navPosPref() === 't' ? '' : 'on'}">À gauche</button></div></div>
-      <div class="prow wide"><div><b>Champ « Envoyer sur un mobile »</b><div class="m">Affiche ou masque le champ « Lien ou numéro… » dans le bandeau du haut. L’outil reste disponible dans Outils.</div></div>${sw('aEnvBox', (() => { try { return localStorage.getItem('wenvbox') !== '0'; } catch (e) { return true; } })())}</div>
+      <div class="prow wide"><div><b>Envoyer un numéro ou un lien à un mobile</b><div class="m">Affiche le champ « Lien ou numéro… » du bandeau, l’onglet dans Outils et la tuile sur le mobile. Réglage de ton compte (PC et mobile).</div></div>${sw('aEnvBox', envOn())}</div>
       `;
-    $('#aEnvBox').onchange = e => setLocal('wenvbox', e.target.checked ? '1' : '0');
+    $('#aEnvBox').onchange = e => { setDisplay({envmob: e.target.checked}); if (cur === 'OUTILS') renderPg('OUTILS'); };
     $('#aNavPos').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#aNavPos').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); setLocal('wnavpos', b.dataset.v); };
     $('#aDense').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#aDense').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); setLocal('wdense', b.dataset.v); };
     
@@ -6164,6 +6257,7 @@ const PGS = {
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']}
 };
+IC.pz = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
 IC.ANNUAIRE = ic('<path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z"/><path d="M5 3v18"/><circle cx="12" cy="10" r="2.6"/><path d="M8 17c.6-2.2 2.1-3.3 4-3.3s3.4 1.1 4 3.3"/><path d="M19 7h2M19 12h2M19 17h2"/>');
 IC.SUIVI = ic('<path d="M11 20l-8-4V8l8-4 8 4v2"/><path d="M3 8l8 4 8-4M11 12v3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l3 3"/>');
 const PGT = {};
@@ -7074,7 +7168,7 @@ function mobMore() {
     rt.LIBRARY ? T('tile', 'lib', 'Bibliothèque', 'book', '#6366f1') : '', rt.ENTREPRISES ? T('tile', 'ent', 'Entreprises', 'building', '#ec4899') : '',
     rt.PR ? T('tile', 'pr', 'Points relais', 'pin', '#f97316') : '',
     T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'),
-    T('envoi', '', 'Envoyer à un mobile', 'send', '#8b5cf6'), T('params', '', 'Paramètres', 'gear', '#64748b'), T('pc', '', 'Version PC', 'monitor', '#475569')].join('');
+    ...(envOn() ? [T('envoi', '', 'Envoyer à un mobile', 'send', '#8b5cf6')] : []), T('params', '', 'Paramètres', 'gear', '#64748b'), T('pc', '', 'Version PC', 'monitor', '#475569')].join('');
   const ags = ME.agences || [], ag = ags.length > 1
     ? '<label class="magr"><span>Agence</span><select id="mobAg">' + ags.map(a => '<option value="' + esc(a.id) + '"' + (a.id === ME.agence ? ' selected' : '') + '>' + esc(a.code) + '</option>').join('') + '</select></label>'
     : (ags.length ? '<div class="magr"><span>Agence</span><b>' + esc(ags[0].code) + '</b></div>' : '');
@@ -7509,7 +7603,7 @@ function mobClick(e) {
   else if (a === 'nok') { const n = NOT.items.find(x => x.id === d.id); if (n) { const el = b.closest('.mnt'); if (el) el.classList.add('mout'); setTimeout(() => { delNotif(n); mobRender(); }, 260); } }
   else if (a === 'nall') { ask('Tout valider ?', 'Toutes les notifications seront supprimées définitivement.', 'Tout valider').then(ok => { if (!ok) return; document.querySelectorAll('#mob .mnt').forEach(x => x.classList.add('mout')); setTimeout(() => { NOT.items = []; NOT.unread = 0; drawBadges(); mobRender(); enqueue(() => api('notif_clear'), () => pollNotifs()); }, 260); }); }
   else if (a === 'msgs') document.getElementById('bMsg').click();
-  else if (a === 'envoi') envOuvrir();
+  else if (a === 'envoi' && envOn()) envOuvrir();
   else if (a === 'photos') mobGo('photos');
   else if (a === 'phcam' || a === 'phgal') { const i = document.getElementById(a === 'phcam' ? 'mobPhC' : 'mobPhG'); if (i) i.click(); }
   else if (a === 'phdel') { if (MOB.phBusy) return; (MOB.ph || []).splice(+d.i, 1); mobPhReset(); mobRender(); }
@@ -7618,7 +7712,7 @@ function itpOut(dl){
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
 // v252 : Outils = Cartes et routes, Entreprises, Points relais, Envoyer à un mobile, Images → PDF, Fusionner PDF
-const OUT_TABS = () => [['carte', 'Cartes et routes', IC.CARTE, ME.rights.CARTE], ['env', 'Envoyer à un mobile', IC.send, true], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true]].filter(x => x[3]);
+const OUT_TABS = () => [['carte', 'Cartes et routes', IC.CARTE, ME.rights.CARTE], ['env', 'Envoyer à un mobile', IC.send, envOn()], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true]].filter(x => x[3]);
 function outTabs(k){
   return '<div class="pgtabs" role="tablist">' + OUT_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ok="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>';
 }
@@ -8982,6 +9076,8 @@ function upicBy(x, sz){
   return u ? upic(u.email, sz) : '<span class="upc" style="--s:' + (sz || 22) + 'px">' + esc(uIni(v)) + '</span>';
 }
 const nBy = n => { try { const d = typeof n.detail === 'string' ? JSON.parse(n.detail || '{}') : (n.detail || {}); return String(d.by || '').toLowerCase(); } catch (e) { return ''; } };
+// v257 : photo (ou initiales) de la personne qui a mis la carte à son étape, dans la bande de couleur
+function rav(r){ return (r && r.etape_par && !String(r.id || '').startsWith('tmp_')) ? '<span class="rav" title="' + esc('Étape mise par ' + uName(r.etape_par)) + '">' + upic(r.etape_par, 22) + '</span>' : ''; }
 const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="cav">' + upic(r.etape_par, 22) + '</span>' : '';
 
 // ---------- aide : textes par page (PC / mobile), propres à l'agence
@@ -9225,6 +9321,254 @@ function v253Boot(){
 setInterval(() => { if (!ME) return; v253Boot(); meDraw(); try { navBub(); } catch (e) {} if (!PRO && !v253Boot.p) { v253Boot.p = 1; api('profile_get').then(p => { PRO = p; }).catch(() => {}).then(() => { v253Boot.p = 0; }); } }, 1500);
 
 // ---------- v255 : page de connexion (animation « chiffrement » et QR code vers l'appli)
+// ---------- v257 : envoi vers un mobile (réglage personnel, non par défaut)
+function envOn() { return !!(typeof ME !== "undefined" && ME && ME.prefs && ME.prefs.envmob === true); }
+
+// ---------- v257 : création mobile sans attente (envoi en fond, état en haut de l'écran)
+const MQ = { n: 0, ok: 0, err: [], chain: Promise.resolve(), mods: {} };
+function mobSyncDraw() {
+  let b = document.getElementById('mobSync');
+  const show = MOB.on && (MQ.n > 0 || MQ.err.length || MQ.ok);
+  if (!show) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'mobSync'; b.setAttribute('role', 'status'); document.body.appendChild(b); b.onclick = ev => { const r = ev.target.closest('[data-q]'); if (!r) return; if (r.dataset.q === 'retry') mobSyncRetry(); else { MQ.err = []; MQ.ok = 0; mobSyncDraw(); } }; }
+  const s = MQ.n > 0 ? 'run' : MQ.err.length ? 'err' : 'ok';
+  b.className = 'mq-' + s;
+  b.innerHTML = s === 'run' ? '<i class="mqsp"></i><span>Envoi de ' + MQ.n + ' dossier' + (MQ.n > 1 ? 's' : '') + '…</span>'
+    : s === 'err' ? '<span>' + MQ.err.length + ' dossier' + (MQ.err.length > 1 ? 's' : '') + ' non créé' + (MQ.err.length > 1 ? 's' : '') + ' : ' + esc(MQ.err.map(x => x.o.code).slice(0, 3).join(', ')) + '</span><button data-q="retry">Réessayer</button><button data-q="x" aria-label="Fermer">✕</button>'
+    : '<span>' + MQ.ok + ' dossier' + (MQ.ok > 1 ? 's' : '') + ' créé' + (MQ.ok > 1 ? 's' : '') + '</span>';
+  if (s === 'ok') { clearTimeout(MQ.t); MQ.t = setTimeout(() => { if (MQ.n === 0 && !MQ.err.length) { MQ.ok = 0; mobSyncDraw(); } }, 2500); }
+}
+function mobQueue(mod, o) {
+  MQ.n++; MQ.mods[mod] = 1; mobSyncDraw();
+  MQ.chain = MQ.chain.then(() => mobCreate(mod, o)).then(() => { MQ.ok++; }, e => { MQ.err.push({ mod: mod, o: o, msg: (e && e.message) || 'erreur' }); })
+    .finally(async () => {
+      MQ.n--; mobSyncDraw();
+      if (MQ.n === 0) { const ms = Object.keys(MQ.mods); MQ.mods = {}; for (const m of ms) { try { cache[m] = await api('list', { module: m, archives: false }); } catch (e) {} } if (MOB.on && ['home', 'todo', 'ppwk'].includes(MOB.view)) mobRender(); }
+    });
+}
+function mobSyncRetry() { const l = MQ.err.splice(0); l.forEach(x => mobQueue(x.mod, x.o)); mobSyncDraw(); }
+mobFormSave = async function () {
+  const f = MOB.form; if (!f || MOB.busy) return; mobFormRead(); const code = String(f.code || '').trim(); if (!code) return toast('Numéro manquant');
+  const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr), mod = isP ? 'PPWK' : (f.mod || ms[0]);
+  if (isP && !f.cat) return toast('Choisis une catégorie');
+  mobQueue(mod, { code: code, nom: f.nom, rem: f.rem, cat: isP ? f.cat : '', pb: f.pb, wok: f.wok });
+  mobLs('wmoblast_' + (isP ? 'ppwk' : 'todo'), isP ? String(f.cat) : mod);
+  MOB.form = null; mobGo('scan'); mobOk('Ajouté');
+};
+mobSpeedDone = async function () {
+  const S = MOB.speed; if (!S || MOB.busy) return; mobCamStop(); const isP = S.type === 'ppwk', mod = isP ? 'PPWK' : S.mod, n = S.codes.length;
+  S.codes.slice().reverse().forEach(c => mobQueue(mod, { code: c, cat: isP ? S.cat : '' }));
+  mobLs('wmoblast_' + S.type, isP ? String(S.cat) : S.mod); MOB.speed = null; mobGo('home'); mobOk(n + ' ajouté' + (n > 1 ? 's' : ''));
+};
+window.addEventListener('beforeunload', e => { if (MQ.n > 0) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------- v257 : Actions (Debrief, administrateur) + résumé dans Suivi Spark
+const ACT = { items: [], types: [], partners: [], t: 0, f: { st: 'open', q: '', p: '' }, open: null };
+const ACT_ST = { OUVERTE: ['Ouverte', '#ff8a1f'], SURVEILLANCE: ['En surveillance', '#3b82f6'], CLOTUREE: ['Clôturée', '#22a565'] };
+const actOk = () => !!(ME && ME.rights && ME.rights.PARAMETRES === 'admin');
+const actPart = () => !!(ME && ME.rights && ME.rights.PARTENAIRE && !actOk());
+async function actLoad(force) {
+  if (!force && ACT.t && Date.now() - ACT.t < 60000) return ACT;
+  const r = await api('act_list'); ACT.items = r.items || []; ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.t = Date.now(); return ACT;
+}
+const actType = id => (ACT.types.find(t => t.id === String(id)) || {}).libelle || '';
+const actPName = e => { const p = ACT.partners.find(x => x.email === String(e).toLowerCase()); return p ? (p.nom || p.email) : (e ? (typeof uName === 'function' ? uName(e) : e) : ''); };
+const actDay = s => { const d = String(s || '').slice(0, 10); return /^\d{4}-\d\d-\d\d$/.test(d) ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(2, 4) : ''; };
+const actToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const actNum = v => (Math.round(Number(v) * 100) / 100).toLocaleString('fr-FR');
+// tendance d'un indicateur : comparaison des deux dernières valeurs (sens « bas » = plus bas c'est mieux)
+function actTrend(k) {
+  const p = (k && k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)); if (p.length < 2) return { c: 'n', a: '•', t: p.length ? 'Une seule valeur' : 'Pas encore de valeur', last: p.length ? p[p.length - 1] : null };
+  const a = p[p.length - 2].v, b = p[p.length - 1].v, d = b - a; if (Math.abs(d) < 1e-9) return { c: 'n', a: '→', t: 'Stable', last: p[p.length - 1] };
+  const good = k.sens === 'haut' ? d > 0 : d < 0; const pc = a ? Math.round(Math.abs(d) / Math.abs(a) * 100) : null;
+  return { c: good ? 'g' : 'b', a: d > 0 ? '↗' : '↘', t: (good ? 'En amélioration' : 'En dégradation') + (pc !== null ? ' (' + (d > 0 ? '+' : '−') + pc + ' %)' : ''), last: p[p.length - 1] };
+}
+function actSpark(k, W, H, big) {
+  const p = (k && k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)); if (!p.length) return '<svg class="acsp" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '"></svg>';
+  const vs = p.map(x => x.v), mn = Math.min(...vs), mx = Math.max(...vs), pad = big ? 22 : 3, top = big ? 12 : 3, bot = big ? 20 : 3;
+  const X = i => p.length === 1 ? W / 2 : pad + i * (W - pad * 2) / (p.length - 1), Y = v => mx === mn ? (H - bot + top) / 2 : top + (mx - v) * (H - top - bot) / (mx - mn);
+  const tr = actTrend(k), col = tr.c === 'g' ? '#22a565' : tr.c === 'b' ? '#e5484d' : '#8a94a6';
+  let s = '<svg class="acsp' + (big ? ' big' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(k.nom || 'Indicateur') + '">';
+  if (big) { s += '<line x1="' + pad + '" y1="' + (H - bot) + '" x2="' + (W - pad) + '" y2="' + (H - bot) + '" stroke="currentColor" stroke-opacity=".18"/>'; }
+  s += '<polyline fill="none" stroke="' + col + '" stroke-width="' + (big ? 2.5 : 2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + p.map((x, i) => X(i).toFixed(1) + ',' + Y(x.v).toFixed(1)).join(' ') + '"/>';
+  p.forEach((x, i) => { if (big || i === p.length - 1) s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.v).toFixed(1) + '" r="' + (big ? 3.5 : 2.5) + '" fill="' + col + '"/>'; });
+  if (big) {
+    const step = Math.max(1, Math.ceil(p.length / 6));
+    p.forEach((x, i) => { if (i % step === 0 || i === p.length - 1) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".6">' + actDay(x.d).slice(0, 5) + '</text><text x="' + X(i).toFixed(1) + '" y="' + (Y(x.v) - 7).toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="currentColor">' + actNum(x.v) + '</text>'; });
+  }
+  return s + '</svg>';
+}
+const actKpiChip = k => { const t = actTrend(k); return '<span class="ackc ' + t.c + '" title="' + esc((k.nom || '') + ' · ' + t.t) + '">' + actSpark(k, 64, 22) + '<b>' + (t.last ? actNum(t.last.v) + (k.unite ? ' ' + esc(k.unite) : '') : '—') + '</b><i>' + t.a + '</i></span>'; };
+const actRec = a => ACT.items.filter(x => x.partenaire && x.partenaire === a.partenaire && x.type_id && x.type_id === a.type_id).length;
+function actRow(a) {
+  const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, n = actRec(a);
+  return '<button type="button" class="acr" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><span class="acst">' + st[0] + '</span>' +
+    '<span class="acm"><b>' + esc(actType(a.type_id) || 'Sans type') + (a.partenaire ? ' · ' + esc(actPName(a.partenaire)) : '') + (n > 1 ? ' <em class="acrec" title="Même partenaire et même type">×' + n + '</em>' : '') + '</b>' +
+    '<span>' + esc(a.probleme || '—') + '</span>' + ((a.routes || []).length ? '<small>Routes : ' + esc(a.routes.join(', ')) + '</small>' : '') + '</span>' +
+    '<span class="ack">' + (a.kpis || []).slice(0, 2).map(actKpiChip).join('') + '</span><span class="acd">' + actDay(a.modifie_le || a.cree_le) + '</span></button>';
+}
+async function actMount(box, openId) {
+  if (!actOk()) { box.innerHTML = '<p class="mpb">Réservé à l’administrateur.</p>'; return; }
+  box.innerHTML = '<div class="acw"><div class="acbar"><input type="search" id="acQ" placeholder="Rechercher (problème, route, bordereau…)" value="' + esc(ACT.f.q) + '">' +
+    '<div class="seg2" id="acSt">' + [['open', 'En cours'], ['OUVERTE', 'Ouvertes'], ['SURVEILLANCE', 'En surveillance'], ['CLOTUREE', 'Clôturées'], ['all', 'Toutes']].map(x => '<button data-v="' + x[0] + '" class="' + (ACT.f.st === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>' +
+    '<select id="acP"><option value="">Tous les partenaires</option></select><button class="s" id="acNew">' + IC.plus + 'Nouvelle action</button></div><div id="acList" class="acl"><p class="mpb">Chargement…</p></div></div>';
+  const draw = () => {
+    const q = ACT.f.q.trim().toLowerCase(), L = ACT.items.filter(a => (ACT.f.st === 'all' || (ACT.f.st === 'open' ? a.statut !== 'CLOTUREE' : a.statut === ACT.f.st)) && (!ACT.f.p || a.partenaire === ACT.f.p) &&
+      (!q || [a.probleme, a.action, a.solution, a.cloture, actType(a.type_id), actPName(a.partenaire), (a.routes || []).join(' '), (a.bordereaux || []).join(' ')].join(' ').toLowerCase().includes(q)))
+      .sort((a, b) => String(b.modifie_le || b.cree_le).localeCompare(String(a.modifie_le || a.cree_le)));
+    const el = box.querySelector('#acList'); if (!el) return;
+    el.innerHTML = L.length ? L.map(actRow).join('') : '<div class="acempty"><b>' + (ACT.items.length ? 'Aucune action pour ce filtre' : 'Suis tes premières actions ici') + '</b><span>Une action = un problème repéré (partenaire, routes, bordereaux), ce qui est fait, et des chiffres pour voir si ça s’améliore.</span></div>';
+  };
+  const ps = () => { const s = box.querySelector('#acP'); if (!s) return; const used = [...new Set(ACT.items.map(a => a.partenaire).filter(Boolean))]; const all = [...new Set(ACT.partners.map(p => p.email).concat(used))]; s.innerHTML = '<option value="">Tous les partenaires</option>' + all.map(e => '<option value="' + esc(e) + '"' + (ACT.f.p === e ? ' selected' : '') + '>' + esc(actPName(e)) + '</option>').join(''); };
+  box.querySelector('#acQ').oninput = e => { ACT.f.q = e.target.value; draw(); };
+  box.querySelector('#acSt').onclick = e => { const b = e.target.closest('button'); if (!b) return; ACT.f.st = b.dataset.v; box.querySelectorAll('#acSt button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+  box.querySelector('#acP').onchange = e => { ACT.f.p = e.target.value; draw(); };
+  box.querySelector('#acNew').onclick = () => actEdit(null, () => { ps(); draw(); });
+  box.querySelector('#acList').onclick = e => { const r = e.target.closest('[data-act]'); if (r) actEdit(r.dataset.act, () => { ps(); draw(); }); };
+  if (ACT.t) { ps(); draw(); }
+  try { await actLoad(true); } catch (e) { const el = box.querySelector('#acList'); if (el) el.innerHTML = '<p class="mpb">' + esc(e.message) + '</p>'; return; }
+  ps(); draw();
+  const oid = openId || ACT.open; ACT.open = null; if (oid && ACT.items.some(a => a.id === oid)) actEdit(oid, () => { ps(); draw(); });
+}
+function actChips(id, arr, ph) {
+  return '<div class="acchips" id="' + id + '">' + arr.map(v => '<span class="acchip">' + esc(v) + '<button type="button" data-rm="' + esc(v) + '" aria-label="Retirer ' + esc(v) + '">✕</button></span>').join('') + '<input placeholder="' + ph + '" autocomplete="off"></div>';
+}
+function actChipsBind(el, arr, redraw) {
+  const inp = el.querySelector('input');
+  const add = () => { inp.value.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean).forEach(v => { if (!arr.includes(v)) arr.push(v); }); inp.value = ''; redraw(); setTimeout(() => { const i2 = document.querySelector('#' + el.id + ' input'); if (i2) i2.focus(); }, 0); };
+  inp.onkeydown = e => { if (e.key === 'Enter' || e.key === ',' || e.key === ';') { e.preventDefault(); add(); } else if (e.key === 'Backspace' && !inp.value && arr.length) { arr.pop(); redraw(); } };
+  inp.onblur = () => { if (inp.value.trim()) add(); };
+  inp.onpaste = () => setTimeout(() => { if (/[\s,;]/.test(inp.value.trim())) add(); }, 0);
+  el.onclick = e => { const b = e.target.closest('[data-rm]'); if (b) { arr.splice(arr.indexOf(b.dataset.rm), 1); redraw(); } else inp.focus(); };
+}
+function actEdit(id, after) {
+  const src = id ? ACT.items.find(a => a.id === id) : null;
+  const a = JSON.parse(JSON.stringify(src || { statut: 'OUVERTE', routes: [], partenaire: '', type_id: '', probleme: '', bordereaux: [], action: '', kpis: [], solution: '', cloture: '', liens: [] }));
+  a.kpis = (a.kpis || []).map(k => Object.assign({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', pts: [] }, k));
+  let ov = document.getElementById('actE'); if (!ov) { ov = document.createElement('div'); ov.id = 'actE'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
+  let dirty = false; const types = ACT.types.filter(t => t.actif || t.id === a.type_id);
+  const close = force => { if (dirty && !force && !confirm2()) return; ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', esc2); };
+  const confirm2 = () => { const b = ov.querySelector('#acX'); if (b && b.dataset.sure) return true; if (b) { b.dataset.sure = '1'; b.textContent = 'Fermer sans enregistrer ?'; b.classList.add('warn'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Fermer'; b.classList.remove('warn'); } }, 3000); } return false; };
+  const esc2 = e => { if (e.key === 'Escape') close(); };
+  const kpiHtml = (k, i) => {
+    const t = actTrend(k), pts = k.pts.slice().sort((x, y) => x.d.localeCompare(y.d));
+    return '<div class="ackpi" data-k="' + i + '"><div class="ackh"><input class="ack-n" value="' + esc(k.nom) + '" placeholder="Nom (ex. Colis non livrés)" aria-label="Nom de l’indicateur"><input class="ack-u" value="' + esc(k.unite) + '" placeholder="Unité" aria-label="Unité">' +
+      '<div class="seg2 ack-s" title="Quand ce chiffre baisse, est-ce bien ?"><button type="button" data-v="bas" class="' + (k.sens !== 'haut' ? 'on' : '') + '">Plus bas = mieux</button><button type="button" data-v="haut" class="' + (k.sens === 'haut' ? 'on' : '') + '">Plus haut = mieux</button></div>' +
+      '<button type="button" class="ico sm ack-del" title="Supprimer l’indicateur" aria-label="Supprimer l’indicateur">' + IC.trash + '</button></div>' +
+      '<div class="ackb"><div class="ackg">' + (pts.length ? actSpark(k, 360, 130, true) : '<div class="acnog">Ajoute une première valeur pour voir la courbe.</div>') + '<div class="ackt ' + t.c + '"><i>' + t.a + '</i>' + esc(t.t) + '</div></div>' +
+      '<div class="ackv"><div class="ackadd"><input type="date" class="ack-d" value="' + actToday() + '" aria-label="Date"><input type="number" step="any" class="ack-v" placeholder="Valeur" aria-label="Valeur"><button type="button" class="s ack-a">' + IC.plus + 'Ajouter</button></div>' +
+      '<div class="ackl">' + pts.slice().reverse().map(p => '<div><span>' + actDay(p.d) + '</span><b>' + actNum(p.v) + (k.unite ? ' ' + esc(k.unite) : '') + '</b><button type="button" data-pd="' + esc(p.d) + '" aria-label="Retirer la valeur du ' + actDay(p.d) + '">✕</button></div>').join('') + '</div></div></div></div>';
+  };
+  const prev = () => ACT.items.filter(x => x.id !== a.id && a.partenaire && x.partenaire === a.partenaire && a.type_id && x.type_id === a.type_id);
+  const draw = () => {
+    const pv = prev(), plist = [...new Set(ACT.partners.map(p => p.email).concat(a.partenaire ? [a.partenaire] : []))];
+    ov.innerHTML = '<div class="acbox" role="dialog" aria-modal="true" aria-label="Action"><div class="ach"><h3>' + (src ? 'Action' : 'Nouvelle action') + '</h3>' +
+      '<div class="seg2" id="aeSt">' + Object.keys(ACT_ST).map(k => '<button type="button" data-v="' + k + '" class="' + (a.statut === k ? 'on' : '') + '" style="--sc:' + ACT_ST[k][1] + '">' + ACT_ST[k][0] + '</button>').join('') + '</div>' +
+      '<button type="button" class="ico sm" id="aeX0" title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
+      '<div class="acg2"><label>Partenaire<select id="aeP"><option value="">—</option>' + plist.map(e => '<option value="' + esc(e) + '"' + (a.partenaire === e ? ' selected' : '') + '>' + esc(actPName(e)) + '</option>').join('') + '</select></label>' +
+      '<label>Type de problème<select id="aeT"><option value="">—</option>' + types.map(t => '<option value="' + esc(t.id) + '"' + (a.type_id === t.id ? ' selected' : '') + '>' + esc(t.libelle) + '</option>').join('') + '</select>' + (types.length ? '' : '<small class="acdim">La liste se gère dans Administration › Types de problème.</small>') + '</label></div>' +
+      (pv.length ? '<div class="acprev"><b>Déjà vu ' + pv.length + ' fois</b> pour ce partenaire et ce type. Coche les actions liées :' + pv.map(x => '<label><input type="checkbox" data-ln="' + esc(x.id) + '"' + ((a.liens || []).includes(x.id) ? ' checked' : '') + '><span>' + actDay(x.cree_le) + ' · ' + esc((ACT_ST[x.statut] || ACT_ST.OUVERTE)[0]) + ' · ' + esc(String(x.probleme || '—').slice(0, 90)) + '</span></label>').join('') + '</div>' : '') +
+      '<div class="acg2"><div><div class="aclab">Route(s)</div>' + actChips('aeR', a.routes, 'Ex. SX12-A puis Entrée') + '</div><div><div class="aclab">Bordereaux</div>' + actChips('aeB', a.bordereaux, 'Colle ou saisis, puis Entrée') + '</div></div>' +
+      '<label>Problème identifié<textarea id="aePb" rows="3">' + esc(a.probleme) + '</textarea></label>' +
+      '<label>Action<textarea id="aeAc" rows="3">' + esc(a.action) + '</textarea></label>' +
+      '<div class="aclab">Chiffres à surveiller (KPI)</div><div id="aeK">' + a.kpis.map(kpiHtml).join('') + '</div><button type="button" class="s" id="aeKAdd">' + IC.plus + 'Ajouter un indicateur</button>' +
+      '<label>Solution proposée<textarea id="aeSo" rows="2" placeholder="S’il y en a une">' + esc(a.solution) + '</textarea></label>' +
+      '<label>Commentaire de clôture<textarea id="aeCl" rows="2">' + esc(a.cloture) + '</textarea></label>' +
+      (src ? '<p class="acdim">Créée le ' + actDay(src.cree_le) + (src.cloture_le ? ' · clôturée le ' + actDay(src.cloture_le) : '') + (src.modifie_le ? ' · modifiée le ' + actDay(src.modifie_le) : '') + '</p>' : '') +
+      '</div><div class="acft">' + (src ? '<button type="button" class="s warn" id="aeDel">' + IC.trash + 'Supprimer</button>' : '') + '<span></span><button type="button" class="s" id="acX">Fermer</button><button type="button" class="p" id="aeOk">Enregistrer</button></div></div>';
+    bind();
+  };
+  const read = () => {
+    const v = s => { const e = ov.querySelector(s); return e ? e.value : ''; };
+    a.partenaire = v('#aeP'); a.type_id = v('#aeT'); a.probleme = v('#aePb'); a.action = v('#aeAc'); a.solution = v('#aeSo'); a.cloture = v('#aeCl');
+    ov.querySelectorAll('.ackpi').forEach(el => { const k = a.kpis[+el.dataset.k]; if (!k) return; k.nom = el.querySelector('.ack-n').value; k.unite = el.querySelector('.ack-u').value; });
+    ['#aeR', '#aeB'].forEach(s => { const i = ov.querySelector(s + ' input'); if (i && i.value.trim()) { const arr = s === '#aeR' ? a.routes : a.bordereaux; i.value.split(/[\s,;]+/).filter(Boolean).forEach(x => { if (!arr.includes(x)) arr.push(x); }); i.value = ''; } });
+    a.liens = [...ov.querySelectorAll('[data-ln]')].filter(c => c.checked).map(c => c.dataset.ln).concat((a.liens || []).filter(x => !ov.querySelector('[data-ln="' + x + '"]')));
+  };
+  const redraw = () => { read(); const y = ov.querySelector('.acf') ? ov.querySelector('.acf').scrollTop : 0; draw(); const f = ov.querySelector('.acf'); if (f) f.scrollTop = y; };
+  const bind = () => {
+    ov.querySelector('#aeX0').onclick = () => close(); ov.querySelector('#acX').onclick = () => close();
+    ov.querySelector('.acf').addEventListener('input', () => { dirty = true; });
+    ov.querySelector('#aeSt').onclick = e => { const b = e.target.closest('button'); if (!b) return; a.statut = b.dataset.v; dirty = true; ov.querySelectorAll('#aeSt button').forEach(x => x.classList.toggle('on', x === b)); };
+    ov.querySelector('#aeP').onchange = () => { dirty = true; redraw(); }; ov.querySelector('#aeT').onchange = () => { dirty = true; redraw(); };
+    actChipsBind(ov.querySelector('#aeR'), a.routes, () => { dirty = true; redraw(); });
+    actChipsBind(ov.querySelector('#aeB'), a.bordereaux, () => { dirty = true; redraw(); });
+    ov.querySelector('#aeKAdd').onclick = () => { read(); a.kpis.push({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', pts: [] }); dirty = true; draw(); const l = ov.querySelectorAll('.ack-n'); if (l.length) l[l.length - 1].focus(); };
+    ov.querySelectorAll('.ackpi').forEach(el => {
+      const k = a.kpis[+el.dataset.k];
+      el.querySelector('.ack-s').onclick = e => { const b = e.target.closest('button'); if (!b) return; k.sens = b.dataset.v; dirty = true; redraw(); };
+      el.querySelector('.ack-del').onclick = () => { read(); a.kpis.splice(+el.dataset.k, 1); dirty = true; draw(); };
+      const addV = () => { const d = el.querySelector('.ack-d').value, vv = el.querySelector('.ack-v').value; if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast('Date manquante'); if (vv === '' || !isFinite(Number(vv))) return toast('Valeur manquante'); read(); k.pts = k.pts.filter(p => p.d !== d).concat([{ d: d, v: Number(vv) }]); dirty = true; redraw(); };
+      el.querySelector('.ack-a').onclick = addV; el.querySelector('.ack-v').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addV(); } };
+      el.querySelector('.ackl').onclick = e => { const b = e.target.closest('[data-pd]'); if (!b) return; read(); k.pts = k.pts.filter(p => p.d !== b.dataset.pd); dirty = true; redraw(); };
+    });
+    ov.querySelector('#aeOk').onclick = async () => {
+      read(); if (!a.probleme.trim() && !a.action.trim()) return toast('Indique au moins le problème ou l’action');
+      if (a.statut === 'CLOTUREE' && !a.cloture.trim()) { const c = ov.querySelector('#aeCl'); c.focus(); return toast('Ajoute un commentaire de clôture'); }
+      const data = Object.assign({}, a, { kpis: a.kpis.filter(k => k.nom.trim() || k.pts.length).map(k => ({ id: k.id, nom: k.nom.trim() || 'Indicateur', unite: k.unite.trim(), sens: k.sens, pts: k.pts })) });
+      try { const nid = await wait(() => api('act_save', { data: data })); const now = new Date().toISOString(); data.id = data.id || nid; data.modifie_le = now; if (!src) { data.cree_le = now; data.cree_par = ME.email; ACT.items.unshift(data); } else Object.assign(src, data); dirty = false; close(true); toast('Action enregistrée'); if (after) after(); actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); }
+      catch (e) { toast(e.message); }
+    };
+    const del = ov.querySelector('#aeDel'); if (del) del.onclick = async () => {
+      if (!del.dataset.sure) { del.dataset.sure = '1'; del.innerHTML = IC.trash + 'Confirmer la suppression'; setTimeout(() => { if (del.isConnected) { delete del.dataset.sure; del.innerHTML = IC.trash + 'Supprimer'; } }, 3000); return; }
+      try { await wait(() => api('act_del', { id: a.id })); ACT.items = ACT.items.filter(x => x.id !== a.id); dirty = false; close(true); toast('Action supprimée'); if (after) after(); actSumDraw(); } catch (e) { toast(e.message); }
+    };
+  };
+  draw(); ov.classList.add('on'); document.addEventListener('keydown', esc2);
+  if (!src) setTimeout(() => { const s = ov.querySelector('#aeP'); if (s) s.focus(); }, 30);
+}
+// Résumé dans Suivi Spark : bandeau repliable (admin) ; ligne en lecture pour le partenaire concerné
+function actSumDraw() {
+  const pg = document.querySelector('#main .pg[data-m="SUIVI"]'); if (!pg) return;
+  let el = pg.querySelector('#actSum');
+  const L = ACT.items.filter(a => a.statut !== 'CLOTUREE');
+  if (!L.length || (!actOk() && !actPart())) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('details'); el.id = 'actSum'; el.className = 'acsum'; const b = pg.querySelector('.pgbody'); pg.insertBefore(el, b); try { el.open = localStorage.getItem('wactsum') !== '0'; } catch (e) { el.open = true; } el.addEventListener('toggle', () => { try { localStorage.setItem('wactsum', el.open ? '1' : '0'); } catch (e) {} }); }
+  const adm = actOk();
+  el.innerHTML = '<summary><b>' + (adm ? 'Actions en cours' : 'Actions en cours avec toi') + '</b><span>' + L.length + '</span></summary><div class="acsl">' + L.map(a => {
+    const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, k = (a.kpis || [])[0];
+    return '<' + (adm ? 'button type="button" data-act="' + esc(a.id) + '"' : 'div') + ' class="acsr" style="--sc:' + st[1] + '"><span class="acst">' + st[0] + '</span><span class="acm"><b>' + esc(actType(a.type_id) || 'Action') + (adm && a.partenaire ? ' · ' + esc(actPName(a.partenaire)) : '') + '</b><span>' + esc(a.probleme || '') + (a.action ? ' → ' + esc(a.action) : '') + '</span></span>' + (k ? actKpiChip(k) : '') + '</' + (adm ? 'button' : 'div') + '>';
+  }).join('') + '</div>';
+  if (adm) el.querySelector('.acsl').onclick = e => { const r = e.target.closest('[data-act]'); if (!r) return; ACT.open = r.dataset.act; PGT.DEBRIEF = 2; openMod('DEBRIEF'); };
+}
+async function actSum() { if (!actOk() && !actPart()) return; try { await actLoad(); } catch (e) { return; } actSumDraw(); }
+// Types de problème (Administration)
+async function actTypesEdit() {
+  try { await wait(() => actLoad(true)); } catch (e) { return toast(e.message); }
+  const T = ACT.types.map(t => Object.assign({}, t));
+  let ov = document.getElementById('actT'); if (!ov) { ov = document.createElement('div'); ov.id = 'actT'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
+  const draw = () => {
+    ov.innerHTML = '<div class="acbox sm" role="dialog" aria-modal="true" aria-label="Types de problème"><div class="ach"><h3>Types de problème</h3><button type="button" class="ico sm" data-x title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
+      '<p class="acdim">Liste proposée dans Debrief › Actions. Un type retiré reste visible sur les anciennes actions.</p><div class="actl">' +
+      T.map((t, i) => '<div class="actr' + (t.actif ? '' : ' off') + '" data-i="' + i + '"><input value="' + esc(t.libelle) + '" aria-label="Libellé"><button type="button" class="ico sm" data-m="-1" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-m="1" aria-label="Descendre"' + (i < T.length - 1 ? '' : ' disabled') + '>↓</button><label class="acsw"><input type="checkbox" data-on' + (t.actif ? ' checked' : '') + '>Proposé</label></div>').join('') +
+      '</div><div class="ackadd"><input id="atNew" placeholder="Nouveau type (ex. Retard de tournée)"><button type="button" class="s" id="atAdd">' + IC.plus + 'Ajouter</button></div></div>' +
+      '<div class="acft"><span></span><button type="button" class="s" data-x>Fermer</button><button type="button" class="p" id="atOk">Enregistrer</button></div></div>';
+    ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; });
+    const rd = () => ov.querySelectorAll('.actr').forEach(r => { const t = T[+r.dataset.i]; t.libelle = r.querySelector('input').value; t.actif = r.querySelector('[data-on]').checked; });
+    ov.querySelectorAll('.actr [data-m]').forEach(b => b.onclick = () => { rd(); const i = +b.closest('.actr').dataset.i, j = i + Number(b.dataset.m); [T[i], T[j]] = [T[j], T[i]]; draw(); });
+    const add = () => { rd(); const v = ov.querySelector('#atNew').value.trim(); if (!v) return; T.push({ id: '', libelle: v, actif: true }); draw(); ov.querySelector('#atNew').focus(); };
+    ov.querySelector('#atAdd').onclick = add; ov.querySelector('#atNew').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
+    ov.querySelector('#atOk').onclick = async () => { rd(); try { await wait(() => api('act_types_set', { types: T.filter(t => t.libelle.trim()).map(t => ({ id: t.id, libelle: t.libelle.trim(), actif: t.actif })) })); ACT.t = 0; await actLoad(true); ov.classList.remove('on'); ov.innerHTML = ''; toast('Types enregistrés'); } catch (e) { toast(e.message); } };
+  };
+  draw(); ov.classList.add('on');
+}
+{ const _rp = renderPg; renderPg = function (m) {
+    if (m === 'DEBRIEF' && PGT.DEBRIEF === 2 && !actOk()) PGT.DEBRIEF = dbfW() ? 0 : 1;
+    const t2 = m === 'DEBRIEF' && PGT.DEBRIEF === 2; if (t2) PGT.DEBRIEF = 1;
+    const r = _rp.apply(this, arguments);
+    if (m === 'DEBRIEF') {
+      if (t2) PGT.DEBRIEF = 2;
+      const tabs = document.querySelector('#main .pgtabs');
+      if (tabs && actOk()) {
+        tabs.insertAdjacentHTML('beforeend', '<button class="pgtab' + (t2 ? ' on' : '') + '" role="tab" data-i="2">Actions</button>');
+        if (t2) { tabs.querySelectorAll('.pgtab').forEach(b => b.classList.toggle('on', b.dataset.i === '2')); const body = document.querySelector('#main .pgbody'); body.dataset.t = '2'; body.innerHTML = '<div id="actBox"></div>'; actMount(document.getElementById('actBox')); }
+        tabs.querySelector('.pgtab[data-i="2"]').onclick = () => { PGT.DEBRIEF = 2; renderPg('DEBRIEF'); };
+      }
+    }
+    if (m === 'SUIVI') actSum();
+    return r;
+  };
+}
 (function lgInit(){
   const box = document.querySelector('#busy .lgx'), W = document.getElementById('lgW'), H1 = document.getElementById('lgH1'), H2 = document.getElementById('lgH2'), St = document.getElementById('lgSt'), lg = document.getElementById('login');
   try { const q = document.getElementById('lgQc'), u = location.origin + location.pathname; if (q && window.QRCode) { new QRCode(q, {text: u, width: 224, height: 224, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.M}); q.title = u; } else if (q) document.getElementById('lgQ').classList.add('off'); } catch (e) { const g = document.getElementById('lgQ'); if (g) g.classList.add('off'); }
