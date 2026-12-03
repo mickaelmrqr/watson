@@ -2761,10 +2761,10 @@ html body header #bMsg{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.257</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.258</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.257</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.258</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -4533,7 +4533,7 @@ function snipHtml(sn, q){
 const SXI = { ban: ic('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'), ok: ic('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'), tel: ic('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>') };
 function sxHtml(x){
   if (!x || x.kind !== 'row') return '';
-  var m = x.module, c = x.ro ? SXRO[String(x.id)] : (cache[m] || []).find(function (r) { return String(r.id) === String(x.id); });
+  var m = x.module, c = x.ro ? (m === 'CCTV' ? x : SXRO[String(x.id)]) : (cache[m] || []).find(function (r) { return String(r.id) === String(x.id); });
   if (!c) return '';
   var lab = function (cl, t, ti) { return '<span class="' + cl + '"' + (ti ? ' title="' + esc(ti) + '"' : '') + '>' + t + '</span>'; };
   var line = function (a) { a = a.filter(Boolean); return a.length ? '<span class="sxl">' + a.join('') + '</span>' : ''; };
@@ -4559,6 +4559,8 @@ function sxHtml(x){
     var ct = c.contact_fait_le ? lab('sxt ok', SXI.ok, 'Client déjà contacté') : (c.contacter_client === false ? lab('sxt no sxbn', SXI.ban + 'Ne pas informer le client', 'Ne rien dire au client') : lab('sxt go', SXI.tel, 'Client à contacter'));
     rows.push(line([c.date_decouverte ? lab('sxd', 'Découverte <b>' + fdateD(c.date_decouverte) + '</b>') : '', c.scms_le ? lab('sxd', 'SCMS créé <b>' + fdateD(c.scms_le) + '</b>') : '', miss, ct]));
     rows.push(line([etp]));
+  } else if (m === 'CCTV') {   // v258 : date de la demande ; « Consultation » pour ceux qui n'ont pas le droit CCTV
+    rows.push(line([urg, c.cree_le ? lab('sxd', 'Demandé le <b>' + fdateD(c.cree_le) + '</b>') : '', etp, x.ro ? lab('sxd', 'Consultation seule') : '']));
   } else {
     rows.push(line([urg, etp]));
   }
@@ -4600,9 +4602,10 @@ function sxDecorate(){
     document.querySelectorAll('#sug button[data-i]').forEach(function (b) {
       var x = sItems[+b.dataset.i], st = b.querySelector('.st');
       if (!x || !st || x.kind === 'user') return;
-      var ph = b.querySelector('.sxph'); if (ph && !(x.ro && !SXRO[String(x.id)])) { ph.remove(); b.classList.remove('hsx'); }
+      var wro = x.ro && x.module !== 'CCTV' && !SXRO[String(x.id)];
+      var ph = b.querySelector('.sxph'); if (ph && !wro) { ph.remove(); b.classList.remove('hsx'); }
       if (b.querySelector('.sx')) return;
-      if (x.ro && !SXRO[String(x.id)]) { st.insertAdjacentHTML('afterend', '<span class="sx sxph" role="status" aria-label="Recherche en cours"><span class="sxl"><span class="d3s"><i></i><i></i><i></i></span></span></span>'); b.classList.add('hsx'); return; }
+      if (wro) { st.insertAdjacentHTML('afterend', '<span class="sx sxph" role="status" aria-label="Recherche en cours"><span class="sxl"><span class="d3s"><i></i><i></i><i></i></span></span></span>'); b.classList.add('hsx'); return; }
       var h = ''; try { h = sxHtml(x); } catch (e) {} if (!h) return;
       st.insertAdjacentHTML('afterend', h); b.classList.add('hsx');
       if (x.module === 'PR') { var pc = (cache.PR || []).find(function (r) { return String(r.id) === String(x.id); }), sm = st.querySelector('small'); if (pc && sm) sm.innerHTML = 'PR · ' + (pc.code_relais ? esc(pc.code_relais) + ' · ' : '') + '<b class="sxcode">' + esc(pc.code_pr) + '</b>'; }
@@ -4627,7 +4630,7 @@ function drawSug0(items, loading, hint){
 async function pickSug(it){
   if (!it || it.kind === 'locked') return; if (it.kind === 'user') return pickUser(it); closeSearch();
   if (it.module === 'PR') return openPr(it.id);
-  if (it.ro) return openScmsRO(it);
+  if (it.ro) return it.module === 'CCTV' ? openCctvRO(it) : openScmsRO(it);
   if (it.kind === 'hist' && !it.alive) return openGhost(it);
   showArch = it.archive === true; await openMod(it.module);
   if (it.module === 'LIBRARY') return openLib(it.id);
@@ -4644,6 +4647,19 @@ async function openScmsRO(it){
   $('#sDet').innerHTML = `<div class="sh"><div class="tt"><h3>Security case</h3><div class="sub">${esc(o.client || '')}${o.archive === true ? (o.client ? ' · ' : '') + 'archivé' : ''}</div></div><button class="ico sm" id="dX" aria-label="Fermer">${IC.close}</button></div>
     <dl class="det">${row('Waybill', o.waybill ? lnkc(o.waybill) : '')}${row('Client', esc(o.client || ''))}${row('Découverte', o.date_decouverte ? fdateD(o.date_decouverte) : '')}${row('SCMS créé', o.scms_le ? fdate(o.scms_le) : '')}${row('Motif', esc(motifTxt(o)))}${row('Contact client', esc(ct))}</dl>
     ${ph ? `<div class="xh">Photos <small>${o.photos.length}</small></div><div class="pgrid">${ph}</div>` : ''}
+    <p class="m" style="margin-top:14px">Consultation seule.</p>`;
+  $('#dX').onclick = closeDet; $('#mDet').classList.add('on');
+}
+// v258 : CCTV en lecture seule (recherche), pour ceux qui n'ont pas le droit CCTV
+async function openCctvRO(it){
+  let o; try { o = await wait(() => api('cctv_ro', {id: it.id})); } catch (e) { return toast(e.message || 'Dossier introuvable'); }
+  det = {r:null, editing:false, ghost:true};
+  const row = (l, v) => v ? `<dt>${l}</dt><dd>${v}</dd>` : '';
+  const who = e => e ? esc(typeof uName === 'function' ? uName(e) : e) : '';
+  const stp = o.etape_lib || (typeof stLabel === 'function' ? stLabel(o.etape, 'CCTV') : o.etape);
+  $('#sDet').classList.remove('xw', 'syncing');
+  $('#sDet').innerHTML = `<div class="sh"><div class="tt"><h3>Demande CCTV</h3><div class="sub">${esc(o.client || '')}${o.archive === true ? (o.client ? ' · ' : '') + 'archivé' : ''}</div></div><button class="ico sm" id="dX" aria-label="Fermer">${IC.close}</button></div>
+    <dl class="det">${row('Waybill', o.waybill ? lnkc(o.waybill) : '')}${row('Client', esc(o.client || ''))}${row('Étape', esc(stp || '') + (o.etape_le ? ' · ' + fdate(o.etape_le) : '') + (o.etape_par ? ' · ' + who(o.etape_par) : ''))}${row('Demandé le', o.cree_le ? fdate(o.cree_le) : '')}${row('Demandé par', who(o.cree_par))}</dl>
     <p class="m" style="margin-top:14px">Consultation seule.</p>`;
   $('#dX').onclick = closeDet; $('#mDet').classList.add('on');
 }
@@ -7579,7 +7595,7 @@ async function mobLogoGo() {
 }
 function mobClick(e) {
   const b = e.target.closest('[data-a]');
-  if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { mobCamStop(); mobOpenDet(sx.dataset.m, sx.dataset.id); } } return; }
+  if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { mobCamStop(); mobOpenDet(sx.dataset.m, sx.dataset.id); } else if (sx.dataset.m === 'CCTV') openCctvRO({ id: sx.dataset.id }); } return; }
   const a = b.dataset.a, d = b.dataset;
   if (a === 'tab') { if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
   else if (a === 'open') { if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
