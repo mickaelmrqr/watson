@@ -2746,6 +2746,16 @@ html body header #bMsg{display:none!important}
 .acsum summary span{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(255,138,31,.18)}
 .acsl{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}
 .acsr{grid-template-columns:118px minmax(0,1fr) auto;padding:7px 10px;cursor:default}button.acsr{cursor:pointer}
+.acchip{text-transform:none}#aeR .acchip{letter-spacing:.02em}#aeR input{text-transform:uppercase}
+/* ===== v259 ===== */
+/* connexion : seulement le mot WATSON */
+#busy .lgx .lgt{margin:0}
+/* mobile : « Watson » à droite du logo */
+#mob .mlogo .mlw{font-weight:800;font-size:24px;color:#fff;letter-spacing:.01em}
+/* menu PC : entrée sélectionnée = pastille claire + gras */
+#seg .mod.on{background:rgba(255,255,255,.12)!important}
+html[data-theme="light"] #seg .mod.on,html.light #seg .mod.on{background:rgba(20,30,50,.08)!important}
+#seg .mod.on b{font-weight:800!important;color:var(--hi)!important}
 </style>
 </head>
 <body>
@@ -2761,10 +2771,10 @@ html body header #bMsg{display:none!important}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.258</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.259</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.258</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.259</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -2807,7 +2817,7 @@ html body header #bMsg{display:none!important}
 <div class="modal" id="mBand"><div class="sheet" id="band"></div></div>
 <div class="modal" id="mAsk"><div class="sheet"><div class="sh"><div class="tt"><h3 id="askT"></h3></div></div><p id="askP"></p>
   <div class="foot"><button class="p" id="askOk" style="flex:1"></button><button class="s" id="askNo">Annuler</button></div></div></div>
-<div id="busy" aria-label="Chargement"><div class="lg"></div><div class="lgx" aria-hidden="true"><div class="lgh" id="lgH1">a3f9 07c1 e4b2 9d0f</div><div class="lgt"><b id="lgW">WATSON</b></div><div class="lgh" id="lgH2">5be8 c27a 13f6 d90e</div><div class="lgs"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="lgk" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="lgSt">Connexion sécurisée…</span><span class="lgv">AES · TLS 1.3</span></div></div></div>
+<div id="busy" aria-label="Chargement"><div class="lg"></div><div class="lgx" aria-hidden="true"><div class="lgt"><b id="lgW">WATSON</b></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
@@ -6294,6 +6304,8 @@ function navOrder(list) {
   if (!ME.rights.PARTENAIRE && TD_MODS.some(m => ME.rights[m])) base.unshift('TODO');
   // « PPWK » juste après « Todo »
   const pw = base.indexOf('PPWK'); if (pw >= 0) { base.splice(pw, 1); base.splice(base.indexOf('TODO') + 1, 0, 'PPWK'); }
+  // v259 : « Debrief » juste sous « Suivi Spark »
+  { const di = base.indexOf('DEBRIEF'); if (di >= 0 && base.indexOf('SUIVI') >= 0) { base.splice(di, 1); base.splice(base.indexOf('SUIVI') + 1, 0, 'DEBRIEF'); } }
   return base;
 }
 IC.PIN = ic('<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>');
@@ -7037,7 +7049,7 @@ function mobJ(v) { try { const a = JSON.parse(v || '[]'); return Array.isArray(a
 function mobMapLink(a) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a); }
 function mobNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
-function mobLogo() { const l = document.querySelector('header .logo'); if (!l) return ''; const c = l.cloneNode(true), a = c.querySelector('#agz'); if (a) a.remove(); [...c.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); return c.innerHTML; }
+function mobLogo() { const l = document.querySelector('header .logo'); if (!l) return ''; const c = l.cloneNode(true), a = c.querySelector('#agz'); if (a) a.remove(); [...c.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); const w = c.querySelector('.wlg'); return (w ? w.outerHTML : c.innerHTML) + '<span class="mlw">Watson</span>'; }
 function mobAgence() { const a = document.getElementById('agz'); return a ? a.textContent.trim() : ''; }
 // ---------- rendu général
 function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
@@ -7055,7 +7067,7 @@ function mobNavB(v) {
 }
 function mobNav() {
   const it = [['home', 'Accueil', 'home']].concat(mobMods().length ? [['todo', 'À terminer', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], svOk() ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
-  const on = MOB.view;
+  const on = ({mod: 'more', carte: 'more', lib: 'more', ent: 'more', pr: 'more', gen: 'more', photos: 'more'})[MOB.view] || MOB.view;
   return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '"><span class="mnw">' + mi(x[2], 34) + mobNavB(x[0]) + '</span>' + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
 function mobRender() {
@@ -7066,6 +7078,7 @@ function mobRender() {
   else if (v === 'detail') h = mobDetail(); else if (v === 'scan') h = mobScan(); else if (v === 'live') h = mobLive(); else if (v === 'speed') h = mobSpeed();
   else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'photos') h = mobPhotos(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
   const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
+  if (!nav && !h.includes('class="mnav"') && !((v === 'scan' && !MOB.form) || v === 'speed' || v === 'live')) nav = true;   // v259 : menu du bas partout sauf écrans caméra
   e.dataset.v = v; e.innerHTML = h + (nav ? mobNav() : '');
   const nv = e.querySelector('.mvid'); if (ov && nv) { nv.replaceWith(ov); try { const pv = ov.querySelector('video'); if (pv && pv.paused) pv.play(); } catch (x) {} }
   const b = e.querySelector('.mbody'); if (b && same) b.scrollTop = keep; mobAfter();
@@ -9442,16 +9455,33 @@ async function actMount(box, openId) {
   box.querySelector('#acNew').onclick = () => actEdit(null, () => { ps(); draw(); });
   box.querySelector('#acList').onclick = e => { const r = e.target.closest('[data-act]'); if (r) actEdit(r.dataset.act, () => { ps(); draw(); }); };
   if (ACT.t) { ps(); draw(); }
+  try { if (ME.rights.ENTREPRISES && !cache.ENTREPRISES) api('ent_list').then(r => { cache.ENTREPRISES = r; }).catch(() => {}); } catch (e) {}
+  try { if (ME.rights.PR && !cache.PR) prLoad(); } catch (e) {}
   try { await actLoad(true); } catch (e) { const el = box.querySelector('#acList'); if (el) el.innerHTML = '<p class="mpb">' + esc(e.message) + '</p>'; return; }
   ps(); draw();
   const oid = openId || ACT.open; ACT.open = null; if (oid && ACT.items.some(a => a.id === oid)) actEdit(oid, () => { ps(); draw(); });
 }
+// v259 : routes au même format que les entreprises, points relais et zones de la carte (majuscules, sans espace)
+const actRt = s => String(s || '').toUpperCase().replace(/\s+/g, '').trim();
+function actRoutes() {
+  const s = new Set();
+  const add = v => { const r = actRt(v); if (r && r.length <= 12) s.add(r); };
+  try { Object.keys(ZCOL).forEach(add); ZBIG.forEach(add); } catch (e) {}
+  try { (cache.ENTREPRISES || []).forEach(r => entR(r).forEach(x => add(x.nom))); } catch (e) {}
+  try { (cache.PR || []).forEach(r => add(prRoute(r))); } catch (e) {}
+  try { if (ACT.zr) Object.values(ACT.zr).forEach(add); } catch (e) {}
+  ACT.items.forEach(a => (a.routes || []).forEach(add));
+  return [...s].sort();
+}
 function actChips(id, arr, ph) {
-  return '<div class="acchips" id="' + id + '">' + arr.map(v => '<span class="acchip">' + esc(v) + '<button type="button" data-rm="' + esc(v) + '" aria-label="Retirer ' + esc(v) + '">✕</button></span>').join('') + '<input placeholder="' + ph + '" autocomplete="off"></div>';
+  const rt = id === 'aeR';
+  return '<div class="acchips" id="' + id + '">' + arr.map(v => '<span class="acchip">' + esc(v) + '<button type="button" data-rm="' + esc(v) + '" aria-label="Retirer ' + esc(v) + '">✕</button></span>').join('') + '<input placeholder="' + ph + '" autocomplete="off"' + (rt ? ' list="acRL" autocapitalize="characters" spellcheck="false"' : '') + '></div>' +
+    (rt ? '<datalist id="acRL">' + actRoutes().filter(r => !arr.includes(r)).map(r => '<option value="' + esc(r) + '">').join('') + '</datalist>' : '');
 }
 function actChipsBind(el, arr, redraw) {
-  const inp = el.querySelector('input');
-  const add = () => { inp.value.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean).forEach(v => { if (!arr.includes(v)) arr.push(v); }); inp.value = ''; redraw(); setTimeout(() => { const i2 = document.querySelector('#' + el.id + ' input'); if (i2) i2.focus(); }, 0); };
+  const inp = el.querySelector('input'), rt = el.id === 'aeR';
+  if (rt) inp.addEventListener('input', e => { const p = inp.selectionStart; inp.value = inp.value.toUpperCase(); try { inp.setSelectionRange(p, p); } catch (x) {} if (e.inputType === 'insertReplacementText' || (!e.inputType && actRoutes().includes(actRt(inp.value)))) add(); });
+  const add = () => { inp.value.split(/[\s,;]+/).map(s => rt ? actRt(s) : s.trim()).filter(Boolean).forEach(v => { if (!arr.includes(v)) arr.push(v); }); inp.value = ''; redraw(); setTimeout(() => { const i2 = document.querySelector('#' + el.id + ' input'); if (i2) i2.focus(); }, 0); };
   inp.onkeydown = e => { if (e.key === 'Enter' || e.key === ',' || e.key === ';') { e.preventDefault(); add(); } else if (e.key === 'Backspace' && !inp.value && arr.length) { arr.pop(); redraw(); } };
   inp.onblur = () => { if (inp.value.trim()) add(); };
   inp.onpaste = () => setTimeout(() => { if (/[\s,;]/.test(inp.value.trim())) add(); }, 0);
@@ -9461,6 +9491,8 @@ function actEdit(id, after) {
   const src = id ? ACT.items.find(a => a.id === id) : null;
   const a = JSON.parse(JSON.stringify(src || { statut: 'OUVERTE', routes: [], partenaire: '', type_id: '', probleme: '', bordereaux: [], action: '', kpis: [], solution: '', cloture: '', liens: [] }));
   a.kpis = (a.kpis || []).map(k => Object.assign({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', pts: [] }, k));
+  a.routes = [...new Set((a.routes || []).map(actRt).filter(Boolean))];
+  try { if (!ACT.zr && typeof ZD !== 'undefined' && ZD) ZD.then(z => { if (z) { ACT.zr = z.rc || {}; const dl = document.getElementById('acRL'); if (dl) { const cur = new Set([...dl.options].map(o => o.value)); actRoutes().forEach(r => { if (!cur.has(r)) dl.insertAdjacentHTML('beforeend', '<option value="' + esc(r) + '">'); }); } } }).catch(() => {}); } catch (e) {}
   let ov = document.getElementById('actE'); if (!ov) { ov = document.createElement('div'); ov.id = 'actE'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
   let dirty = false; const types = ACT.types.filter(t => t.actif || t.id === a.type_id);
   const close = force => { if (dirty && !force && !confirm2()) return; ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', esc2); };
@@ -9484,7 +9516,7 @@ function actEdit(id, after) {
       '<div class="acg2"><label>Partenaire<select id="aeP"><option value="">—</option>' + plist.map(e => '<option value="' + esc(e) + '"' + (a.partenaire === e ? ' selected' : '') + '>' + esc(actPName(e)) + '</option>').join('') + '</select></label>' +
       '<label>Type de problème<select id="aeT"><option value="">—</option>' + types.map(t => '<option value="' + esc(t.id) + '"' + (a.type_id === t.id ? ' selected' : '') + '>' + esc(t.libelle) + '</option>').join('') + '</select>' + (types.length ? '' : '<small class="acdim">La liste se gère dans Administration › Types de problème.</small>') + '</label></div>' +
       (pv.length ? '<div class="acprev"><b>Déjà vu ' + pv.length + ' fois</b> pour ce partenaire et ce type. Coche les actions liées :' + pv.map(x => '<label><input type="checkbox" data-ln="' + esc(x.id) + '"' + ((a.liens || []).includes(x.id) ? ' checked' : '') + '><span>' + actDay(x.cree_le) + ' · ' + esc((ACT_ST[x.statut] || ACT_ST.OUVERTE)[0]) + ' · ' + esc(String(x.probleme || '—').slice(0, 90)) + '</span></label>').join('') + '</div>' : '') +
-      '<div class="acg2"><div><div class="aclab">Route(s)</div>' + actChips('aeR', a.routes, 'Ex. SX12-A puis Entrée') + '</div><div><div class="aclab">Bordereaux</div>' + actChips('aeB', a.bordereaux, 'Colle ou saisis, puis Entrée') + '</div></div>' +
+      '<div class="acg2"><div><div class="aclab">Route(s)</div>' + actChips('aeR', a.routes, 'Ex. SXEA puis Entrée') + '</div><div><div class="aclab">Bordereaux</div>' + actChips('aeB', a.bordereaux, 'Colle ou saisis, puis Entrée') + '</div></div>' +
       '<label>Problème identifié<textarea id="aePb" rows="3">' + esc(a.probleme) + '</textarea></label>' +
       '<label>Action<textarea id="aeAc" rows="3">' + esc(a.action) + '</textarea></label>' +
       '<div class="aclab">Chiffres à surveiller (KPI)</div><div id="aeK">' + a.kpis.map(kpiHtml).join('') + '</div><button type="button" class="s" id="aeKAdd">' + IC.plus + 'Ajouter un indicateur</button>' +
@@ -9498,7 +9530,7 @@ function actEdit(id, after) {
     const v = s => { const e = ov.querySelector(s); return e ? e.value : ''; };
     a.partenaire = v('#aeP'); a.type_id = v('#aeT'); a.probleme = v('#aePb'); a.action = v('#aeAc'); a.solution = v('#aeSo'); a.cloture = v('#aeCl');
     ov.querySelectorAll('.ackpi').forEach(el => { const k = a.kpis[+el.dataset.k]; if (!k) return; k.nom = el.querySelector('.ack-n').value; k.unite = el.querySelector('.ack-u').value; });
-    ['#aeR', '#aeB'].forEach(s => { const i = ov.querySelector(s + ' input'); if (i && i.value.trim()) { const arr = s === '#aeR' ? a.routes : a.bordereaux; i.value.split(/[\s,;]+/).filter(Boolean).forEach(x => { if (!arr.includes(x)) arr.push(x); }); i.value = ''; } });
+    ['#aeR', '#aeB'].forEach(s => { const i = ov.querySelector(s + ' input'); if (i && i.value.trim()) { const arr = s === '#aeR' ? a.routes : a.bordereaux; i.value.split(/[\s,;]+/).map(x => s === '#aeR' ? actRt(x) : x).filter(Boolean).forEach(x => { if (!arr.includes(x)) arr.push(x); }); i.value = ''; } });
     a.liens = [...ov.querySelectorAll('[data-ln]')].filter(c => c.checked).map(c => c.dataset.ln).concat((a.liens || []).filter(x => !ov.querySelector('[data-ln="' + x + '"]')));
   };
   const redraw = () => { read(); const y = ov.querySelector('.acf') ? ov.querySelector('.acf').scrollTop : 0; draw(); const f = ov.querySelector('.acf'); if (f) f.scrollTop = y; };
@@ -9598,12 +9630,12 @@ async function actTypesEdit() {
     const on = !!(bz && bz.classList.contains('on') && lg && !lg.classList.contains('hide') && !document.hidden);
     if (!on) { was = false; return; }
     if (!was) { was = true; f = 0; }
-    if (still) { W.textContent = T; box.classList.remove('scr'); St.textContent = 'Connexion sécurisée…'; return; }
+    if (still) { W.textContent = T; box.classList.remove('scr'); return; }
     f = (f + 1) % 60;   // ≈ 5,4 s : 2,2 s de décodage puis le mot reste affiché
-    H1.textContent = row(); H2.textContent = row();
+    if (H1) H1.textContent = row(); if (H2) H2.textContent = row();
     const k = f < 24 ? Math.floor(f / 4) : 6, scr = k < 6;
     W.textContent = T.split('').map((c, i) => i < k ? c : LT[Math.random() * LT.length | 0]).join('');
-    box.classList.toggle('scr', scr); const t = scr ? 'Connexion sécurisée…' : 'Canal chiffré établi'; if (St.textContent !== t) St.textContent = t;
+    box.classList.toggle('scr', scr); if (St) { const t = scr ? 'Connexion sécurisée…' : 'Canal chiffré établi'; if (St.textContent !== t) St.textContent = t; }
   }, 90);
 })();
 </script>
