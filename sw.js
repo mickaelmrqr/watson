@@ -1,5 +1,5 @@
 // Service worker minimal : rend l'appli installable et met en cache l'interface (pas les données)
-const C = 'watson-v90';
+const C = 'watson-v91';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'config.js', 'icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== 'watson-push').map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
@@ -25,8 +25,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   const envoi = (n, plus) => affiche.push(self.registration.showNotification((n.type === 'tel' ? 'Numéro' : 'Lien') + ' envoyé par ' + n.de, {body: [n.mot, n.valeur].filter(Boolean).join('\n') + (plus ? '\n+ ' + plus + ' autre(s) envoi(s)' : ''), icon: 'icon-192.png', tag: 'e' + n.id, data: {envoi: true}}));
   const alerte = n => affiche.push(self.registration.showNotification(n.titre || 'Watson', {body: n.texte || '', icon: 'icon-192.png', tag: 'a' + n.id, data: {alerte: true, module: n.module, ref: n.ref}}));
   if (en.length) envoi(en[0], en.length - 1);
-  al.slice(0, 3).forEach(alerte);
-  if (al.length > 3) affiche.push(self.registration.showNotification('Watson', {body: '+ ' + (al.length - 3) + ' autre(s) alerte(s)', icon: 'icon-192.png', tag: 'plus', data: {alerte: true}}));
+  al.forEach(alerte); // v263 : toutes les alertes, une par une
   // rien de nouveau : on réaffiche la dernière (même étiquette, sans nouvelle sonnerie), sinon un message simple
   if (!affiche.length) {
     if (alertes[0]) alerte(alertes[0]); else if (envois[0]) envoi(envois[0], 0);

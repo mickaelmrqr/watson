@@ -2782,10 +2782,10 @@ html[data-theme="light"] #seg .mod.on,html.light #seg .mod.on{background:rgba(20
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.262</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.263</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.262</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.263</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -5918,6 +5918,8 @@ $('#sRec').addEventListener('click', e => { const b = e.target.closest('[data-ev
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
   if (e.data && e.data.envoi && ME) envRecus();
   // v260 : toucher une alerte sur le téléphone ouvre le dossier concerné
+  // v263 : un message ouvre sa conversation
+  if (e.data && e.data.alerte && e.data.module === 'MSG' && ME) { const p = String(e.data.ref || '').split('|'); openMsg(); if (p[0]) openThread(p[0], p[1] || ''); return; }
   if (e.data && e.data.alerte && ME) Promise.resolve(pollNotifs()).catch(() => {}).then(() => { const n = (NOT.items || []).find(x => e.data.ref && String(x.ref_id) === String(e.data.ref) && x.module === e.data.module); if (n) openNotif(n); });
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ME && envActif()) envVoirNouveaux(); });
@@ -7216,7 +7218,7 @@ function mobList(kind) {
 function mobModList() {
   const m = MOB.lm, q = mobNorm(MOB.q), L = (cache[m] || []).filter(r => r.archive !== true && (!q || mobNorm([r.waybill, mobName(m, r), r.demande, r.motif_cb].join(' ')).includes(q)));
   const rows = L.slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le))).slice(0, 80);
-  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody"><div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
+  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody">' + (m === 'SECURITY' && mobScmsAdm() ? '<button class="mgo" data-a="scmsnew">Nouveau SCMS</button>' : '') + '<div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
 }
 async function mobOpenMod(m) {
   MOB.lm = m; MOB.q = ''; MOB.back = 'home'; MOB.loading = !cache[m]; mobGo('mod');
@@ -7472,11 +7474,19 @@ function mobScan() {
     '<div class="mlab">Catégorie</div><div class="mcats">' + opts.map(o => '<button data-a="fcat" data-v="' + esc(o[0]) + '" class="' + (sel === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
     (has('nom_client') ? '<label>Nom client<input id="fNom" value="' + esc(f.nom || '') + '"></label>' : '') + (mod === 'SPARK' && has('problemes') ? mobProbs(f) : '') + (has('remarque') ? '<label>Remarque<textarea id="fRem" rows="3">' + esc(f.rem || '') + '</textarea></label>' : '') + (mod === 'SPARK' && has('wrong_ok') ? mobWok(f) : '') + '<button class="mgo' + (MOB.busy ? ' mbusy' : '') + '" data-a="fsave"' + (MOB.busy ? ' disabled' : '') + '>' + (MOB.busy ? '<span class="mspin"></span>Création…' : 'Créer') + '</button></div>';
 }
+// v263 : un admin LSR crée un SCMS depuis le mobile avec la même fiche que sur PC (photos comprises)
+const mobScmsAdm = () => ME.rights.SECURITY === 'admin';
+function mobScmsNew(code) {
+  if (!mobScmsAdm()) return;
+  mobSheetClose(); cur = 'SECURITY'; showArch = false; rows = cache.SECURITY || (cache.SECURITY = []); openDetail(null, true);
+  const w = document.getElementById('f_waybill'); if (w && code) { w.value = code; w.dispatchEvent(new Event('input', {bubbles: true})); }
+}
 // v261 : 4 grosses tuiles (AWB, HP, DOM, Spark) puis les catégories PPWK (un seul toucher)
 function mobChoose(a) {
   const td = mobMods().filter(mobWr), pc = mobWr('PPWK') ? mobCats().map(c => [String(c.id), c.libelle]) : [];
   const btn = (k, v, lab, col) => '<button data-a="' + a + '" data-k="' + k + '" data-v="' + esc(v) + '" class="' + (mobLast(k) === v ? 'mon' : '') + '" style="--c:' + col + '">' + esc(lab) + '</button>';
-  const h = (td.length ? '<div class="mtg mpick">' + td.map(m => btn('todo', m, MOB_LAB[m] || m, TD_COL[m])).join('') + '</div>' : '') +
+  const sc = a === 'fpick' && mobScmsAdm() ? btn('scms', 'SECURITY', 'SCMS', '#ef4444') : '';
+  const h = (td.length || sc ? '<div class="mtg mpick">' + td.map(m => btn('todo', m, MOB_LAB[m] || m, TD_COL[m])).join('') + sc + '</div>' : '') +
     (pc.length ? '<div class="mpsep">PPWK</div><div class="mpl">' + pc.map(o => btn('ppwk', o[0], o[1], '#a66a3e')).join('') + '</div>' : '');
   return h || '<p class="mmpty">Tu n’as pas le droit de créer de dossier.</p>';
 }
@@ -7728,6 +7738,8 @@ function mobClick(e) {
   else if (a === 'ftype') { MOB.form.type = d.v; const L = mobLast(d.v); if (d.v === 'ppwk') { const cs = mobCats(); MOB.form.cat = cs.some(c => String(c.id) === L) ? L : (cs[0] ? String(cs[0].id) : ''); } else { const ms = mobMods().filter(mobWr); MOB.form.mod = ms.includes(L) ? L : ms[0] || ''; } mobRender(); }
   else if (a === 'fcat') { mobFormRead(); if (MOB.form.type === 'ppwk') MOB.form.cat = d.v; else MOB.form.mod = d.v; mobRender(); }
   else if (a === 'fsave') mobFormSave()
+  else if (a === 'scmsnew') mobScmsNew('');
+  else if (a === 'fpick' && d.k === 'scms') { const f = MOB.form; if (!f) return; const code = f.code; MOB.form = null; mobOpenMod('SECURITY'); mobScmsNew(code); }
   else if (a === 'fpick') { const f = MOB.form; if (!f) return; f.type = d.k; if (d.k === 'ppwk') f.cat = d.v; else f.mod = d.v; mobRender(); }
   else if (a === 'spick') { const S = MOB.speed; if (!S) return; S.type = d.k; if (d.k === 'ppwk') S.cat = d.v; else S.mod = d.v; S.step = 2; S.codes = []; mobRender(); }
   else if (a === 'fprob') { mobFormRead(); const f = MOB.form; f.pb = f.pb || []; const k = f.pb.indexOf(d.v); if (k >= 0) f.pb.splice(k, 1); else f.pb.push(d.v); mobRender(); }
