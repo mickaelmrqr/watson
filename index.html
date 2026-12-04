@@ -2782,10 +2782,10 @@ html[data-theme="light"] #seg .mod.on,html.light #seg .mod.on{background:rgba(20
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.261</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.262</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.261</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.262</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -6270,6 +6270,7 @@ async function renderUsers(el){
         <div class="uact"><label class="uswl">${sw('a_' + u.email, u.actif, `data-act="${esc(u.email)}"`)}<span>Compte actif</span></label><button class="s" data-conn="${esc(u.email)}" data-nm="${esc(u.prenom)}">Connexions</button></div>
         ${u.email === ME.email ? '' : `<button class="s warn" data-udel="${esc(u.email)}">${IC.trash}Supprimer le compte</button>`}</div>
       <div class="ubd">
+        ${u.email === ME.email ? '' : `<div class="usec"><h5>Adresse e-mail Google</h5><div class="frm"><label for="uNm">Nouvelle adresse</label><input id="uNm" type="email" autocomplete="off" maxlength="120" placeholder="${esc(u.email)}"></div><button type="button" class="s" id="uNmOk">Changer l’adresse</button></div>`}
         ${AGS.length > 1 ? `<div class="usec"><h5>Agences</h5><div class="chips" id="uAgs">${agCases(u.agences || [])}</div><label class="agmain">Agence principale, ouverte par défaut <select id="uAgMain">${agOpts(u.agences || [], (u.agences || [])[0])}</select></label></div>` : ''}
         <div class="usec"><h5>Accès aux pages</h5><div class="ugrid">${u.rights.PARTENAIRE ? '' : `<div class="umod"><b>Dossiers</b><label class="chk"><input type="checkbox" data-tdo="${esc(u.email)}"${u.rights.SANS_TODO ? '' : ' checked'}>Peut utiliser AWB, HP, DOM, Spark</label></div>`}${MU.map(([m, l]) => `<div class="umod"><b>${l}</b>${seg(u, m)}</div>`).join('')}</div></div>
         <div class="urow">
@@ -6300,6 +6301,17 @@ async function renderUsers(el){
     else if (t.dataset.u) saveUs({email:t.dataset.u, rights:{[t.dataset.m]: t.value}});
   };
   box.onclick = async e => {
+    if (e.target.closest('#uNmOk')) {
+      const nv = $('#uNm').value.trim().toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(nv)) return toast('Adresse e-mail non valide');
+      if (us.some(x => x.email === nv)) return toast('Cette adresse est déjà utilisée par un autre compte');
+      if (!await ask('Changer l’adresse e-mail ?', full(u) + ' : ' + u.email + ' devient ' + nv + '. Ses dossiers, messages, absences, groupes et droits suivent. L’ancienne adresse ne pourra plus se connecter.', 'Changer')) return;
+      try {
+        await wait(() => api('users_email', {email: u.email, nouveau: nv}), true);
+        us = US = await wait(() => api('users_list')); ANU.t = 0; ABS.t = 0; GRPD = null; grid(); toast('Adresse modifiée'); details(nv);
+      } catch (err) { toast(err.message); }
+      return;
+    }
     if (e.target.closest('#uPhB')) return $('#uPhF').click();
     if (e.target.closest('#uPhX')) return setPhoto('');
     const g = e.target.closest('[data-lv]');
