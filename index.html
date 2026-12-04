@@ -2767,6 +2767,9 @@ html body header #bMsg{display:none!important}
 #seg .mod.on{background:rgba(255,255,255,.12)!important}
 html[data-theme="light"] #seg .mod.on,html.light #seg .mod.on{background:rgba(20,30,50,.08)!important}
 #seg .mod.on b{font-weight:800!important;color:var(--hi)!important}
+/* v267 : titre et bordereau des cartes un peu plus petits */
+:root:root:root:root:root:root:root:root:root:root #main .card .r1 .name{font-size:17px!important}
+:root:root:root:root:root:root:root:root:root:root #main .card .refs,:root:root:root:root:root:root:root:root:root:root #main .card .refs .rc,:root:root:root:root:root:root:root:root:root:root #main .card .refs a.ref,:root:root:root:root:root:root:root:root:root:root #main .card .r1 .refs a.ref{font-size:15.5px!important}
 /* v264-265 : menu de gauche (icônes et textes plus grands, fond de couleur par page) */
 html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app:not(.hide){grid-template-columns:228px minmax(0,1fr)!important}
 html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{height:45px!important;gap:12px!important;padding-left:12px!important}
@@ -2793,10 +2796,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.266</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.267</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.266</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.267</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -3292,14 +3295,14 @@ function buildNav(){
   const inGrp = new Set();
   const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin' && cctvDem()) : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
   const gh = '';
-  const rest = (() => { const out = []; let done = false; const plus = cctvDem() ? `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>` : ''; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) out.push(`<button class="mod" data-m="LSR"><span class="mi">${IC.CCTV}</span><span><b>LSR</b></span></button>`); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
+  const rest = (() => { const out = []; let done = false; const plus = cctvDem() ? `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>` : ''; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) ['SECURITY', 'CCTV'].forEach(x => { if (ME.rights[x]) out.push(`<button class="mod" data-m="${x}"><span class="mi">${IC[x]}</span><span><b>${x === 'SECURITY' ? 'SCMS' : 'CCTV'}</b></span></button>`); }); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
   $('#nav').innerHTML = `<div class="mods" id="seg">${io('_home', 'Accueil', IC.home)}${gh}${rest}${mods.includes('LIBRARY') ? '<button class="mod" data-m="LIBRARY"><span class="mi">' + IC.LIBRARY + '</span><span><b>Bibliothèque</b></span></button>' : ''}${isAdmin() ? '<button class="mod" data-m="ADMIN"><span class="mi">' + IC.admin + '</span><span><b>Administration</b></span></button>' : ''}${window.rmOk && window.rmOk() ? '<button class="mod" data-m="ROADMAP"><span class="mi">' + ic('<circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v3"/><path d="M5 14v3"/><path d="M11 5h10"/><path d="M11 12h7"/><path d="M11 19h9"/>') + '</span><span><b>RoadMap</b></span></button>' : ''}</div>`;
   $('#bLib').innerHTML = IC.LIBRARY; $('#bLib').classList.add('hide');
   $('#seg').onclick = e => {
     const gb = e.target.closest('.gb');
     if (gb) { const w = gb.parentElement, was = w.classList.contains('open'); closeGm(); if (!was) { w.classList.add('open'); gb.setAttribute('aria-expanded', 'true'); } return; }
     const b = e.target.closest('button');
-    if (b && b.dataset.m) { closeGm(); showArch = false; const nw = b.dataset.new || (b.dataset.m === 'CCTV' && ME.rights.CCTV !== 'admin' && cctvDem()); Promise.resolve(openMod(b.dataset.m)).then(() => { if (nw) openDetail(null, true); }); }
+    if (b && b.dataset.m) { closeGm(); showArch = false; const nw = b.dataset.new || (b.dataset.m === 'CCTV' && !lsrOk() && ME.rights.CCTV !== 'admin' && cctvDem()); Promise.resolve(openMod(b.dataset.m)).then(() => { if (nw) openDetail(null, true); }); }
   };
   if (window.__navMO) window.__navMO.disconnect();
   window.__navMO = new MutationObserver(navSync); window.__navMO.observe($('#seg'), {subtree:true, attributes:true, attributeFilter:['class']});
@@ -3342,12 +3345,13 @@ function navBadges(){
     const af = k => (cache[k] || []).filter(x => x.etape === 'A_FAIRE').length;
     if (TD_MODS.includes(m)) return (cache[m] || []).filter(x => x.archive !== true && tdRank(m, x) < 2).length;
     if (m === 'PPWK') return af(m);
+    if (m === 'SECURITY' || (m === 'CCTV' && ME.rights.CCTV === 'admin')) return (cache[m] || []).filter(x => secRank(m, x) < 2).length;
     if (m === 'LSR') { let n = 0; try { const ids = new Set(); const w = document.createElement('div'); w.innerHTML = lsrTile(); w.querySelectorAll('.hls .hli[data-id]').forEach(b => ids.add(String(b.dataset.id))); n = ids.size; if (ME.rights.CCTV === 'admin') n += af('CCTV'); if (ME.rights.SECURITY) n += (cache.SECURITY || []).filter(x => x.etape === 'A_FAIRE' && !ids.has(String(x.id))).length; } catch (e) {} return n; }
     if (m === 'ENTREPRISES') { try { return entNR(cache.ENTREPRISES || []); } catch (e) { return 0; } }
     if (m === 'SUIVI') return window.svTodo ? window.svTodo() : 0;
     return 0;
   };
-  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (['AWB', 'HP', 'SPARK', 'DOM', 'LSR', 'ENTREPRISES', 'SUIVI'].indexOf(m) < 0) return; const n = cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
+  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (b.dataset.new || ['AWB', 'HP', 'SPARK', 'DOM', 'SECURITY', 'CCTV', 'ENTREPRISES', 'SUIVI'].indexOf(m) < 0) return; const n = cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
 }
 (function(){ let q = 0; const mark = () => { q = 0; document.querySelectorAll('button:not(.ic0)').forEach(b => { if (!b.textContent.trim() && b.querySelector('svg')) b.classList.add('ic0'); }); }; const go = () => { mark(); new MutationObserver(() => { if (!q) q = requestAnimationFrame(mark); }).observe(document.body, {childList: true, subtree: true}); }; if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
 (function(){
@@ -4125,24 +4129,60 @@ function homeTile(m){
 let lsrPage = false;
 const lsrOk = () => !!ME.rights.SECURITY;
 function focusMod(m){ cur = m; rows = cache[key()] || []; }
+// v267 : une page SCMS et une page CCTV, en colonnes En cours / Alertes / Terminés comme AWB, DOM, HP
+// 0 = rouge, 1 = orange, 2 = le reste. SCMS : rouge « à créer » ; orange relance, client à contacter, plus de 30 jours. CCTV : comme AWB
+function secRank(m, r){
+  if (r.archive === true || kindOfM(m, r) === 'ok') return 2;
+  if (m === 'CCTV') return r.etape === 'A_FAIRE' ? (ouvrePasse(r.etape_le || r.cree_le) ? 0 : 1) : 2;
+  if (scmsMissing(r)) return 0;
+  return (scmsRel(r) || (r.contacter_client === true && !r.contact_fait_le) || (r.cree_le && Date.now() - new Date(r.cree_le).getTime() > 30 * 864e5)) ? 1 : 2;
+}
+let secSeq = 0;
+const secOn = () => document.getElementById('secPage');
+function secDraw(){
+  const pg = secOn(); if (!pg) return;
+  const m = pg.dataset.m, keep = [cur, rows];
+  cur = m; rows = cache[key()] || [];
+  const loading = !cache[key()], date = (r, k) => String(r[k] || '');
+  const ord = {}; stepsOf(m).forEach((x, i) => ord[x.code] = x.code === 'EN_ATTENTE' ? 50 : i);
+  const open = rows.filter(r => kindOfM(m, r) !== 'ok');
+  pg.querySelectorAll('.tdc').forEach(c => {
+    const part = c.dataset.part, list = c.querySelector('.tdl');
+    const l = part === 'arch' ? rows.slice().sort((a, b) => date(b, 'archive_le').localeCompare(date(a, 'archive_le')))
+      : part === 'ok' ? rows.filter(r => kindOfM(m, r) === 'ok').sort((a, b) => date(b, 'etape_le').localeCompare(date(a, 'etape_le')))
+      : part === 'al' ? open.filter(r => secRank(m, r) < 2).sort((a, b) => secRank(m, a) - secRank(m, b) || date(a, 'cree_le').localeCompare(date(b, 'cree_le')))
+      : open.filter(r => secRank(m, r) === 2).sort((a, b) => (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || date(b, 'cree_le').localeCompare(date(a, 'cree_le')));
+    let h = '';
+    if (loading) h = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
+    else if (!l.length) h = '<div class="empty">Rien ici.</div>';
+    else if (part === 'al') h = (m === 'SECURITY' ? [[0, 'SCMS à créer', 'r'], [1, 'À suivre', 'o']] : [[0, 'Retards', 'r'], [1, 'À faire', 'o']]).map(([k, t, cl]) => { const x = l.filter(r => secRank(m, r) === k); return x.length ? `<div class="tdsub ${cl}">${t} · ${x.length}</div>` + x.map(card).join('') : ''; }).join('');
+    else h = l.map(card).join('');
+    list.innerHTML = h;
+    c.querySelector('.tdch small').textContent = loading ? '' : l.length;
+  });
+  visTag();
+  cur = keep[0]; rows = keep[1];
+}
 async function renderLsrPage(want){
   lsrPage = true;
-  const ms = ['SECURITY', 'CCTV'].filter(m => ME.rights[m]);
-  for (const mm of ms) {
-    if (!lsrPage) return;
-    focusMod(mm);
-    if (!cache[key()]) { try { cache[key()] = await wait(() => api('list', {module: mm, archives: showArch})); } catch (e) { return toast(e.message); } }
-  }
-  if (!lsrPage) return;
-  const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && (m !== 'CCTV' || cctvDem());
-  $('#main').innerHTML = `<div class="lsr${ms.length > 1 ? '' : ' one'}" id="lsr">${ms.includes('SECURITY') ? `<section class="lcol absb" id="col_SECURITY"><div class="abh"><h3>SCMS</h3><div class="abr">${lsrOk() ? `<button class="s" id="bArchL">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>` : ''}${canNew('SECURITY') && !showArch ? `<button class="s" id="bNewS">${IC.plus}Nouveau</button>` : ''}</div></div><div class="grid" id="list_SECURITY"></div></section>` : ''}${ms.includes('CCTV') ? `<section class="lcol absb" id="col_CCTV"><div class="abh"><h3>Demandes de CCTV</h3><div class="abr">${canNew('CCTV') && !showArch ? `<button class="s" id="bNewC">${IC.CCTVplus}Demander une CCTV</button>` : ''}</div></div><div class="grid" id="list_CCTV"></div></section>` : ''}</div>`;
-  ms.forEach(mm => { $('#col_' + mm).addEventListener('click', () => focusMod(mm), true); $('#list_' + mm).onclick = onListClick; });
-  if ($('#bArchL')) $('#bArchL').onclick = () => { showArch = !showArch; openMod(want); };
-  if ($('#bNewC')) $('#bNewC').onclick = () => { focusMod('CCTV'); openDetail(null, true); };
-  if ($('#bNewS')) $('#bNewS').onclick = () => { focusMod('SECURITY'); openDetail(null, true); };
-  ms.forEach(mm => { focusMod(mm); drawCards(); });
-  focusMod(ms.includes(want) ? want : ms[0]);
-  ms.forEach(async mm => { const k = mm + (showArch ? '_a' : ''); try { const fresh = await api('list', {module: mm, archives: showArch}); if (pending > 0 || !lsrPage || k !== mm + (showArch ? '_a' : '')) return; cache[k] = fresh; const keep = cur; focusMod(mm); relinkDet(); drawCards(); focusMod(keep); } catch (e) {} });
+  const m = want === 'CCTV' && ME.rights.CCTV ? 'CCTV' : 'SECURITY', seq = ++secSeq;
+  focusMod(m);
+  if (!cache[key()]) { try { cache[key()] = await wait(() => api('list', {module: m, archives: showArch})); } catch (e) { return toast(e.message); } }
+  if (!lsrPage || seq !== secSeq) return;
+  focusMod(m);
+  const canNew = ['ecriture', 'admin'].includes(ME.rights[m]) && (m !== 'CCTV' || cctvDem()) && !showArch;
+  const color = '#ee4650', nv = m === 'CCTV' ? 'Demander une CCTV' : 'Nouveau';
+  const cols = showArch ? [['arch', 'Archives', color]] : TD_PARTS.map(([p, l, c]) => [p, l, c || color]);
+  const title = (m === 'CCTV' ? 'CCTV' : 'SCMS') + (showArch ? ' · Archives' : '');
+  $('#main').innerHTML = `<div class="pg absb" data-m="${m}" id="secPage"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="secArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${canNew ? `<button class="s" id="secNew">${m === 'CCTV' ? IC.CCTVplus : IC.plus}${nv}</button>` : ''}</div></div><div class="tdp" style="--tdn:${cols.length}">${cols.map(([p, l, c]) => `<section class="tdc" data-m="${m}" data-part="${p}" style="--c:${c}"><div class="tdch"><b>${l}</b><small></small><span style="flex:1"></span>${canNew && p === 'o' ? `<button class="ico sm" data-new="${m}" title="${nv}" aria-label="${nv}">${IC.plus}</button>` : ''}</div><div class="tdl" id="list_${m}_${p}"></div></section>`).join('')}</div></div>`;
+  const box = $('#secPage');
+  box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
+  const add = () => { focusMod(m); openDetail(null, true); };
+  box.querySelectorAll('[data-new], #secNew').forEach(b => b.onclick = add);
+  $('#secArch').onclick = () => { showArch = !showArch; openMod(m); };
+  secDraw(); drawTiles();
+  const k = key();
+  api('list', {module: m, archives: showArch}).then(fresh => { if (pending > 0 || !lsrPage || seq !== secSeq) return; cache[k] = fresh; focusMod(m); relinkDet(); drawCards(); }).catch(() => {});
 }
 function lsrTile(){
   const hs = !!ME.rights.SECURITY, adm = ME.rights.CCTV === 'admin', rs = cache.SECURITY, rc = cache.CCTV;
@@ -4351,7 +4391,7 @@ sdot(); setSync();
 async function openMod(m){ if (m === 'ENTREPRISES' || m === 'PR') { PGT.ANNUAIRE = m === 'PR' ? 'pr' : 'ent'; m = 'ANNUAIRE'; } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
-  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : (m === 'SECURITY' || m === 'CCTV') && lsrOk() ? 'LSR' : m) && !b.dataset.new));
+  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : m) && !b.dataset.new));
   moveInd();
   if (isTd) { $('#bSet').classList.remove('on'); return renderTodo(m); }
   if (m === '_home') return renderHome();
@@ -4407,6 +4447,7 @@ function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c =
 function drawCards(...a){ const x = drawCards0(...a); visTag(); return x; }
 function drawCards0(){
   if (todoOn()) { tdDraw(); drawTiles(); return; }
+  if (secOn()) { secDraw(); drawTiles(); return; }
   const list = $('#list') || $('#list_' + cur); if (!list) return;
   const ord = {}; stepsOf(cur).forEach((x, i) => ord[x.code] = x.code === 'EN_ATTENTE' ? 50 : i);
   const co = {}; (ME.categories_awb || []).forEach((c, i) => co[c.id] = i);
@@ -4441,7 +4482,8 @@ function cardSec(r){
   const cbub = r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
     : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
   const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
-  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span>${rav(r)}</div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
+  const rk = showArch ? 2 : secRank('SECURITY', r), alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
+  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span>${rav(r)}</div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
     <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
 }
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
@@ -4477,7 +4519,7 @@ function card(r){
   const lines = M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
   const rb = '';
   const acts = w && !showArch ? `<div class="act">${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
-  const rk = TD_MODS.includes(cur) ? tdRank(cur, r) : 2;
+  const rk = TD_MODS.includes(cur) ? tdRank(cur, r) : cur === 'CCTV' && !showArch ? secRank(cur, r) : 2;
   const alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : (cur === 'SECURITY' && scmsRel(r)) ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
@@ -9215,7 +9257,7 @@ const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="c
 
 // ---------- aide : textes par page (PC / mobile), propres à l'agence
 const HELP = { d: {}, t: 0 };
-const HELP_PC = [['_home', 'Accueil'], ['AWB', 'AWB'], ['HP', 'HP'], ['DOM', 'DOM'], ['SPARK', 'Spark à ouvrir'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'LSR (SCMS et CCTV)'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['ANNUAIRE', 'Annuaire'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
+const HELP_PC = [['_home', 'Accueil'], ['AWB', 'AWB'], ['HP', 'HP'], ['DOM', 'DOM'], ['SPARK', 'Spark à ouvrir'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'SCMS'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['ANNUAIRE', 'Annuaire'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
 const HELP_MOB = [['home', 'Accueil'], ['todo', 'Dossiers'], ['ppwk', 'Mes PPWK'], ['suivi', 'Suivi Spark'], ['detail', "Fiche d'un dossier"], ['scan', 'Scan'], ['speed', 'Speed Scan'], ['live', 'Live Scan'], ['more', 'Plus'], ['cctv', 'CCTV'], ['scms', 'SCMS'], ['carte', 'Carte'], ['lib', 'Bibliothèque'], ['ent', 'Entreprises'], ['pr', 'Points relais'], ['photos', 'Photos → PDF'], ['notifs', 'Notifications']];
 const helpKeyLS = () => 'whelp:' + (ME && ME.agence || '');
 function helpLoad(){
@@ -9247,7 +9289,7 @@ function helpPcKey(){
   const mn = document.getElementById('main'); if (!mn || !ME) return '';
   if (mn.querySelector('.home')) return '_home';
   if (mn.querySelector('#lsr')) return 'LSR';
-  const p = mn.querySelector('.pg[data-m]'); if (p) return p.dataset.m;
+  const p = mn.querySelector('.pg[data-m]'); if (p) return p.dataset.m === 'SECURITY' ? 'LSR' : p.dataset.m;
   return cur || '';
 }
 function helpMobKey(){ const v = MOB.view; if (v === 'mod') return MOB.lm === 'CCTV' ? 'cctv' : 'scms'; return v || ''; }
