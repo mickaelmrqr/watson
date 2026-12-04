@@ -2008,6 +2008,7 @@ html.fitpg #main>.pg>:last-child{flex:1 1 0;min-height:0;overflow:auto}
 html.fitpg #main>.pg>.grid,html.fitpg #main>.pg>.lgrid{align-content:start;padding:3px}
 /* Todo et PPWK */
 html.fitpg #main>.pg>.tdp{min-height:0!important;grid-template-rows:minmax(0,1fr);overflow-x:auto;overflow-y:hidden}
+.tdsub{font-weight:800;font-size:calc(var(--fs) * .85);padding:4px 2px 0;border-bottom:2px solid}.tdsub.r{color:#E5484D}.tdsub.o{color:#E8830C}
 html.fitpg .tdp .tdc{min-height:0}
 html.fitpg .tdp .tdl{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:3px}
 html.fitpg .tdp .tdl>*{flex-shrink:0}
@@ -2478,6 +2479,16 @@ html[data-mob="1"] #mobProg{display:none!important}
 #mob .mboxh{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;padding:4px 4px 6px}
 #mob .mbox button{width:100%;padding:16px 10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px;font-weight:700;line-height:1.2;text-align:center}
 #mob .mbox button.mon{border-color:var(--orange)}
+.mtg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mob .mtt,#mob .mpick button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:34px 8px 14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-top-width:7px;border-top-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel));color:inherit;font-size:22px;font-weight:800;line-height:1.2;text-align:center}
+#mob .mtt b{font-size:22px}#mob .mtt span{font-size:15px;font-weight:600;color:var(--mut)}
+#mob .mtt i{position:absolute;top:8px;right:8px;min-width:28px;height:28px;padding:0 7px;border-radius:14px;font-style:normal;font-size:16px;line-height:28px;color:#fff}#mob .mtt i.r{background:#E5484D}#mob .mtt i.o{background:#E8830C}
+#mob .mpick button.mon,#mob .mpl button.mon{box-shadow:0 0 0 3px var(--orange)}
+.mpsep{margin:18px 0 10px;font-size:19px;font-weight:800;border-top:1px solid var(--line);padding-top:12px}
+.mpl{display:flex;flex-direction:column;gap:9px}
+#mob .mpl button{padding:16px 10px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font-size:18px;font-weight:700}
+#mob .mc.mlate{box-shadow:inset 0 0 0 2px #E5484D}#mob .mc.mwarn{box-shadow:inset 0 0 0 2px #E8830C}
+#mob .mgh.r{color:#E5484D}#mob .mgh.o{color:#E8830C}#mob .mgh.g{color:#2fb36b}
 #mob .mc{border-left:7px solid var(--sk,var(--line))}
 #mob .mgo .mspin,#mob .mgo.mbusy .mspin{display:inline-block;width:20px;height:20px;margin-right:10px;vertical-align:-3px;border-radius:50%;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;animation:mspin .8s linear infinite}
 #mob .mgo.mbusy{opacity:.85}
@@ -2771,10 +2782,10 @@ html[data-theme="light"] #seg .mod.on,html.light #seg .mod.on{background:rgba(20
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.260</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.261</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.260</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.261</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -3265,7 +3276,7 @@ function buildNav(){
   const mods = Object.keys(MODS).filter(m => ME.rights[m]);
   const io = (m, label, icon) => `<button class="mod io" data-m="${m}" title="${label}" aria-label="${label}"><span class="mi">${icon}</span><b class="il">${label}</b></button>`;
   const tile = m => `<button class="mod" data-m="${m}"><span class="mi">${IC[m]}</span><span><b>${MODS[m] ? MODS[m].label : PGS[m].label}</b>${PGS[m] ? '' : '<small id="cnt_' + m + '"><span class="d3s"><i></i><i></i><i></i></span></small>'}</span></button>`;
-  const order = navOrder(mods).filter(m => m !== 'DOCUMENTS' && m !== 'LIBRARY' && !TD_MODS.includes(m));
+  const order = navOrder(mods).filter(m => m !== 'DOCUMENTS' && m !== 'LIBRARY');
   const lbl = m => MODS[m] ? MODS[m].label : PGS[m].label;
   const inGrp = new Set();
   const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin' && cctvDem()) : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
@@ -3318,13 +3329,14 @@ function navBadges(){
   todoBadges();
   const cnt = m => {
     const af = k => (cache[k] || []).filter(x => x.etape === 'A_FAIRE').length;
-    if (isAwb(m) || m === 'SPARK' || m === 'DOM') return af(m);
+    if (TD_MODS.includes(m)) return (cache[m] || []).filter(x => x.archive !== true && tdRank(m, x) < 2).length;
+    if (m === 'PPWK') return af(m);
     if (m === 'LSR') { let n = 0; try { const ids = new Set(); const w = document.createElement('div'); w.innerHTML = lsrTile(); w.querySelectorAll('.hls .hli[data-id]').forEach(b => ids.add(String(b.dataset.id))); n = ids.size; if (ME.rights.CCTV === 'admin') n += af('CCTV'); if (ME.rights.SECURITY) n += (cache.SECURITY || []).filter(x => x.etape === 'A_FAIRE' && !ids.has(String(x.id))).length; } catch (e) {} return n; }
     if (m === 'ENTREPRISES') { try { return entNR(cache.ENTREPRISES || []); } catch (e) { return 0; } }
     if (m === 'SUIVI') return window.svTodo ? window.svTodo() : 0;
     return 0;
   };
-  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (['AWB', 'SPARK', 'DOM', 'LSR', 'ENTREPRISES', 'SUIVI'].indexOf(m) < 0) return; const n = cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
+  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (['AWB', 'HP', 'SPARK', 'DOM', 'LSR', 'ENTREPRISES', 'SUIVI'].indexOf(m) < 0) return; const n = cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
 }
 (function(){ let q = 0; const mark = () => { q = 0; document.querySelectorAll('button:not(.ic0)').forEach(b => { if (!b.textContent.trim() && b.querySelector('svg')) b.classList.add('ic0'); }); }; const go = () => { mark(); new MutationObserver(() => { if (!q) q = requestAnimationFrame(mark); }).observe(document.body, {childList: true, subtree: true}); }; if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
 (function(){
@@ -3712,48 +3724,66 @@ async function preload(mods){
 }
 
 // ------------------------------------------------------------ Pages en colonnes : « Todo » (AWB, DOM, HP, RTO, Spark à ouvrir) et « PPWK » (une colonne par catégorie)
-const TD_MODS = ['AWB', 'DOM', 'HP', 'SPARK'];   // v252 : RTO supprimé
+const TD_MODS = ['AWB', 'HP', 'DOM', 'SPARK'];   // v261 : une page par type (ordre du menu)
 const TD_COL = {AWB: '#2F6FDE', DOM: '#9668f0', HP: '#ff8a1f', RTO: '#00aabe', SPARK: '#2fb36b'};
 const isAwb = m => m === 'AWB' || m === 'PPWK';                 // un dossier PPWK a les mêmes champs et étapes qu'un AWB
 const isPpwkCat = c => String(c.groupe || '').toUpperCase() === 'PPWK';
 const catsFor = m => (ME.categories_awb || []).filter(c => isPpwkCat(c) === (m === 'PPWK'));
-const boardOf = m => m === 'PPWK' ? 'PPWK' : (m === 'TODO' || TD_MODS.includes(m)) ? 'TODO' : '';
-let tdBoard = 'TODO', tdView = 'act', tdAdvice = false, tdAt = 0, tdNewCat = '';   // vue : act (en cours et terminés), arch (archives)
+const boardOf = m => (m === 'PPWK' || TD_MODS.includes(m)) ? m : m === 'TODO' ? (TD_MODS.find(x => ME.rights[x]) || '') : '';
+let tdBoard = 'AWB', tdView = 'act', tdAdvice = false, tdAt = 0, tdNewCat = '';   // vue : act (en cours et terminés), arch (archives)
 const todoOn = () => !!document.getElementById('tdPage');
-const tdCols = (b = tdBoard) => b === 'PPWK'
-  ? (ME.rights.PPWK ? catsFor('PPWK').map(c => ({id: 'PPWK_' + c.id, m: 'PPWK', cat: c.id, label: c.libelle, color: '#a66a3e'})) : [])
-  : TD_MODS.filter(m => ME.rights[m]).map(m => ({id: m, m: m, label: MODS[m].label, color: TD_COL[m]}));
+const TD_PARTS = [['o', 'En cours', ''], ['al', 'Alertes', '#ff9f1a'], ['ok', 'Terminés', '#2fb36b']];
+const tdCols = (b = tdBoard) => {
+  if (b === 'PPWK') return ME.rights.PPWK ? catsFor('PPWK').map(c => ({id: 'PPWK_' + c.id, m: 'PPWK', cat: c.id, label: c.libelle, color: '#a66a3e'})) : [];
+  if (!TD_MODS.includes(b) || !ME.rights[b]) return [];
+  if (tdView === 'arch') return [{id: b + '_arch', m: b, part: 'arch', label: 'Archives', color: TD_COL[b]}];
+  return TD_PARTS.map(([part, label, color]) => ({id: b + '_' + part, m: b, part: part, label: label, color: color || TD_COL[b]}));
+};
 const tdMods = () => [...new Set(tdCols().map(c => c.m))];
 const tdKey = m => m + (tdView === 'arch' ? '_a' : '');
 // HP encore en attente alors que J+3 est atteint
 function hpDu(r){ if (r.etape !== 'EN_ATTENTE' || r.paye === true) return false; const d = dayDiff(r.j3); return d !== null && d <= 0; }
-// Urgence d'une carte : 0 = en retard, 1 = à faire aujourd'hui, 2 = le reste
-function tdRank(m, r){
-  if (r.archive === true) return 2;
-  if (m === 'DOM') { const a = domAlert(r); return ['J1', 'J4', 'J10'].some(k => a[k] === 'late') ? 0 : ['J1', 'J4', 'J10'].some(k => a[k] === 'warn') ? 1 : 2; }
-  if (m === 'HP' && hpDu(r)) return dayDiff(r.j3) < 0 ? 0 : 1;
-  return 2;
+// Au moins un jour ouvré (hors week-ends et fériés) est passé depuis cette date
+function ouvrePasse(v){
+  const s = isoD(v); if (!s) return false;
+  const [y, m, j] = s.split('-').map(Number), d = new Date(y, m - 1, j, 12), fin = todayIso();
+  for (let i = 0; i < 60; i++) { d.setDate(d.getDate() + 1); if (absIso(d) > fin) return false; if (d.getDay() % 6 !== 0 && !absHol(d)) return true; }
+  return true;
 }
-// Dossiers d'une colonne : {act: en cours (ou archives), done: terminés, affichés en bas}
+// Urgence d'une carte : 0 = retard (rouge), 1 = à faire (orange), 2 = le reste
+// AWB et Spark : « À faire » = orange, rouge dès le jour ouvré suivant. DOM / HP : échéance dépassée = rouge, du jour ou « À faire » = orange
+function tdRank(m, r){
+  if (r.archive === true || !TD_MODS.includes(m) || kindOfM(m, r) === 'ok') return 2;
+  const af = r.etape === 'A_FAIRE';
+  if (m === 'DOM') { const a = domAlert(r); return ['J1', 'J4', 'J10'].some(k => a[k] === 'late') ? 0 : (af || ['J1', 'J4', 'J10'].some(k => a[k] === 'warn')) ? 1 : 2; }
+  if (m === 'HP') return hpDu(r) ? (dayDiff(r.j3) < 0 ? 0 : 1) : af ? 1 : 2;
+  return af ? (ouvrePasse(r.etape_le || r.cree_le) ? 0 : 1) : 2;
+}
+// Dossiers d'une colonne. PPWK : {act, done (en bas)}. Pages AWB / HP / DOM / Spark : une partie par colonne
 function tdList(col){
   const all = cache[tdKey(col.m)]; if (!all) return null;
   const m = col.m, l = col.cat ? all.filter(r => r.categorie_id === col.cat) : all.slice();
   const date = (r, k) => String(r[k] || '');
   if (tdView === 'arch') return {act: l.sort((a, b) => date(b, 'archive_le').localeCompare(date(a, 'archive_le'))), done: []};
   const ord = {}; stepsOf(m).forEach((x, i) => ord[x.code] = x.code === 'EN_ATTENTE' ? 50 : i);
-  return {
-    act: l.filter(r => kindOfM(m, r) !== 'ok').sort((a, b) => tdRank(m, a) - tdRank(m, b) || (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || date(b, 'cree_le').localeCompare(date(a, 'cree_le'))),
-    done: l.filter(r => kindOfM(m, r) === 'ok').sort((a, b) => date(b, 'etape_le').localeCompare(date(a, 'etape_le')))
-  };
+  const open = l.filter(r => kindOfM(m, r) !== 'ok'), done = l.filter(r => kindOfM(m, r) === 'ok').sort((a, b) => date(b, 'etape_le').localeCompare(date(a, 'etape_le')));
+  const byStep = (a, b) => (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || date(b, 'cree_le').localeCompare(date(a, 'cree_le'));
+  if (col.part === 'ok') return {act: done, done: []};
+  if (col.part === 'al') return {act: open.filter(r => tdRank(m, r) < 2).sort((a, b) => tdRank(m, a) - tdRank(m, b) || date(a, 'cree_le').localeCompare(date(b, 'cree_le'))), done: []};
+  if (col.part === 'o') return {act: open.filter(r => tdRank(m, r) === 2).sort(byStep), done: []};
+  return {act: open.sort(byStep), done: done};
 }
 function tdCol(col){
   const list = document.getElementById('list_' + col.id); if (!list) return;
   const keep = [cur, rows];
   cur = col.m; rows = cache[key()] || [];
   const l = tdList(col);
-  list.innerHTML = l === null ? '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>'
-    : (l.act.length || l.done.length ? l.act.map(card).join('') : '<div class="empty">Rien ici.</div>')
-      + (l.done.length ? `<div class="tddn"><div class="tddh">Terminés · ${l.done.length}</div>${l.done.map(card).join('')}</div>` : '');
+  let h = '';
+  if (l === null) h = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
+  else if (!l.act.length && !l.done.length) h = '<div class="empty">Rien ici.</div>';
+  else if (col.part === 'al') h = [[0, 'Retards', 'r'], [1, 'À faire', 'o']].map(([k, t, c]) => { const x = l.act.filter(r => tdRank(col.m, r) === k); return x.length ? `<div class="tdsub ${c}">${t} · ${x.length}</div>` + x.map(card).join('') : ''; }).join('');
+  else h = l.act.map(card).join('') + (l.done.length ? `<div class="tddn"><div class="tddh">Terminés · ${l.done.length}</div>${l.done.map(card).join('')}</div>` : '');
+  list.innerHTML = h;
   const n = document.getElementById('tdn_' + col.id); if (n) n.textContent = l === null ? '' : l.act.length;
   visTag();
   cur = keep[0]; rows = keep[1];
@@ -3772,20 +3802,22 @@ async function tdFetch(m, view){
 }
 async function todoRefresh(){
   const v = tdView; tdAt = Date.now();
-  await Promise.all(tdMods().map(m => tdFetch(m, v).then(() => { tdDraw(); drawTiles(); }).catch(() => {})));
+  // pages AWB / HP / DOM / Spark : les autres types sont aussi relus pour les pastilles du menu
+  const ms = tdBoard !== 'PPWK' && v === 'act' ? TD_MODS.filter(m => ME.rights[m]) : tdMods();
+  await Promise.all(ms.map(m => tdFetch(m, v).then(() => { tdDraw(); drawTiles(); }).catch(() => {})));
 }
 // Affiche la page ; `want` = le type sur lequel on travaille (menu, notification, recherche…), 'VIEW' = la page en cours
 async function renderTodo(want){
   if (want !== 'VIEW') tdBoard = boardOf(want) || 'TODO';
   if (!tdCols().length) return openMod('_home');
   tdView = showArch ? 'arch' : 'act';
-  const f = tdBoard === 'PPWK' ? 'PPWK' : tdMods().includes(want) ? want : '';
-  cur = f || 'TODO'; rows = f ? cache[key()] || [] : [];
+  const f = tdBoard;
+  cur = f; rows = cache[key()] || [];
   const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && tdView !== 'arch';
-  const title = (tdBoard === 'PPWK' ? 'PPWK' : 'Todo') + (tdView === 'arch' ? ' · Archives' : '');
+  const title = (tdBoard === 'PPWK' ? 'PPWK' : MODS[tdBoard].label) + (tdView === 'arch' ? ' · Archives' : '');
   $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="tdArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${addChoices().length ? '<button class="s" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
     const nv = c.cat ? 'dossier « ' + c.label + ' »' : (MODS[c.m].nv || MODS[c.m].label);
-    return `<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
+    return `<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
   const box = $('#main .tdp');
   box.querySelectorAll('.tdc').forEach(c => c.addEventListener('click', () => focusMod(c.dataset.m), true));
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
@@ -3823,7 +3855,7 @@ function ppwkDnD(box){
 // Compteurs du menu « Todo » : rouge = à faire, bleu = en cours
 function todoBadges(){
   if (!ME) return;
-  [['TODO', TD_MODS], ['PPWK', ['PPWK']]].forEach(([id, ms]) => {
+  [['PPWK', ['PPWK']]].forEach(([id, ms]) => {
     const b = document.querySelector(`#seg .mod[data-m="${id}"]`); if (!b) return;
     let w = b.querySelector('.tdn'); if (!w) { w = document.createElement('span'); w.className = 'tdn'; b.appendChild(w); }
     let a = 0, c = 0;
@@ -4308,7 +4340,7 @@ sdot(); setSync();
 async function openMod(m){ if (m === 'ENTREPRISES' || m === 'PR') { PGT.ANNUAIRE = m === 'PR' ? 'pr' : 'ent'; m = 'ANNUAIRE'; } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
-  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? 'TODO' : (m === 'SECURITY' || m === 'CCTV') && lsrOk() ? 'LSR' : m) && !b.dataset.new));
+  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : (m === 'SECURITY' || m === 'CCTV') && lsrOk() ? 'LSR' : m) && !b.dataset.new));
   moveInd();
   if (isTd) { $('#bSet').classList.remove('on'); return renderTodo(m); }
   if (m === '_home') return renderHome();
@@ -4434,8 +4466,8 @@ function card(r){
   const lines = M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
   const rb = '';
   const acts = w && !showArch ? `<div class="act">${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
-  const al = cur === 'DOM' ? domAlert(r) : null, rk = cur === 'HP' ? tdRank('HP', r) : 2;
-  const alc = al ? (['J1', 'J4', 'J10'].some(k => al[k] === 'late') ? ' al-late' : ['J1', 'J4', 'J10'].some(k => al[k] === 'warn') ? ' al-warn' : '') : (rk === 0 || rk === 1) ? ' al-warn' : (cur === 'SECURITY' && scmsRel(r)) ? ' al-warn' : '';
+  const rk = TD_MODS.includes(cur) ? tdRank(cur, r) : 2;
+  const alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : (cur === 'SECURITY' && scmsRel(r)) ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
@@ -6156,9 +6188,9 @@ async function renderUsers(el){
   const list = () => us.slice().sort((a, b) => (b.actif ? 1 : 0) - (a.actif ? 1 : 0) || full(a).localeCompare(full(b), 'fr'));
   // v253 : tableau, une ligne par personne ; cases à cocher et cases de niveau (clic = niveau suivant)
   const UCOLS = [
-    ['AWB', 'AWB', ['', 'lecture', 'ecriture', 'admin'], 'AWB (Todo). L : voir · É : créer et modifier · A : tout, y compris archiver et supprimer'],
+    ['AWB', 'AWB', ['', 'lecture', 'ecriture', 'admin'], 'AWB. L : voir · É : créer et modifier · A : tout, y compris archiver et supprimer'],
     ['PPWK', 'PPWK', ['', 'lecture', 'ecriture', 'admin'], 'PPWK. L : voir · É : créer et modifier · A : tout'],
-    ['HP', 'HP', ['', 'lecture', 'ecriture', 'admin'], 'HP (Todo). L : voir · É : créer et modifier · A : tout'],
+    ['HP', 'HP', ['', 'lecture', 'ecriture', 'admin'], 'HP. L : voir · É : créer et modifier · A : tout'],
     ['UNDELS', 'Undels', ['', 'lecture', 'ecriture', 'admin'], 'Undels : Spark à ouvrir, DOM et Suivi Spark. L : voir · É : créer et modifier · A : tout'],
     ['SECURITY', 'LSR', ['', 'lecture', 'ecriture', 'admin'], 'LSR : SCMS et CCTV. L : voir · É : créer et modifier · A : tout'],
     ['CCTV_DEM', 'Dem. CCTV', ['', 'ecriture'], 'Demande CCTV : lien du menu et bouton pour créer une demande'],
@@ -6185,7 +6217,7 @@ async function renderUsers(el){
     const L = list().filter(u => !q || (full(u) + ' ' + u.email + ' ' + (u.tel || '')).toLowerCase().includes(q));
     const th = (l, tip, cls) => `<th class="uth${cls ? ' ' + cls : ''}" data-tip="${esc(tip)}" tabindex="0"><span>${l}</span></th>`;
     el.innerHTML = `<div class="uhead"><h3>Gestion des utilisateurs</h3><input id="uQ" type="search" placeholder="Rechercher" aria-label="Rechercher un utilisateur" value="${esc(uq)}" autocomplete="off"><button class="p" id="uAdd">${IC.plus}Ajouter</button></div>
-      <div class="utw"><table class="utab"><thead><tr><th class="uth unm">Utilisateur</th>${th('Actif', 'Compte actif : la personne peut se connecter', 'ucb')}${th('Admin', 'Administrateur : Paramètres et Administration', 'ucb')}${th('Part.', 'Partenaire : Suivi Spark et lecture des dossiers partagés', 'ucb')}${th('Todo', 'Peut utiliser Todo (AWB, DOM, HP, Spark à ouvrir)', 'ucb sepr')}${UCOLS.map(c => th(c[1], c[3])).join('')}<th class="uth"><span class="sr">Plus</span></th></tr></thead><tbody>
+      <div class="utw"><table class="utab"><thead><tr><th class="uth unm">Utilisateur</th>${th('Actif', 'Compte actif : la personne peut se connecter', 'ucb')}${th('Admin', 'Administrateur : Paramètres et Administration', 'ucb')}${th('Part.', 'Partenaire : Suivi Spark et lecture des dossiers partagés', 'ucb')}${th('Dossiers', 'Peut utiliser les pages AWB, HP, DOM et Spark à ouvrir', 'ucb sepr')}${UCOLS.map(c => th(c[1], c[3])).join('')}<th class="uth"><span class="sr">Plus</span></th></tr></thead><tbody>
       ${L.map(u => { const pt = !!u.rights.PARTENAIRE; return `<tr class="${u.actif ? '' : 'off'}"><td class="unm"><span class="unw">${avatar(u.photo, 'sm')}<span><b>${esc(full(u))}</b><small>${esc(u.tel || u.email)}</small></span></span></td>
         <td class="ucb">${ck(u.actif, `data-xa="${esc(u.email)}"`, me(u))}</td><td class="ucb">${ck(u.rights.PARAMETRES === 'admin', `data-xp="${esc(u.email)}"`, me(u))}</td><td class="ucb">${ck(pt, `data-xt="${esc(u.email)}"`)}</td><td class="ucb sepr">${pt ? '<span class="uz">—</span>' : ck(!u.rights.SANS_TODO, `data-xo="${esc(u.email)}"`)}</td>
         ${UCOLS.map(c => { const v = rv(u, c[0]); return `<td><button type="button" class="ulv ${LCL[v] || 'n'}" data-lu="${esc(u.email)}" data-lm="${c[0]}" aria-label="${esc(c[1] + ' : ' + ({'': 'aucun', lecture: 'lecture', ecriture: 'écriture', admin: 'admin'}[v] || v))}">${LVL[v] || ''}</button></td>`; }).join('')}
@@ -6239,7 +6271,7 @@ async function renderUsers(el){
         ${u.email === ME.email ? '' : `<button class="s warn" data-udel="${esc(u.email)}">${IC.trash}Supprimer le compte</button>`}</div>
       <div class="ubd">
         ${AGS.length > 1 ? `<div class="usec"><h5>Agences</h5><div class="chips" id="uAgs">${agCases(u.agences || [])}</div><label class="agmain">Agence principale, ouverte par défaut <select id="uAgMain">${agOpts(u.agences || [], (u.agences || [])[0])}</select></label></div>` : ''}
-        <div class="usec"><h5>Accès aux pages</h5><div class="ugrid">${u.rights.PARTENAIRE ? '' : `<div class="umod"><b>Todo</b><label class="chk"><input type="checkbox" data-tdo="${esc(u.email)}"${u.rights.SANS_TODO ? '' : ' checked'}>Peut utiliser Todo</label></div>`}${MU.map(([m, l]) => `<div class="umod"><b>${l}</b>${seg(u, m)}</div>`).join('')}</div></div>
+        <div class="usec"><h5>Accès aux pages</h5><div class="ugrid">${u.rights.PARTENAIRE ? '' : `<div class="umod"><b>Dossiers</b><label class="chk"><input type="checkbox" data-tdo="${esc(u.email)}"${u.rights.SANS_TODO ? '' : ' checked'}>Peut utiliser AWB, HP, DOM, Spark</label></div>`}${MU.map(([m, l]) => `<div class="umod"><b>${l}</b>${seg(u, m)}</div>`).join('')}</div></div>
         <div class="urow">
           <div class="usec"><h5>Peut voir l’historique</h5><div class="chips">${[['AWB', 'AWB'], ['SPARK', 'Spark à ouvrir'], ['DOM', 'DOM'], ['SECURITY', 'LSR']].map(([m, l]) => { const adm = u.rights[m] === 'admin'; return `<label class="tchip" title="${adm ? 'Administrateur : accès toujours autorisé' : ''}"><input type="checkbox" data-hu="${esc(u.email)}" data-hm="${m}" ${adm || u.rights['HIST_' + m] === 'lecture' ? 'checked' : ''} ${adm ? 'disabled' : ''}><span>${l}</span></label>`; }).join('')}</div></div>
         </div></div></section>`;
@@ -6300,7 +6332,6 @@ MODS.LIBRARY = {label: 'Biblio', noSteps: true, name: r => r.titre, show: [], fi
 IC.LIBRARY = ic('<rect x="3" y="4" width="4" height="16" rx="1"/><path d="M3 8h4"/><rect x="9" y="3" width="4" height="17" rx="1"/><path d="M9 7h4"/><path d="m15.3 5.6 3.1-.8 3.4 13.1-3.1.8z"/>');
 IC.link = ic('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>');
 const PGS = {
-  TODO: {label: 'Todo', tabs: null},
   CARTE: {label: 'Carte', tabs: null},
   OUTILS: {label: 'Outils', tabs: null},
   ANNUAIRE: {label: 'Annuaire', tabs: null},
@@ -6325,10 +6356,13 @@ function navOrder(list) {
   base.splice(at + 1, 0, ...pg); const dbi = base.indexOf('DEBRIEF'); if (dbi >= 0) base.push(base.splice(dbi, 1)[0]); { const ei = base.indexOf('ENTREPRISES'), pi = base.indexOf('PR'); if (ei > pi && pi >= 0) base.splice(pi, 0, base.splice(ei, 1)[0]); }
   // « Suivi Spark » à la place qui suivait les anciennes pages de suivi
   if (svOk() && !ME.rights.PARTENAIRE) { const sp = base.indexOf('SPARK'); base.splice(sp >= 0 ? sp + 1 : at + 1, 0, 'SUIVI'); }
-  // « Todo » juste sous « Accueil » (pas pour les partenaires)
-  if (!ME.rights.PARTENAIRE && TD_MODS.some(m => ME.rights[m])) base.unshift('TODO');
-  // « PPWK » juste après « Todo »
-  const pw = base.indexOf('PPWK'); if (pw >= 0) { base.splice(pw, 1); base.splice(base.indexOf('TODO') + 1, 0, 'PPWK'); }
+  // v261 : AWB, HP, DOM, Spark à ouvrir, PPWK puis Suivi Spark juste sous « Accueil » (les 4 premiers masqués aux partenaires)
+  {
+    const part = !!ME.rights.PARTENAIRE, has = m => base.includes(m) && !(part && TD_MODS.includes(m));
+    const head = TD_MODS.concat(['PPWK', 'SUIVI']).filter(has);
+    for (let i = base.length - 1; i >= 0; i--) if (TD_MODS.includes(base[i]) || head.includes(base[i])) base.splice(i, 1);
+    base.unshift(...head);
+  }
   // v259 : « Debrief » juste sous « Suivi Spark »
   { const di = base.indexOf('DEBRIEF'); if (di >= 0 && base.indexOf('SUIVI') >= 0) { base.splice(di, 1); base.splice(base.indexOf('SUIVI') + 1, 0, 'DEBRIEF'); } }
   return base;
@@ -7012,7 +7046,7 @@ function mrgInit(host){
 }
 // ===================== VERSION MOBILE =====================
 const MOB = { on: false, view: 'home', mod: '', cat: '', stack: [], cam: null, last: '', lastT: 0, busy: false, form: null, speed: null, liveQ: '' };
-const MOB_TD = ['HP', 'SPARK', 'AWB', 'DOM'];
+const MOB_TD = ['AWB', 'HP', 'DOM', 'SPARK'];
 const MOB_LAB = { HP: 'HP', RTO: 'RTO', SPARK: 'Spark à ouvrir', AWB: 'AWB', DOM: 'DOM', PPWK: 'PPWK' };
 const MOB_IC = {
   plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
@@ -7043,7 +7077,9 @@ function mobWr(m) { return ['ecriture', 'admin'].includes(ME.rights[m]); }
 function mobStepRow(m, r) { return (ME.etapes || []).find(e => e.module === m && e.code === r.etape && (!e.categorie_id || String(e.categorie_id) === String(r.categorie_id || ''))); }
 function mobFinal(m, r) { const s = mobStepRow(m, r); if (s && s.defaut !== undefined) return s.final === true; return STEP_KIND[r.etape] === 'ok' || !!(s && s.final === true); }
 function mobStepLab(m, r) { const s = mobStepRow(m, r); return s ? (s.libelle_etat || s.code) : (r.etape || ''); }
-function mobTodoRows() { const o = []; mobMods().forEach(m => (cache[m] || []).forEach(r => { if (r.archive === true || String(r.cree_par || '').toLowerCase() !== String(ME.email).toLowerCase() || mobFinal(m, r)) return; o.push({ m: m, r: r }); })); return o; }
+const mobOpenRows = m => (cache[m] || []).filter(r => r.archive !== true && !mobFinal(m, r));
+const mobAlN = m => mobOpenRows(m).filter(r => tdRank(m, r) < 2).length;
+const mobAlAll = () => mobMods().reduce((n, m) => n + mobAlN(m), 0);
 function mobPpwkRows() { if (!ME.rights.PPWK) return []; return (cache.PPWK || []).filter(r => r.archive !== true && !mobFinal('PPWK', r)).map(r => ({ m: 'PPWK', r: r })); }
 function mobCats() { return (ME.categories_awb || []).filter(c => String(c.groupe || '').toUpperCase() === 'PPWK' && c.actif !== false); }
 function mobCatName(id) { const c = (ME.categories_awb || []).find(x => String(x.id) === String(id)); return c ? String(c.libelle || '') : ''; }
@@ -7084,14 +7120,14 @@ function mobHead(title, back) {
 function mobNavB(v) {
   let h = '';
   try {
-    if (v === 'todo') { const n = mobTodoRows().length; if (n > 0) h = '<i class="msb o">' + n + '</i>'; }
+    if (v === 'todo') { const n = mobAlAll(); if (n > 0) h = '<i class="msb o">' + n + '</i>'; }
     else if (v === 'ppwk') { const n = mobPpwkRows().length; if (n > 0) h = '<i class="msb o">' + n + '</i>'; }
     else if (v === 'suivi') h = mobSvBubbles();
   } catch (e) {}
   return h ? '<em class="mnb">' + h + '</em>' : '';
 }
 function mobNav() {
-  const it = [['home', 'Accueil', 'home']].concat(mobMods().length ? [['todo', 'À terminer', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], svOk() ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
+  const it = [['home', 'Accueil', 'home']].concat(mobMods().length ? [['todo', 'Dossiers', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], svOk() ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
   const on = ({mod: 'more', carte: 'more', lib: 'more', ent: 'more', pr: 'more', gen: 'more', photos: 'more'})[MOB.view] || MOB.view;
   return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '"><span class="mnw">' + mi(x[2], 34) + mobNavB(x[0]) + '</span>' + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
@@ -7125,9 +7161,9 @@ function mobHome() {
   const T = [['cctv', 'CCTV', 'cam', '#06b6d4', ME.rights.CCTV], ['scms', 'SCMS', 'shield', '#ef4444', ME.rights.SECURITY], ['carte', 'Carte', 'map', '#22c55e', true], ['lib', 'Biblio', 'book', '#6366f1', ME.rights.LIBRARY], ['ent', 'Entreprises', 'building', '#ec4899', ME.rights.ENTREPRISES], ['pr', 'Points relais', 'pin', '#f97316', ME.rights.PR]];
   const tiles = T.filter(t => t[4]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
   if (ME.rights.SUIVI && !MOB.svBusy && Date.now() - (MOB.svAt || 0) > 90000) mobSuiviLoad();
-  const nt = mobTodoRows().length, np = mobPpwkRows().length;
+  const nt = mobAlAll(), np = mobPpwkRows().length;
   return mobHead('', false) + '<div class="mbody mhome">' + mobHomeNots() + mobJn() + '</div><div class="mdock">' + '<div class="mbig' + ((NOT.items || []).length ? ' mhid' : '') + '">' +
-    (mobMods().length ? '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Mes à terminer</span>' + (nt > 0 ? '<b>' + nt + '</b>' : '') + '</button>' : '') +
+    (mobMods().length ? '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Dossiers</span>' + (nt > 0 ? '<b>' + nt + '</b>' : '') + '</button>' : '') +
     (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span>' + (np > 0 ? '<b>' + np + '</b>' : '') + '</button>' : '') + (svOk() ? '<button data-a="open" data-v="suivi">' + mi('suivi', 36) + '<span>Suivi Spark</span><em class="msbs">' + mobSvBubbles() + '</em></button>' : '') + '</div>' +
     '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 36) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 36) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 36) + '<span>Live Scan</span></button></div></div>' + mobNav();
 }
@@ -7138,7 +7174,8 @@ const MOB_SKC = { A_FAIRE: '#f08a00', EN_COURS: '#2F6FDE', EN_ATTENTE: '#8a93a3'
 function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_SKC[code]; let h = 0; for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return MOB_SKP[h % MOB_SKP.length]; }
 function mobRow(x) {
   const m = x.m, r = x.r, wb = r.waybill || r.pid || '', fin = mobFinal(m, r);
-  return '<div class="mc' + (r.alerte_le ? ' mal' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + (MOB.view === 'todo' ? ' · ' + (MOB_LAB[m] || m) : '') + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + (r.etape === 'EN_COURS' && r.etape_par ? upic(r.etape_par, 24) : '') + '</span></button>' + mobStepBtn(m, r) + '</div>';
+  const rk = r.archive !== true && !fin ? tdRank(m, r) : 2;
+  return '<div class="mc' + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + (r.alerte_le ? ' · alerte' : '') + (r.etape === 'EN_COURS' && r.etape_par ? upic(r.etape_par, 24) : '') + '</span></button>' + mobStepBtn(m, r) + '</div>';
 }
 function mobGroups(m, items) {
   const g = {}, ord = []; items.forEach(r => { const k = mobStepLab(m, r); if (!g[k]) { g[k] = []; ord.push(k); } g[k].push(r); });
@@ -7147,11 +7184,15 @@ function mobGroups(m, items) {
 function mobList(kind) {
   const isP = kind === 'ppwk';
   if (!isP) {
-    const all = mobTodoRows(), mods = mobMods().filter(m => all.some(x => x.m === m));
-    if (!MOB.mod || !mods.includes(MOB.mod)) MOB.mod = mods[0] || '';
-    const chips = mods.map(m => '<button data-a="chip" data-k="' + m + '" class="' + (MOB.mod === m ? 'mon' : '') + '">' + (MOB_LAB[m] || m) + '<i>' + all.filter(x => x.m === m).length + '</i></button>').join('');
-    const rows = all.filter(x => x.m === MOB.mod).map(x => x.r);
-    return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Mes à terminer</h2>' + (chips ? '<div class="mchips">' + chips + '</div>' : '') + (rows.length ? mobGroups(MOB.mod, mobSort(MOB.mod, rows)) : '<p class="mmpty">Rien à terminer. Bravo !</p>') + '</div>';
+    const ms = mobMods();
+    if (!MOB.tm || !ms.includes(MOB.tm)) {
+      const tiles = ms.map(m => { const al = mobAlN(m), late = mobOpenRows(m).some(r => tdRank(m, r) === 0); return '<button class="mtt" data-a="ttype" data-k="' + m + '" style="--c:' + TD_COL[m] + '"><b>' + esc(MOB_LAB[m]) + '</b><span>' + mobOpenRows(m).length + ' en cours</span>' + (al ? '<i class="' + (late ? 'r' : 'o') + '">' + al + '</i>' : '') + '</button>'; }).join('');
+      return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Dossiers</h2><div class="mtg">' + tiles + '</div></div>';
+    }
+    const m = MOB.tm, open = mobSort(m, mobOpenRows(m)), done = (cache[m] || []).filter(r => r.archive !== true && mobFinal(m, r)).sort((a, b) => String(b.etape_le || '').localeCompare(String(a.etape_le || '')));
+    const sec = (t, c, l) => l.length ? '<h3 class="mgh ' + c + '">' + t + '<i>' + l.length + '</i></h3>' + l.map(r => mobRow({ m: m, r: r })).join('') : '';
+    const body = sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
+    return mobHead(MOB_LAB[m], true) + '<div class="mbody">' + (body || '<p class="mmpty">Aucun dossier.</p>') + '</div>';
   }
   const all = mobPpwkRows(), cats = mobCats().filter(c => all.some(x => String(x.r.categorie_id) === String(c.id)));
   if (!MOB.cat || !cats.some(c => String(c.id) === String(MOB.cat))) MOB.cat = cats[0] ? cats[0].id : '';
@@ -7196,7 +7237,7 @@ async function mobStepSheet(m, id) {
 }
 async function mobStep(m, r, code) {
   const prev = { etape: r.etape, etape_par: r.etape_par, etape_le: r.etape_le, alerte_le: r.alerte_le };
-  const fin = (stepsOf(m, r).find(s => s.code === code) || {}).final === true, listView = MOB.view === 'todo' || MOB.view === 'ppwk';
+  const fin = (stepsOf(m, r).find(s => s.code === code) || {}).final === true, listView = MOB.view === 'ppwk';
   if (listView && fin) { const el = $m('.mc[data-id="' + CSS.escape(String(r.id)) + '"]'); if (el) { el.classList.add('mout'); await mobSleep(280); } }
   if (m === 'SECURITY' && code === 'SCMS_CREE') r.scms_le = new Date().toISOString();
   if (m === 'HP' && code === 'PAYE') { r.paye = true; r.paye_le = r.paye_le || todayISO(); }
@@ -7415,16 +7456,17 @@ function mobScan() {
   const isP = f.type === 'ppwk', ms = mobMods().filter(mobWr), mod = isP ? 'PPWK' : (f.mod || ms[0]), M = MODS[mod] || { fields: [] }, has = k => (M.fields || []).some(f => (f && f.k || f) === k);
   const opts = isP ? mobCats().map(c => [String(c.id), c.libelle]) : ms.map(m => [m, MOB_LAB[m] || m]);
   const sel = isP ? String(f.cat || '') : String(mod || '');
-  return mobHead(isP ? 'Nouveau PPWK' : 'Nouvelle Todo', true) + '<div class="mbody mform"><label>Numéro<input id="fWb" value="' + esc(f.code) + '"></label>' +
+  return mobHead(isP ? 'Nouveau PPWK' : 'Nouveau ' + (MOB_LAB[mod] || mod), true) + '<div class="mbody mform"><label>Numéro<input id="fWb" value="' + esc(f.code) + '"></label>' +
     '<div class="mlab">Catégorie</div><div class="mcats">' + opts.map(o => '<button data-a="fcat" data-v="' + esc(o[0]) + '" class="' + (sel === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
     (has('nom_client') ? '<label>Nom client<input id="fNom" value="' + esc(f.nom || '') + '"></label>' : '') + (mod === 'SPARK' && has('problemes') ? mobProbs(f) : '') + (has('remarque') ? '<label>Remarque<textarea id="fRem" rows="3">' + esc(f.rem || '') + '</textarea></label>' : '') + (mod === 'SPARK' && has('wrong_ok') ? mobWok(f) : '') + '<button class="mgo' + (MOB.busy ? ' mbusy' : '') + '" data-a="fsave"' + (MOB.busy ? ' disabled' : '') + '>' + (MOB.busy ? '<span class="mspin"></span>Création…' : 'Créer') + '</button></div>';
 }
-// v251 : catégories Todo à gauche, catégories PPWK à droite (un seul toucher)
+// v261 : 4 grosses tuiles (AWB, HP, DOM, Spark) puis les catégories PPWK (un seul toucher)
 function mobChoose(a) {
-  const td = mobMods().filter(mobWr).map(m => [m, MOB_LAB[m] || m]), pc = mobWr('PPWK') ? mobCats().map(c => [String(c.id), c.libelle]) : [];
-  const box = (t, ic, items, k) => items.length ? '<div class="mbox"><div class="mboxh">' + mi(ic, 28) + t + '</div>' + items.map(o => '<button data-a="' + a + '" data-k="' + k + '" data-v="' + esc(o[0]) + '" class="' + (mobLast(k) === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>' : '';
-  const h = box('Todo', 'list', td, 'todo') + box('PPWK', 'file', pc, 'ppwk');
-  return h ? '<div class="mtwo"' + (td.length && pc.length ? '' : ' style="grid-template-columns:1fr"') + '>' + h + '</div>' : '<p class="mmpty">Tu n’as pas le droit de créer de Todo ni de PPWK.</p>';
+  const td = mobMods().filter(mobWr), pc = mobWr('PPWK') ? mobCats().map(c => [String(c.id), c.libelle]) : [];
+  const btn = (k, v, lab, col) => '<button data-a="' + a + '" data-k="' + k + '" data-v="' + esc(v) + '" class="' + (mobLast(k) === v ? 'mon' : '') + '" style="--c:' + col + '">' + esc(lab) + '</button>';
+  const h = (td.length ? '<div class="mtg mpick">' + td.map(m => btn('todo', m, MOB_LAB[m] || m, TD_COL[m])).join('') + '</div>' : '') +
+    (pc.length ? '<div class="mpsep">PPWK</div><div class="mpl">' + pc.map(o => btn('ppwk', o[0], o[1], '#a66a3e')).join('') + '</div>' : '');
+  return h || '<p class="mmpty">Tu n’as pas le droit de créer de dossier.</p>';
 }
 function mobScanCode(code) { MOB.form = { code: code, type: '' }; mobCamStop(); mobRender(); }
 function mobFormRead() { const f = MOB.form; if (!f) return; const g = s => { const e = $m(s); return e ? e.value : undefined; }; const c = g('#fWb'), n = g('#fNom'), r = g('#fRem'); if (c !== undefined) f.code = c; if (n !== undefined) f.nom = n; if (r !== undefined) f.rem = r; }
@@ -7544,6 +7586,7 @@ function mobBack() {
   if (v === 'scan' && MOB.form) { if (MOB.form.type) MOB.form.type = ''; else MOB.form = null; return mobRender(); }
   if (v === 'speed' && MOB.speed && !MOB.speed.done && MOB.speed.step > 0) { if (MOB.busy) return; MOB.speed.step = 0; MOB.speed.codes = []; mobCamStop(); return mobRender(); }
   if (v === 'detail' || v === 'gen') return mobGo(MOB.back || 'todo');
+  if (v === 'todo' && MOB.tm) { MOB.tm = ''; return mobRender(); }
   if (['mod', 'carte', 'lib', 'ent', 'pr'].includes(v)) return mobGo('more');
   if (v === 'photos') { if (MOB.phBusy) return; return mobGo('more'); }
   mobGo('home');
@@ -7635,7 +7678,8 @@ function mobClick(e) {
   const b = e.target.closest('[data-a]');
   if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { mobCamStop(); mobOpenDet(sx.dataset.m, sx.dataset.id); } else if (sx.dataset.m === 'CCTV') openCctvRO({ id: sx.dataset.id }); } return; }
   const a = b.dataset.a, d = b.dataset;
-  if (a === 'tab') { if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
+  if (a === 'ttype') { MOB.tm = d.k; return mobRender(); }
+  if (a === 'tab') { if (d.v === 'todo') MOB.tm = ''; if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
   else if (a === 'open') { if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
   else if (a === 'back') mobBack();
   else if (a === 'logo') mobLogoGo();
@@ -9136,8 +9180,8 @@ const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="c
 
 // ---------- aide : textes par page (PC / mobile), propres à l'agence
 const HELP = { d: {}, t: 0 };
-const HELP_PC = [['_home', 'Accueil'], ['TODO', 'Todo'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'LSR (SCMS et CCTV)'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['ANNUAIRE', 'Annuaire'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
-const HELP_MOB = [['home', 'Accueil'], ['todo', 'À terminer'], ['ppwk', 'Mes PPWK'], ['suivi', 'Suivi Spark'], ['detail', "Fiche d'un dossier"], ['scan', 'Scan'], ['speed', 'Speed Scan'], ['live', 'Live Scan'], ['more', 'Plus'], ['cctv', 'CCTV'], ['scms', 'SCMS'], ['carte', 'Carte'], ['lib', 'Bibliothèque'], ['ent', 'Entreprises'], ['pr', 'Points relais'], ['photos', 'Photos → PDF'], ['notifs', 'Notifications']];
+const HELP_PC = [['_home', 'Accueil'], ['AWB', 'AWB'], ['HP', 'HP'], ['DOM', 'DOM'], ['SPARK', 'Spark à ouvrir'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'LSR (SCMS et CCTV)'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['ANNUAIRE', 'Annuaire'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
+const HELP_MOB = [['home', 'Accueil'], ['todo', 'Dossiers'], ['ppwk', 'Mes PPWK'], ['suivi', 'Suivi Spark'], ['detail', "Fiche d'un dossier"], ['scan', 'Scan'], ['speed', 'Speed Scan'], ['live', 'Live Scan'], ['more', 'Plus'], ['cctv', 'CCTV'], ['scms', 'SCMS'], ['carte', 'Carte'], ['lib', 'Bibliothèque'], ['ent', 'Entreprises'], ['pr', 'Points relais'], ['photos', 'Photos → PDF'], ['notifs', 'Notifications']];
 const helpKeyLS = () => 'whelp:' + (ME && ME.agence || '');
 function helpLoad(){
   try { const c = JSON.parse(localStorage.getItem(helpKeyLS()) || 'null'); if (c) { HELP.d = c; helpSync(); } } catch (e) {}
@@ -9331,7 +9375,7 @@ function navBub(){
   document.querySelectorAll('#nav .mod').forEach(b => {
     const mi2 = b.querySelector('.mi'); if (!mi2) return;
     let n = b.dataset.n || '';
-    if (b.dataset.m === 'TODO') n = String(tdN(TD_MODS) || ''); else if (b.dataset.m === 'PPWK' && !b.classList.contains('gi')) n = String(tdN(['PPWK']) || '');
+    if (TD_MODS.includes(b.dataset.m) && !b.dataset.new) n = String(tdN([b.dataset.m]) || ''); else if (b.dataset.m === 'PPWK' && !b.classList.contains('gi')) n = String(tdN(['PPWK']) || '');
     if (+n > 99) n = '99+';
     let e = mi2.querySelector(':scope > .nbub');
     if (!n || n === '0') { if (e) e.remove(); return; }
