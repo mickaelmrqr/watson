@@ -475,7 +475,7 @@ html[data-menu] #nav .mod[data-n]::after{display:inline-flex!important;align-ite
 :root:root:root:root:root:root:root:root:root .ico.warn:not(header *):not(footer *),:root:root:root:root:root:root:root:root:root .ico.warn:not(header *):not(footer *):hover,:root:root:root:root:root:root:root:root:root .ico.warn:not(header *):not(footer *):focus{color:#E5241F!important}:root:root:root:root:root:root:root:root:root .ico.warn:not(header *):not(footer *) svg,:root:root:root:root:root:root:root:root:root .ico.warn:not(header *):not(footer *):hover svg{stroke:#E5241F!important}
 :root:root:root .ht.hcal{border-color:transparent!important;background:transparent!important;padding:0!important;box-shadow:none!important}
 .lsr #list_SECURITY.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
-.alz{margin:8px 0 10px;border:1px solid rgba(229,72,77,.38);border-radius:12px;background:rgba(229,72,77,.06)}.alz>summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 12px;font-weight:500;color:#C7332F;list-style:none;user-select:none}.alz>summary::-webkit-details-marker{display:none}.alz>summary::before{content:"\25B8";display:inline-block;transition:transform .15s;font-size:12px}.alz[open]>summary::before{transform:rotate(90deg)}.alz>summary small{background:#E5543A;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;line-height:18px;font-weight:600}.alz .alb{padding:0 14px 10px 32px;display:flex;flex-direction:column;gap:3px}.alz .alb .u{color:#C7332F}.alz .alb .w{color:#B45309}html:not([data-theme="light"]) .alz>summary,html:not([data-theme="light"]) .alz .alb .u{color:#FF8A85}html:not([data-theme="light"]) .alz .alb .w{color:#FFC27D}.alh{box-shadow:0 0 0 1px rgba(229,72,77,.42),0 0 14px rgba(229,72,77,.3)!important}
+.alz{margin:8px 0 10px;border:1px solid rgba(229,72,77,.38);border-radius:12px;background:rgba(229,72,77,.06)}.alz>summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 12px;font-weight:500;color:#C7332F;list-style:none;user-select:none}.alz>summary::-webkit-details-marker{display:none}.alz>summary::before{content:"\25B8";display:inline-block;transition:transform .15s;font-size:12px}.alz[open]>summary::before{transform:rotate(90deg)}.alz>summary small{background:#E5543A;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;line-height:18px;font-weight:600}.alz .alb{padding:0 14px 10px 32px;display:flex;flex-direction:column;gap:3px}.alz .alb .u{color:#C7332F}.alz .alb .w{color:#B45309}html:not([data-theme="light"]) .alz>summary,html:not([data-theme="light"]) .alz .alb .u{color:#FF8A85}html:not([data-theme="light"]) .alz .alb .w{color:#FFC27D}.alh{box-shadow:0 0 0 1px rgba(255,159,26,.5),0 0 14px rgba(255,159,26,.32)!important}.alh.al-late{box-shadow:0 0 0 1px rgba(229,72,77,.42),0 0 14px rgba(229,72,77,.3)!important}
 :root:root:root:root:root:root:root:root:root #nav .mods{gap:2px!important}:root:root:root:root:root:root:root:root:root #nav .mods>.mod{padding:3px 10px!important}:root:root:root:root:root:root:root:root:root #nav .mods>.mod{margin-top:0!important;margin-bottom:0!important}
 /* Menu de gauche : lignes plus serrées, toutes à la même distance */
 html[data-navpos="l"]:root:root:root:root:root:root:root:root #nav .mods>.mod{height:38px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
@@ -687,7 +687,7 @@ html[data-theme=light] .flow .stp .wh b{color:var(--ink)}
 html[data-theme=light] .cb.todo{color:#B45309}html[data-theme=light] .cb.done{color:#127A4D}
 .rowb{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
 .mtags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.cbox{display:block;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:12px 0 4px}
+.cbox.rel{border-color:rgba(255,159,26,.7);animation:alsofto 1.8s ease-in-out infinite}.cbox{display:block;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:12px 0 4px}
 .cbh{display:flex;align-items:center;gap:12px}
 .cbox .ci{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--raised);flex:none;font-size:18px}
 .cbox.todo .ci{background:rgba(255,150,60,.18);color:#ffa65a}.cbox.done .ci{background:rgba(62,207,142,.18);color:var(--green)}
@@ -1974,8 +1974,8 @@ dl.det .svpb{animation:svpb 1.8s ease-in-out infinite;color:#E5484D;font-weight:
 .card.st-ok{background-image:linear-gradient(rgba(47,179,107,.18),rgba(47,179,107,.18))}
 @keyframes alsoft{50%{box-shadow:inset 0 0 0 3px rgba(229,72,77,.28)}}
 @keyframes alsofto{50%{box-shadow:inset 0 0 0 3px rgba(255,159,26,.28)}}
-.card.al-late,.card.alh{animation:alsoft 1.8s ease-in-out infinite!important}
-.card.al-warn,.card.alh.al-warn{animation:alsofto 1.8s ease-in-out infinite!important}
+.card.alh,.card.al-warn{animation:alsofto 1.8s ease-in-out infinite!important}
+.card.al-late,.card.alh.al-late{animation:alsoft 1.8s ease-in-out infinite!important}
 .card.al-late:before,.card.al-warn:before{animation:none!important}
 html #app #nav .mod[data-n]::after,html[data-menu] #app #nav .mod[data-n]::after{content:""!important;display:block!important;position:absolute;top:6px;right:8px;width:10px;height:10px;min-width:0;padding:0!important;border-radius:50%;background:#E5484D}
 html #app #nav .mod[data-n]::after{transform:none}
@@ -2771,10 +2771,10 @@ html[data-theme="light"] #seg .mod.on,html.light #seg .mod.on{background:rgba(20
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.259</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.260</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.259</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.260</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -3508,7 +3508,7 @@ function navBadges(){
  // état du délai qui court : '', g (vert), o (orange), r (rouge)
  function run(i){
   if(done(i))return {t:'Terminé'+(i.d_res!=null?' · réponse en '+fm(i.d_res):''),c:'g'};
-  const p=!i.d_prise_fin,v=live(i,p?i.d_prise:i.d_res),th=((S.rel&&S.rel.couleurs)||{prise:[15,30],rep:[60,240]})[p?'prise':'rep'];
+  const p=!i.d_prise_fin,v=live(i,p?i.d_prise:i.d_res),th=((S.rel&&S.rel.couleurs)||{prise:[15,30],rep:[60,180]})[p?'prise':'rep'];
   const c=i.reporte?'':i.veille?'r':v==null?'':v<th[0]?'g':v<th[1]?'o':'r';
   return {t:(p?'Prise en charge':'Réponse')+' · '+fm(v),c:c,v:v,p:p}}
  const alc=i=>{if(S.arch||done(i)||i.reporte)return '';const c=run(i).c;return c==='r'?'al-late':c==='o'?'al-warn':''};
@@ -4435,10 +4435,10 @@ function card(r){
   const rb = '';
   const acts = w && !showArch ? `<div class="act">${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
   const al = cur === 'DOM' ? domAlert(r) : null, rk = cur === 'HP' ? tdRank('HP', r) : 2;
-  const alc = al ? (['J1', 'J4', 'J10'].some(k => al[k] === 'late') ? ' al-late' : ['J1', 'J4', 'J10'].some(k => al[k] === 'warn') ? ' al-warn' : '') : rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
+  const alc = al ? (['J1', 'J4', 'J10'].some(k => al[k] === 'late') ? ' al-late' : ['J1', 'J4', 'J10'].some(k => al[k] === 'warn') ? ' al-warn' : '') : (rk === 0 || rk === 1) ? ' al-warn' : (cur === 'SECURITY' && scmsRel(r)) ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
-  const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur));
+  const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
   return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span>${rav(r)}</div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
@@ -4957,7 +4957,7 @@ function renderDet(){
     const dd = new Date(d), df = al.d[l], cls = al[l] || (l !== 'J1' && df > 0 ? 'now' : '');
     const sub = l === 'J1' && al.J1 ? '<em class="cc">Contacter le client</em>' + (al.J1 === 'late' ? `dépassé de ${-df} j` : '') : (al[l] === 'late' ? `dépassé de ${-df} j` : '');
     return `<div class="dt3 ${cls}"><small>${l}</small><b>${dd.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'})}</b><span>${sub || '&nbsp;'}</span></div>`; }).join('')}</div>` : '';
-  const hpx = r && !ed && cur === 'HP' ? `<div class="dates">${[['J0', r.j0], ['J+3', r.j3]].map(([l, d]) => `<div class="dt3 ${l === 'J+3' && tdRank('HP', r) === 0 ? 'late' : l === 'J+3' && tdRank('HP', r) === 1 ? 'warn' : ''}"><small>${l}</small><b>${d ? new Date(d).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) : '…'}</b><span>&nbsp;</span></div>`).join('')}</div><div class="hpd">${r.retour_id ? '<button class="s" id="dRetV">' + IC.open + 'Voir le Spark à ouvrir</button>' : ''}</div>` : '';
+  const hpx = r && !ed && cur === 'HP' ? `<div class="dates">${[['J0', r.j0], ['J+3', r.j3]].map(([l, d]) => `<div class="dt3 ${l === 'J+3' && tdRank('HP', r) <= 1 ? 'warn' : ''}"><small>${l}</small><b>${d ? new Date(d).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) : '…'}</b><span>&nbsp;</span></div>`).join('')}</div><div class="hpd">${r.retour_id ? '<button class="s" id="dRetV">' + IC.open + 'Voir le Spark à ouvrir</button>' : ''}</div>` : '';
   el.innerHTML = `<div class="sh"><div class="tt"><h3>${esc(title)}</h3>${stat ? '' : bubs}</div>${btns}</div>${stat}${sp ? '<div class="dsp' + (cur === 'CCTV' ? ' cct' : '') + '"><div class="dspl">' : ''}${dates}${hpx}
     ${cur === 'SECURITY' && r && !ed ? '' : `<dl class="det">${fields}${meta.filter(m => m[1]).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
     ${sp ? '' : xb}
@@ -4967,7 +4967,7 @@ function renderDet(){
   afterExtra(r, ed);
   // le dossier est en alerte dans la liste : le problème clignote dans la fenêtre
   const src = r && !ed && document.querySelector('#main [data-id="' + (window.CSS && CSS.escape ? CSS.escape(String(r.id)) : r.id) + '"]');
-  if (src && (src.classList.contains('al-late') || src.classList.contains('al-warn') || src.classList.contains('alh'))) el.querySelectorAll('.dstat .tag, .bbs .bb.u').forEach(x => x.classList.add('dal', src.classList.contains('al-warn') ? 'w' : 'l'));
+  if (src && (src.classList.contains('al-late') || src.classList.contains('al-warn') || src.classList.contains('alh'))) el.querySelectorAll('.dstat .tag, .bbs .bb.u').forEach(x => x.classList.add('dal', src.classList.contains('al-late') ? 'l' : 'w'));
   if ($('#dHist')) $('#dHist').onclick = () => openHist(r);
   const qn = el.querySelector('#q_nom');
   if (qn) {
@@ -5111,7 +5111,7 @@ function contactBox(r){
   const btn = w ? `<button class="s go" id="bContact">${IC.phone}${done ? 'Nouveau contact' : "J'ai contacté le client"}</button>` : '';
   const list = l && l.length ? `<div class="ctls">${l.map(c => `<div class="ctl"><b>${esc(c.moyen || '')}</b><span>${esc(who(c.par))}</span><small>${fdate(c.le, true)}</small>${c.commentaire ? `<em>${esc(c.commentaire)}</em>` : ''}</div>`).join('')}</div>` : '';
   const al = !done && r.archive !== true && !scmsMissing(r) && kindOfM('SECURITY', r) !== 'ok';
-  return `<div class="cbox ${done ? 'done' : 'todo'}${al ? ' al' : ''}"><div class="cbh"><span class="ci">${IC.phone}</span><div class="ct"><b>${done ? 'Client contacté' + (n > 1 ? ' · ' + n + ' fois' : '') : 'Client à contacter'}</b><small>${done ? 'Dernier contact : ' + fdate(l ? l[0].le : r.contact_fait_le, true) : 'Aucun contact enregistré.'}</small></div>${btn}</div>${list}</div>`;
+  return `<div class="cbox ${done ? 'done' : 'todo'}${al ? ' al' : ''}${done && scmsRelC(r) ? ' rel' : ''}"><div class="cbh"><span class="ci">${IC.phone}</span><div class="ct"><b>${done ? 'Client contacté' + (n > 1 ? ' · ' + n + ' fois' : '') : 'Client à contacter'}</b><small>${done ? 'Dernier contact : ' + fdate(l ? l[0].le : r.contact_fait_le, true) : 'Aucun contact enregistré.'}</small></div>${btn}</div>${list}</div>`;
 }
 function fileBox(r){
   const staged = (det.staged && det.staged.files) || [], w = !r || (canWrite() && !showArch);
@@ -5145,12 +5145,16 @@ function addComment(r){
     () => { CMT[r.id] = (CMT[r.id] || []).filter(x => x !== tmp); if (det && det.r === r) drawX(); });
 }
 const scmsMissing = r => r && r.archive !== true && !r.scms_le && r.etape !== 'SCMS_CREE' && !String(r.id || '').startsWith('tmp_') && kindOfM('SECURITY', r) !== 'ok';
+// v260 : relance SCMS en cours (client contacté sans retour, ou SCMS créé sans suite) : orange
+const scmsRelC = r => r && r.archive !== true && kindOfM('SECURITY', r) !== 'ok' && r.rappel_contact === 'oui' && !!r.contact_fait_le && !(r.etape_le && new Date(r.etape_le) > new Date(r.contact_fait_le));
+const scmsRelS = r => r && r.archive !== true && kindOfM('SECURITY', r) !== 'ok' && r.etape === 'SCMS_CREE' && r.rappel_scms === 'oui';
+const scmsRel = r => scmsRelC(r) || scmsRelS(r);
 function scmsLayout(r, cm){
   const wf = MODS.SECURITY.fields.find(f => f.k === 'waybill'), wb = r.waybill ? viewCell(wf, r) : '';
   const arch = r.archive === true ? `<div class="m" style="margin-top:4px">Archivé par ${esc(who(r.archive_par))} · ${fdate(r.archive_le, true)}</div>` : '';
   const hist = '';
   return `<div class="scg"><div class="scl">${wb ? `<div class="scw"><small>Waybill</small>${wb}</div>` : ''}
-    <div class="sc2"><div class="dt3"><small>Découverte</small><b>${fdateD(r.date_decouverte)}</b></div><div class="dt3${scmsMissing(r) ? ' late' : ''}"><small>SCMS créé</small><b>${r.scms_le || r.etape === 'SCMS_CREE' ? fdate(r.scms_le || r.etape_le) : (scmsMissing(r) ? 'À créer' : '—')}</b></div></div>${arch}
+    <div class="sc2"><div class="dt3"><small>Découverte</small><b>${fdateD(r.date_decouverte)}</b></div><div class="dt3${scmsMissing(r) ? ' late' : scmsRelS(r) ? ' warn' : ''}"><small>SCMS créé</small><b>${r.scms_le || r.etape === 'SCMS_CREE' ? fdate(r.scms_le || r.etape_le) : (scmsMissing(r) ? 'À créer' : '—')}</b></div></div>${arch}
     <div class="dph">${IC.DOCUMENTS}<div>Document « Découverte de contenu interdit »<small style="display:block">Bientôt disponible.</small></div></div><div>${photosBlock(r)}</div></div>
     <div class="scr">${contactBox(r)}${cm || ''}${hist}</div></div>`;
 }
@@ -5705,7 +5709,7 @@ const PLAB = {archivage_auto_dom_jours:'DOM — archivage automatique', archivag
 const PGROUP = {archi:['suppression_apres_archive_dom_jours','suppression_apres_archive_awb_jours','suppression_apres_archive_spark_jours','suppression_apres_archive_security_jours'],
   sec:['security_rappel_contact_jours','security_rappel_scms_jours'],
   dom:['dom_delai_j4_jours','dom_delai_j10_jours','dom_jours_ouvres'], trait:['heure_traitement_quotidien'], histo:['historique_retention_mois']};
-const NOTIFS = [['nouveau','Nouvel élément partagé'], ['modification',"Modification d'un élément"], ['etape',"Changement d'étape"], ['urgent','Élément urgent'], ['archive','Archivage'], ['echeance','Échéance (DOM, HP)']];
+const NOTIFS = [['modification',"Modification d'un dossier que j'ai créé"], ['etape',"Changement d'étape d'un dossier que j'ai créé"], ['echeance','Échéance (DOM, HP)']];
 const TZS = ['Europe/Paris','Europe/London','Europe/Berlin','Europe/Brussels','Europe/Zurich','Indian/Reunion','America/Martinique','America/New_York','Asia/Dubai'];
 let setSec = 'aff', PARAMS = null;
 const sw = (id, on, extra = '') => `<label class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${extra}><i></i></label>`;
@@ -5758,6 +5762,22 @@ function envInit(){
   if (qui && qui !== ME.email) { envDesactiver().catch(() => {}); return; }
   if (envActif()) envAbonner().catch(() => {});
   if (demande) envRecus(); else if (envActif()) envVoirNouveaux();
+  envProposer();
+}
+// v260 : au premier lancement sur un mobile, propose de recevoir les alertes sur ce téléphone (une seule fois par compte)
+function envProposer(){
+  try {
+    if (!ME || !envMobile() || !envSupport() || envActif() || envGet('wpushask') === ME.email) return;
+    if (envIOS() && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches)) return;
+    if (Notification.permission === 'denied') return;
+    if (Notification.permission === 'granted') { envSet('wpushask', ME.email); envAbonner().catch(() => {}); return; }
+    setTimeout(async () => {
+      if (!ME || document.querySelector('#mAsk.on') || envActif()) return;
+      envSet('wpushask', ME.email);
+      if (!await ask('Recevoir les alertes sur ce téléphone ?', 'Watson te préviendra ici des alertes (retards, dossiers à traiter, relances) et des envois, même quand l’appli est fermée. Tu pourras changer ça dans Paramètres › Notifications.', 'Activer')) return;
+      try { await envActiver(); toast('Alertes activées sur ce téléphone'); } catch (e) { toast(e.message); }
+    }, 2500);
+  } catch (e) {}
 }
 async function envVoirNouveaux(){
   try { const l = await api('push_list'); if (l.some(x => !x.vu) && !document.querySelector('.modal.on')) envRecus(l); } catch (e) {}
@@ -5863,16 +5883,20 @@ $('#envGo').onclick = envOuvrir;
 $('#envIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); envOuvrir(); } });
 ['mEnv', 'mRec'].forEach(id => $('#' + id).addEventListener('mousedown', e => { if (e.target.id === id) $('#' + id).classList.remove('on'); }));
 $('#sRec').addEventListener('click', e => { const b = e.target.closest('[data-evcp]'); if (b) navigator.clipboard.writeText(b.dataset.evcp).then(() => toast('Copié')); });
-if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.envoi && ME) envRecus(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+  if (e.data && e.data.envoi && ME) envRecus();
+  // v260 : toucher une alerte sur le téléphone ouvre le dossier concerné
+  if (e.data && e.data.alerte && ME) Promise.resolve(pollNotifs()).catch(() => {}).then(() => { const n = (NOT.items || []).find(x => e.data.ref && String(x.ref_id) === String(e.data.ref) && x.module === e.data.module); if (n) openNotif(n); });
+});
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ME && envActif()) envVoirNouveaux(); });
 // Paramètres > Notifications
 function envReglages(el){
-  const box = document.createElement('div'), h4 = '<h4 style="font:700 15px var(--disp);letter-spacing:.5px;color:var(--mut);margin:22px 0 6px">ENVOIS SUR MOBILE</h4>';
+  const box = document.createElement('div'), h4 = '<h4 style="font:700 15px var(--disp);letter-spacing:.5px;color:var(--mut);margin:22px 0 6px">SUR CE TÉLÉPHONE</h4>';
   if (!envMobile()) box.innerHTML = h4 + '<div class="prow"><div><b>Recevoir des numéros et des liens</b><div class="m">S’active depuis le téléphone : ouvre Watson sur ton mobile, puis Paramètres > Notifications.</div></div></div>';
   else {
     const aInstaller = envIOS() && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches), ok = envSupport() && !aInstaller;
     const note = aInstaller ? 'Sur iPhone : dans Safari, touche Partager puis « Sur l’écran d’accueil », et ouvre Watson depuis cette icône.' : !envSupport() ? 'Ce navigateur ne gère pas ces notifications.' : Notification.permission === 'denied' ? 'Notifications bloquées : autorise-les dans les réglages du téléphone.' : 'Notification même quand Watson est fermé.';
-    box.innerHTML = h4 + `<div class="prow"><div><b>Recevoir les envois sur ce mobile</b><div class="m">${note}</div></div><div>${sw('evOn', envActif(), ok && Notification.permission !== 'denied' ? '' : 'disabled')}</div></div>
+    box.innerHTML = h4 + `<div class="prow"><div><b>Recevoir les alertes et les envois sur ce mobile</b><div class="m">${note}</div></div><div>${sw('evOn', envActif(), ok && Notification.permission !== 'denied' ? '' : 'disabled')}</div></div>
       <div class="prow"><div><b>Envois reçus</b><div class="m">Ceux des dernières 24 h.</div></div><div><button type="button" class="s" id="evVoir">Voir</button></div></div>`;
   }
   el.appendChild(box);
@@ -6066,8 +6090,9 @@ async function renderRelances(el){
   el.innerHTML = `<h3>Délais Suivi Spark</h3><p class="lead">Réservé à l'administrateur. Délais comptés en heures ouvrées (lundi au vendredi, hors jours fériés). Un délai à 0 est désactivé ; sans destinataire coché, rien n'est envoyé.</p>
     <div class="prow"><div><b>Heures ouvrées</b><div class="m">Seules ces heures sont décomptées.</div></div><div class="rlw">de ${hsel('rlA', r.heures[0], 0, 23)} à ${hsel('rlB', r.heures[1], 1, 24)}</div></div>
     <h4 class="rlh">COULEURS DES CASES</h4>${coul('Avant la prise en charge', 'prise', 'min', 1)}${coul('Après la prise en charge (réponse)', 'rep', 'h', 60)}
-    <h4 class="rlh">NOTIFICATIONS · PRISE EN CHARGE</h4><div class="rlr"><b>Non pris en charge</b><label class="rld">après ${num('rlP', c.prise.min, 'min')}</label>${dest('prise', c.prise.to)}</div>
+    <h4 class="rlh">NOTIFICATIONS</h4><div class="rlr"><b>À chaque changement de couleur</b><div class="m" style="margin-top:4px">À la création : admins Undel. Avant la prise en charge, orange puis rouge : partenaire(s), créateur et admins Undel. Après la prise en charge : orange → partenaire(s) ; rouge → partenaire(s), créateur et admins Undel. Chaque notification arrive aussi sur le téléphone.</div></div><div hidden><h4 class="rlh">NOTIFICATIONS · PRISE EN CHARGE</h4><div class="rlr"><b>Non pris en charge</b><label class="rld">après ${num('rlP', c.prise.min, 'min')}</label>${dest('prise', c.prise.to)}</div>
     <h4 class="rlh">NOTIFICATIONS · RÉPONSE (après la prise en charge)</h4>${c.rep.map((x, i) => `<div class="rlr"><b>${i ? (i + 1) + 'ème' : '1ère'} notification</b><label class="rld">après ${num('rlR' + i, x.h, 'h', 0.5)}</label>${dest('rep' + i, x.to)}</div>`).join('')}
+    </div>
     <h4 class="rlh">URGENCE DU LENDEMAIN MATIN</h4><div class="rlr"><b>Toujours pas terminé le jour ouvré suivant</b>${dest('matin', c.matin.to)}</div>
     <div class="foot"><button class="p" id="rlOk">Enregistrer</button></div>`;
   el.querySelector('#rlOk').onclick = async () => {

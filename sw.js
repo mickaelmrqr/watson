@@ -1,32 +1,48 @@
 // Service worker minimal : rend l'appli installable et met en cache l'interface (pas les données)
-const C = 'watson-v87';
+const C = 'watson-v88';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'config.js', 'icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== 'watson-push').map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request)));
 });
-// Envoi vers mobile : la notification arrive sans contenu, on va chercher l'envoi avec la clé de cet appareil
+// Notification sur le mobile : elle arrive sans contenu ; on va chercher les envois et les alertes avec la clé de cet appareil
 self.addEventListener('push', e => e.waitUntil((async () => {
-  let items = [];
+  let envois = [], alertes = [], vus = [];
+  const box = await caches.open('watson-push');
   try {
-    const r = await (await caches.open('watson-push')).match('conf'), conf = r && await r.json();
+    const r = await box.match('conf'), conf = r && await r.json();
     if (conf) {
-      const j = await (await fetch(conf.api, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'push_pull', cle: conf.cle})})).json();
-      if (j.ok) items = j.data;
+      const q = action => fetch(conf.api, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action, cle: conf.cle})}).then(x => x.json());
+      let j = await q('push_pull2');
+      if (j.ok && j.data && !Array.isArray(j.data)) { envois = j.data.envois || []; alertes = j.data.alertes || []; }
+      else { j = await q('push_pull'); if (j.ok) envois = j.data || []; }
     }
   } catch (_) {}
-  const n = items[0];
-  const titre = n ? (n.type === 'tel' ? 'Numéro' : 'Lien') + ' envoyé par ' + n.de : 'Watson';
-  const corps = n ? [n.mot, n.valeur].filter(Boolean).join('\n') + (items.length > 1 ? '\n+ ' + (items.length - 1) + ' autre(s) envoi(s)' : '') : 'Nouvel envoi : touche pour l’ouvrir';
-  await self.registration.showNotification(titre, {body: corps, icon: 'icon-192.png', tag: n ? n.id : 'envoi', data: {envoi: true}});
+  try { const v = await box.match('vus'); if (v) vus = await v.json(); } catch (_) {}
+  const en = envois.filter(x => vus.indexOf('e' + x.id) < 0), al = alertes.filter(x => vus.indexOf('a' + x.id) < 0);
+  const affiche = [];
+  const envoi = (n, plus) => affiche.push(self.registration.showNotification((n.type === 'tel' ? 'Numéro' : 'Lien') + ' envoyé par ' + n.de, {body: [n.mot, n.valeur].filter(Boolean).join('\n') + (plus ? '\n+ ' + plus + ' autre(s) envoi(s)' : ''), icon: 'icon-192.png', tag: 'e' + n.id, data: {envoi: true}}));
+  const alerte = n => affiche.push(self.registration.showNotification(n.titre || 'Watson', {body: n.texte || '', icon: 'icon-192.png', tag: 'a' + n.id, data: {alerte: true, module: n.module, ref: n.ref}}));
+  if (en.length) envoi(en[0], en.length - 1);
+  al.slice(0, 3).forEach(alerte);
+  if (al.length > 3) affiche.push(self.registration.showNotification('Watson', {body: '+ ' + (al.length - 3) + ' autre(s) alerte(s)', icon: 'icon-192.png', tag: 'plus', data: {alerte: true}}));
+  // rien de nouveau : on réaffiche la dernière (même étiquette, sans nouvelle sonnerie), sinon un message simple
+  if (!affiche.length) {
+    if (alertes[0]) alerte(alertes[0]); else if (envois[0]) envoi(envois[0], 0);
+    else affiche.push(self.registration.showNotification('Watson', {body: 'Nouvelle alerte : touche pour ouvrir l’appli', icon: 'icon-192.png', tag: 'watson', data: {alerte: true}}));
+  }
+  vus = vus.concat(en.map(x => 'e' + x.id), al.map(x => 'a' + x.id)).slice(-300);
+  try { await box.put('vus', new Response(JSON.stringify(vus))); } catch (_) {}
+  await Promise.all(affiche);
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  if (!(e.notification.data && e.notification.data.envoi)) return;
+  const d = e.notification.data || {};
+  if (!d.envoi && !d.alerte) return;
   e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(l => {
     const w = l.find(x => x.url.startsWith(self.registration.scope));
-    if (w) { w.postMessage({envoi: true}); return w.focus(); }
-    return self.clients.openWindow('./?envoi=1');
+    if (w) { w.postMessage(d.envoi ? {envoi: true} : {alerte: true, module: d.module || '', ref: d.ref || ''}); return w.focus(); }
+    return self.clients.openWindow(d.envoi ? './?envoi=1' : './');
   }));
 });
