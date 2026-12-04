@@ -2767,13 +2767,17 @@ html body header #bMsg{display:none!important}
 #seg .mod.on{background:rgba(255,255,255,.12)!important}
 html[data-theme="light"] #seg .mod.on,html.light #seg .mod.on{background:rgba(20,30,50,.08)!important}
 #seg .mod.on b{font-weight:800!important;color:var(--hi)!important}
-/* v264 : menu de gauche agrandi (icônes et textes) */
-html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app:not(.hide){grid-template-columns:250px minmax(0,1fr)!important}
-html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{height:50px!important;gap:14px!important;padding-left:12px!important}
-html[data-navpos="l"][data-dense="1"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{height:46px!important}
-html[data-navpos="l"][data-ultra="1"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{height:42px!important}
-html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod b{font-size:17px!important}
-html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod .mi svg{width:30px!important;height:30px!important}
+/* v264-265 : menu de gauche (icônes et textes plus grands, fond de couleur par page) */
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app:not(.hide){grid-template-columns:228px minmax(0,1fr)!important}
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{height:45px!important;gap:12px!important;padding-left:12px!important}
+html[data-navpos="l"][data-dense="1"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{height:42px!important}
+html[data-navpos="l"][data-ultra="1"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{height:38px!important}
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod b{font-size:15.5px!important}
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod .mi svg{width:27px!important;height:27px!important}
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod{background:rgba(var(--mc),.11)!important}
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod:hover{background:rgba(var(--mc),.20)!important}
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod.on{background:rgba(var(--mc),.38)!important;box-shadow:inset 0 0 0 1.5px rgba(var(--mc),.75)!important}
+html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod.on .mi svg,html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod.on .mi svg *{stroke-width:2.6px!important}
 </style>
 </head>
 <body>
@@ -2789,10 +2793,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.264</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.265</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.264</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.265</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
