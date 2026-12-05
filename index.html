@@ -2697,7 +2697,7 @@ html body header #bMsg{display:none!important}
 @keyframes mqsp{to{transform:rotate(360deg)}}
 /* Actions (Debrief) */
 .acw{display:flex;flex-direction:column;gap:12px}
-.acbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acbar{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}.acbar .seg2{flex:none;flex-wrap:nowrap}.acbar .seg2 button{white-space:nowrap}.acbar>.s{flex:none;white-space:nowrap}html .acw .acbar select{flex:0 1 220px;width:auto;min-width:150px;max-width:260px;height:38px;padding:0 28px 0 10px;line-height:36px}@media(max-width:1100px){.acbar{flex-wrap:wrap}.acbar input[type=search]{flex-basis:100%}}#mDp{z-index:1000!important}
 .acbar input[type=search]{flex:1 1 240px;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .acbar select,.acf select{height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;max-width:100%}
 .acl{display:flex;flex-direction:column;gap:6px}
@@ -2796,10 +2796,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.267</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.268</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.267</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.268</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
