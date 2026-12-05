@@ -2796,10 +2796,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.269</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.270</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.269</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.270</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -9544,7 +9544,7 @@ const actOk = () => !!(ME && ME.rights && ME.rights.PARAMETRES === 'admin');
 const actPart = () => !!(ME && ME.rights && ME.rights.PARTENAIRE && !actOk());
 async function actLoad(force) {
   if (!force && ACT.t && Date.now() - ACT.t < 60000) return ACT;
-  const r = await api('act_list'); ACT.items = r.items || []; ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.t = Date.now(); return ACT;
+  const r = await api('act_list'); ACT.items = (r.items || []).map(actFmtFix); ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.t = Date.now(); return ACT;
 }
 const actType = id => (ACT.types.find(t => t.id === String(id)) || {}).libelle || '';
 const actPName = e => { const p = ACT.partners.find(x => x.email === String(e).toLowerCase()); return p ? (p.nom || p.email) : (e ? (typeof uName === 'function' ? uName(e) : e) : ''); };
@@ -9554,6 +9554,8 @@ const actNum = v => (Math.round(Number(v) * 100) / 100).toLocaleString('fr-FR');
 // v269 : KPI en heure de la journée (minutes depuis minuit, affiché 8:45) ou en durée (minutes, affiché 1 h 30)
 const actHm = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m); return s + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); };
 const actDur = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return s + (h ? h + ' h' + (r ? ' ' + String(r).padStart(2, '0') : '') : r + ' min'); };
+// v270 : le serveur ne garde pas « fmt » ; le type est porté par l'unité (hh:mm = heure, min = durée)
+const actFmtFix = a => { (a && a.kpis || []).forEach(k => { if (k && !k.fmt) { if (k.unite === 'hh:mm') k.fmt = 'heure'; else if (k.unite === 'min') k.fmt = 'duree'; } }); return a; };
 const actVal = (k, v) => k && k.fmt === 'heure' ? actHm(v) : k && k.fmt === 'duree' ? actDur(v) : actNum(v) + (k && k.unite ? ' ' + k.unite : '');
 // tendance d'un indicateur : comparaison des deux dernières valeurs (sens « bas » = plus bas c'est mieux)
 function actTrend(k) {
@@ -9709,7 +9711,7 @@ function actEdit(id, after) {
     ov.querySelector('#aeOk').onclick = async () => {
       read(); if (!a.probleme.trim() && !a.action.trim()) return toast('Indique au moins le problème ou l’action');
       if (a.statut === 'CLOTUREE' && !a.cloture.trim()) { const c = ov.querySelector('#aeCl'); c.focus(); return toast('Ajoute un commentaire de clôture'); }
-      const data = Object.assign({}, a, { kpis: a.kpis.filter(k => k.nom.trim() || k.pts.length).map(k => Object.assign({ id: k.id, nom: k.nom.trim() || 'Indicateur', unite: k.fmt ? '' : k.unite.trim(), sens: k.sens, pts: k.pts }, k.fmt ? { fmt: k.fmt } : {})) });
+      const data = Object.assign({}, a, { kpis: a.kpis.filter(k => k.nom.trim() || k.pts.length).map(k => Object.assign({ id: k.id, nom: k.nom.trim() || 'Indicateur', unite: k.fmt === 'heure' ? 'hh:mm' : k.fmt === 'duree' ? 'min' : k.unite.trim(), sens: k.sens, pts: k.pts }, k.fmt ? { fmt: k.fmt } : {})) });
       try { const nid = await wait(() => api('act_save', { data: data })); const now = new Date().toISOString(); data.id = data.id || nid; data.modifie_le = now; if (!src) { data.cree_le = now; data.cree_par = ME.email; ACT.items.unshift(data); } else Object.assign(src, data); dirty = false; close(true); toast('Action enregistrée'); if (after) after(); actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); }
       catch (e) { toast(e.message); }
     };
