@@ -2734,8 +2734,8 @@ html body header #bMsg{display:none!important}
 .acf .acprev label{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:start;gap:8px;font-weight:400;text-align:left}.acprev input[type=checkbox]{width:auto;margin:2px 0 0}
 .ach #aeSt button.on{background:color-mix(in srgb,var(--sc) 24%,transparent)!important;border-color:var(--sc)!important;color:var(--ink)!important}
 .ackpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
-.ackh{display:grid;grid-template-columns:minmax(0,1fr) 90px auto auto;gap:8px;align-items:center}
-@media(max-width:640px){.ackh{grid-template-columns:minmax(0,1fr) 80px auto}.ackh .ack-s{grid-column:1/-1;order:3}}
+.ackh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ackh .ack-n{flex:1 1 200px;min-width:0}.ackh .ack-u{flex:0 0 90px}.ackh .ack-f{flex:0 0 auto;width:auto}.ackh .ack-del{flex:none}html .acf .ackh select{height:40px;padding:0 28px 0 10px;line-height:38px}.ackdu{flex:1 1 150px;display:flex;align-items:center;gap:4px;min-width:0}.ackdu input{flex:1 1 50px;min-width:0}.ackdu i{font-style:normal;color:var(--mut);font-size:13px}
+@media(max-width:640px){.ackh .ack-s{order:3;flex:1 1 100%}}
 .ackb{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
 @media(max-width:640px){.ackb{grid-template-columns:minmax(0,1fr)}}
 .ackg{display:flex;flex-direction:column;gap:6px;min-width:0}.ackg .acsp.big{width:100%;height:auto;max-width:100%}
@@ -2796,10 +2796,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.268</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.269</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.268</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.269</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -9551,12 +9551,16 @@ const actPName = e => { const p = ACT.partners.find(x => x.email === String(e).t
 const actDay = s => { const d = String(s || '').slice(0, 10); return /^\d{4}-\d\d-\d\d$/.test(d) ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(2, 4) : ''; };
 const actToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const actNum = v => (Math.round(Number(v) * 100) / 100).toLocaleString('fr-FR');
+// v269 : KPI en heure de la journée (minutes depuis minuit, affiché 8:45) ou en durée (minutes, affiché 1 h 30)
+const actHm = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m); return s + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); };
+const actDur = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return s + (h ? h + ' h' + (r ? ' ' + String(r).padStart(2, '0') : '') : r + ' min'); };
+const actVal = (k, v) => k && k.fmt === 'heure' ? actHm(v) : k && k.fmt === 'duree' ? actDur(v) : actNum(v) + (k && k.unite ? ' ' + k.unite : '');
 // tendance d'un indicateur : comparaison des deux dernières valeurs (sens « bas » = plus bas c'est mieux)
 function actTrend(k) {
   const p = (k && k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)); if (p.length < 2) return { c: 'n', a: '•', t: p.length ? 'Une seule valeur' : 'Pas encore de valeur', last: p.length ? p[p.length - 1] : null };
   const a = p[p.length - 2].v, b = p[p.length - 1].v, d = b - a; if (Math.abs(d) < 1e-9) return { c: 'n', a: '→', t: 'Stable', last: p[p.length - 1] };
-  const good = k.sens === 'haut' ? d > 0 : d < 0; const pc = a ? Math.round(Math.abs(d) / Math.abs(a) * 100) : null;
-  return { c: good ? 'g' : 'b', a: d > 0 ? '↗' : '↘', t: (good ? 'En amélioration' : 'En dégradation') + (pc !== null ? ' (' + (d > 0 ? '+' : '−') + pc + ' %)' : ''), last: p[p.length - 1] };
+  const good = k.sens === 'haut' ? d > 0 : d < 0; const tm = k.fmt === 'heure' || k.fmt === 'duree', pc = !tm && a ? Math.round(Math.abs(d) / Math.abs(a) * 100) : null;
+  return { c: good ? 'g' : 'b', a: d > 0 ? '↗' : '↘', t: (good ? 'En amélioration' : 'En dégradation') + (tm ? ' (' + (d > 0 ? '+' : '−') + actDur(Math.abs(d)) + ')' : pc !== null ? ' (' + (d > 0 ? '+' : '−') + pc + ' %)' : ''), last: p[p.length - 1] };
 }
 function actSpark(k, W, H, big) {
   const p = (k && k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)); if (!p.length) return '<svg class="acsp" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '"></svg>';
@@ -9569,11 +9573,11 @@ function actSpark(k, W, H, big) {
   p.forEach((x, i) => { if (big || i === p.length - 1) s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.v).toFixed(1) + '" r="' + (big ? 3.5 : 2.5) + '" fill="' + col + '"/>'; });
   if (big) {
     const step = Math.max(1, Math.ceil(p.length / 6));
-    p.forEach((x, i) => { if (i % step === 0 || i === p.length - 1) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".6">' + actDay(x.d).slice(0, 5) + '</text><text x="' + X(i).toFixed(1) + '" y="' + (Y(x.v) - 7).toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="currentColor">' + actNum(x.v) + '</text>'; });
+    p.forEach((x, i) => { if (i % step === 0 || i === p.length - 1) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".6">' + actDay(x.d).slice(0, 5) + '</text><text x="' + X(i).toFixed(1) + '" y="' + (Y(x.v) - 7).toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="currentColor">' + esc(k.fmt ? actVal(k, x.v) : actNum(x.v)) + '</text>'; });
   }
   return s + '</svg>';
 }
-const actKpiChip = k => { const t = actTrend(k); return '<span class="ackc ' + t.c + '" title="' + esc((k.nom || '') + ' · ' + t.t) + '">' + actSpark(k, 64, 22) + '<b>' + (t.last ? actNum(t.last.v) + (k.unite ? ' ' + esc(k.unite) : '') : '—') + '</b><i>' + t.a + '</i></span>'; };
+const actKpiChip = k => { const t = actTrend(k); return '<span class="ackc ' + t.c + '" title="' + esc((k.nom || '') + ' · ' + t.t) + '">' + actSpark(k, 64, 22) + '<b>' + (t.last ? esc(actVal(k, t.last.v)) : '—') + '</b><i>' + t.a + '</i></span>'; };
 const actRec = a => ACT.items.filter(x => x.partenaire && x.partenaire === a.partenaire && x.type_id && x.type_id === a.type_id).length;
 function actRow(a) {
   const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, n = actRec(a);
@@ -9636,7 +9640,7 @@ function actChipsBind(el, arr, redraw) {
 function actEdit(id, after) {
   const src = id ? ACT.items.find(a => a.id === id) : null;
   const a = JSON.parse(JSON.stringify(src || { statut: 'OUVERTE', routes: [], partenaire: '', type_id: '', probleme: '', bordereaux: [], action: '', kpis: [], solution: '', cloture: '', liens: [] }));
-  a.kpis = (a.kpis || []).map(k => Object.assign({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', pts: [] }, k));
+  a.kpis = (a.kpis || []).map(k => Object.assign({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', fmt: '', pts: [] }, k));
   a.routes = [...new Set((a.routes || []).map(actRt).filter(Boolean))];
   try { if (!ACT.zr && typeof ZD !== 'undefined' && ZD) ZD.then(z => { if (z) { ACT.zr = z.rc || {}; const dl = document.getElementById('acRL'); if (dl) { const cur = new Set([...dl.options].map(o => o.value)); actRoutes().forEach(r => { if (!cur.has(r)) dl.insertAdjacentHTML('beforeend', '<option value="' + esc(r) + '">'); }); } } }).catch(() => {}); } catch (e) {}
   let ov = document.getElementById('actE'); if (!ov) { ov = document.createElement('div'); ov.id = 'actE'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
@@ -9646,12 +9650,13 @@ function actEdit(id, after) {
   const esc2 = e => { if (e.key === 'Escape') close(); };
   const kpiHtml = (k, i) => {
     const t = actTrend(k), pts = k.pts.slice().sort((x, y) => x.d.localeCompare(y.d));
-    return '<div class="ackpi" data-k="' + i + '"><div class="ackh"><input class="ack-n" value="' + esc(k.nom) + '" placeholder="Nom (ex. Colis non livrés)" aria-label="Nom de l’indicateur"><input class="ack-u" value="' + esc(k.unite) + '" placeholder="Unité" aria-label="Unité">' +
-      '<div class="seg2 ack-s" title="Quand ce chiffre baisse, est-ce bien ?"><button type="button" data-v="bas" class="' + (k.sens !== 'haut' ? 'on' : '') + '">Plus bas = mieux</button><button type="button" data-v="haut" class="' + (k.sens === 'haut' ? 'on' : '') + '">Plus haut = mieux</button></div>' +
+    return '<div class="ackpi" data-k="' + i + '"><div class="ackh"><input class="ack-n" value="' + esc(k.nom) + '" placeholder="Nom (ex. Colis non livrés)" aria-label="Nom de l’indicateur"><select class="ack-f" aria-label="Type de valeur" title="' + (k.pts.length ? 'Retire les valeurs pour changer le type' : 'Type de valeur') + '"' + (k.pts.length ? ' disabled' : '') + '>' + [['', 'Nombre'], ['heure', 'Heure'], ['duree', 'Durée']].map(f => '<option value="' + f[0] + '"' + ((k.fmt || '') === f[0] ? ' selected' : '') + '>' + f[1] + '</option>').join('') + '</select>' +
+      (k.fmt ? '' : '<input class="ack-u" value="' + esc(k.unite) + '" placeholder="Unité" aria-label="Unité">') +
+      '<div class="seg2 ack-s" title="Quand ce chiffre baisse, est-ce bien ?"><button type="button" data-v="bas" class="' + (k.sens !== 'haut' ? 'on' : '') + '">' + (k.fmt === 'heure' ? 'Plus tôt' : k.fmt === 'duree' ? 'Plus court' : 'Plus bas') + ' = mieux</button><button type="button" data-v="haut" class="' + (k.sens === 'haut' ? 'on' : '') + '">' + (k.fmt === 'heure' ? 'Plus tard' : k.fmt === 'duree' ? 'Plus long' : 'Plus haut') + ' = mieux</button></div>' +
       '<button type="button" class="ico sm ack-del" title="Supprimer l’indicateur" aria-label="Supprimer l’indicateur">' + IC.trash + '</button></div>' +
       '<div class="ackb"><div class="ackg">' + (pts.length ? actSpark(k, 360, 130, true) : '<div class="acnog">Ajoute une première valeur pour voir la courbe.</div>') + '<div class="ackt ' + t.c + '"><i>' + t.a + '</i>' + esc(t.t) + '</div></div>' +
-      '<div class="ackv"><div class="ackadd"><input type="date" class="ack-d" value="' + actToday() + '" aria-label="Date"><input type="number" step="any" class="ack-v" placeholder="Valeur" aria-label="Valeur"><button type="button" class="s ack-a">' + IC.plus + 'Ajouter</button></div>' +
-      '<div class="ackl">' + pts.slice().reverse().map(p => '<div><span>' + actDay(p.d) + '</span><b>' + actNum(p.v) + (k.unite ? ' ' + esc(k.unite) : '') + '</b><button type="button" data-pd="' + esc(p.d) + '" aria-label="Retirer la valeur du ' + actDay(p.d) + '">✕</button></div>').join('') + '</div></div></div></div>';
+      '<div class="ackv"><div class="ackadd"><input type="date" class="ack-d" value="' + actToday() + '" aria-label="Date">' + (k.fmt === 'heure' ? '<input type="time" class="ack-v" aria-label="Heure">' : k.fmt === 'duree' ? '<span class="ackdu"><input type="number" min="0" step="1" class="ack-v" placeholder="0" aria-label="Heures"><i>h</i><input type="number" min="0" max="59" step="1" class="ack-m" placeholder="0" aria-label="Minutes"><i>min</i></span>' : '<input type="number" step="any" class="ack-v" placeholder="Valeur" aria-label="Valeur">') + '<button type="button" class="s ack-a">' + IC.plus + 'Ajouter</button></div>' +
+      '<div class="ackl">' + pts.slice().reverse().map(p => '<div><span>' + actDay(p.d) + '</span><b>' + esc(actVal(k, p.v)) + '</b><button type="button" data-pd="' + esc(p.d) + '" aria-label="Retirer la valeur du ' + actDay(p.d) + '">✕</button></div>').join('') + '</div></div></div></div>';
   };
   const prev = () => ACT.items.filter(x => x.id !== a.id && a.partenaire && x.partenaire === a.partenaire && a.type_id && x.type_id === a.type_id);
   const draw = () => {
@@ -9675,7 +9680,7 @@ function actEdit(id, after) {
   const read = () => {
     const v = s => { const e = ov.querySelector(s); return e ? e.value : ''; };
     a.partenaire = v('#aeP'); a.type_id = v('#aeT'); a.probleme = v('#aePb'); a.action = v('#aeAc'); a.solution = v('#aeSo'); a.cloture = v('#aeCl');
-    ov.querySelectorAll('.ackpi').forEach(el => { const k = a.kpis[+el.dataset.k]; if (!k) return; k.nom = el.querySelector('.ack-n').value; k.unite = el.querySelector('.ack-u').value; });
+    ov.querySelectorAll('.ackpi').forEach(el => { const k = a.kpis[+el.dataset.k]; if (!k) return; k.nom = el.querySelector('.ack-n').value; const u = el.querySelector('.ack-u'); if (u) k.unite = u.value; });
     ['#aeR', '#aeB'].forEach(s => { const i = ov.querySelector(s + ' input'); if (i && i.value.trim()) { const arr = s === '#aeR' ? a.routes : a.bordereaux; i.value.split(/[\s,;]+/).map(x => s === '#aeR' ? actRt(x) : x).filter(Boolean).forEach(x => { if (!arr.includes(x)) arr.push(x); }); i.value = ''; } });
     a.liens = [...ov.querySelectorAll('[data-ln]')].filter(c => c.checked).map(c => c.dataset.ln).concat((a.liens || []).filter(x => !ov.querySelector('[data-ln="' + x + '"]')));
   };
@@ -9687,19 +9692,24 @@ function actEdit(id, after) {
     ov.querySelector('#aeP').onchange = () => { dirty = true; redraw(); }; ov.querySelector('#aeT').onchange = () => { dirty = true; redraw(); };
     actChipsBind(ov.querySelector('#aeR'), a.routes, () => { dirty = true; redraw(); });
     actChipsBind(ov.querySelector('#aeB'), a.bordereaux, () => { dirty = true; redraw(); });
-    ov.querySelector('#aeKAdd').onclick = () => { read(); a.kpis.push({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', pts: [] }); dirty = true; draw(); const l = ov.querySelectorAll('.ack-n'); if (l.length) l[l.length - 1].focus(); };
+    ov.querySelector('#aeKAdd').onclick = () => { read(); a.kpis.push({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', fmt: '', pts: [] }); dirty = true; draw(); const l = ov.querySelectorAll('.ack-n'); if (l.length) l[l.length - 1].focus(); };
     ov.querySelectorAll('.ackpi').forEach(el => {
       const k = a.kpis[+el.dataset.k];
       el.querySelector('.ack-s').onclick = e => { const b = e.target.closest('button'); if (!b) return; k.sens = b.dataset.v; dirty = true; redraw(); };
       el.querySelector('.ack-del').onclick = () => { read(); a.kpis.splice(+el.dataset.k, 1); dirty = true; draw(); };
-      const addV = () => { const d = el.querySelector('.ack-d').value, vv = el.querySelector('.ack-v').value; if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast('Date manquante'); if (vv === '' || !isFinite(Number(vv))) return toast('Valeur manquante'); read(); k.pts = k.pts.filter(p => p.d !== d).concat([{ d: d, v: Number(vv) }]); dirty = true; redraw(); };
-      el.querySelector('.ack-a').onclick = addV; el.querySelector('.ack-v').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addV(); } };
+      el.querySelector('.ack-f').onchange = e => { if (k.pts.length) return; read(); k.fmt = e.target.value; if (k.fmt) k.unite = ''; dirty = true; redraw(); };
+      const addV = () => { const d = el.querySelector('.ack-d').value, vv = el.querySelector('.ack-v').value; if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast('Date manquante'); let n;
+        if (k.fmt === 'heure') { const m = /^(\d{1,2}):(\d{2})/.exec(vv); if (!m) return toast('Heure manquante'); n = +m[1] * 60 + +m[2]; }
+        else if (k.fmt === 'duree') { const mm = el.querySelector('.ack-m').value; if (vv === '' && mm === '') return toast('Durée manquante'); const h = Number(vv || 0), mi = Number(mm || 0); if (!isFinite(h) || !isFinite(mi) || h < 0 || mi < 0) return toast('Durée invalide'); n = Math.round(h * 60 + mi); }
+        else { if (vv === '' || !isFinite(Number(vv))) return toast('Valeur manquante'); n = Number(vv); }
+        read(); k.pts = k.pts.filter(p => p.d !== d).concat([{ d: d, v: n }]); dirty = true; redraw(); };
+      el.querySelector('.ack-a').onclick = addV; el.querySelectorAll('.ack-v,.ack-m').forEach(x => { x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addV(); } }; });
       el.querySelector('.ackl').onclick = e => { const b = e.target.closest('[data-pd]'); if (!b) return; read(); k.pts = k.pts.filter(p => p.d !== b.dataset.pd); dirty = true; redraw(); };
     });
     ov.querySelector('#aeOk').onclick = async () => {
       read(); if (!a.probleme.trim() && !a.action.trim()) return toast('Indique au moins le problème ou l’action');
       if (a.statut === 'CLOTUREE' && !a.cloture.trim()) { const c = ov.querySelector('#aeCl'); c.focus(); return toast('Ajoute un commentaire de clôture'); }
-      const data = Object.assign({}, a, { kpis: a.kpis.filter(k => k.nom.trim() || k.pts.length).map(k => ({ id: k.id, nom: k.nom.trim() || 'Indicateur', unite: k.unite.trim(), sens: k.sens, pts: k.pts })) });
+      const data = Object.assign({}, a, { kpis: a.kpis.filter(k => k.nom.trim() || k.pts.length).map(k => Object.assign({ id: k.id, nom: k.nom.trim() || 'Indicateur', unite: k.fmt ? '' : k.unite.trim(), sens: k.sens, pts: k.pts }, k.fmt ? { fmt: k.fmt } : {})) });
       try { const nid = await wait(() => api('act_save', { data: data })); const now = new Date().toISOString(); data.id = data.id || nid; data.modifie_le = now; if (!src) { data.cree_le = now; data.cree_par = ME.email; ACT.items.unshift(data); } else Object.assign(src, data); dirty = false; close(true); toast('Action enregistrée'); if (after) after(); actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); }
       catch (e) { toast(e.message); }
     };
