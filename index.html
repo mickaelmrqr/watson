@@ -2701,6 +2701,9 @@ html body header #bMsg{display:none!important}
 .acbar input[type=search]{flex:1 1 240px;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .acbar select,.acf select{height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;max-width:100%}
 .acl{display:flex;flex-direction:column;gap:8px}
+.acleft{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ac1{flex-wrap:nowrap!important;align-items:flex-start!important;gap:10px!important}.ac1l{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
+.ac1t,.ac1r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acpn{flex:none}
 .acbody{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}.acbody.nok{grid-template-columns:minmax(0,1fr)}
 .acbody:not(.nok) .ac3{grid-template-columns:minmax(0,1fr)!important;gap:10px}.acbody:not(.nok) .ac3>.acx:last-child{grid-column:auto}
 .acbody .ack2{grid-template-columns:minmax(0,1fr)!important}
@@ -2872,10 +2875,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.274</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.275</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.274</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.275</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -9796,11 +9799,12 @@ function actRow(a) {
   const txt = (lab, v, ph) => '<div class="acx"><span class="aclab3">' + lab + '</span>' + (String(v || '').trim() ? '<p>' + esc(v) + '</p>' : '<p class="acdim">' + (ph || '—') + '</p>') + '</div>';
   const wb = b => '<span class="rc acbo"><a class="ref" href="' + SHERLOC + encodeURIComponent(b) + '" target="_blank" rel="noopener" title="Ouvrir dans Sherloc">' + esc(b) + '</a><button type="button" class="cp sm" data-copy="' + esc(b) + '" title="Copier" aria-label="Copier ' + esc(b) + '">' + IC.copy + '</button></span>';
   return '<div class="acc' + (al ? ' recal' : '') + '" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><div class="acband"><span>' + esc(st[0]) + '</span></div><div class="acmain">' +
-    '<div class="ac1">' + (a.routes || []).map(r => { const g = gr('r').find(x => x.v === r); return g ? rb(g, r) : '<span class="acrt">' + esc(r) + '</span>'; }).join('') +
-    '<b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') +
-    ((a.bordereaux || []).length ? '<span class="acbos">' + a.bordereaux.map(wb).join('') + '</span>' : '') +
-    '<span class="acpn">' + (a.partenaire ? '<b>' + esc(actPFirst(a.partenaire)) + '</b>' : '<b class="acdim">Sans partenaire</b>') + '<small>' + actDay(a.modifie_le || a.cree_le) + '</small></span></div>' +
-    '<div class="acbody' + ((a.kpis || []).length ? '' : ' nok') + '"><div class="ac3">' + txt('Problème identifié', a.probleme) + txt('Action', a.action) + txt('Commentaire de clôture', a.cloture, cl ? '—' : 'Pas encore clôturée') + '</div>' +
+    // v275 : en-tête dans la colonne de gauche — motif, routes dessous, bordereaux ; partenaire et date de création à droite de la colonne
+    '<div class="acbody' + ((a.kpis || []).length ? '' : ' nok') + '"><div class="acleft"><div class="ac1"><div class="ac1l"><div class="ac1t"><b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') + '</div>' +
+    ((a.routes || []).length ? '<div class="ac1r">' + a.routes.map(r => { const g = gr('r').find(x => x.v === r); return g ? rb(g, r) : '<span class="acrt">' + esc(r) + '</span>'; }).join('') + '</div>' : '') +
+    ((a.bordereaux || []).length ? '<div class="acbos">' + a.bordereaux.map(wb).join('') + '</div>' : '') + '</div>' +
+    '<span class="acpn">' + (a.partenaire ? '<b>' + esc(actPFirst(a.partenaire)) + '</b>' : '<b class="acdim">Sans partenaire</b>') + '<small title="Date de création">Créée le ' + actDay(a.cree_le || a.modifie_le) + '</small></span></div>' +
+    '<div class="ac3">' + txt('Problème identifié', a.probleme) + txt('Action', a.action) + txt('Commentaire de clôture', a.cloture, cl ? '—' : 'Pas encore clôturée') + '</div></div>' +
     ((a.kpis || []).length ? '<div class="ack2">' + a.kpis.map((k, i) => actKpiTile(k, i, a.id)).join('') + '</div>' : '') + '</div>' +
     '</div><div class="acside">' + Object.keys(ACT_ST).map(k => '<button type="button" class="acsb' + (a.statut === k ? ' on' : '') + '" data-st="' + k + '" style="--bc:' + ACT_ST[k][1] + '" title="' + (a.statut === k ? 'État actuel' : 'Passer en « ' + ACT_ST[k][0] + ' »') + '"' + (a.statut === k ? ' aria-pressed="true"' : '') + '><i></i>' + (k === 'SURVEILLANCE' ? 'Surveillance' : ACT_ST[k][0]) + '</button>').join('') +
     '<span class="acsp2"></span><button type="button" class="acsb ed" data-ed="1" title="Modifier l’action">' + IC.pencil + 'Modifier</button></div></div>';
