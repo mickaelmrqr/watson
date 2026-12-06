@@ -2883,10 +2883,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.280</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.281</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.280</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -6997,13 +6997,44 @@ function itpPdf(){
   put(xr + 'trailer\n<< /Size ' + size + ' /Root 1 0 R >>\nstartxref\n' + xo + '\n%%EOF');
   return new Blob(parts, {type: 'application/pdf'});
 }
-const MRG = {files: [], lvl: 0, name: '', step: 0, drag: null, host: null, url: null, bytes: 0, pages: 0, busy: false, tok: 0, err: '', prog: '', tm: 0, seq: 0, info: ''};
+const MRG = {files: [], lvl: 0, fmt: 2, rs: 0, name: '', step: 0, drag: null, host: null, url: null, bytes: 0, pages: 0, busy: false, tok: 0, err: '', prog: '', tm: 0, seq: 0, info: ''};
 const MRG_LV = [
   {k: 'Aucune', d: 'Fusion sans toucher aux images', q: 0, mx: 0},
   {k: 'Faible', d: 'Qualité quasi identique', q: 0.85, mx: 3000},
   {k: 'Moyenne', d: 'Bon équilibre écran / e-mail', q: 0.7, mx: 2000},
   {k: 'Forte', d: 'Fichier le plus léger', q: 0.5, mx: 1300}
 ];
+const MRG_FMT = [
+  {k: 'Taille d’origine', d: 'Les pages restent telles quelles', w: 0, h: 0},
+  {k: 'A5', d: '14,8 × 21 cm', w: 419.53, h: 595.28},
+  {k: 'A4', d: '21 × 29,7 cm', w: 595.28, h: 841.89},
+  {k: 'A3', d: '29,7 × 42 cm', w: 841.89, h: 1190.55}
+];
+// Ramène une page au format F (portrait ou paysage selon la page) : contenu agrandi ou réduit sans déformation, centré, rien n'est coupé
+function mrgFit(P, page, F){
+  const cb = page.getCropBox(), w = cb.width, h = cb.height;
+  if (!(w > 1 && h > 1)) return false;
+  const tw = w > h ? F.h : F.w, th = w > h ? F.w : F.h;
+  if (Math.abs(w - tw) < 1.5 && Math.abs(h - th) < 1.5 && Math.abs(cb.x) < 0.5 && Math.abs(cb.y) < 0.5) return false;
+  const s = Math.min(tw / w, th / h), tx = (tw - s * w) / 2 - s * cb.x, ty = (th - s * h) / 2 - s * cb.y;
+  page.node.normalize(); page.getContentStream();
+  const ctx = page.doc.context, N = n => P.PDFName.of(n);
+  const a = ctx.register(page.createContentStream(P.pushGraphicsState(), P.concatTransformationMatrix(s, 0, 0, s, tx, ty)));
+  const b = ctx.register(page.createContentStream(P.popGraphicsState()));
+  page.node.wrapContentStreams(a, b);
+  const an = page.node.Annots();
+  if (an) for (let i = 0; i < an.size(); i++) {
+    const o = an.lookup(i); if (!(o instanceof P.PDFDict)) continue;
+    for (const key of ['Rect', 'QuadPoints']) {
+      const r = o.lookup(N(key)); if (!(r instanceof P.PDFArray)) continue;
+      const v = r.asArray().map((x, j) => { x = ctx.lookup(x); const n = x && x.asNumber ? x.asNumber() : 0; return j % 2 ? n * s + ty : n * s + tx; });
+      o.set(N(key), ctx.obj(v));
+    }
+  }
+  ['CropBox', 'BleedBox', 'TrimBox', 'ArtBox'].forEach(k => page.node.delete(N(k)));
+  page.setMediaBox(0, 0, tw, th);
+  return true;
+}
 function mrgIsPdf(f){ return f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''); }
 async function mrgAdd(list){
   const arr = Array.from(list || []);
@@ -7085,18 +7116,20 @@ async function mrgShrink(doc, L, tok){
 }
 async function mrgMerge(lvl, tok){
   await dsLib();
-  const P = window.PDFLib, out = await P.PDFDocument.create();
+  const P = window.PDFLib, out = await P.PDFDocument.create(), F = MRG_FMT[MRG.fmt] || MRG_FMT[0];
+  MRG.rs = 0;
   for (const f of MRG.files) {
     if (tok !== MRG.tok) return null;
     const src = await P.PDFDocument.load(f.buf, {updateMetadata: false});
     const pgs = await out.copyPages(src, src.getPageIndices());
-    pgs.forEach(p => out.addPage(p));
+    pgs.forEach(p => { out.addPage(p); if (F.w) { try { if (mrgFit(P, p, F)) MRG.rs++; } catch (e) { /* page laissée telle quelle */ } } });
     await new Promise(r => setTimeout(r, 0));
   }
   out.setProducer('Watson'); out.setCreator('Watson');
   MRG.info = '';
   if (lvl > 0) { MRG.prog = 'Compression des images…'; const ok = await mrgShrink(out, MRG_LV[lvl], tok); if (!ok) return null; }
   MRG.pages = out.getPageCount();
+  if (F.w) MRG.info = (MRG.rs ? MRG.rs + ' page' + (MRG.rs > 1 ? 's' : '') + ' mise' + (MRG.rs > 1 ? 's' : '') + ' en ' + F.k : 'Pages déjà en ' + F.k) + (MRG.info ? ' · ' + MRG.info : '');
   return await out.save({useObjectStreams: lvl > 0});
 }
 function mrgBuild(){
@@ -7117,19 +7150,20 @@ function mrgBuild(){
 function mrgStep(){
   const h = MRG.host; if (!h || !h.isConnected) return;
   const n = MRG.files.length; if (!n) MRG.step = 0;
-  MRG.step = Math.max(0, Math.min(1, MRG.step || 0));
+  MRG.step = Math.max(0, Math.min(2, MRG.step || 0));
   h.querySelectorAll('.itxs').forEach(x => { x.hidden = +x.dataset.s !== MRG.step; });
-  const names = ['Fichiers', 'Compression'];
+  const names = ['Fichiers', 'Format', 'Compression'];
   h.querySelector('#mrgSt').innerHTML = names.map((nm, i) => '<button type="button" class="itxdot' + (i === MRG.step ? ' on' : '') + (i < MRG.step ? ' done' : '') + '" data-a="step" data-s="' + i + '"' + (i && !n ? ' disabled' : '') + '><i>' + (i + 1) + '</i><span>' + nm + '</span></button>').join('');
   h.querySelector('#mrgPrevB').disabled = MRG.step === 0;
-  const nb = h.querySelector('#mrgNextB'); nb.hidden = MRG.step === 1; nb.disabled = !n;
+  const nb = h.querySelector('#mrgNextB'); nb.hidden = MRG.step === 2; nb.disabled = !n;
 }
 function mrgDraw(){
   const h = MRG.host; if (!h || !h.isConnected) return;
   const n = MRG.files.length, tot = MRG.files.reduce((s, f) => s + f.size, 0), pg = MRG.files.reduce((s, f) => s + f.pages, 0);
   h.querySelector('#mrgL').innerHTML = MRG.files.map((f, i) => '<div class="itpi" draggable="true" data-i="' + i + '"><span class="itxn">' + (i + 1) + '</span><div class="mrgico">PDF</div><div class="itpt"><b title="' + esc(f.name) + '">' + esc(f.name) + '</b><small>' + f.pages + ' page' + (f.pages > 1 ? 's' : '') + ' · ' + itpMo(f.size) + '</small></div><div class="itpb"><button type="button" class="ico sm" data-a="up" data-i="' + i + '" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-a="down" data-i="' + i + '" aria-label="Descendre"' + (i < n - 1 ? '' : ' disabled') + '>↓</button><button type="button" class="ico sm" data-a="del" data-i="' + i + '" aria-label="Retirer">✕</button></div></div>').join('');
   h.querySelector('#mrgE').hidden = !!n;
-  h.querySelector('#mrgO').innerHTML = '<h4><i>2</i>Compression</h4><div class="itps">' + MRG_LV.map((L, i) => '<button type="button" class="itxsg' + (MRG.lvl === i ? ' on' : '') + '" data-a="lvl" data-l="' + i + '"><b>' + L.k + '</b><small>' + L.d + '</small></button>').join('') + '</div><p class="itpn">La compression réduit surtout les PDF qui contiennent des photos ou des scans. Un PDF fait uniquement de texte change peu.</p>';
+  h.querySelector('#mrgF').innerHTML = '<h4><i>2</i>Format des pages</h4><div class="itps">' + MRG_FMT.map((F, i) => '<button type="button" class="itxsg' + (MRG.fmt === i ? ' on' : '') + '" data-a="fmt" data-f="' + i + '"><b>' + F.k + '</b><small>' + F.d + '</small></button>').join('') + '</div><p class="itpn">Toutes les pages prennent la même taille : chacune est agrandie ou réduite pour remplir le format, sans être coupée ni déformée, et centrée (marges blanches si ses proportions sont différentes). Portrait ou paysage selon la page d’origine.</p>';
+  h.querySelector('#mrgO').innerHTML = '<h4><i>3</i>Compression</h4><div class="itps">' + MRG_LV.map((L, i) => '<button type="button" class="itxsg' + (MRG.lvl === i ? ' on' : '') + '" data-a="lvl" data-l="' + i + '"><b>' + L.k + '</b><small>' + L.d + '</small></button>').join('') + '</div><p class="itpn">La compression réduit surtout les PDF qui contiennent des photos ou des scans. Un PDF fait uniquement de texte change peu.</p>';
   h.querySelector('#mrgCnt').textContent = n ? '· ' + n + ' fichier' + (n > 1 ? 's' : '') + ' · ' + pg + ' page' + (pg > 1 ? 's' : '') : '';
   const sig = [n, MRG.busy ? 1 : 0, MRG.err, MRG.url || ''].join('|');
   const pv = h.querySelector('#mrgPv');
@@ -7165,7 +7199,7 @@ function mrgInit(host){
   MRG.step = MRG.step || 0;
   host.innerHTML = '<div class="itp2"><div class="itx-c1"><div class="itxst" id="mrgSt"></div>'
     + '<section class="itxc itxs" data-s="0"><h4><i>1</i>Fichiers PDF</h4><div class="itpdz" id="mrgDz" tabindex="0" role="button"><b>Ajouter des PDF</b><small>ou glisse-les ici · plusieurs à la fois</small></div><input type="file" id="mrgIn" accept="application/pdf,.pdf" multiple hidden><div id="mrgL" class="itpl"></div><div class="itxe" id="mrgE">Aucun fichier pour l’instant. L’ordre de la liste sera l’ordre dans le PDF final.</div></section>'
-    + '<section class="itxc itxs" data-s="1" id="mrgO"></section>'
+    + '<section class="itxc itxs" data-s="1" id="mrgF"></section><section class="itxc itxs" data-s="2" id="mrgO"></section>'
     + '<div class="itxnav"><button type="button" class="s" data-a="prev" id="mrgPrevB">← Précédent</button><button type="button" class="s go" data-a="next" id="mrgNextB">Suivant →</button></div></div>'
     + '<div class="itx-c2"><section class="itxc"><h4>Aperçu <span id="mrgCnt"></span></h4><div id="mrgPv"></div></section><section class="itxc" id="mrgA" hidden></section><div class="itpn">Rien n’est enregistré : tout reste dans ton navigateur et disparaît quand tu fermes la page.</div></div></div>';
   const q = s => host.querySelector(s), dz = q('#mrgDz'), inp = q('#mrgIn');
@@ -7191,9 +7225,10 @@ function mrgInit(host){
     if (a === 'up' && i > 0) { const x = MRG.files.splice(i, 1)[0]; MRG.files.splice(i - 1, 0, x); mrgDraw(); mrgBuild(); }
     else if (a === 'down' && i < MRG.files.length - 1) { const x = MRG.files.splice(i, 1)[0]; MRG.files.splice(i + 1, 0, x); mrgDraw(); mrgBuild(); }
     else if (a === 'del') { MRG.files.splice(i, 1); mrgDraw(); mrgBuild(); }
-    else if (a === 'clr') { MRG.files = []; MRG.step = 0; MRG.name = ''; MRG.lvl = 0; mrgBuild(); }
+    else if (a === 'clr') { MRG.files = []; MRG.step = 0; MRG.name = ''; MRG.lvl = 0; MRG.fmt = 2; mrgBuild(); }
     else if (a === 'lvl') { MRG.lvl = +b.dataset.l; mrgDraw(); mrgBuild(); }
-    else if (a === 'next') { MRG.step = Math.min(1, MRG.step + 1); mrgStep(); }
+    else if (a === 'fmt') { MRG.fmt = +b.dataset.f; mrgDraw(); mrgBuild(); }
+    else if (a === 'next') { MRG.step = Math.min(2, MRG.step + 1); mrgStep(); }
     else if (a === 'prev') { MRG.step = Math.max(0, MRG.step - 1); mrgStep(); }
     else if (a === 'step') { MRG.step = +b.dataset.s; mrgStep(); }
     else if (a === 'view') mrgOut(false);
