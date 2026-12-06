@@ -2832,7 +2832,9 @@ button.acrr:hover{background:rgba(127,127,127,.08)}
 .ackl>div{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:4px 8px;border-top:1px solid var(--line);font-size:13px}.ackl>div:first-child{border-top:0}
 .ackl b{text-align:right;font-variant-numeric:tabular-nums}.ackl em{font-style:normal;font-size:11.5px;font-weight:700;text-align:right;min-width:52px;white-space:nowrap}.ackl button{border:0;background:transparent;color:var(--mut);cursor:pointer;padding:2px 6px}
 .acft{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.acft span{flex:1}
-.actl{display:flex;flex-direction:column;gap:6px}.actr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center}.actr.off input:not([type=checkbox]){opacity:.55}
+.actl{display:flex;flex-direction:column;gap:6px;max-height:min(40vh,380px);overflow-y:auto;padding:2px 8px 2px 2px;scrollbar-gutter:stable;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.actl>*:first-child{margin-top:6px}.actl>*:last-child{margin-bottom:6px}
+.actr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center}.actr .acdl{color:#e5484d}.actr .acdl svg{width:16px;height:16px}.actr.del input:not([type=checkbox]){border-color:#e5484d}
+.actdel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;margin:-2px 0 4px;border-radius:10px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.45);font-size:13px}.actdel select{flex:1 1 180px;min-width:0;height:36px}.actdel button[data-dok]{background:#e5484d!important;border-color:#e5484d!important;color:#fff!important}.actr.off input:not([type=checkbox]){opacity:.55}
 .acsw{flex-direction:row!important;align-items:center;gap:5px!important;font-weight:400!important;font-size:12.5px!important;white-space:nowrap}
 /* Résumé dans Suivi Spark */
 .acsum{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
@@ -2880,10 +2882,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.279</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.280</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.279</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.280</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -10042,16 +10044,30 @@ async function actSum() { if (!actOk() && !actPart()) return; try { await actLoa
 async function actTypesEdit() {
   try { await wait(() => actLoad(true)); } catch (e) { return toast(e.message); }
   const T = ACT.types.map(t => Object.assign({}, t)), C = Object.assign({}, actCfg());
+  let pend = -1;   // v280 : ligne en cours de suppression
+  const used = id => id ? ACT.items.filter(a => a.type_id === id).length : 0;
   let ov = document.getElementById('actT'); if (!ov) { ov = document.createElement('div'); ov.id = 'actT'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
   const draw = () => {
     ov.innerHTML = '<div class="acbox sm" role="dialog" aria-modal="true" aria-label="Types de problème et récidives"><div class="ach"><h3>Types de problème et récidives</h3><button type="button" class="ico sm" data-x title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
-      '<p class="acdim">Liste proposée dans Suivi Actions. Un type retiré reste visible sur les anciennes actions.</p><div class="actl">' +
-      T.map((t, i) => '<div class="actr' + (t.actif ? '' : ' off') + '" data-i="' + i + '"><input value="' + esc(t.libelle) + '" aria-label="Libellé"><button type="button" class="ico sm" data-m="-1" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-m="1" aria-label="Descendre"' + (i < T.length - 1 ? '' : ' disabled') + '>↓</button><label class="acsw"><input type="checkbox" data-on' + (t.actif ? ' checked' : '') + '>Proposé</label></div>').join('') +
+      '<p class="acdim">Liste proposée dans Suivi Actions. Décoché = plus proposé (reste sur les anciennes actions). La poubelle supprime le type ; s’il est utilisé, ses actions sont déplacées vers un autre type.</p><div class="actl">' +
+      T.map((t, i) => { const n = used(t.id), lw = String(t.libelle || '').trim().toLowerCase(), others = T.filter((x, j) => j !== i && x.id);
+        const def = (others.find(x => x.actif && String(x.libelle || '').trim().toLowerCase() === lw) || others.find(x => String(x.libelle || '').trim().toLowerCase() === lw) || {}).id || '';
+        return '<div class="actr' + (t.actif ? '' : ' off') + (pend === i ? ' del' : '') + '" data-i="' + i + '"><input value="' + esc(t.libelle) + '" aria-label="Libellé"><button type="button" class="ico sm" data-m="-1" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-m="1" aria-label="Descendre"' + (i < T.length - 1 ? '' : ' disabled') + '>↓</button><label class="acsw"><input type="checkbox" data-on' + (t.actif ? ' checked' : '') + '>Proposé</label><button type="button" class="ico sm acdl" data-del title="Supprimer « ' + esc(t.libelle) + ' »' + (n ? ' (' + n + ' action' + (n > 1 ? 's' : '') + ')' : '') + '" aria-label="Supprimer">' + IC.trash + '</button></div>' +
+          (pend === i ? '<div class="actdel" data-i="' + i + '">' + (n ? '<span><b>' + n + ' action' + (n > 1 ? 's' : '') + '</b> utilise' + (n > 1 ? 'nt' : '') + ' ce type. Les déplacer vers :</span><select class="atTo" aria-label="Type de remplacement"><option value="">Choisir…</option>' + others.map(x => '<option value="' + esc(x.id) + '"' + (x.id === def ? ' selected' : '') + '>' + esc(x.libelle) + (x.actif ? '' : ' (non proposé)') + '</option>').join('') + '</select>' : '<span>Supprimer ce type ? Aucune action ne l’utilise.</span>') +
+            '<button type="button" class="p sm" data-dok>Supprimer</button><button type="button" class="s sm" data-dno>Annuler</button></div>' : ''); }).join('') +
       '</div><div class="ackadd"><input id="atNew" placeholder="Nouveau type (ex. Retard de tournée)"><button type="button" class="s" id="atAdd">' + IC.plus + 'Ajouter</button></div>' +
       '<div class="aclab">Récidives</div><div class="acg2 accfg"><label>Période (jours)<input type="number" id="atJ" min="0" max="3650" step="1" value="' + C.jours + '"><small class="acdim">0 = depuis le début</small></label><label>Seuil d’alerte (actions)<input type="number" id="atS" min="2" max="50" step="1" value="' + C.seuil + '"><small class="acdim">Case mise en avant + notification aux administrateurs</small></label></div></div>' +
       '<div class="acft"><span></span><button type="button" class="s" data-x>Fermer</button><button type="button" class="p" id="atOk">Enregistrer</button></div></div>';
     ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; });
     const rd = () => { ov.querySelectorAll('.actr').forEach(r => { const t = T[+r.dataset.i]; t.libelle = r.querySelector('input').value; t.actif = r.querySelector('[data-on]').checked; }); const j = ov.querySelector('#atJ'), q = ov.querySelector('#atS'); if (j) C.jours = Math.max(0, Math.min(3650, Math.floor(Number(j.value) || 0))); if (q) C.seuil = Math.max(2, Math.min(50, Math.floor(Number(q.value) || 2))); };
+    ov.querySelectorAll('.actr [data-del]').forEach(b => b.onclick = () => { rd(); const i = +b.closest('.actr').dataset.i; if (!T[i].id) { T.splice(i, 1); pend = -1; return draw(); } pend = pend === i ? -1 : i; draw(); const d = ov.querySelector('.actdel'); if (d) d.scrollIntoView({ block: 'nearest' }); });
+    const dno = ov.querySelector('[data-dno]'); if (dno) dno.onclick = () => { rd(); pend = -1; draw(); };
+    const dok = ov.querySelector('[data-dok]'); if (dok) dok.onclick = async () => {
+      rd(); const i = pend, t = T[i], n = used(t.id), sel = ov.querySelector('.atTo'), to = sel ? sel.value : '';
+      if (n && !to) { sel.focus(); return toast('Choisis le type qui remplace « ' + t.libelle + ' »'); }
+      try { const r = await wait(() => api('act_type_del', { id: t.id, to: to })); ACT.items.forEach(a => { if (a.type_id === t.id) a.type_id = to; }); T.splice(i, 1); if (r && r.types) ACT.types = r.types; ACT.t = 0; pend = -1; draw();
+        toast('Type supprimé' + (r && r.moved ? ' · ' + r.moved + ' action' + (r.moved > 1 ? 's' : '') + ' déplacée' + (r.moved > 1 ? 's' : '') : '')); if (cur === 'ACTIONS' && ACT.redraw) ACT.redraw(); }
+      catch (e) { toast(e.message); } };
     ov.querySelectorAll('.actr [data-m]').forEach(b => b.onclick = () => { rd(); const i = +b.closest('.actr').dataset.i, j = i + Number(b.dataset.m); [T[i], T[j]] = [T[j], T[i]]; draw(); });
     const add = () => { rd(); const v = ov.querySelector('#atNew').value.trim(); if (!v) return; T.push({ id: '', libelle: v, actif: true }); draw(); ov.querySelector('#atNew').focus(); };
     ov.querySelector('#atAdd').onclick = add; ov.querySelector('#atNew').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
