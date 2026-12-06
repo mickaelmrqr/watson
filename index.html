@@ -2701,6 +2701,42 @@ html body header #bMsg{display:none!important}
 .acbar input[type=search]{flex:1 1 240px;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .acbar select,.acf select{height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;max-width:100%}
 .acl{display:flex;flex-direction:column;gap:8px}
+.acrb{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,#f08c00 45%,transparent);background:color-mix(in srgb,#f08c00 12%,transparent);color:#c26d00;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+:root[data-theme=dark] .acrb,html:not([data-theme=light]) .acrb{color:#ffb35c}
+.acrb em{font-style:normal;font-weight:800}.acrb.rt{border-color:color-mix(in srgb,#3b82f6 45%,transparent);background:color-mix(in srgb,#3b82f6 16%,transparent);color:#3b82f6}
+.acrb.al{border-color:#e5484d;background:color-mix(in srgb,#e5484d 16%,transparent);color:#e5484d}
+.acrb:hover{filter:brightness(1.1)}.acrb:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+.acral{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#e5484d;padding:3px 8px;border-radius:999px}
+.acc.recal{border-color:#e5484d;box-shadow:0 0 0 1px #e5484d,0 0 0 4px rgba(229,72,77,.15)}
+.acrf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#f08c00 12%,transparent);border:1px solid color-mix(in srgb,#f08c00 40%,transparent);font-size:13.5px}.acrf[hidden]{display:none}.acrf>button{margin-left:auto}.acrf svg{width:14px;height:14px}
+.acbar button:disabled{opacity:.45;cursor:not-allowed}
+.acprev.al{background:rgba(229,72,77,.16);border-color:#e5484d}.acprev em{font-style:normal;font-weight:800}.acprl{color:#e5484d;font-weight:700}.acprev small{color:var(--mut)}
+.acsv{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:color-mix(in srgb,var(--bg,#15181F) 72%,transparent);backdrop-filter:blur(2px);cursor:wait;animation:acsvIn .18s ease-out}
+.acsvb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 28px;border-radius:16px;background:var(--panel,#1d212b);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.35);text-align:center}.acsvb b{font-size:16px}.acsvb small{color:var(--mut)}
+.acsvs{width:42px;height:42px;border-radius:50%;border:4px solid color-mix(in srgb,#3b82f6 25%,transparent);border-top-color:#3b82f6;animation:acsvR .8s linear infinite}
+.acsvk{width:42px;height:42px;border-radius:50%;background:#22a565;display:grid;place-items:center;animation:acsvP .35s cubic-bezier(.3,1.6,.6,1)}.acsvk::after{content:'';width:16px;height:8px;border:3.5px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.acov .acbox{position:relative}
+@keyframes acsvR{to{transform:rotate(360deg)}}@keyframes acsvP{from{transform:scale(.4);opacity:0}}@keyframes acsvIn{from{opacity:0}}
+.actlv{margin-left:auto;font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.actlv i{font-style:normal;margin-left:4px}.actlv.g i{color:#22a565}.actlv.b i{color:#e5484d}.actlv.n i{color:var(--mut)}
+.actlb{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:stretch}
+.ackfig.actf{height:150px;border-radius:8px}
+.actll{display:flex;flex-direction:column;gap:1px;font-size:12px}.actll>div{display:grid;grid-template-columns:auto 1fr auto;gap:6px;padding:3px 0;border-bottom:1px solid var(--line)}.actll>div:last-child{border-bottom:0}.actll span{color:var(--mut)}.actll b{text-align:right;font-variant-numeric:tabular-nums}.actll em{font-style:normal;font-weight:700;min-width:46px;text-align:right;white-space:nowrap}.actll em.g{color:#22a565}.actll em.b{color:#e5484d}
+.actld b{color:var(--ink)}
+.actlo{display:flex;flex-direction:column;gap:4px;font-size:12px}.actlo>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.actlo .g{color:#22a565;font-weight:700}.actlo .o{color:#f08c00;font-weight:700}
+.actlp{display:block;height:6px;border-radius:99px;background:rgba(127,127,127,.18);overflow:hidden}.actlp>i{display:block;height:100%;border-radius:99px}.actlp>i.g{background:#22a565}.actlp>i.o{background:#f08c00}
+.acrv{display:flex;flex-direction:column;gap:14px}
+.acrvh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}.acrvh>div{display:flex;flex-direction:column;gap:2px}.acrvh b{font-size:16px}.acrvh>button{margin-left:auto}
+.acrs h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}.acrs h4 span{font-size:12px;color:var(--mut);font-weight:600}
+.acrt2{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.acrr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(140px,1fr) 80px 70px 80px;gap:10px;align-items:center;padding:9px 14px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;width:100%}
+.acrr:first-child{border-top:0}.acrr>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.acrhd{cursor:default;font-size:12px;font-weight:700;color:var(--mut);background:rgba(127,127,127,.06)}
+button.acrr:hover{background:rgba(127,127,127,.08)}
+.acrr em{font-style:normal;font-weight:800;margin-right:8px}.acrr.al em{color:#e5484d}.acrr.al{box-shadow:inset 3px 0 0 #e5484d}
+.acrr>span:nth-child(2){display:flex;align-items:center}.acrbar{flex:1;height:6px;border-radius:99px;background:rgba(127,127,127,.15);overflow:hidden}.acrbar>i{display:block;height:100%;background:#f08c00;border-radius:99px}.acrr.al .acrbar>i{background:#e5484d}
+.acnone{padding:10px 2px;margin:0}
+.accfg input{height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;width:100%}
+@media(max-width:700px){.actlb{grid-template-columns:minmax(0,1fr)}.acrr{grid-template-columns:minmax(0,1fr) auto}.acrr>span:nth-child(n+3){display:none}}
 .acps{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
 .acpp{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .acpp i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--mut);display:inline-grid;place-items:center}
@@ -2832,10 +2868,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.272</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.273</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.272</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.273</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -5495,6 +5531,7 @@ function showMsgToasts(){
 }
 async function openNotif(n){
   setRead(n); closeDrawer();
+  if (n.module === 'ACTIONS') { if (actOk()) { ACT.open = n.ref_id || null; PGT.ACTIONS = 'list'; openMod('ACTIONS'); } return; }
   if (n.module === 'ADMIN') { if (isAdmin()) renderAdminPage(); return; } if (n.module === 'SUIVI' && n.ref_id) return window.svGo(n.ref_id); if (!n.module || !n.ref_id) { openDrawer(); return; }
   if (n.module === 'ABSENCES') {
     let hz = {}; try { hz = JSON.parse(n.detail || '{}'); } catch (e) {}
@@ -6061,7 +6098,7 @@ async function renderAdminPage(){
       <tfoot><tr><td>Total</td><td>${ADM ? totA + rmN : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
-    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Liste des Actions (Debrief)', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
+    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Suivi Actions : types et récidives', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
   $('#admGrp').onclick = () => openGrp();
   if ($('#admAg')) $('#admAg').onclick = () => openAgences();
@@ -9584,7 +9621,7 @@ const actOk = () => !!(ME && ME.rights && ME.rights.PARAMETRES === 'admin');
 const actPart = () => !!(ME && ME.rights && ME.rights.PARTENAIRE && !actOk());
 async function actLoad(force) {
   if (!force && ACT.t && Date.now() - ACT.t < 60000) return ACT;
-  const r = await api('act_list'); ACT.items = (r.items || []).map(actFmtFix); ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.t = Date.now(); return ACT;
+  const r = await api('act_list'); ACT.items = (r.items || []).map(actFmtFix); ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.cfg = Object.assign({ jours: 90, seuil: 2 }, r.cfg || {}); ACT.t = Date.now(); return ACT;
 }
 const actType = id => (ACT.types.find(t => t.id === String(id)) || {}).libelle || '';
 const actPName = e => { const p = ACT.partners.find(x => x.email === String(e).toLowerCase()); return p ? (p.nom || p.email) : (e ? (typeof uName === 'function' ? uName(e) : e) : ''); };
@@ -9712,30 +9749,53 @@ function actChart(fig, k) {
   hz.onpointermove = show; hz.onpointerdown = show; hz.onpointerleave = () => { tip.hidden = true; gd.setAttribute('visibility', 'hidden'); };
 }
 const actKpiChip = k => { const t = actTrend(k); return '<span class="ackc ' + t.c + '" title="' + esc((k.nom || '') + ' · ' + t.t) + '">' + actSpark(k, 64, 22) + '<b>' + (t.last ? esc(actVal(k, t.last.v)) : '—') + '</b><i>' + t.a + '</i></span>'; };
-// tuile KPI de la case (concise mais complète)
-function actKpiTile(k) {
+// tuile KPI de la case (v273 : détaillée — vrai petit graphique avec survol, dernières valeurs, moyenne, progression)
+function actKpiTile(k, i, aid) {
   const p = (k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)), t = actTrend(k);
   if (!p.length) return '<div class="actl2"><div class="actlh"><b>' + esc(k.nom || 'Indicateur') + '</b></div><div class="acdim">Pas encore de valeur</div></div>';
   const f = p[0], l = p[p.length - 1], ev = l.v - f.v, hi = k.sens === 'haut', pc = !actTm(k) && f.v && p.length > 1 ? Math.round(Math.abs(ev) / Math.abs(f.v) * 100) : null;
+  const avg = p.reduce((s2, x) => s2 + x.v, 0) / p.length;
   const best = p.reduce((a, x) => (hi ? x.v > a.v : x.v < a.v) ? x : a, p[0]), worst = p.reduce((a, x) => (hi ? x.v < a.v : x.v > a.v) ? x : a, p[0]);
-  let obj = ''; if (actHasC(k)) { const c = Number(k.cible), ok = hi ? l.v >= c : l.v <= c; obj = '<span class="' + (ok ? 'g' : 'o') + '">Objectif ' + esc(actVal(k, c)) + ' · ' + (ok ? 'atteint' : 'reste ' + esc(actDiff(k, c - l.v).replace(/^[+−]/, ''))) + '</span>'; }
-  return '<div class="actl2"><div class="actlh"><b title="' + esc(k.nom || '') + '">' + esc(k.nom || 'Indicateur') + '</b><span class="acdim">' + p.length + ' val. · ' + actDay(l.d).slice(0, 5) + '</span></div>' +
-    '<div class="actlm">' + actSpark(k, 130, 34) + '<b class="' + t.c + '">' + esc(actVal(k, l.v)) + '<i>' + t.a + '</i></b></div>' +
-    '<div class="actld">' + (p.length > 1 ? '<span>' + esc(actVal(k, f.v)) + ' → ' + esc(actVal(k, l.v)) + ' <em class="' + actBetter(k, ev) + '">' + esc(actDiff(k, ev)) + (pc !== null ? ' · ' + (ev > 0 ? '+' : ev < 0 ? '−' : '') + pc + ' %' : '') + '</em></span>' : '') +
-    (p.length > 2 ? '<span>Meilleure <em class="g">' + esc(actVal(k, best.v)) + '</em> · Pire <em class="b">' + esc(actVal(k, worst.v)) + '</em></span>' : '') + obj + '</div></div>';
+  let obj = '';
+  if (actHasC(k)) {
+    const c = Number(k.cible), ok = hi ? l.v >= c : l.v <= c, span = c - f.v, pr = ok ? 100 : span ? Math.max(0, Math.min(100, Math.round((l.v - f.v) / span * 100))) : 0;
+    obj = '<div class="actlo"><div><span>Objectif <b>' + esc(actVal(k, c)) + '</b></span><span class="' + (ok ? 'g' : 'o') + '">' + (ok ? 'Atteint' : 'Reste ' + esc(actDiff(k, c - l.v).replace(/^[+−]/, ''))) + ' · ' + pr + ' % du chemin</span></div><i class="actlp"><i class="' + (ok ? 'g' : 'o') + '" style="width:' + pr + '%"></i></i></div>';
+  }
+  const last = p.slice(-5).reverse().map((x, j, arr) => { const pv = p[p.length - 2 - j], df = pv ? x.v - pv.v : null; return '<div><span>' + actDay(x.d).slice(0, 5) + '</span><b>' + esc(actVal(k, x.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(k, df)) + '">' + (df === null ? '' : esc(actDiff(k, df))) + '</em></div>'; }).join('');
+  return '<div class="actl2"><div class="actlh"><b title="' + esc(k.nom || '') + '">' + esc(k.nom || 'Indicateur') + '</b><span class="acdim">' + (hi ? (k.fmt === 'heure' ? 'plus tard' : k.fmt === 'duree' ? 'plus long' : 'plus haut') : (k.fmt === 'heure' ? 'plus tôt' : k.fmt === 'duree' ? 'plus court' : 'plus bas')) + ' = mieux</span><b class="actlv ' + t.c + '">' + esc(actVal(k, l.v)) + '<i>' + t.a + '</i></b></div>' +
+    '<div class="actlb"><div class="ackfig actf" data-fig="L' + esc(aid) + '_' + i + '" data-aid="' + esc(aid) + '" data-ki="' + i + '"><svg role="img" aria-label="' + esc('Évolution : ' + (k.nom || 'indicateur')) + '"></svg><div class="acktip" hidden></div></div>' +
+    '<div class="actll"><span class="aclab3">Dernières valeurs</span>' + last + '</div></div>' +
+    '<div class="actld"><span>Moyenne <b>' + esc(actVal(k, avg)) + '</b></span>' + (p.length > 1 ? '<span>Depuis le début <em class="' + actBetter(k, ev) + '">' + esc(actDiff(k, ev)) + (pc !== null ? ' (' + (ev > 0 ? '+' : ev < 0 ? '−' : '') + pc + ' %)' : '') + '</em></span>' : '') +
+    (p.length > 2 ? '<span>Meilleure <em class="g">' + esc(actVal(k, best.v)) + '</em> · Pire <em class="b">' + esc(actVal(k, worst.v)) + '</em></span>' : '') + '<span>' + p.length + ' valeur' + (p.length > 1 ? 's' : '') + '</span></div>' + obj + '</div>';
 }
-const actRec = a => ACT.items.filter(x => x.partenaire && x.partenaire === a.partenaire && x.type_id && x.type_id === a.type_id).length;
+// v273 : récidives (même problème ; même partenaire + même problème ; même route) sur la période réglée en Administration
+const actCfg = () => ACT.cfg || { jours: 90, seuil: 2 };
+const actPer = () => actCfg().jours ? actCfg().jours + ' derniers jours' : 'depuis le début';
+const actInP = x => { const j = actCfg().jours; if (!j) return true; const t = Date.parse(x.cree_le || ''); return !isFinite(t) || t >= Date.now() - j * 864e5; };
+const actRecM = (k, v) => x => k === 't' ? x.type_id === v : k === 'pt' ? (x.type_id + '|' + x.partenaire) === v : (x.routes || []).includes(v);
+// groupes de récidive d'une action : [{k, v, lab, n}] (n = actions de la période, elle comprise)
+function actRecs(a, list) {
+  if (a.id && a.cree_le && !actInP(a)) return [];   // action plus ancienne que la période : pas de repère
+  const L = (list || ACT.items).filter(x => x.id === a.id || actInP(x)), out = [];
+  const add = (k, v, lab, tip) => { const n = L.filter(actRecM(k, v)).length + (a.id && L.some(x => x.id === a.id) ? 0 : 1); out.push({ k: k, v: v, lab: lab, tip: tip, n: n }); };
+  if (a.type_id) add('t', a.type_id, actType(a.type_id) || 'Problème', 'Même problème, tous partenaires');
+  if (a.type_id && a.partenaire) add('pt', a.type_id + '|' + a.partenaire, actPFirst(a.partenaire) + ' · ' + (actType(a.type_id) || 'Problème'), 'Même partenaire et même problème');
+  (a.routes || []).forEach(r => add('r', r, r, 'Même route, tous problèmes'));
+  return out;
+}
+const actRecAl = a => actRecs(a).some(g => g.n >= actCfg().seuil);
 function actRow(a) {
-  const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, n = actRec(a), cl = a.statut === 'CLOTUREE';
+  const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, cl = a.statut === 'CLOTUREE', G = actRecs(a), al = G.some(g => g.n >= actCfg().seuil), gr = k => G.filter(g => g.k === k && g.n >= 2);
+  const rb = (g, txt) => '<button type="button" class="acrb' + (g.n >= actCfg().seuil ? ' al' : '') + (g.k === 'r' ? ' rt' : '') + '" data-rk="' + g.k + '" data-rv="' + esc(g.v) + '" title="' + esc(g.tip + ' : ' + g.n + ' actions (' + actPer() + '). Clic = voir ces actions') + '">' + esc(txt) + '<em>×' + g.n + '</em></button>';
   const txt = (lab, v, ph) => '<div class="acx"><span class="aclab3">' + lab + '</span>' + (String(v || '').trim() ? '<p>' + esc(v) + '</p>' : '<p class="acdim">' + (ph || '—') + '</p>') + '</div>';
   const wb = b => '<span class="rc acbo"><a class="ref" href="' + SHERLOC + encodeURIComponent(b) + '" target="_blank" rel="noopener" title="Ouvrir dans Sherloc">' + esc(b) + '</a><button type="button" class="cp sm" data-copy="' + esc(b) + '" title="Copier" aria-label="Copier ' + esc(b) + '">' + IC.copy + '</button></span>';
-  return '<div class="acc" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><div class="acband"><span>' + esc(st[0]) + '</span></div><div class="acmain">' +
-    '<div class="ac1">' + (a.routes || []).map(r => '<span class="acrt">' + esc(r) + '</span>').join('') +
-    '<b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + (n > 1 ? '<em class="acrec" title="Même partenaire et même type">×' + n + '</em>' : '') +
+  return '<div class="acc' + (al ? ' recal' : '') + '" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><div class="acband"><span>' + esc(st[0]) + '</span></div><div class="acmain">' +
+    '<div class="ac1">' + (a.routes || []).map(r => { const g = gr('r').find(x => x.v === r); return g ? rb(g, r) : '<span class="acrt">' + esc(r) + '</span>'; }).join('') +
+    '<b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') +
     ((a.bordereaux || []).length ? '<span class="acbos">' + a.bordereaux.map(wb).join('') + '</span>' : '') +
     '<span class="acpn">' + (a.partenaire ? '<b>' + esc(actPFirst(a.partenaire)) + '</b>' : '<b class="acdim">Sans partenaire</b>') + '<small>' + actDay(a.modifie_le || a.cree_le) + '</small></span></div>' +
     '<div class="ac3">' + txt('Problème identifié', a.probleme) + '<div class="acx2">' + txt('Action', a.action) + txt('Solution proposée', a.solution) + '</div>' + txt('Commentaire de clôture', a.cloture, cl ? '—' : 'Pas encore clôturée') + '</div>' +
-    ((a.kpis || []).length ? '<div class="ack2">' + a.kpis.map(actKpiTile).join('') + '</div>' : '') +
+    ((a.kpis || []).length ? '<div class="ack2">' + a.kpis.map((k, i) => actKpiTile(k, i, a.id)).join('') + '</div>' : '') +
     '</div><div class="acside">' + Object.keys(ACT_ST).map(k => '<button type="button" class="acsb' + (a.statut === k ? ' on' : '') + '" data-st="' + k + '" style="--bc:' + ACT_ST[k][1] + '" title="' + (a.statut === k ? 'État actuel' : 'Passer en « ' + ACT_ST[k][0] + ' »') + '"' + (a.statut === k ? ' aria-pressed="true"' : '') + '><i></i>' + (k === 'SURVEILLANCE' ? 'Surveillance' : ACT_ST[k][0]) + '</button>').join('') +
     '<span class="acsp2"></span><button type="button" class="acsb ed" data-ed="1" title="Modifier l’action">' + IC.pencil + 'Modifier</button></div></div>';
 }
@@ -9752,25 +9812,33 @@ async function actMount(box, openId) {
   if (!actOk()) { box.innerHTML = '<p class="mpb">Réservé à l’administrateur.</p>'; return; }
   box.innerHTML = '<div class="acw"><div class="acbar"><input type="search" id="acQ" placeholder="Rechercher…" title="Problème, action, route, bordereau, partenaire…" value="' + esc(ACT.f.q) + '">' +
     '<div class="seg2" id="acSt">' + [['all', 'Toutes'], ['open', 'En cours'], ['CLOTUREE', 'Clôturées']].map(x => '<button data-v="' + x[0] + '" class="' + (ACT.f.st === x[0] ? 'on' : '') + '"' + (x[0] === 'open' ? ' title="Ouvertes et en surveillance"' : '') + '>' + x[1] + '</button>').join('') + '</div>' +
-    '<div class="acps" id="acP" role="group" aria-label="Partenaires"></div><button class="s" id="acNew">' + IC.plus + 'Nouvelle action</button></div><div id="acList" class="acl"><p class="mpb">Chargement…</p></div></div>';
+    '<div class="acps" id="acP" role="group" aria-label="Partenaires"></div><button class="s" id="acNew">' + IC.plus + 'Nouvelle action</button></div><div class="acrf" id="acRf" hidden></div><div id="acList" class="acl"><p class="mpb">Chargement…</p></div></div>';
   if (!['all', 'open', 'CLOTUREE'].includes(ACT.f.st)) ACT.f.st = 'open'; if (!Array.isArray(ACT.f.ps)) ACT.f.ps = [];
+  const figs = () => { (ACT.rol || []).forEach(o => o.disconnect()); ACT.rol = []; box.querySelectorAll('#acList .ackfig').forEach(f => { const a = ACT.items.find(x => x.id === f.dataset.aid), k = a && (a.kpis || [])[+f.dataset.ki]; if (!k) return; const o = new ResizeObserver(() => actChart(f, k)); o.observe(f); ACT.rol.push(o); }); };
   const draw = () => {
-    const q = ACT.f.q.trim().toLowerCase(), L = ACT.items.filter(a => (ACT.f.st === 'all' || (ACT.f.st === 'open' ? a.statut !== 'CLOTUREE' : a.statut === ACT.f.st)) && (!ACT.f.ps.length || ACT.f.ps.includes(a.partenaire)) &&
+    const rf = ACT.f.rec, rm = rf ? actRecM(rf.k, rf.v) : null;
+    const q = ACT.f.q.trim().toLowerCase(), L = ACT.items.filter(a => (rf ? rm(a) && actInP(a) : (ACT.f.st === 'all' || (ACT.f.st === 'open' ? a.statut !== 'CLOTUREE' : a.statut === ACT.f.st)) && (!ACT.f.ps.length || ACT.f.ps.includes(a.partenaire))) &&
       (!q || [a.probleme, a.action, a.solution, a.cloture, actType(a.type_id), actPName(a.partenaire), (a.routes || []).join(' '), (a.bordereaux || []).join(' ')].join(' ').toLowerCase().includes(q)))
       .sort((a, b) => String(b.modifie_le || b.cree_le).localeCompare(String(a.modifie_le || a.cree_le)));
     const el = box.querySelector('#acList'); if (!el) return;
+    const fb = box.querySelector('#acRf'); if (fb) { fb.hidden = !rf; fb.innerHTML = rf ? '<span>Récidive : <b>' + esc(rf.lab) + '</b> · ' + L.length + ' action' + (L.length > 1 ? 's' : '') + ' sur ' + esc(actPer()) + ' (toutes, y compris clôturées)</span><button type="button" class="s" id="acRfX">' + IC.close + 'Retirer le filtre</button>' : ''; }
+    box.querySelectorAll('#acSt button, #acP button').forEach(b => b.disabled = !!rf);
     el.innerHTML = L.length ? L.map(actRow).join('') : '<div class="acempty"><b>' + (ACT.items.length ? 'Aucune action pour ce filtre' : 'Suis tes premières actions ici') + '</b><span>Une action = un problème repéré (partenaire, routes, bordereaux), ce qui est fait, et des chiffres pour voir si ça s’améliore.</span></div>';
+    figs();
   };
+  ACT.redraw = () => { ps(); draw(); };
   const ps = () => { const s = box.querySelector('#acP'); if (!s) return; const used = [...new Set(ACT.items.map(a => a.partenaire).filter(Boolean))]; const all = [...new Set(ACT.partners.map(p => p.email).concat(used))].sort((x, y) => actPFirst(x).localeCompare(actPFirst(y), 'fr'));
     ACT.f.ps = ACT.f.ps.filter(e => all.includes(e));
     s.innerHTML = '<button type="button" class="acpp' + (ACT.f.ps.length ? '' : ' on') + '" data-pa="" aria-pressed="' + !ACT.f.ps.length + '">Tous</button>' + all.map(e => { const on = ACT.f.ps.includes(e); return '<button type="button" class="acpp' + (on ? ' on' : '') + '" data-pa="' + esc(e) + '" aria-pressed="' + on + '" title="' + esc(actPName(e)) + '"><i></i>' + esc(actPFirst(e)) + '</button>'; }).join(''); };
   box.querySelector('#acQ').oninput = e => { ACT.f.q = e.target.value; draw(); };
+  box.querySelector('#acRf').onclick = e => { if (e.target.closest('#acRfX')) { ACT.f.rec = null; draw(); } };
   box.querySelector('#acSt').onclick = e => { const b = e.target.closest('button'); if (!b) return; ACT.f.st = b.dataset.v; box.querySelectorAll('#acSt button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
   box.querySelector('#acP').onclick = e => { const b = e.target.closest('[data-pa]'); if (!b) return; const v = b.dataset.pa; if (!v) ACT.f.ps = []; else ACT.f.ps = ACT.f.ps.includes(v) ? ACT.f.ps.filter(x => x !== v) : ACT.f.ps.concat([v]); ps(); draw(); };
   box.querySelector('#acNew').onclick = () => actEdit(null, () => { ps(); draw(); });
   box.querySelector('#acList').onclick = e => {
     const cp = e.target.closest('[data-copy]'); if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast('Copié : ' + cp.dataset.copy), () => toast('Copie impossible')); } catch (x) {} return; }
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a') || e.target.closest('.ackfig')) return;
+    const rb = e.target.closest('[data-rk]'); if (rb) { const a = ACT.items.find(x => x.id === rb.closest('[data-act]').dataset.act), g = a && actRecs(a).find(x => x.k === rb.dataset.rk && x.v === rb.dataset.rv); if (g) actRecGo(g); return; }
     const r = e.target.closest('[data-act]'); if (!r) return; const it = ACT.items.find(x => x.id === r.dataset.act);
     const sb = e.target.closest('[data-st]'); if (sb) { actSetState(it, sb.dataset.st, () => { ps(); draw(); }); return; }
     if (e.target.closest('[data-ed]') || !window.getSelection || !String(window.getSelection())) actEdit(r.dataset.act, () => { ps(); draw(); });
@@ -9815,8 +9883,8 @@ function actEdit(id, after) {
   a.routes = [...new Set((a.routes || []).map(actRt).filter(Boolean))];
   try { if (!ACT.zr && typeof ZD !== 'undefined' && ZD) ZD.then(z => { if (z) { ACT.zr = z.rc || {}; const dl = document.getElementById('acRL'); if (dl) { const cur = new Set([...dl.options].map(o => o.value)); actRoutes().forEach(r => { if (!cur.has(r)) dl.insertAdjacentHTML('beforeend', '<option value="' + esc(r) + '">'); }); } } }).catch(() => {}); } catch (e) {}
   let ov = document.getElementById('actE'); if (!ov) { ov = document.createElement('div'); ov.id = 'actE'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
-  let dirty = false; const types = ACT.types.filter(t => t.actif || t.id === a.type_id);
-  const close = force => { if (dirty && !force && !confirm2()) return; (ACT.ro || []).forEach(o => o.disconnect()); ACT.ro = []; ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', esc2); };
+  let dirty = false, saving = false; const types = ACT.types.filter(t => t.actif || t.id === a.type_id);
+  const close = force => { if (saving) return; if (dirty && !force && !confirm2()) return; (ACT.ro || []).forEach(o => o.disconnect()); ACT.ro = []; ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', esc2); };
   const confirm2 = () => { const b = ov.querySelector('#acX'); if (b && b.dataset.sure) return true; if (b) { b.dataset.sure = '1'; b.textContent = 'Fermer sans enregistrer ?'; b.classList.add('warn'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Fermer'; b.classList.remove('warn'); } }, 3000); } return false; };
   const esc2 = e => { if (e.key === 'Escape') close(); };
   const kpiHtml = (k, i) => {
@@ -9830,16 +9898,25 @@ function actEdit(id, after) {
       '<div class="aclab2">Ajouter une valeur</div><div class="ackadd"><input type="date" class="ack-d" value="' + actToday() + '" aria-label="Date">' + actInp(k, 'ack-v', '', 'Valeur') + '<button type="button" class="s ack-a">' + IC.plus + 'Ajouter</button></div>' +
       '<div class="aclab2">Historique</div><div class="ackl">' + (pts.length ? pts.slice().reverse().map((p, j, arr) => { const pv = arr[j + 1], df = pv ? p.v - pv.v : null; return '<div><span>' + actDay(p.d) + '</span><b>' + esc(actVal(k, p.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(k, df)) + '">' + (df === null ? '' : esc(actDiff(k, df))) + '</em><button type="button" data-pd="' + esc(p.d) + '" aria-label="Retirer la valeur du ' + actDay(p.d) + '">✕</button></div>'; }).join('') : '<div class="acnoh">Aucune valeur</div>') + '</div></div></div></div>';
   };
-  const prev = () => ACT.items.filter(x => x.id !== a.id && a.partenaire && x.partenaire === a.partenaire && a.type_id && x.type_id === a.type_id);
+  const prev = () => ACT.items.filter(x => x.id !== a.id && actInP(x) && ((a.type_id && x.type_id === a.type_id) || (a.routes || []).some(r => (x.routes || []).includes(r))));
+  const actPrevHtml = () => {
+    const pv = prev(); if (!pv.length) return '';
+    const G = actRecs(a).filter(g => g.n >= 2), al = G.some(g => g.n >= actCfg().seuil);
+    const tags = x => [a.type_id && x.type_id === a.type_id && a.partenaire && x.partenaire === a.partenaire ? 'Même partenaire et problème' : a.type_id && x.type_id === a.type_id ? 'Même problème' : '']
+      .concat((a.routes || []).filter(r => (x.routes || []).includes(r)).map(r => 'Route ' + r)).filter(Boolean);
+    return '<div class="acprev' + (al ? ' al' : '') + '"><b>Déjà vu sur ' + esc(actPer()) + ' : ' + G.map(g => esc(g.k === 'r' ? 'route ' + g.v : g.k === 't' ? 'même problème' : 'même partenaire et même problème') + ' <em>×' + g.n + '</em>').join(' · ') + '</b>' +
+      (al ? '<span class="acprl">Seuil de récidive atteint (' + actCfg().seuil + ')' + (src ? '' : ' : les administrateurs seront prévenus à l’enregistrement') + '.</span>' : '') +
+      '<span class="acdim">Coche les actions liées :</span>' + pv.sort((x, y) => String(y.cree_le).localeCompare(String(x.cree_le))).slice(0, 12).map(x => '<label><input type="checkbox" data-ln="' + esc(x.id) + '"' + ((a.liens || []).includes(x.id) ? ' checked' : '') + '><span>' + actDay(x.cree_le) + ' · ' + esc((ACT_ST[x.statut] || ACT_ST.OUVERTE)[0]) + ' · ' + esc(actType(x.type_id) || 'Sans type') + (x.partenaire ? ' · ' + esc(actPFirst(x.partenaire)) : '') + ' · ' + esc(String(x.probleme || '—').slice(0, 80)) + ' <small>' + tags(x).map(esc).join(', ') + '</small></span></label>').join('') + '</div>';
+  };
   const draw = () => {
-    const pv = prev(), plist = [...new Set(ACT.partners.map(p => p.email).concat(a.partenaire ? [a.partenaire] : []))];
+    const plist = [...new Set(ACT.partners.map(p => p.email).concat(a.partenaire ? [a.partenaire] : []))];
     ov.innerHTML = '<div class="acbox" role="dialog" aria-modal="true" aria-label="Action"><div class="ach"><h3>' + (src ? 'Action' : 'Nouvelle action') + '</h3>' +
       '<div class="seg2" id="aeSt">' + Object.keys(ACT_ST).map(k => '<button type="button" data-v="' + k + '" class="' + (a.statut === k ? 'on' : '') + '" style="--sc:' + ACT_ST[k][1] + '">' + ACT_ST[k][0] + '</button>').join('') + '</div>' +
       '<button type="button" class="ico sm" id="aeX0" title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
       '<div class="acg2"><label>Partenaire<select id="aeP"><option value="">—</option>' + plist.map(e => '<option value="' + esc(e) + '"' + (a.partenaire === e ? ' selected' : '') + '>' + esc(actPName(e)) + '</option>').join('') + '</select></label>' +
       '<label>Type de problème<select id="aeT"><option value="">—</option>' + types.map(t => '<option value="' + esc(t.id) + '"' + (a.type_id === t.id ? ' selected' : '') + '>' + esc(t.libelle) + '</option>').join('') + '</select>' + (types.length ? '' : '<small class="acdim">La liste se gère dans Administration › Types de problème.</small>') + '</label></div>' +
-      (pv.length ? '<div class="acprev"><b>Déjà vu ' + pv.length + ' fois</b> pour ce partenaire et ce type. Coche les actions liées :' + pv.map(x => '<label><input type="checkbox" data-ln="' + esc(x.id) + '"' + ((a.liens || []).includes(x.id) ? ' checked' : '') + '><span>' + actDay(x.cree_le) + ' · ' + esc((ACT_ST[x.statut] || ACT_ST.OUVERTE)[0]) + ' · ' + esc(String(x.probleme || '—').slice(0, 90)) + '</span></label>').join('') + '</div>' : '') +
       '<div class="acg2"><div><div class="aclab">Route(s)</div>' + actChips('aeR', a.routes, 'Ex. SXEA puis Entrée') + '</div><div><div class="aclab">Bordereaux</div>' + actChips('aeB', a.bordereaux, 'Colle ou saisis, puis Entrée') + '</div></div>' +
+      actPrevHtml() +
       '<label>Problème identifié<textarea id="aePb" rows="3">' + esc(a.probleme) + '</textarea></label>' +
       '<label>Action<textarea id="aeAc" rows="3">' + esc(a.action) + '</textarea></label>' +
       '<div class="aclab">Chiffres à surveiller (KPI)</div><div id="aeK">' + a.kpis.map(kpiHtml).join('') + '</div><button type="button" class="s" id="aeKAdd">' + IC.plus + 'Ajouter un indicateur</button>' +
@@ -9886,8 +9963,11 @@ function actEdit(id, after) {
       read(); if (!a.probleme.trim() && !a.action.trim()) return toast('Indique au moins le problème ou l’action');
       if (a.statut === 'CLOTUREE' && !String(a.cloture || '').trim()) { const r = await actAskClose(''); if (r === null) return; a.cloture = r; }
       const data = Object.assign({}, a, { kpis: a.kpis.filter(k => k.nom.trim() || k.pts.length).map(k => Object.assign({ id: k.id, nom: k.nom.trim() || 'Indicateur', unite: k.fmt === 'heure' ? 'hh:mm' : k.fmt === 'duree' ? 'min' : k.unite.trim(), sens: k.sens, pts: k.pts, cible: actHasC(k) ? Number(k.cible) : '' }, k.fmt ? { fmt: k.fmt } : {})) });
-      try { const nid = await wait(() => api('act_save', { data: data })); const now = new Date().toISOString(); data.id = data.id || nid; data.modifie_le = now; if (!src) { data.cree_le = now; data.cree_par = ME.email; ACT.items.unshift(data); } else Object.assign(src, data); dirty = false; close(true); toast('Action enregistrée'); if (after) after(); actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); }
-      catch (e) { toast(e.message); }
+      const bx = ov.querySelector('.acbox'), sv = document.createElement('div'); sv.className = 'acsv'; sv.setAttribute('role', 'status'); sv.innerHTML = '<div class="acsvb"><span class="acsvs" aria-hidden="true"></span><b>' + (src ? 'Enregistrement de l’action…' : 'Création de l’action…') + '</b><small>Ne ferme pas cette fenêtre</small></div>'; bx.appendChild(sv); saving = true;
+      try { const nid = await api('act_save', { data: data }); const now = new Date().toISOString(); data.id = data.id || nid; data.modifie_le = now; if (!src) { data.cree_le = now; data.cree_par = ME.email; ACT.items.unshift(data); } else Object.assign(src, data);
+        sv.classList.add('ok'); sv.querySelector('.acsvb').innerHTML = '<span class="acsvk" aria-hidden="true"></span><b>' + (src ? 'Action enregistrée' : 'Action créée') + '</b>'; await new Promise(r => setTimeout(r, 750));
+        saving = false; dirty = false; close(true); if (after) after(); actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); }
+      catch (e) { saving = false; sv.remove(); toast(e.message); }
     };
     const del = ov.querySelector('#aeDel'); if (del) del.onclick = async () => {
       if (!del.dataset.sure) { del.dataset.sure = '1'; del.innerHTML = IC.trash + 'Confirmer la suppression'; setTimeout(() => { if (del.isConnected) { delete del.dataset.sure; del.innerHTML = IC.trash + 'Supprimer'; } }, 3000); return; }
@@ -9902,7 +9982,7 @@ function actSumDraw() {
   const pg = document.querySelector('#main .pg[data-m="SUIVI"]'); if (!pg) return;
   let el = pg.querySelector('#actSum');
   const L = ACT.items.filter(a => a.statut !== 'CLOTUREE');
-  if (!L.length || (!actOk() && !actPart())) { if (el) el.remove(); return; }
+  if (!L.length || actOk() || !actPart()) { if (el) el.remove(); return; }   // v273 : les administrateurs suivent tout dans « Suivi Actions »
   if (!el) { el = document.createElement('details'); el.id = 'actSum'; el.className = 'acsum'; const b = pg.querySelector('.pgbody'); pg.insertBefore(el, b); try { el.open = localStorage.getItem('wactsum') !== '0'; } catch (e) { el.open = true; } el.addEventListener('toggle', () => { try { localStorage.setItem('wactsum', el.open ? '1' : '0'); } catch (e) {} }); }
   const adm = actOk();
   el.innerHTML = '<summary><b>' + (adm ? 'Actions en cours' : 'Actions en cours avec toi') + '</b><span>' + L.length + '</span></summary><div class="acsl">' + L.map(a => {
@@ -9915,30 +9995,54 @@ async function actSum() { if (!actOk() && !actPart()) return; try { await actLoa
 // Types de problème (Administration)
 async function actTypesEdit() {
   try { await wait(() => actLoad(true)); } catch (e) { return toast(e.message); }
-  const T = ACT.types.map(t => Object.assign({}, t));
+  const T = ACT.types.map(t => Object.assign({}, t)), C = Object.assign({}, actCfg());
   let ov = document.getElementById('actT'); if (!ov) { ov = document.createElement('div'); ov.id = 'actT'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
   const draw = () => {
-    ov.innerHTML = '<div class="acbox sm" role="dialog" aria-modal="true" aria-label="Types de problème"><div class="ach"><h3>Types de problème</h3><button type="button" class="ico sm" data-x title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
+    ov.innerHTML = '<div class="acbox sm" role="dialog" aria-modal="true" aria-label="Types de problème et récidives"><div class="ach"><h3>Types de problème et récidives</h3><button type="button" class="ico sm" data-x title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
       '<p class="acdim">Liste proposée dans Suivi Actions. Un type retiré reste visible sur les anciennes actions.</p><div class="actl">' +
       T.map((t, i) => '<div class="actr' + (t.actif ? '' : ' off') + '" data-i="' + i + '"><input value="' + esc(t.libelle) + '" aria-label="Libellé"><button type="button" class="ico sm" data-m="-1" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-m="1" aria-label="Descendre"' + (i < T.length - 1 ? '' : ' disabled') + '>↓</button><label class="acsw"><input type="checkbox" data-on' + (t.actif ? ' checked' : '') + '>Proposé</label></div>').join('') +
-      '</div><div class="ackadd"><input id="atNew" placeholder="Nouveau type (ex. Retard de tournée)"><button type="button" class="s" id="atAdd">' + IC.plus + 'Ajouter</button></div></div>' +
+      '</div><div class="ackadd"><input id="atNew" placeholder="Nouveau type (ex. Retard de tournée)"><button type="button" class="s" id="atAdd">' + IC.plus + 'Ajouter</button></div>' +
+      '<div class="aclab">Récidives</div><div class="acg2 accfg"><label>Période (jours)<input type="number" id="atJ" min="0" max="3650" step="1" value="' + C.jours + '"><small class="acdim">0 = depuis le début</small></label><label>Seuil d’alerte (actions)<input type="number" id="atS" min="2" max="50" step="1" value="' + C.seuil + '"><small class="acdim">Case mise en avant + notification aux administrateurs</small></label></div></div>' +
       '<div class="acft"><span></span><button type="button" class="s" data-x>Fermer</button><button type="button" class="p" id="atOk">Enregistrer</button></div></div>';
     ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; });
-    const rd = () => ov.querySelectorAll('.actr').forEach(r => { const t = T[+r.dataset.i]; t.libelle = r.querySelector('input').value; t.actif = r.querySelector('[data-on]').checked; });
+    const rd = () => { ov.querySelectorAll('.actr').forEach(r => { const t = T[+r.dataset.i]; t.libelle = r.querySelector('input').value; t.actif = r.querySelector('[data-on]').checked; }); const j = ov.querySelector('#atJ'), q = ov.querySelector('#atS'); if (j) C.jours = Math.max(0, Math.min(3650, Math.floor(Number(j.value) || 0))); if (q) C.seuil = Math.max(2, Math.min(50, Math.floor(Number(q.value) || 2))); };
     ov.querySelectorAll('.actr [data-m]').forEach(b => b.onclick = () => { rd(); const i = +b.closest('.actr').dataset.i, j = i + Number(b.dataset.m); [T[i], T[j]] = [T[j], T[i]]; draw(); });
     const add = () => { rd(); const v = ov.querySelector('#atNew').value.trim(); if (!v) return; T.push({ id: '', libelle: v, actif: true }); draw(); ov.querySelector('#atNew').focus(); };
     ov.querySelector('#atAdd').onclick = add; ov.querySelector('#atNew').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
-    ov.querySelector('#atOk').onclick = async () => { rd(); try { await wait(() => api('act_types_set', { types: T.filter(t => t.libelle.trim()).map(t => ({ id: t.id, libelle: t.libelle.trim(), actif: t.actif })) })); ACT.t = 0; await actLoad(true); ov.classList.remove('on'); ov.innerHTML = ''; toast('Types enregistrés'); } catch (e) { toast(e.message); } };
+    ov.querySelector('#atOk').onclick = async () => { rd(); try { await wait(async () => { await api('act_types_set', { types: T.filter(t => t.libelle.trim()).map(t => ({ id: t.id, libelle: t.libelle.trim(), actif: t.actif })) }); const o = actCfg(); if (o.jours !== C.jours || o.seuil !== C.seuil) ACT.cfg = await api('act_cfg_set', { jours: C.jours, seuil: C.seuil }); }); ACT.t = 0; await actLoad(true); ov.classList.remove('on'); ov.innerHTML = ''; toast('Réglages enregistrés'); if (cur === 'ACTIONS') renderActions(); } catch (e) { toast(e.message); } };
   };
   draw(); ov.classList.add('on');
 }
 // v272 : « Suivi Actions » = page du menu (sous Suivi Spark) ; l'onglet Actions de Debrief est retiré
+// v273 : onglets Actions / Récidives
 function renderActions() {
   if (!actOk()) return openMod('_home');
   cur = 'ACTIONS'; closePop(); closeDet(); $('#bSet').classList.remove('on');
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === 'ACTIONS')); try { moveInd(); } catch (e) {}
-  $('#main').innerHTML = '<div class="pg absb" data-m="ACTIONS"><div class="abh"><h3>Suivi Actions</h3></div><div class="pgbody"><div id="actBox"></div></div></div>';
-  actMount(document.getElementById('actBox'));
+  const k = PGT.ACTIONS === 'rec' ? 'rec' : 'list';
+  $('#main').innerHTML = '<div class="pg absb" data-m="ACTIONS"><div class="abh"><h3>Suivi Actions</h3></div><div class="pgtabs" role="tablist">' +
+    [['list', 'Actions', IC.ACTIONS], ['rec', 'Récidives', IC.tag]].map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" aria-selected="' + (x[0] === k) + '" data-ak2="' + x[0] + '">' + x[2] + x[1] + '</button>').join('') +
+    '</div><div class="pgbody" data-t="' + k + '"><div id="actBox"></div></div></div>';
+  document.querySelectorAll('#main .pgtab[data-ak2]').forEach(b => b.onclick = () => { PGT.ACTIONS = b.dataset.ak2; renderActions(); });
+  if (k === 'rec') actRecView(document.getElementById('actBox')); else actMount(document.getElementById('actBox'));
+}
+function actRecGo(g) { ACT.f.rec = { k: g.k, v: g.v, lab: g.lab + ' (' + (g.k === 't' ? 'même problème' : g.k === 'pt' ? 'même partenaire et même problème' : 'même route') + ')' }; ACT.f.q = ''; if (PGT.ACTIONS === 'rec' || cur !== 'ACTIONS') { PGT.ACTIONS = 'list'; if (cur !== 'ACTIONS') openMod('ACTIONS'); else renderActions(); } else if (ACT.redraw) { const q = document.getElementById('acQ'); if (q) q.value = ''; ACT.redraw(); } window.scrollTo(0, 0); }
+async function actRecView(box) {
+  box.innerHTML = '<p class="mpb">Chargement…</p>';
+  try { await actLoad(true); } catch (e) { box.innerHTML = '<p class="mpb">' + esc(e.message) + '</p>'; return; }
+  const c = actCfg(), L = ACT.items.filter(actInP);
+  const grp = (k, keyf, labf) => { const m = {}; L.forEach(a => keyf(a).forEach(v => { (m[v] = m[v] || []).push(a); })); return Object.keys(m).map(v => { const xs = m[v].slice().sort((x, y) => String(y.cree_le).localeCompare(String(x.cree_le))); return { k: k, v: v, lab: labf(v, xs[0]), n: xs.length, open: xs.filter(x => x.statut !== 'CLOTUREE').length, last: xs[0].cree_le, all: ACT.items.filter(actRecM(k, v)).length }; }).filter(g => g.n >= 2).sort((x, y) => y.n - x.n || String(y.last).localeCompare(String(x.last))); };
+  const S = [
+    ['pt', 'Même partenaire et même problème', grp('pt', a => a.type_id && a.partenaire ? [a.type_id + '|' + a.partenaire] : [], (v, a) => actPFirst(a.partenaire) + ' · ' + (actType(a.type_id) || 'Problème'))],
+    ['t', 'Même problème (tous partenaires)', grp('t', a => a.type_id ? [a.type_id] : [], (v, a) => actType(a.type_id) || 'Problème')],
+    ['r', 'Même route (tous problèmes)', grp('r', a => a.routes || [], v => v)]
+  ];
+  const tot = S.reduce((n, x) => n + x[2].filter(g => g.n >= c.seuil).length, 0);
+  box.innerHTML = '<div class="acrv"><div class="acrvh"><div><b>' + tot + ' récidive' + (tot > 1 ? 's' : '') + ' au-dessus du seuil</b><span class="acdim">Sur ' + esc(actPer()) + ' · seuil d’alerte : ' + c.seuil + ' actions · les administrateurs sont prévenus à la création</span></div><button type="button" class="s" id="arCfg">' + IC.tag + 'Régler</button></div>' +
+    S.map(x => '<section class="acrs"><h4>' + x[1] + '<span>' + x[2].length + '</span></h4>' + (x[2].length ? '<div class="acrt2" role="table"><div class="acrr acrhd" role="row"><span>' + (x[0] === 'r' ? 'Route' : x[0] === 't' ? 'Problème' : 'Partenaire · problème') + '</span><span>Sur la période</span><span>En cours</span><span>Total</span><span>Dernière</span></div>' +
+      x[2].map(g => '<button type="button" class="acrr' + (g.n >= c.seuil ? ' al' : '') + '" role="row" data-rk="' + g.k + '" data-rv="' + esc(g.v) + '" data-rl="' + esc(g.lab) + '"><span><b>' + esc(g.lab) + '</b></span><span><em>×' + g.n + '</em><i class="acrbar"><i style="width:' + Math.min(100, Math.round(g.n / Math.max(c.seuil, x[2][0].n) * 100)) + '%"></i></i></span><span>' + g.open + '</span><span>' + g.all + '</span><span>' + actDay(g.last) + '</span></button>').join('') + '</div>' : '<p class="acdim acnone">Aucune récidive sur la période.</p>') + '</section>').join('') + '</div>';
+  box.querySelector('#arCfg').onclick = () => actTypesEdit().then(() => {});
+  box.querySelectorAll('.acrr[data-rk]').forEach(b => b.onclick = () => actRecGo({ k: b.dataset.rk, v: b.dataset.rv, lab: b.dataset.rl }));
 }
 { const _rp = renderPg; renderPg = function (m) {
     if (m === 'ACTIONS') return renderActions();
