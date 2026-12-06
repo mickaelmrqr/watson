@@ -2726,6 +2726,9 @@ html body header #bMsg{display:none!important}
 @keyframes acsvR{to{transform:rotate(360deg)}}@keyframes acsvP{from{transform:scale(.4);opacity:0}}@keyframes acsvIn{from{opacity:0}}
 .acksm .ackst{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:5px}.acksm .ackst>div{padding:5px 7px;border-radius:8px}.acksm .ackst span{font-size:11px}.acksm .ackst b{font-size:13.5px}.acksm .ackst small{font-size:10.5px}
 .actlt{font-size:12px;font-weight:700;margin-top:-4px}.actlt.g{color:#22a565}.actlt.b{color:#e5484d}.actlt.n{color:var(--mut)}
+.acqb{flex:none;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;margin-left:8px;border-radius:8px;border:1px solid color-mix(in srgb,#3b82f6 50%,transparent);background:color-mix(in srgb,#3b82f6 14%,transparent);color:#3b82f6;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}.acqb svg{width:13px;height:13px}.acqb:hover{background:color-mix(in srgb,#3b82f6 24%,transparent)}.acqb:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+.actlh>b:first-child+.acqb{margin-left:auto}
+.acq .acql{max-height:280px}.acql>div{grid-template-columns:auto 1fr auto auto!important}.acql button.sure{width:auto;padding:0 8px;color:#fff;background:#e5484d;border-radius:6px;font-size:12px}
 .actlv{margin-left:auto;font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.actlv i{font-style:normal;margin-left:4px}.actlv.g i{color:#22a565}.actlv.b i{color:#e5484d}.actlv.n i{color:var(--mut)}
 .actlb{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:stretch}
 .ackfig.actf{height:150px;border-radius:8px}
@@ -2877,10 +2880,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.278</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.279</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.278</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.279</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -9763,7 +9766,7 @@ const actKpiChip = k => { const t = actTrend(k); return '<span class="ackc ' + t
 // tuile KPI de la case (v273 : détaillée — vrai petit graphique avec survol, dernières valeurs, moyenne, progression)
 function actKpiTile(k, i, aid) {
   const p = (k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)), t = actTrend(k);
-  if (!p.length) return '<div class="actl2"><div class="actlh"><b>' + esc(k.nom || 'Indicateur') + '</b></div><div class="acdim">Pas encore de valeur</div></div>';
+  if (!p.length) return '<div class="actl2"><div class="actlh"><b>' + esc(k.nom || 'Indicateur') + '</b>' + '<button type="button" class="acqb" data-kq="' + i + '" title="Ajouter une valeur à « ' + esc(k.nom || 'Indicateur') + ' »">' + IC.plus + 'Valeur</button>' + '</div><div class="acdim">Pas encore de valeur</div></div>';
   const f = p[0], l = p[p.length - 1], ev = l.v - f.v, hi = k.sens === 'haut', pc = !actTm(k) && f.v && p.length > 1 ? Math.round(Math.abs(ev) / Math.abs(f.v) * 100) : null;
   const avg = p.reduce((s2, x) => s2 + x.v, 0) / p.length;
   const best = p.reduce((a, x) => (hi ? x.v > a.v : x.v < a.v) ? x : a, p[0]), worst = p.reduce((a, x) => (hi ? x.v < a.v : x.v > a.v) ? x : a, p[0]);
@@ -9774,7 +9777,7 @@ function actKpiTile(k, i, aid) {
     obj = '<div class="actlo"><div><span>Progression vers l’objectif · <b class="' + (ok ? 'g' : 'o') + '">' + rest + '</b></span><span class="' + (ok ? 'g' : 'o') + '">' + pr + ' % du chemin</span></div><i class="actlp"><i class="' + (ok ? 'g' : 'o') + '" style="width:' + pr + '%"></i></i></div>';
   }
   const last = p.slice(-5).reverse().map((x, j, arr) => { const pv = p[p.length - 2 - j], df = pv ? x.v - pv.v : null; return '<div><span>' + actDay(x.d).slice(0, 5) + '</span><b>' + esc(actVal(k, x.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(k, df)) + '">' + (df === null ? '' : esc(actDiff(k, df))) + '</em></div>'; }).join('');
-  return '<div class="actl2"><div class="actlh"><b title="' + esc(k.nom || '') + '">' + esc(k.nom || 'Indicateur') + '</b><span class="acdim">' + (hi ? (k.fmt === 'heure' ? 'plus tard' : k.fmt === 'duree' ? 'plus long' : 'plus haut') : (k.fmt === 'heure' ? 'plus tôt' : k.fmt === 'duree' ? 'plus court' : 'plus bas')) + ' = mieux</span><b class="actlv ' + t.c + '">' + esc(actVal(k, l.v)) + '<i>' + t.a + '</i></b></div>' + (p.length > 1 ? '<div class="actlt ' + t.c + '">' + t.a + ' ' + esc(t.t) + '</div>' : '') +
+  return '<div class="actl2"><div class="actlh"><b title="' + esc(k.nom || '') + '">' + esc(k.nom || 'Indicateur') + '</b><span class="acdim">' + (hi ? (k.fmt === 'heure' ? 'plus tard' : k.fmt === 'duree' ? 'plus long' : 'plus haut') : (k.fmt === 'heure' ? 'plus tôt' : k.fmt === 'duree' ? 'plus court' : 'plus bas')) + ' = mieux</span><b class="actlv ' + t.c + '">' + esc(actVal(k, l.v)) + '<i>' + t.a + '</i></b>' + '<button type="button" class="acqb" data-kq="' + i + '" title="Ajouter une valeur à « ' + esc(k.nom || 'Indicateur') + ' »">' + IC.plus + 'Valeur</button>' + '</div>' + (p.length > 1 ? '<div class="actlt ' + t.c + '">' + t.a + ' ' + esc(t.t) + '</div>' : '') +
     '<div class="actlb"><div class="ackfig actf" data-fig="L' + esc(aid) + '_' + i + '" data-aid="' + esc(aid) + '" data-ki="' + i + '"><svg role="img" aria-label="' + esc('Évolution : ' + (k.nom || 'indicateur')) + '"></svg><div class="acktip" hidden></div></div>' +
     '<div class="actll"><span class="aclab3">Dernières valeurs</span>' + last + '</div></div>' +
     '<div class="acksm">' + actStats(k, true) + '</div>' + obj + '</div>';
@@ -9812,6 +9815,37 @@ function actRow(a) {
     '<span class="acsp2"></span><button type="button" class="acsb ed" data-ed="1" title="Modifier l’action">' + IC.pencil + 'Modifier</button></div></div>';
 }
 // changement d'état depuis la case (clôture : commentaire demandé)
+// v279 : ajout rapide d'une valeur à un KPI depuis la case (date, valeur, historique avec suppression) — enregistré tout de suite
+function actKpiQuick(a, ki, after) {
+  const k = a && (a.kpis || [])[ki]; if (!k) return;
+  let ov = document.getElementById('actQ'); if (!ov) { ov = document.createElement('div'); ov.id = 'actQ'; ov.className = 'hlpov acov'; ov.style.zIndex = '955'; document.body.appendChild(ov); }
+  let busy = false;
+  const save = async (pts, msg) => {
+    const bx = ov.querySelector('.acbox'), sv = document.createElement('div'); sv.className = 'acsv'; sv.innerHTML = '<div class="acsvb"><span class="acsvs" aria-hidden="true"></span><b>Enregistrement…</b></div>'; bx.appendChild(sv); busy = true;
+    const kpis = a.kpis.map((x, j) => j === ki ? Object.assign({}, x, { pts: pts }) : x);
+    try { await api('act_save', { data: Object.assign({}, a, { kpis: kpis }) }); a.kpis = kpis; a.modifie_le = new Date().toISOString(); busy = false; toast(msg); draw(); if (after) after(); actLoad(true).then(() => { if (after) after(); }).catch(() => {}); }
+    catch (e) { busy = false; sv.remove(); toast(e.message); }
+  };
+  const draw = () => {
+    const kk = a.kpis[ki], p = (kk.pts || []).slice().sort((x, y) => y.d.localeCompare(x.d));
+    ov.innerHTML = '<div class="acbox sm acq" role="dialog" aria-modal="true" aria-label="' + esc('Ajouter une valeur : ' + (kk.nom || 'Indicateur')) + '"><div class="ach"><h3>' + esc(kk.nom || 'Indicateur') + '</h3><button type="button" class="ico sm" data-x title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
+      '<div class="aclab2">Ajouter une valeur</div><div class="ackadd"><input type="date" class="ack-d" value="' + actToday() + '" aria-label="Date">' + actInp(kk, 'aq-v', '', 'Valeur') + '<button type="button" class="p" id="aqOk">' + IC.plus + 'Ajouter</button></div>' +
+      '<p class="acdim">Même date qu’une valeur existante = elle est remplacée.' + (actHasC(kk) ? ' Objectif : ' + esc(actVal(kk, kk.cible)) + '.' : '') + '</p>' +
+      '<div class="aclab2">Historique (' + p.length + ')</div><div class="ackl acql">' + (p.length ? p.map((x, j) => { const pv = p[j + 1], df = pv ? x.v - pv.v : null; return '<div><span>' + actDay(x.d) + '</span><b>' + esc(actVal(kk, x.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(kk, df)) + '">' + (df === null ? '' : esc(actDiff(kk, df))) + '</em><button type="button" data-qd="' + esc(x.d) + '" aria-label="Supprimer la valeur du ' + actDay(x.d) + '" title="Supprimer">✕</button></div>'; }).join('') : '<div class="acnoh">Aucune valeur</div>') + '</div></div></div>';
+    const close = () => { if (busy) return; ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', esck, true); };
+    const esck = e => { if (e.key === 'Escape' && ov.classList.contains('on')) { e.stopPropagation(); close(); } };
+    document.removeEventListener('keydown', ov._k || (() => {}), true); ov._k = esck; document.addEventListener('keydown', esck, true);
+    ov.querySelectorAll('[data-x]').forEach(b => b.onclick = close);
+    ov.onclick = e => { if (e.target === ov) close(); };
+    const add = () => { if (busy) return; const d = ov.querySelector('.ack-d').value; if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast('Date manquante'); const g = actGet(kk, ov.querySelector('.ackadd'), 'aq-v'); if (g.empty) return toast(kk.fmt === 'heure' ? 'Heure manquante' : kk.fmt === 'duree' ? 'Durée manquante' : 'Valeur manquante'); if (g.err) return toast(g.err);
+      save((kk.pts || []).filter(x => x.d !== d).concat([{ d: d, v: g.v }]), 'Valeur ajoutée'); };
+    ov.querySelector('#aqOk').onclick = add;
+    ov.querySelectorAll('.aq-v,.aq-vm').forEach(x => { x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; });
+    ov.querySelectorAll('[data-qd]').forEach(b => b.onclick = () => { if (busy) return; const d = b.dataset.qd; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Supprimer ?'; b.classList.add('sure'); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = '✕'; b.classList.remove('sure'); } }, 3000); return; } save((kk.pts || []).filter(x => x.d !== d), 'Valeur supprimée'); });
+    setTimeout(() => { const f = ov.querySelector('.aq-v'); if (f) f.focus(); }, 30);
+  };
+  draw(); ov.classList.add('on');
+}
 async function actSetState(a, stt, after) {
   if (!a || a.statut === stt) return;
   let cl = a.cloture || '';
@@ -9853,6 +9887,7 @@ async function actMount(box, openId) {
     const rb = e.target.closest('[data-rk]'); if (rb) { const a = ACT.items.find(x => x.id === rb.closest('[data-act]').dataset.act), g = a && actRecs(a).find(x => x.k === rb.dataset.rk && x.v === rb.dataset.rv); if (g) actRecGo(g); return; }
     const r = e.target.closest('[data-act]'); if (!r) return; const it = ACT.items.find(x => x.id === r.dataset.act);
     const sb = e.target.closest('[data-st]'); if (sb) { actSetState(it, sb.dataset.st, () => { ps(); draw(); }); return; }
+    const kq = e.target.closest('[data-kq]'); if (kq) { actKpiQuick(it, +kq.dataset.kq, () => { ps(); draw(); }); return; }
     if (e.target.closest('[data-ed]')) actEdit(r.dataset.act, () => { ps(); draw(); });   // v278 : seul « Modifier » ouvre la fiche
   };
   if (ACT.t) { ps(); draw(); }
