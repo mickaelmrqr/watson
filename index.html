@@ -2701,6 +2701,10 @@ html body header #bMsg{display:none!important}
 .acbar input[type=search]{flex:1 1 240px;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .acbar select,.acf select{height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;max-width:100%}
 .acl{display:flex;flex-direction:column;gap:8px}
+.acbody{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}.acbody.nok{grid-template-columns:minmax(0,1fr)}
+.acbody:not(.nok) .ac3{grid-template-columns:minmax(0,1fr)!important;gap:10px}.acbody:not(.nok) .ac3>.acx:last-child{grid-column:auto}
+.acbody .ack2{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:900px){.acbody{grid-template-columns:minmax(0,1fr)}}
 .acrb{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,#f08c00 45%,transparent);background:color-mix(in srgb,#f08c00 12%,transparent);color:#c26d00;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 :root[data-theme=dark] .acrb,html:not([data-theme=light]) .acrb{color:#ffb35c}
 .acrb em{font-style:normal;font-weight:800}.acrb.rt{border-color:color-mix(in srgb,#3b82f6 45%,transparent);background:color-mix(in srgb,#3b82f6 16%,transparent);color:#3b82f6}
@@ -2868,10 +2872,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.273</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.11.274</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.273</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.11.274</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -9621,7 +9625,7 @@ const actOk = () => !!(ME && ME.rights && ME.rights.PARAMETRES === 'admin');
 const actPart = () => !!(ME && ME.rights && ME.rights.PARTENAIRE && !actOk());
 async function actLoad(force) {
   if (!force && ACT.t && Date.now() - ACT.t < 60000) return ACT;
-  const r = await api('act_list'); ACT.items = (r.items || []).map(actFmtFix); ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.cfg = Object.assign({ jours: 90, seuil: 2 }, r.cfg || {}); ACT.t = Date.now(); return ACT;
+  const r = await api('act_list'); ACT.items = (r.items || []).map(actFmtFix).map(actSolFix); ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.cfg = Object.assign({ jours: 90, seuil: 2 }, r.cfg || {}); ACT.t = Date.now(); return ACT;
 }
 const actType = id => (ACT.types.find(t => t.id === String(id)) || {}).libelle || '';
 const actPName = e => { const p = ACT.partners.find(x => x.email === String(e).toLowerCase()); return p ? (p.nom || p.email) : (e ? (typeof uName === 'function' ? uName(e) : e) : ''); };
@@ -9649,6 +9653,8 @@ const actNum = v => (Math.round(Number(v) * 100) / 100).toLocaleString('fr-FR');
 const actHm = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m); return s + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); };
 const actDur = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return s + (h ? h + ' h' + (r ? ' ' + String(r).padStart(2, '0') : '') : r + ' min'); };
 // v270 : le serveur ne garde pas « fmt » ; le type est porté par l'unité (hh:mm = heure, min = durée)
+// v274 : « Solution proposée » retirée (doublon avec « Action ») ; un texte existant est ajouté à la fin de l'action
+const actSolFix = a => { const so = String(a && a.solution || '').trim(); if (so) { const ac = String(a.action || '').trim(); a.action = (ac ? ac + '\n\n' : '') + 'Solution : ' + so; a.solution = ''; } return a; };
 const actFmtFix = a => { (a && a.kpis || []).forEach(k => { if (k && !k.fmt) { if (k.unite === 'hh:mm') k.fmt = 'heure'; else if (k.unite === 'min') k.fmt = 'duree'; } }); return a; };
 const actVal = (k, v) => k && k.fmt === 'heure' ? actHm(v) : k && k.fmt === 'duree' ? actDur(v) : actNum(v) + (k && k.unite ? ' ' + k.unite : '');
 // tendance d'un indicateur : comparaison des deux dernières valeurs (sens « bas » = plus bas c'est mieux)
@@ -9794,8 +9800,8 @@ function actRow(a) {
     '<b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') +
     ((a.bordereaux || []).length ? '<span class="acbos">' + a.bordereaux.map(wb).join('') + '</span>' : '') +
     '<span class="acpn">' + (a.partenaire ? '<b>' + esc(actPFirst(a.partenaire)) + '</b>' : '<b class="acdim">Sans partenaire</b>') + '<small>' + actDay(a.modifie_le || a.cree_le) + '</small></span></div>' +
-    '<div class="ac3">' + txt('Problème identifié', a.probleme) + '<div class="acx2">' + txt('Action', a.action) + txt('Solution proposée', a.solution) + '</div>' + txt('Commentaire de clôture', a.cloture, cl ? '—' : 'Pas encore clôturée') + '</div>' +
-    ((a.kpis || []).length ? '<div class="ack2">' + a.kpis.map((k, i) => actKpiTile(k, i, a.id)).join('') + '</div>' : '') +
+    '<div class="acbody' + ((a.kpis || []).length ? '' : ' nok') + '"><div class="ac3">' + txt('Problème identifié', a.probleme) + txt('Action', a.action) + txt('Commentaire de clôture', a.cloture, cl ? '—' : 'Pas encore clôturée') + '</div>' +
+    ((a.kpis || []).length ? '<div class="ack2">' + a.kpis.map((k, i) => actKpiTile(k, i, a.id)).join('') + '</div>' : '') + '</div>' +
     '</div><div class="acside">' + Object.keys(ACT_ST).map(k => '<button type="button" class="acsb' + (a.statut === k ? ' on' : '') + '" data-st="' + k + '" style="--bc:' + ACT_ST[k][1] + '" title="' + (a.statut === k ? 'État actuel' : 'Passer en « ' + ACT_ST[k][0] + ' »') + '"' + (a.statut === k ? ' aria-pressed="true"' : '') + '><i></i>' + (k === 'SURVEILLANCE' ? 'Surveillance' : ACT_ST[k][0]) + '</button>').join('') +
     '<span class="acsp2"></span><button type="button" class="acsb ed" data-ed="1" title="Modifier l’action">' + IC.pencil + 'Modifier</button></div></div>';
 }
@@ -9920,7 +9926,6 @@ function actEdit(id, after) {
       '<label>Problème identifié<textarea id="aePb" rows="3">' + esc(a.probleme) + '</textarea></label>' +
       '<label>Action<textarea id="aeAc" rows="3">' + esc(a.action) + '</textarea></label>' +
       '<div class="aclab">Chiffres à surveiller (KPI)</div><div id="aeK">' + a.kpis.map(kpiHtml).join('') + '</div><button type="button" class="s" id="aeKAdd">' + IC.plus + 'Ajouter un indicateur</button>' +
-      '<label>Solution proposée<textarea id="aeSo" rows="2" placeholder="S’il y en a une">' + esc(a.solution) + '</textarea></label>' +
       (a.statut === 'CLOTUREE' ? '<label>Commentaire de clôture<textarea id="aeCl" rows="3">' + esc(a.cloture) + '</textarea></label>' : (a.cloture ? '<input type="hidden" id="aeCl" value="' + esc(a.cloture) + '">' : '')) +
       (src ? '<p class="acdim">Créée le ' + actDay(src.cree_le) + (src.cloture_le ? ' · clôturée le ' + actDay(src.cloture_le) : '') + (src.modifie_le ? ' · modifiée le ' + actDay(src.modifie_le) : '') + '</p>' : '') +
       '</div><div class="acft">' + (src ? '<button type="button" class="s warn" id="aeDel">' + IC.trash + 'Supprimer</button>' : '') + '<span></span><button type="button" class="s" id="acX">Fermer</button><button type="button" class="p" id="aeOk">Enregistrer</button></div></div>';
@@ -9928,7 +9933,7 @@ function actEdit(id, after) {
   };
   const read = () => {
     const v = s => { const e = ov.querySelector(s); return e ? e.value : ''; };
-    a.partenaire = v('#aeP'); a.type_id = v('#aeT'); a.probleme = v('#aePb'); a.action = v('#aeAc'); a.solution = v('#aeSo'); if (ov.querySelector('#aeCl')) a.cloture = v('#aeCl');
+    a.partenaire = v('#aeP'); a.type_id = v('#aeT'); a.probleme = v('#aePb'); a.action = v('#aeAc'); a.solution = ''; if (ov.querySelector('#aeCl')) a.cloture = v('#aeCl');
     ov.querySelectorAll('.ackpi').forEach(el => { const k = a.kpis[+el.dataset.k]; if (!k) return; k.nom = el.querySelector('.ack-n').value; const u = el.querySelector('.ack-u'); if (u) k.unite = u.value; const g = actGet(k, el, 'ack-c'); if (g.ok) k.cible = g.v; else if (g.empty) k.cible = ''; });
     ['#aeR', '#aeB'].forEach(s => { const i = ov.querySelector(s + ' input'); if (i && i.value.trim()) { const arr = s === '#aeR' ? a.routes : a.bordereaux; i.value.split(/[\s,;]+/).map(x => s === '#aeR' ? actRt(x) : x).filter(Boolean).forEach(x => { if (!arr.includes(x)) arr.push(x); }); i.value = ''; } });
     a.liens = [...ov.querySelectorAll('[data-ln]')].filter(c => c.checked).map(c => c.dataset.ln).concat((a.liens || []).filter(x => !ov.querySelector('[data-ln="' + x + '"]')));
