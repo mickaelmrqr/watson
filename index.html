@@ -2724,6 +2724,8 @@ html body header #bMsg{display:none!important}
 .acsvk{width:42px;height:42px;border-radius:50%;background:#22a565;display:grid;place-items:center;animation:acsvP .35s cubic-bezier(.3,1.6,.6,1)}.acsvk::after{content:'';width:16px;height:8px;border:3.5px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
 .acov .acbox{position:relative}
 @keyframes acsvR{to{transform:rotate(360deg)}}@keyframes acsvP{from{transform:scale(.4);opacity:0}}@keyframes acsvIn{from{opacity:0}}
+.acksm .ackst{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:5px}.acksm .ackst>div{padding:5px 7px;border-radius:8px}.acksm .ackst span{font-size:11px}.acksm .ackst b{font-size:13.5px}.acksm .ackst small{font-size:10.5px}
+.actlt{font-size:12px;font-weight:700;margin-top:-4px}.actlt.g{color:#22a565}.actlt.b{color:#e5484d}.actlt.n{color:var(--mut)}
 .actlv{margin-left:auto;font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.actlv i{font-style:normal;margin-left:4px}.actlv.g i{color:#22a565}.actlv.b i{color:#e5484d}.actlv.n i{color:var(--mut)}
 .actlb{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:stretch}
 .ackfig.actf{height:150px;border-radius:8px}
@@ -2875,10 +2877,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.12.1</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.276</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.12.1</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.276</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -9768,14 +9770,13 @@ function actKpiTile(k, i, aid) {
   let obj = '';
   if (actHasC(k)) {
     const c = Number(k.cible), ok = hi ? l.v >= c : l.v <= c, span = c - f.v, pr = ok ? 100 : span ? Math.max(0, Math.min(100, Math.round((l.v - f.v) / span * 100))) : 0;
-    obj = '<div class="actlo"><div><span>Objectif <b>' + esc(actVal(k, c)) + '</b></span><span class="' + (ok ? 'g' : 'o') + '">' + (ok ? 'Atteint' : 'Reste ' + esc(actDiff(k, c - l.v).replace(/^[+−]/, ''))) + ' · ' + pr + ' % du chemin</span></div><i class="actlp"><i class="' + (ok ? 'g' : 'o') + '" style="width:' + pr + '%"></i></i></div>';
+    obj = '<div class="actlo"><div><span>Progression vers l’objectif</span><span class="' + (ok ? 'g' : 'o') + '">' + pr + ' % du chemin</span></div><i class="actlp"><i class="' + (ok ? 'g' : 'o') + '" style="width:' + pr + '%"></i></i></div>';
   }
   const last = p.slice(-5).reverse().map((x, j, arr) => { const pv = p[p.length - 2 - j], df = pv ? x.v - pv.v : null; return '<div><span>' + actDay(x.d).slice(0, 5) + '</span><b>' + esc(actVal(k, x.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(k, df)) + '">' + (df === null ? '' : esc(actDiff(k, df))) + '</em></div>'; }).join('');
-  return '<div class="actl2"><div class="actlh"><b title="' + esc(k.nom || '') + '">' + esc(k.nom || 'Indicateur') + '</b><span class="acdim">' + (hi ? (k.fmt === 'heure' ? 'plus tard' : k.fmt === 'duree' ? 'plus long' : 'plus haut') : (k.fmt === 'heure' ? 'plus tôt' : k.fmt === 'duree' ? 'plus court' : 'plus bas')) + ' = mieux</span><b class="actlv ' + t.c + '">' + esc(actVal(k, l.v)) + '<i>' + t.a + '</i></b></div>' +
+  return '<div class="actl2"><div class="actlh"><b title="' + esc(k.nom || '') + '">' + esc(k.nom || 'Indicateur') + '</b><span class="acdim">' + (hi ? (k.fmt === 'heure' ? 'plus tard' : k.fmt === 'duree' ? 'plus long' : 'plus haut') : (k.fmt === 'heure' ? 'plus tôt' : k.fmt === 'duree' ? 'plus court' : 'plus bas')) + ' = mieux</span><b class="actlv ' + t.c + '">' + esc(actVal(k, l.v)) + '<i>' + t.a + '</i></b></div>' + (p.length > 1 ? '<div class="actlt ' + t.c + '">' + t.a + ' ' + esc(t.t) + '</div>' : '') +
     '<div class="actlb"><div class="ackfig actf" data-fig="L' + esc(aid) + '_' + i + '" data-aid="' + esc(aid) + '" data-ki="' + i + '"><svg role="img" aria-label="' + esc('Évolution : ' + (k.nom || 'indicateur')) + '"></svg><div class="acktip" hidden></div></div>' +
     '<div class="actll"><span class="aclab3">Dernières valeurs</span>' + last + '</div></div>' +
-    '<div class="actld"><span>Moyenne <b>' + esc(actVal(k, avg)) + '</b></span>' + (p.length > 1 ? '<span>Depuis le début <em class="' + actBetter(k, ev) + '">' + esc(actDiff(k, ev)) + (pc !== null ? ' (' + (ev > 0 ? '+' : ev < 0 ? '−' : '') + pc + ' %)' : '') + '</em></span>' : '') +
-    (p.length > 2 ? '<span>Meilleure <em class="g">' + esc(actVal(k, best.v)) + '</em> · Pire <em class="b">' + esc(actVal(k, worst.v)) + '</em></span>' : '') + '<span>' + p.length + ' valeur' + (p.length > 1 ? 's' : '') + '</span></div>' + obj + '</div>';
+    '<div class="acksm">' + actStats(k) + '</div>' + obj + '</div>';
 }
 // v273 : récidives (même problème ; même partenaire + même problème ; même route) sur la période réglée en Administration
 const actCfg = () => ACT.cfg || { jours: 90, seuil: 2 };
