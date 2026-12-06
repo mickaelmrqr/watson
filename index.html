@@ -2752,7 +2752,7 @@ button.acrr:hover{background:rgba(127,127,127,.08)}
 .acpp.on{border-color:#3b82f6;background:color-mix(in srgb,#3b82f6 14%,var(--panel));font-weight:700}.acpp.on i{border-color:#3b82f6;background:#3b82f6}.acpp.on i::after{content:'';width:6px;height:3px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .acpp:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
 .acbar input[type=search]{flex:0 1 280px!important}
-.acc{display:grid;grid-template-columns:28px minmax(0,1fr) 118px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);overflow:hidden;cursor:pointer}
+.acc{display:grid;grid-template-columns:28px minmax(0,1fr) 118px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);overflow:hidden;cursor:default}
 .acc:hover{border-color:color-mix(in srgb,var(--sc) 60%,var(--line))}
 .acband{background:var(--sc);display:grid;place-items:center;padding:10px 0}
 .acband span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
@@ -2877,10 +2877,10 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.277</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.278</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.277</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.278</span></div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -9853,7 +9853,7 @@ async function actMount(box, openId) {
     const rb = e.target.closest('[data-rk]'); if (rb) { const a = ACT.items.find(x => x.id === rb.closest('[data-act]').dataset.act), g = a && actRecs(a).find(x => x.k === rb.dataset.rk && x.v === rb.dataset.rv); if (g) actRecGo(g); return; }
     const r = e.target.closest('[data-act]'); if (!r) return; const it = ACT.items.find(x => x.id === r.dataset.act);
     const sb = e.target.closest('[data-st]'); if (sb) { actSetState(it, sb.dataset.st, () => { ps(); draw(); }); return; }
-    if (e.target.closest('[data-ed]') || !window.getSelection || !String(window.getSelection())) actEdit(r.dataset.act, () => { ps(); draw(); });
+    if (e.target.closest('[data-ed]')) actEdit(r.dataset.act, () => { ps(); draw(); });   // v278 : seul « Modifier » ouvre la fiche
   };
   if (ACT.t) { ps(); draw(); }
   try { if (ME.rights.ENTREPRISES && !cache.ENTREPRISES) api('ent_list').then(r => { cache.ENTREPRISES = r; }).catch(() => {}); } catch (e) {}
