@@ -2883,7 +2883,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.281</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.282</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -8499,7 +8499,7 @@ function drawEntView(r){
       <div class="ebx"><h4>Numéros de compte<span class="ech">${cs.length}</span></h4>${cs.length ? cs.map((c, i) => `<div class="eli"><div class="ct"><b>${esc(c.numero)}</b>${c.commentaire ? `<small>${esc(c.commentaire)}</small>` : ''}${entMaj(c)}</div><button class="cp sm" data-cp="${esc(c.numero)}" title="Copier" aria-label="Copier">${IC.copy}</button>${xd('comptes', i)}</div>`).join('') : '<span class="m">Aucun numéro de compte</span>'}
         ${w ? `<div style="margin-top:10px"><button class="s" data-xo="comptes">${IC.plus}Ajouter un numéro de compte</button></div>` : ''}</div>
     </div><div class="scr">
-      <div class="ebx"><h4>PU réguliers<span class="ech">${ps.length}</span></h4>${ps.length ? ps.map(p => `<div class="epu"><div class="eph"><b>${puHor(p) || 'Horaire non renseigné'}</b><span>${esc(jLbl(p.jours))}${puRoute(r, p) ? ' · Route ' + esc(puRoute(r, p)) : ''}</span></div>
+      <div class="ebx"><h4>PU réguliers<span class="ech">${ps.length}</span></h4>${ps.length ? ps.map((p, i) => `<div class="epu"><div class="eph"><b>${puHor(p) || 'Horaire non renseigné'}</b><span>${esc(jLbl(p.jours))}${puRoute(r, p) ? ' · Route ' + esc(puRoute(r, p)) : ''}</span>${w ? `<span style="margin-left:auto;display:inline-flex">${xd('pu', i)}</span>` : ''}</div>
         <div class="epb">${p.contact ? `<span>${IC.users.replace('class="i"', 'class="i" width="14" height="14"')} ${esc(p.contact)}</span>` : ''}${p.tel ? `<a href="tel:${esc(String(p.tel).replace(/[^\d+]/g, ''))}">${IC.phone.replace('class="i"', 'class="i" width="14" height="14"')} ${esc(p.tel)}</a>` : ''}${p.commercial ? `<span class="m" style="margin:0">Commercial : ${esc(p.commercial)}</span>` : ''}</div>
         ${p.remarques ? `<div class="epr">${esc(p.remarques)}</div>` : ''}${entMaj(p)}</div>`).join('') : '<span class="m">Aucun PU régulier</span>'}${w ? `<div style="margin-top:10px"><button class="s" data-xo="pu">${IC.plus}Ajouter un PU régulier</button></div>` : ''}</div>
     </div></div>
@@ -8533,8 +8533,8 @@ function drawEntView(r){
     else if (e.target.closest('[data-xo]')) entAddDlg(r, e.target.closest('[data-xo]').dataset.xo)
     else if (a) add(a.dataset.xa);
     else if (x) {
-      const k = x.dataset.xd, i = +x.dataset.i, cr = entRows().find(z => String(z.id) === String(r.id)) || r, it = (k === 'routes' ? entR(cr) : entC(cr))[i]; if (!it) return;
-      if (!await ask(k === 'routes' ? 'Supprimer la route ?' : 'Supprimer le numéro de compte ?', String(k === 'routes' ? it.nom : it.numero), 'Supprimer')) return;
+      const k = x.dataset.xd, i = +x.dataset.i, cr = entRows().find(z => String(z.id) === String(r.id)) || r, it = (k === 'routes' ? entR(cr) : k === 'pu' ? entP(cr) : entC(cr))[i]; if (!it) return;
+      if (!await ask(k === 'routes' ? 'Supprimer la route ?' : k === 'pu' ? 'Supprimer le PU régulier ?' : 'Supprimer le numéro de compte ?', k === 'routes' ? String(it.nom) : k === 'pu' ? [puHor(it).replace(/&[^;]+;/g, ''), jLbl(it.jours), it.contact].filter(Boolean).join(' · ') || 'Ce PU régulier' : String(it.numero), 'Supprimer')) return;
       entPatch(r, o => { const rm = o[k].splice(i, 1)[0]; if (k === 'routes' && rm) o.pu.forEach(p => { if (String(p.route || '').trim() === String(rm.nom || '').trim()) p.route = ''; }); });
     }
   };
