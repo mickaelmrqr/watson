@@ -2883,7 +2883,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.282</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.283</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -8499,7 +8499,7 @@ function drawEntView(r){
       <div class="ebx"><h4>Numéros de compte<span class="ech">${cs.length}</span></h4>${cs.length ? cs.map((c, i) => `<div class="eli"><div class="ct"><b>${esc(c.numero)}</b>${c.commentaire ? `<small>${esc(c.commentaire)}</small>` : ''}${entMaj(c)}</div><button class="cp sm" data-cp="${esc(c.numero)}" title="Copier" aria-label="Copier">${IC.copy}</button>${xd('comptes', i)}</div>`).join('') : '<span class="m">Aucun numéro de compte</span>'}
         ${w ? `<div style="margin-top:10px"><button class="s" data-xo="comptes">${IC.plus}Ajouter un numéro de compte</button></div>` : ''}</div>
     </div><div class="scr">
-      <div class="ebx"><h4>PU réguliers<span class="ech">${ps.length}</span></h4>${ps.length ? ps.map((p, i) => `<div class="epu"><div class="eph"><b>${puHor(p) || 'Horaire non renseigné'}</b><span>${esc(jLbl(p.jours))}${puRoute(r, p) ? ' · Route ' + esc(puRoute(r, p)) : ''}</span>${w ? `<span style="margin-left:auto;display:inline-flex">${xd('pu', i)}</span>` : ''}</div>
+      <div class="ebx"><h4>PU réguliers<span class="ech">${ps.length}</span></h4>${ps.length ? ps.map((p, i) => `<div class="epu"><div class="eph"><b>${puHor(p) || 'Horaire non renseigné'}</b><span>${esc(jLbl(p.jours))}${puRoute(r, p) ? ' · Route ' + esc(puRoute(r, p)) : ''}</span>${w ? `<span style="margin-left:auto;display:inline-flex;gap:6px"><button class="ico sm" data-xe="pu" data-i="${i}" title="Modifier" aria-label="Modifier">${IC.pencil}</button>${xd('pu', i)}</span>` : ''}</div>
         <div class="epb">${p.contact ? `<span>${IC.users.replace('class="i"', 'class="i" width="14" height="14"')} ${esc(p.contact)}</span>` : ''}${p.tel ? `<a href="tel:${esc(String(p.tel).replace(/[^\d+]/g, ''))}">${IC.phone.replace('class="i"', 'class="i" width="14" height="14"')} ${esc(p.tel)}</a>` : ''}${p.commercial ? `<span class="m" style="margin:0">Commercial : ${esc(p.commercial)}</span>` : ''}</div>
         ${p.remarques ? `<div class="epr">${esc(p.remarques)}</div>` : ''}${entMaj(p)}</div>`).join('') : '<span class="m">Aucun PU régulier</span>'}${w ? `<div style="margin-top:10px"><button class="s" data-xo="pu">${IC.plus}Ajouter un PU régulier</button></div>` : ''}</div>
     </div></div>
@@ -8531,6 +8531,7 @@ function drawEntView(r){
     const a = e.target.closest('[data-xa]'), x = e.target.closest('[data-xd]'), cp = e.target.closest('[data-cp]');
     if (cp) navigator.clipboard.writeText(cp.dataset.cp).then(() => toast('Copié : ' + cp.dataset.cp));
     else if (e.target.closest('[data-xo]')) entAddDlg(r, e.target.closest('[data-xo]').dataset.xo)
+    else if (e.target.closest('[data-xe]')) entAddDlg(r, 'pu', +e.target.closest('[data-xe]').dataset.i)
     else if (a) add(a.dataset.xa);
     else if (x) {
       const k = x.dataset.xd, i = +x.dataset.i, cr = entRows().find(z => String(z.id) === String(r.id)) || r, it = (k === 'routes' ? entR(cr) : k === 'pu' ? entP(cr) : entC(cr))[i]; if (!it) return;
@@ -8539,8 +8540,9 @@ function drawEntView(r){
     }
   };
 }
-function entAddDlg(r, k) {
+function entAddDlg(r, k, idx) {
   const cr = entRows().find(x => String(x.id) === String(r.id)) || r;
+  const ed = k === 'pu' && idx !== undefined ? entP(cr)[idx] : null; if (idx !== undefined && !ed) return;
   const coms = [...new Set(entRows().flatMap(z => entP(z).map(p => String(p.commercial || '').trim())).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   const d = document.createElement('div'); d.className = 'prdg';
   let title, body;
@@ -8551,11 +8553,12 @@ function entAddDlg(r, k) {
     title = 'Ajouter un numéro de compte';
     body = `<label>Numéro de compte<input id="ad_n" maxlength="60" autocomplete="off"></label><label>Commentaire<input id="ad_c" maxlength="200" autocomplete="off"></label>`;
   } else {
-    title = 'Ajouter un PU régulier';
-    const nm = [...new Set(entR(cr).map(x => String(x.nom || '').trim()).filter(Boolean))];
-    body = `<div class="erow"><label class="etm">Début<input type="time" id="ad_d"></label><label class="etm">Fin<input type="time" id="ad_f"></label></div><div class="erow"><input id="ad_ct" placeholder="Contact" autocomplete="off"><input id="ad_t" type="tel" placeholder="Téléphone" autocomplete="off"></div><div class="erow">${JOURS_O.map(([c, l]) => `<label class="eck"><input type="checkbox" data-j="${c}">${l}</label>`).join('')}</div><label>Route qui fait ce PU<select id="ad_r"><option value="">— Non affectée —</option>${nm.map(n => `<option ${nm.length === 1 ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label><input id="ad_co" list="adComL" placeholder="Commercial" autocomplete="off"><datalist id="adComL">${coms.map(c => `<option value="${esc(c)}">`).join('')}</datalist><textarea id="ad_re" rows="2" placeholder="Remarques"></textarea>`;
+    title = ed ? 'Modifier le PU régulier' : 'Ajouter un PU régulier';
+    const nm = [...new Set(entR(cr).map(x => String(x.nom || '').trim()).filter(Boolean))], ev = ed ? String(ed.route || '').trim() : '', ej = ed ? entJours(ed.jours) : [], V = f => ed ? esc(ed[f] || '') : '';
+    if (ev && !nm.includes(ev)) nm.push(ev);
+    body = `<div class="erow"><label class="etm">Début<input type="time" id="ad_d" value="${V('debut')}"></label><label class="etm">Fin<input type="time" id="ad_f" value="${V('fin')}"></label></div><div class="erow"><input id="ad_ct" placeholder="Contact" autocomplete="off" value="${V('contact')}"><input id="ad_t" type="tel" placeholder="Téléphone" autocomplete="off" value="${V('tel')}"></div><div class="erow">${JOURS_O.map(([c, l]) => `<label class="eck"><input type="checkbox" data-j="${c}" ${ej.includes(c) ? 'checked' : ''}>${l}</label>`).join('')}</div><label>Route qui fait ce PU<select id="ad_r"><option value="">— Non affectée —</option>${nm.map(n => `<option ${ed ? (n === ev ? 'selected' : '') : (nm.length === 1 ? 'selected' : '')}>${esc(n)}</option>`).join('')}</select></label><input id="ad_co" list="adComL" placeholder="Commercial" autocomplete="off" value="${V('commercial')}"><datalist id="adComL">${coms.map(c => `<option value="${esc(c)}">`).join('')}</datalist><textarea id="ad_re" rows="2" placeholder="Remarques">${V('remarques')}</textarea>`;
   }
-  d.innerHTML = `<div class="prbx"><h3>${title}</h3>${body}<div class="prbt"><span style="flex:1"></span><button class="s" id="adNo">Annuler</button><button class="s" id="adOk">Ajouter</button></div></div>`;
+  d.innerHTML = `<div class="prbx"><h3>${title}</h3>${body}<div class="prbt"><span style="flex:1"></span><button class="s" id="adNo">Annuler</button><button class="s" id="adOk">${ed ? 'Enregistrer' : 'Ajouter'}</button></div></div>`;
   document.body.appendChild(d);
   const q = s => d.querySelector(s), close = () => d.remove();
   const f0 = d.querySelector('input,select,textarea'); if (f0) setTimeout(() => f0.focus(), 30);
@@ -8576,7 +8579,7 @@ function entAddDlg(r, k) {
     } else {
       const p = {debut: q('#ad_d').value, fin: q('#ad_f').value, contact: q('#ad_ct').value.trim(), tel: q('#ad_t').value.trim(), jours: [...d.querySelectorAll('[data-j]')].filter(x => x.checked).map(x => x.dataset.j).join(','), route: q('#ad_r').value, commercial: q('#ad_co').value.trim(), remarques: q('#ad_re').value.trim(), maj_le: now, maj_par: ME.email};
       if (!(p.debut || p.fin || p.contact || p.tel || p.jours || p.commercial || p.remarques)) return toast('Renseigne au moins un champ');
-      entPatch(r, o => o.pu.push(p));
+      if (ed) entPatch(r, o => { if (o.pu[idx]) o.pu[idx] = {...o.pu[idx], ...p}; }); else entPatch(r, o => o.pu.push(p));
     }
     close();
   };
