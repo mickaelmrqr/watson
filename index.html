@@ -2883,7 +2883,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.284</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.285</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -3063,9 +3063,13 @@ const gst = o => o && o._gone ? 'style="' + gd(o) + '"' : '';
 const DOM_IDX = {A_FAIRE:0, ATTENTE_CLIENT:1, ATTENTE_COMMERCIAL:2, RTO_FAIT:3, INSTRUCTION_APPLIQUEE:4};
 const dayDiff = d => { const x = isoD(d); if (!x) return null; const [y, m, j] = x.split('-').map(Number), t = todayIso().split('-').map(Number); return Math.round((Date.UTC(y, m - 1, j) - Date.UTC(t[0], t[1] - 1, t[2])) / 864e5); };
 // Retards DOM : J1 rouge tant qu'on est encore « À faire » ; J4 tant qu'on n'est pas passé en « attente commercial » ; J10 tant que le RTO n'est pas fait
+// v4.285 : une étape dont le libellé commence par « Réponse » (réponse reçue…) est toujours « À faire » (orange), jamais en retard (rouge)
+const domRep = r => { if (!r) return false; const e = (window.ME && ME.etapes || []).find(x => x.module === 'DOM' && x.code === r.etape), l = e ? String(e.libelle_etat || e.libelle || '') : ''; return /^r[eé]ponse/i.test(l.trim()) || /^REPONSE/i.test(String(r.etape || '')); };
+const DOM_K = ['J1', 'J4', 'J10'], domLate = a => DOM_K.some(k => a[k] === 'late'), domWarn = a => !!a.rep || DOM_K.some(k => a[k] === 'warn');
 function domAlert(r){
   const o = {J1:'', J4:'', J10:'', d:{}};
   if (!r || r.archive === true || r.j1 === undefined) return o;
+  if (domRep(r)) { o.rep = true; [['J1', r.j1], ['J4', r.j4], ['J10', r.j10]].forEach(([l, d]) => { o.d[l] = dayDiff(d); }); return o; }
   const i = DOM_IDX[r.etape] ?? 0;
   [['J1', r.j1, 1], ['J4', r.j4, 2], ['J10', r.j10, 3]].forEach(([l, d, need]) => {
     const df = dayDiff(d); o.d[l] = df; if (df === null || i >= need) return;
@@ -3405,7 +3409,7 @@ function alN(m, r){
   if (m === 'ENTREPRISES') return 0;
   if (!r || m === 'DOCUMENTS') return 0;
   if (m === 'CCTV') return ME.rights.CCTV === 'admin' ? r.filter(x => x.etape === 'A_FAIRE').length : 0;
-  if (m === 'DOM') return r.map(domAlert).filter(a => ['J1', 'J4', 'J10'].some(k => a[k] === 'late' || a[k] === 'warn')).length;
+  if (m === 'DOM') return r.map(domAlert).filter(a => domLate(a) || domWarn(a)).length;
   return r.filter(x => kindOfM(m, x) !== 'ok' && (isAwb(m) ? x.etape === 'A_FAIRE' : ((m === 'SPARK' || m === 'RTO') && x.etape === 'A_FAIRE') || (m === 'HP' && hpDu(x)))).length + (m === 'SECURITY' ? r.filter(scmsMissing).length : 0);
 }
 function drawTiles(){
@@ -3417,8 +3421,8 @@ function drawTiles(){
     if (m === 'DOCUMENTS') { t.innerHTML = `${r.length} document${r.length > 1 ? 's' : ''}`; return; }
     if (m === 'ENTREPRISES') { const n = entToday(r), nr = entNR(r); t.innerHTML = [n ? `${n} PU aujourd’hui` : '', nr ? `<i class="o">Non affectés : ${nr}</i>` : ''].filter(Boolean).join(' · '); setN(0); return; }
     if (m === 'DOM') {
-      const al = r.map(domAlert), lt = al.filter(a => ['J1', 'J4', 'J10'].some(k => a[k] === 'late')).length, wn = al.filter(a => !['J1', 'J4', 'J10'].some(k => a[k] === 'late') && ['J1', 'J4', 'J10'].some(k => a[k] === 'warn')).length;
-      setN(lt + wn); t.innerHTML = [lt ? `<i>${lt} en retard</i>` : '', wn ? `<i class="o">${wn} à faire aujourd'hui</i>` : ''].filter(Boolean).join(' · '); return;
+      const al = r.map(domAlert), lt = al.filter(domLate).length, wn = al.filter(a => !domLate(a) && domWarn(a)).length;
+      setN(lt + wn); t.innerHTML = [lt ? `<i>${lt} en retard</i>` : '', wn ? `<i class="o">${wn} à faire</i>` : ''].filter(Boolean).join(' · '); return;
     }
     const act = r.filter(x => kindOfM(m, x) !== 'ok'), u = 0;
     const af = (m === 'SPARK' || isAwb(m) || m === 'RTO') ? act.filter(x => x.etape === 'A_FAIRE').length : 0;
@@ -3857,7 +3861,7 @@ function ouvrePasse(v){
 function tdRank(m, r){
   if (r.archive === true || !TD_MODS.includes(m) || kindOfM(m, r) === 'ok') return 2;
   const af = r.etape === 'A_FAIRE';
-  if (m === 'DOM') { const a = domAlert(r); return ['J1', 'J4', 'J10'].some(k => a[k] === 'late') ? 0 : (af || ['J1', 'J4', 'J10'].some(k => a[k] === 'warn')) ? 1 : 2; }
+  if (m === 'DOM') { const a = domAlert(r); return domLate(a) ? 0 : (af || domWarn(a)) ? 1 : 2; }
   if (m === 'HP') return hpDu(r) ? (dayDiff(r.j3) < 0 ? 0 : 1) : af ? 1 : 2;
   return af ? (ouvrePasse(r.etape_le || r.cree_le) ? 0 : 1) : 2;
 }
@@ -4195,8 +4199,8 @@ function homeTile(m){
     list('Contact client en retard', 'u', late('J1'), since('J1'));
     list('Contact commercial en retard', 'u', late('J4'), since('J4'));
     list('RTO en retard', 'u', late('J10'), since('J10'));
-    const wn = r.filter(x => { const a = domAlert(x); return !['J1', 'J4', 'J10'].some(k => a[k] === 'late') && ['J1', 'J4', 'J10'].some(k => a[k] === 'warn'); });
-    list("À faire aujourd'hui", 'w', wn, () => '');
+    const wn = r.filter(x => { const a = domAlert(x); return !domLate(a) && domWarn(a); });
+    list("À faire", 'w', wn, x => domAlert(x).rep ? 'réponse reçue' : '');
     shown = new Set([...r.filter(x => ['J1', 'J4', 'J10'].some(k => domAlert(x)[k] === 'late')), ...wn].map(x => x.id));
   } else if (m === 'SECURITY') {
     const nc = r.filter(scmsMissing), cc = r.filter(x => x.contacter_client === true && !x.contact_fait_le && kindOfM(m, x) !== 'ok');
@@ -8069,7 +8073,7 @@ function dbfOpen(box) {
   if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = '<p class="mpb">Chargement…</p>';
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=231'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=232'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -9241,13 +9245,30 @@ async function openDaysheet(){
     <div id="dsB" style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px"><button class="s" id="dsC">Annuler</button><button class="p" id="dsOk">Valider</button></div>`;
   $('#dsX').onclick = closeAbs;
   ['dsStD', 'dsStI'].forEach(id => { $('#' + id).onchange = () => { const me = $('#' + id), other = $(id === 'dsStD' ? '#dsStI' : '#dsStD'); other.checked = !me.checked; }; }); $('#dsC').onclick = closeAbs;
+  // v4.285 : le PDF reflète toujours les champs : toute modification après « Valider » le régénère (et Imprimer / Ouvrir rebâtissent si besoin)
+  const dsVals = () => ({nom: $('#dsN').value.trim(), prenom: $('#dsP').value.trim(), matricule: $('#dsMt').value.trim(), date: $('#dsD').value, activite: $('#dsA').value.trim(), h1: $('#dsH1').value, h2: $('#dsH2').value, h3: $('#dsH3').value, h4: $('#dsH4').value, statut: ((st) => { try { localStorage.setItem('wds_st', st === 'INT' ? 'I' : 'D'); } catch (e) {} return st; })($('#dsStI').checked ? 'INT' : 'DHL')});
+  let ready = false, dirty = false, gen = null, tm = 0;
+  const dsMake = async () => {
+    const my = {}; gen = my; dirty = false;
+    const bytes = await dsBuild(dsVals());
+    if (gen !== my) return false;   // une modification plus récente est passée
+    if (DS.url) URL.revokeObjectURL(DS.url); DS.url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'})); return true;
+  };
+  const dsSync = async () => { while (dirty || gen === null) { try { if (!await dsMake() && dirty) continue; } catch (e) { toast(e.message || 'Création du PDF impossible'); return false; } } return true; };
+  DS.edit = () => {
+    if (!ready || !$('#dsOk') && !$('#dsPr')) return;
+    dirty = true; clearTimeout(tm); const m = $('#dsM'); if (m) m.textContent = 'Mise à jour du PDF avec tes modifications…';
+    tm = setTimeout(async () => { if (await dsSync() && $('#dsM')) $('#dsM').textContent = 'PDF mis à jour avec tes modifications. Imprime-le ou ouvre-le.'; }, 450);
+  };
+  $('#sAbs').oninput = $('#sAbs').onchange = () => DS.edit && DS.edit();
   $('#dsOk').onclick = async () => {
-    const v = {nom: $('#dsN').value.trim(), prenom: $('#dsP').value.trim(), matricule: $('#dsMt').value.trim(), date: $('#dsD').value, activite: $('#dsA').value.trim(), h1: $('#dsH1').value, h2: $('#dsH2').value, h3: $('#dsH3').value, h4: $('#dsH4').value, statut: ((st) => { try { localStorage.setItem('wds_st', st === 'INT' ? 'I' : 'D'); } catch (e) {} return st; })($('#dsStI').checked ? 'INT' : 'DHL')};
-    let bytes; try { bytes = await wait(() => dsBuild(v), true); } catch (e) { return toast(e.message || 'Création du PDF impossible'); }
-    if (DS.url) URL.revokeObjectURL(DS.url); DS.url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
-    $('#dsM').textContent = 'PDF prêt. La fenêtre d’impression doit s’ouvrir ; sinon, ouvre le PDF et imprime-le depuis le navigateur.';
+    let ok; try { ok = await wait(() => dsSync(), true); } catch (e) { return toast(e.message || 'Création du PDF impossible'); }
+    if (!ok) return; ready = true;
+    $('#dsM').textContent = 'PDF prêt. La fenêtre d’impression doit s’ouvrir ; sinon, ouvre le PDF et imprime-le depuis le navigateur. Si tu modifies un champ, le PDF est refait automatiquement.';
     $('#dsB').innerHTML = `<button class="s" id="dsC">Fermer</button><button class="s" id="dsOp">Ouvrir le PDF</button><button class="p" id="dsPr">Imprimer</button>`;
-    $('#dsC').onclick = closeAbs; $('#dsOp').onclick = () => window.open(DS.url, '_blank'); $('#dsPr').onclick = () => dsPrint(DS.url);
+    $('#dsC').onclick = closeAbs;
+    $('#dsOp').onclick = async () => { clearTimeout(tm); if (dirty || gen === null) { if (!await dsSync()) return; } window.open(DS.url, '_blank'); };
+    $('#dsPr').onclick = async () => { clearTimeout(tm); if (dirty || gen === null) { if (!await dsSync()) return; } dsPrint(DS.url); };
     if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) dsPrint(DS.url);
   };
   $('#mAbs').classList.add('on');

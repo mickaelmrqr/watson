@@ -69,6 +69,27 @@ const CD = (() => {
   }
 
   /* ---- 1. Faux Duplicate Booking ---- */
+  const digits = v => String(v == null ? '' : v).replace(/\D/g, '');
+  // lignes qui RESSEMBLENT à un faux DB (sans être un doublon certain) : même adresse, mots communs, même téléphone
+  const NEAR_GENERIC = new Set(['TABAC', 'PRESSE', 'PHARMACIE', 'BOULANGERIE', 'CARREFOUR', 'EXPRESS', 'CITY', 'MARKET', 'SUPER', 'BOUTIQUE', 'RESTAURANT', 'HOTEL', 'GARAGE', 'CENTRE', 'MAISON', 'AUTO', 'COLIS', 'RELAIS', 'POINT', 'SERVICE', 'SERVICES', 'LOGISTICS', 'TRANSPORT', 'GROUPE', 'GROUP', 'EUROPE', 'FRANCE', 'ALSACE']);
+  function nearLines(row, a, n, n2, prep) {
+    const res = [], ph = digits(row.phone);
+    for (const k of Object.keys(prep)) for (const p of prep[k]) {
+      const why = []; let sc = 0;
+      const am = addrMatch(a, p.a);
+      if (am.ok) { why.push('Adresse identique'); sc += 3; }
+      else if ((am.shared >= 2 || (am.shared >= 1 && am.numSame)) && am.score >= 0.34 && !(a.num && p.a.num && a.num !== p.a.num)) { why.push('Adresse proche'); sc += 2; }
+      const words = [...n].filter(t => !NEAR_GENERIC.has(t) && hasTok(p.n, t));
+      if (words.length) { why.push('Mots communs : ' + words.slice(0, 4).join(', ')); sc += 1.5 * Math.min(words.length, 3); }
+      else if (nameShared(new Set([...n2].filter(t => !NEAR_GENERIC.has(t))), new Set([...p.n2].filter(t => !NEAR_GENERIC.has(t))))) { why.push('Nom très proche'); sc += 1.5; }
+      const pp = digits(p.r.phone); if (ph.length >= 8 && pp.length >= 8 && ph.slice(-9) === pp.slice(-9)) { why.push('Même téléphone'); sc += 2; }
+      if (!why.length) continue;
+      if (String(p.r.route || '').trim() === String(row.route || '').trim()) { why.push('Même route'); sc += 0.5; }
+      res.push({ src: k, customer: p.r.customer, address: p.r.address, route: p.r.route, hwb: p.r.hwb || '', why, sc });
+    }
+    res.sort((x, y) => y.sc - x.sc);
+    return res.slice(0, 8).map(x => { delete x.sc; return x; });
+  }
   function checkDB(dbRows, pools) {
     // pools: { NR:[{customer,address,...}], FP:[...], OK:[...] }
     const prep = {};
@@ -85,7 +106,7 @@ const CD = (() => {
           if (sh >= 1) { matches.push({ src: k, customer: p.r.customer, address: p.r.address, route: p.r.route }); break; }
         }
       }
-      out.push({ row, matches });
+      out.push({ row, matches, near: matches.length ? [] : nearLines(row, a, n, n2, prep) });
     }
     return out;
   }
@@ -98,6 +119,7 @@ const CD = (() => {
     const raw = String(remark == null ? '' : remark).trim();
     if (!raw) return 'Signataire vide';
     const c = clean(raw);
+    if (/^(RECEPTIONIST CONCIERGE|CONCIERGE RECEPTIONIST)$/.test(c)) return null; // mention standard du terminal : pas une signature non conforme
     if (!/[A-Za-zÀ-ſ]/.test(raw)) return 'Valeur sans nom (« ' + raw + ' »)';
     if (/^SAFE PLACE/.test(c)) return null; // dépôt en lieu sûr : pas une anomalie
     if (GENERIC.test(c)) return 'Valeur générique';
@@ -177,6 +199,37 @@ const CD = (() => {
   }
   const jdOf = s => { const m = String(s || '').match(/JD\d{10,}/i); return m ? m[0].toUpperCase() : ''; };
 
+  /* ---- ODD « point relais » et dépôts en point relais ---- */
+  const kOf = t => { const m = String(t || '').toUpperCase().match(/\bK\d{3,5}\b/); return m ? m[0] : ''; };
+  const sxbOf = t => { const m = String(t || '').toUpperCase().match(/\bSXB-[A-Z0-9]{2,5}\b/); return m ? m[0] : ''; };
+  // Instruction « ODD-1/SVPDlv/NOM DU RELAIS (Relais Colis K2193)/SXB-07I/adresse/ville/CP »
+  function oddSvp(ins) {
+    const p = String(ins || '').split('/').map(x => x.trim());
+    if (!/^ODD/i.test(p[0] || '') || !/^SVPDlv$/i.test(p[1] || '')) return null;
+    return { name: p[2] || '', sxb: sxbOf(p[3] || '') || sxbOf(ins), k: kOf(p[2] || ''), addr: p.slice(4).join(' ').trim() };
+  }
+  // Dépôt en point relais : le « client » de la ligne Completed est le point relais lui-même
+  function prDrop(r) {
+    const t = r.customer + ' ' + r.address;
+    if (!/RELAIS COLIS|SERVICE POINT/i.test(t)) return null;
+    const k = kOf(t); if (!k && !/^\s*DHL EXPRESS SERVICE POINT/i.test(r.customer)) return null;
+    return { k, name: String(r.customer).replace(/^\s*DHL EXPRESS SERVICE POINT\s*/i, '').replace(/\s*\((RELAIS COLIS )?K\d+\)\s*$/i, '').trim() };
+  }
+  function prMaps(list) {
+    const kToSxb = {}, sxbToK = {};
+    (list || []).forEach(x => { const k = kOf(x.code_relais), s = sxbOf(x.code_pr); if (k && s) { kToSxb[k] = s; sxbToK[s] = k; } });
+    return { kToSxb, sxbToK };
+  }
+  // true / false ; null si les codes ne permettent pas de comparer
+  function sameRelay(odd, drop, maps, row) {
+    if (odd.k && drop.k) return odd.k === drop.k;
+    const dS = maps.kToSxb[drop.k]; if (odd.sxb && dS) return odd.sxb === dS;
+    const oK = maps.sxbToK[odd.sxb]; if (oK && drop.k) return oK === drop.k;
+    if (nameShared(nameParse(odd.name), nameParse(drop.name)) >= 1) return true;
+    const a = addrParse(odd.addr), b = addrParse(row.address); if (a.set.size && b.set.size && addrMatch(a, b).ok) return true;
+    return null;
+  }
+
   /* ---- Analyse complète ---- */
   // data: { NR, DB, FP : objets[] ; DLV (livraisons completed), PCK (ramasses completed, optionnel) ; notes : [] }
   function analyse(data, opts) {
@@ -186,17 +239,17 @@ const CD = (() => {
 
     const dec = v => String(v == null ? '' : v).replace(/&apos;|&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     const norm = (rows, cp) => (rows || []).filter(r => String(r['Shipper'] || r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Shipper'] || r['Customer'] || ''), address: dec(r['Address'] || ''),
-      hwb: r['HWB'] || idOf(r['Instruction'], r['Remark']).hwb || idOf(r['Instruction'], r['Remark']).jd || '', ref: r['Bkg Ref'] || '', cp: cp || r['Event'] || r['Chkpt'] || '', remark: r['Remark'], phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), tw: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim() }));
+      hwb: r['HWB'] || idOf(r['Instruction'], r['Remark']).hwb || idOf(r['Instruction'], r['Remark']).jd || '', ref: r['Bkg Ref'] || '', cp: cp || r['Event'] || r['Chkpt'] || '', remark: r['Remark'], phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), tw: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim(), ins: String(r['Instruction'] == null ? '' : r['Instruction']).trim() }));
     const NR = norm(data.NR, 'NR'), FP = norm(data.FP, 'FP'), DB = norm(data.DB, 'DB');
     const DLV = norm(data.DLV, 'OK'), PCK = norm(data.PCK, 'OK');
 
     // 1. Faux DB
     const res = checkDB(DB, { NR, FP, OK: PCK });
     let dbFaux = 0;
-    for (const { row, matches } of res) {
+    for (const { row, matches, near } of res) {
       if (matches.length) continue;
       dbFaux++;
-      add('DB', { route: row.route, customer: row.customer, address: row.address, bordereau: row.hwb || '', hwbs: row.hwb ? [row.hwb] : [], ref: row.ref, members: [{ customer: row.customer, address: row.address, hwb: row.hwb || '', ref: row.ref || '' }], checkpoint: 'DB', comment: 'Faux DB' });
+      add('DB', { route: row.route, customer: row.customer, address: row.address, bordereau: row.hwb || '', hwbs: row.hwb ? [row.hwb] : [], ref: row.ref, members: [{ customer: row.customer, address: row.address, hwb: row.hwb || '', ref: row.ref || '' }], checkpoint: 'DB', comment: 'Faux DB', near: near || [] });
     }
 
     // 4. Signataires (livraisons completed ; ramasses completed si demandé)
@@ -210,6 +263,25 @@ const CD = (() => {
     }
     groups.forEach(g => add(g.auth ? 'AUTH' : 'SIGN', { phone: g.r.phone, members: g.members, route: g.routes.join(' / '), routes: g.routes, customer: g.r.customer, address: g.r.address,
       bordereau: [...new Set(g.hwbs.filter(Boolean))].join(', '), hwbs: [...new Set(g.hwbs.filter(Boolean))], checkpoint: 'OK', signataire: String(g.r.remark).trim() || '(vide)', comment: g.why, count: g.hwbs.length }));
+
+    // 5. ODD point relais non respectés / dépôts en point relais sans ODD (livraisons completed)
+    if (opts.odd) {
+      const maps = prMaps(opts.pr);
+      for (const r of DLV) {
+        const drop = prDrop(r); if (!drop) continue;
+        const odd = oddSvp(r.ins), mem = [{ customer: r.customer, address: r.address, hwb: r.hwb || '', ref: r.ref || '' }];
+        const dtxt = (drop.k ? drop.k + ' · ' : '') + drop.name;
+        if (!odd) {
+          const autre = /^ODD/i.test(r.ins) ? ' (autre ODD : ' + r.ins.split('/')[1] + ')' : '';
+          add('PRSO', { route: r.route, customer: r.customer, address: r.address, bordereau: r.hwb || '', hwbs: r.hwb ? [r.hwb] : [], ref: r.ref, phone: r.phone, members: mem, checkpoint: 'OK', count: 1, drop, comment: 'Colis déposé au relais ' + dtxt + ' sans demande ODD point relais' + autre });
+          continue;
+        }
+        const same = sameRelay(odd, drop, maps, r);
+        if (same === true) continue;
+        add('ODD', { route: r.route, customer: r.customer, address: r.address, bordereau: r.hwb || '', hwbs: r.hwb ? [r.hwb] : [], ref: r.ref, phone: r.phone, members: mem, checkpoint: 'OK', count: 1, odd, drop,
+          comment: 'ODD vers ' + (odd.sxb || '?') + ' (' + odd.name + ') mais déposé au relais ' + dtxt + (same === null ? ' — codes non comparables, à vérifier' : '') });
+      }
+    }
 
     // 3. Route en /A : une seule anomalie par route
     const ra = new Map();
@@ -248,14 +320,15 @@ const CD = (() => {
         if (a.customer.length < g.customer.length) { g.customer = a.customer; g._n = a._n; }
         g.count = (g.count || 1) + (a.count || 1);
         g.members = (g.members || []).concat(a.members || []);
+        if (a.near && a.near.length) g.near = (g.near || []).concat(a.near).slice(0, 10);
         for (const h of a.hwbs || []) if (!g.hwbs.includes(h)) g.hwbs.push(h);
-        if (type === 'SIGN' || type === 'AUTH') g.bordereau = g.hwbs.join(', ');
+        if (type === 'SIGN' || type === 'AUTH' || type === 'ODD' || type === 'PRSO') g.bordereau = g.hwbs.join(', ');
         if (a.cpc) for (const c of Object.keys(a.cpc)) g.cpc[c] = (g.cpc[c] || 0) + a.cpc[c];
       }
       for (let i = anomalies.length - 1; i >= 0; i--) if (absorbed.has(anomalies[i].id)) anomalies.splice(i, 1);
       out.forEach(a => { delete a._pa; delete a._n; });
     };
-    mergeType('DB', {}); mergeType('SIGN', { sig: true }); mergeType('AUTH', { sig: true }); mergeType('GEO', { sameName: true });
+    mergeType('DB', {}); mergeType('SIGN', { sig: true }); mergeType('AUTH', { sig: true }); mergeType('GEO', { sameName: true }); mergeType('ODD', { sameName: true }); mergeType('PRSO', { sameName: true });
     anomalies.filter(a => a.type === 'GEO').forEach(a => { a.checkpoint = Object.keys(a.cpc).join(' / '); a.cpsText = Object.keys(a.cpc).map(c => c + (a.cpc[c] > 1 ? ' ×' + a.cpc[c] : '')).join(' · '); });
     anomalies.forEach(a => { a.routeLabel = a.routes ? [...new Set(a.routes.map(routeBase))].join(', ') : routeBase(a.route); });
     const notes = (data.notes || []).map(n => Object.assign({}, n, { routeLabel: routeBase(n.route) }));
@@ -359,7 +432,7 @@ const AN = (() => {
 
 const DBF = (() => {
 'use strict';
-const CSS = "/* Debrief > Analyse : m\u00eame habillage que le reste de Watson (variables, .s .p .card .grid .tag .modal .sheet .seg2 viennent de l'application) */\n.dbfhost{display:block;--dbo:255,138,31}\n.dbf-off{background:#fff;color:#1a1a1a;text-align:left}\n.dbf-off table{background:#fff!important;border-radius:0!important;overflow:visible!important;width:auto}\n.dbf-off tr:hover td{background:transparent!important}\n.dbf .mu{color:var(--mut);font-size:var(--fs);font-weight:400}\n.dbf .dbf-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}\n.dbf .dbf-tools .seg2,.dbf .dbf-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf select,.dbf .seuils input{width:auto}\n.dbf .dbf-r label{margin:0}\n.dbf .dbf-r select{padding:9px 12px}\n.dbf .stk{position:sticky;top:0;z-index:6}\n.dbf .cubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:2px 0 12px;background:var(--panel)}\n.dbf .cube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 14px 9px 18px;color:var(--ink);font:inherit;cursor:pointer;transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s}\n.dbf .cube:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rail)}\n.dbf .cube:hover{transform:translateY(-3px);border-color:var(--bd2);background:var(--hov);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .cube .l{font-size:var(--fs);color:var(--mut);line-height:1.25}\n.dbf .cube .n{font:700 var(--fs-t) var(--disp);color:var(--hi)}\n.dbf .cube.ok{--rail:var(--green)}.dbf .cube.wn{--rail:rgb(var(--dbo))}.dbf .cube.ko{--rail:var(--red)}.dbf .cube.dbnt{--rail:var(--blue)}\n.dbf .zone{margin:0 0 20px;scroll-margin-top:90px}\n.dbf .zh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}\n.dbf .zh h2{display:flex;align-items:center;gap:9px;margin:0;font:700 var(--fs-t)/1.2 var(--disp);color:var(--hi)}\n.dbf .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf .dbic{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:rgba(var(--dbo),.16);color:rgb(var(--dbo))}\n.dbf svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.dbf .dbic svg{width:19px;height:19px}\n.dbf .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 16px;min-width:0}\n.dbf .empty{padding:18px 0}\n.dbf .banner{border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;background:var(--panel);padding:10px 14px;margin:0 0 10px;font-size:var(--fs)}\n.dbf .banner.bad{border-left-color:var(--red)}.dbf .banner.ok{border-left-color:var(--green)}.dbf .banner.wn,.dbf .partial{border-left-color:rgb(var(--dbo))}\n.dbf .partial{border:1px solid var(--line);border-left:6px solid rgb(var(--dbo));border-radius:12px;padding:8px 14px;margin:0 0 10px;font-size:var(--fs);color:var(--mut)}\n.dbf .drop{border:1.5px dashed var(--bd3);border-radius:15px;background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;transition:border-color .18s,background .18s}\n.dbf .drop p{margin:0}.dbf .drop.over{border-color:var(--blue);background:var(--hov)}\n.dbf .ftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}\n.dbf .ftiles .card{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;cursor:default;--rail:var(--line)}\n.dbf .ftiles .card.on{--rail:var(--green)}\n.dbf .ftiles .dbok{width:24px;height:24px;color:var(--green);stroke-width:3}\n.dbf .filelist{list-style:none;padding:0;margin:12px 0 0}\n.dbf .filelist li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}\n.dbf .filelist .fn{flex:1;min-width:180px}\n.dbf .card{--rail:rgb(var(--dbo));gap:3px}\n.dbf .card.s-conf{--rail:var(--red)}.dbf .card.s-chk{--rail:#e8b30c}.dbf .card.green{--rail:var(--green)}.dbf .card.red{--rail:var(--red)}.dbf .card.blue{--rail:var(--blue)}\n.dbf .card.excused{--rail:var(--line);opacity:.62}.dbf .card.excused:hover{opacity:.9}\n.dbf .card.still{cursor:default}.dbf .card.still:hover{transform:none}\n.dbf .card .name{white-space:normal;overflow-wrap:anywhere}\n.dbf .card .rcat span,.card.dbfc .rcat span{color:#fff;opacity:.95}\n.dbf .card.excused .rcat span{color:var(--ink)}\n.dbf .card .r2{flex-wrap:wrap;gap:6px;margin-top:6px}\n.dbf .card .m{margin:0}\n.dbf .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}\n.dbf .tag,.dbfm .tag{display:inline-flex;align-items:center;gap:5px}\n.dbf .tag.wn,.dbfm .tag.wn{background:rgba(255,150,60,.2);color:#ffb27a}\nhtml[data-theme=light] .dbf .tag.wn,html[data-theme=light] .dbfm .tag.wn{color:#B45309}\n.dbf .nbtn{cursor:pointer}.dbf .nbtn.g{color:var(--green);border-color:var(--green)}\n.dbf .nbtn svg{width:15px;height:15px}\n.dbf .usernote{align-self:flex-start;max-width:100%;border-radius:12px;padding:4px 11px;background:rgba(var(--dbo),.14);border:1px solid rgba(var(--dbo),.38);font-size:var(--fs);overflow-wrap:anywhere}\n.dbf .mono{font-variant-numeric:tabular-nums}\n.dbf a.hl,.dbfm a.hl{color:#9cc3ff;font-weight:700;text-decoration:none}.dbf a.hl:hover,.dbfm a.hl:hover{text-decoration:underline}\nhtml[data-theme=light] .dbf a.hl,html[data-theme=light] .dbfm a.hl{color:#1D5FC4}\n.dbf .rn{border-top:1px solid var(--hair);padding:7px 0}.dbf .rn:first-of-type{border-top:0}\n.dbf .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}\n.dbf .tw table{background:var(--panel)}\n.dbf td,.dbf th{padding:9px 12px;font-size:var(--fs);vertical-align:top}\n.dbf th{color:var(--mut)}\n.dbf .rh{font:700 var(--fs-b) var(--disp);color:var(--hi);margin:16px 0 8px}\n.dbf .rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}\n.dbf .rtiles .card{cursor:default;gap:6px}.dbf .rtiles .card.on{--rail:var(--blue);border-color:var(--blue)}\n.dbf .rsec{display:flex;align-items:center;gap:9px;margin:20px 0 6px;font:700 var(--fs-b) var(--disp)}\n.dbf .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}\n.dbf .kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:10px 14px 10px 20px;transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}\n.dbf .kpi:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:rgb(var(--dbo))}\n.dbf .kpi:hover{transform:translateY(-3px);border-color:var(--bd2);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .kpi b{font:700 30px/1.15 var(--disp);color:var(--hi)}.dbf .kpi.off{opacity:.65}.dbf .kpi.off:before{background:var(--line)}\n.dbf .kl{font-size:var(--fs);color:var(--mut);font-weight:700}\n.dbf .kd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}\n.dbf .dbdl{font-weight:700;white-space:nowrap;font-size:13px}.dbf .dbdl.ko{color:var(--red)}.dbf .dbdl.ok{color:var(--green)}.dbf .dbdl.dbnt{color:var(--mut)}\n.dbf .actl{margin:0;padding:0;list-style:none}.dbf .actl li{padding:8px 0;border-top:1px solid var(--hair)}.dbf .actl li:first-child{border-top:0}\n.dbf .lk{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(var(--dbo));text-underline-offset:3px}\n.dbf .chart{display:block;width:100%;max-width:820px;height:auto}\n.dbf .chart text{fill:var(--mut);stroke:none;font-size:11px}.dbf .chart text.v{fill:var(--hi);font-weight:700}\n.dbf .chart .gl{stroke:var(--line);stroke-width:1}.dbf .chart .ln{fill:none;stroke:rgb(var(--dbo));stroke-width:2.5}.dbf .chart .pt{fill:rgb(var(--dbo));stroke:none}\n.dbf .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}\n.dbf tr.pick{cursor:pointer}.dbf tr.sel td{background:rgba(58,140,255,.16)}\n.dbf .score{display:inline-block;min-width:36px;text-align:center;font-weight:700;border-radius:9px;padding:1px 7px;background:rgba(62,207,142,.18);color:var(--green)}\n.dbf .score.s2{background:rgba(255,150,60,.2);color:#ff9f43}.dbf .score.s3{background:rgba(255,80,80,.2);color:var(--red)}\n.dbf .seuils{display:grid;gap:8px;max-width:680px}.dbf .seuils label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0;color:var(--ink)}.dbf .seuils input{width:96px;flex:none}\n.dbf .expl{margin:0 0 8px;padding-left:18px}\n.dbfm .sheet.xw .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}\n.dbfm .det{grid-template-columns:130px 1fr}\n.dbfm textarea{min-height:84px;resize:vertical}\n.dbfm .nbox{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}.dbfm .nbox.g{border-color:var(--green)}\n.dbfm .mu{color:var(--mut);font-size:var(--fs)}\n.dbfm .tw{overflow:auto;border:1px solid var(--line);border-radius:12px}.dbfm td,.dbfm th{padding:7px 10px;font-size:var(--fs)}\n.dbfm .cma{flex-wrap:wrap;margin-top:16px}\n.dbfm .sheet .cma .s.dg,.dbfm .sheet .cma .s.dr,.dbfm .sheet .cma .s.do{border:0!important;color:#fff!important}\n.dbfm .sheet .cma .s.dg{background:#1c8f4e!important}.dbfm .sheet .cma .s.dg:hover{background:#167a41!important}\n.dbfm .sheet .cma .s.dr{background:#c4141d!important}.dbfm .sheet .cma .s.dr:hover{background:#a80f17!important}\n.dbfm .sheet .cma .s.do{background:#c97700!important}.dbfm .sheet .cma .s.do:hover{background:#aa6400!important}\n.dbfm .rrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}\n.dbfm .chkl{display:flex;gap:9px;align-items:flex-start;margin:8px 0 0;color:var(--ink)}.dbfm .chkl input{width:20px;height:20px;padding:0;flex:none}\n.dbfm .banner{border:1px solid var(--line);border-left:6px solid rgb(255,138,31);border-radius:12px;padding:9px 13px;margin-top:10px;font-size:var(--fs)}\n.dbfm .status{margin-top:8px;font-size:var(--fs);color:var(--mut)}\n@media (max-width:980px){.dbf .split{grid-template-columns:minmax(0,1fr)}}\n@media (max-width:700px){.dbfm .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr)}.dbf .cubes{grid-template-columns:repeat(3,minmax(0,1fr))}.dbf .cube{flex-direction:column;align-items:flex-start;gap:0;padding:7px 8px 7px 13px}.dbf .stk{position:static}}\n.dbf .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}\n.dbf .rfilt{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 12px}.dbf .rfilt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}\n.dbf .card .qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dbf .card .qa .s{flex:1 1 auto;border:0!important;color:#fff!important;min-height:34px}\n.dbf .card .qa .s.dg{background:#1c8f4e!important}.dbf .card .qa .s.dg:hover{background:#167a41!important}.dbf .card .qa .s.dr{background:#c4141d!important}.dbf .card .qa .s.dr:hover{background:#a80f17!important}\n.dbf .card .qa .s.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px currentColor!important}\n";
+const CSS = "/* Debrief > Analyse : m\u00eame habillage que le reste de Watson (variables, .s .p .card .grid .tag .modal .sheet .seg2 viennent de l'application) */\n.dbfhost{display:block;--dbo:255,138,31}\n.dbf-off{background:#fff;color:#1a1a1a;text-align:left}\n.dbf-off table{background:#fff!important;border-radius:0!important;overflow:visible!important;width:auto}\n.dbf-off tr:hover td{background:transparent!important}\n.dbf .mu{color:var(--mut);font-size:var(--fs);font-weight:400}\n.dbf .dbf-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}\n.dbf .dbf-tools .seg2,.dbf .dbf-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf select,.dbf .seuils input{width:auto}\n.dbf .dbf-r label{margin:0}\n.dbf .dbf-r select{padding:9px 12px}\n.dbf .stk{position:sticky;top:0;z-index:6}\n.dbf .cubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:2px 0 12px;background:var(--panel)}\n.dbf .cube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 14px 9px 18px;color:var(--ink);font:inherit;cursor:pointer;transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s}\n.dbf .cube:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rail)}\n.dbf .cube:hover{transform:translateY(-3px);border-color:var(--bd2);background:var(--hov);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .cube .l{font-size:var(--fs);color:var(--mut);line-height:1.25}\n.dbf .cube .n{font:700 var(--fs-t) var(--disp);color:var(--hi)}\n.dbf .cube.ok{--rail:var(--green)}.dbf .cube.wn{--rail:rgb(var(--dbo))}.dbf .cube.ko{--rail:var(--red)}.dbf .cube.dbnt{--rail:var(--blue)}\n.dbf .zone{margin:0 0 20px;scroll-margin-top:90px}\n.dbf .zh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}\n.dbf .zh h2{display:flex;align-items:center;gap:9px;margin:0;font:700 var(--fs-t)/1.2 var(--disp);color:var(--hi)}\n.dbf .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf .dbic{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:rgba(var(--dbo),.16);color:rgb(var(--dbo))}\n.dbf svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.dbf .dbic svg{width:19px;height:19px}\n.dbf .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 16px;min-width:0}\n.dbf .empty{padding:18px 0}\n.dbf .banner{border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;background:var(--panel);padding:10px 14px;margin:0 0 10px;font-size:var(--fs)}\n.dbf .banner.bad{border-left-color:var(--red)}.dbf .banner.ok{border-left-color:var(--green)}.dbf .banner.wn,.dbf .partial{border-left-color:rgb(var(--dbo))}\n.dbf .partial{border:1px solid var(--line);border-left:6px solid rgb(var(--dbo));border-radius:12px;padding:8px 14px;margin:0 0 10px;font-size:var(--fs);color:var(--mut)}\n.dbf .drop{border:1.5px dashed var(--bd3);border-radius:15px;background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;transition:border-color .18s,background .18s}\n.dbf .drop p{margin:0}.dbf .drop.over{border-color:var(--blue);background:var(--hov)}\n.dbf .ftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}\n.dbf .ftiles .card{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;cursor:default;--rail:var(--line)}\n.dbf .ftiles .card.on{--rail:var(--green)}\n.dbf .ftiles .dbok{width:24px;height:24px;color:var(--green);stroke-width:3}\n.dbf .filelist{list-style:none;padding:0;margin:12px 0 0}\n.dbf .filelist li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}\n.dbf .filelist .fn{flex:1;min-width:180px}\n.dbf .card{--rail:rgb(var(--dbo));gap:3px}\n.dbf .card.s-conf{--rail:var(--red)}.dbf .card.s-chk{--rail:#e8b30c}.dbf .card.green{--rail:var(--green)}.dbf .card.red{--rail:var(--red)}.dbf .card.blue{--rail:var(--blue)}\n.dbf .card.excused{--rail:var(--line);opacity:.62}.dbf .card.excused:hover{opacity:.9}\n.dbf .card.still{cursor:default}.dbf .card.still:hover{transform:none}\n.dbf .card .name{white-space:normal;overflow-wrap:anywhere}\n.dbf .card .rcat span,.card.dbfc .rcat span{color:#fff;opacity:.95}\n.dbf .card.excused .rcat span{color:var(--ink)}\n.dbf .card .r2{flex-wrap:wrap;gap:6px;margin-top:6px}\n.dbf .card .m{margin:0}\n.dbf .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}\n.dbf .tag,.dbfm .tag{display:inline-flex;align-items:center;gap:5px}\n.dbf .tag.wn,.dbfm .tag.wn{background:rgba(255,150,60,.2);color:#ffb27a}\nhtml[data-theme=light] .dbf .tag.wn,html[data-theme=light] .dbfm .tag.wn{color:#B45309}\n.dbf .nbtn{cursor:pointer}.dbf .nbtn.g{color:var(--green);border-color:var(--green)}\n.dbf .nbtn svg{width:15px;height:15px}\n.dbf .usernote{align-self:flex-start;max-width:100%;border-radius:12px;padding:4px 11px;background:rgba(var(--dbo),.14);border:1px solid rgba(var(--dbo),.38);font-size:var(--fs);overflow-wrap:anywhere}\n.dbf .mono{font-variant-numeric:tabular-nums}\n.dbf a.hl,.dbfm a.hl{color:#9cc3ff;font-weight:700;text-decoration:none}.dbf a.hl:hover,.dbfm a.hl:hover{text-decoration:underline}\nhtml[data-theme=light] .dbf a.hl,html[data-theme=light] .dbfm a.hl{color:#1D5FC4}\n.dbf .rn{border-top:1px solid var(--hair);padding:7px 0}.dbf .rn:first-of-type{border-top:0}\n.dbf .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}\n.dbf .tw table{background:var(--panel)}\n.dbf td,.dbf th{padding:9px 12px;font-size:var(--fs);vertical-align:top}\n.dbf th{color:var(--mut)}\n.dbf .rh{font:700 var(--fs-b) var(--disp);color:var(--hi);margin:16px 0 8px}\n.dbf .rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}\n.dbf .rtiles .card{cursor:default;gap:6px}.dbf .rtiles .card.on{--rail:var(--blue);border-color:var(--blue)}\n.dbf .rsec{display:flex;align-items:center;gap:9px;margin:20px 0 6px;font:700 var(--fs-b) var(--disp)}\n.dbf .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}\n.dbf .kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:10px 14px 10px 20px;transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}\n.dbf .kpi:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:rgb(var(--dbo))}\n.dbf .kpi:hover{transform:translateY(-3px);border-color:var(--bd2);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .kpi b{font:700 30px/1.15 var(--disp);color:var(--hi)}.dbf .kpi.off{opacity:.65}.dbf .kpi.off:before{background:var(--line)}\n.dbf .kl{font-size:var(--fs);color:var(--mut);font-weight:700}\n.dbf .kd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}\n.dbf .dbdl{font-weight:700;white-space:nowrap;font-size:13px}.dbf .dbdl.ko{color:var(--red)}.dbf .dbdl.ok{color:var(--green)}.dbf .dbdl.dbnt{color:var(--mut)}\n.dbf .actl{margin:0;padding:0;list-style:none}.dbf .actl li{padding:8px 0;border-top:1px solid var(--hair)}.dbf .actl li:first-child{border-top:0}\n.dbf .lk{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(var(--dbo));text-underline-offset:3px}\n.dbf .chart{display:block;width:100%;max-width:820px;height:auto}\n.dbf .chart text{fill:var(--mut);stroke:none;font-size:11px}.dbf .chart text.v{fill:var(--hi);font-weight:700}\n.dbf .chart .gl{stroke:var(--line);stroke-width:1}.dbf .chart .ln{fill:none;stroke:rgb(var(--dbo));stroke-width:2.5}.dbf .chart .pt{fill:rgb(var(--dbo));stroke:none}\n.dbf .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}\n.dbf tr.pick{cursor:pointer}.dbf tr.sel td{background:rgba(58,140,255,.16)}\n.dbf .score{display:inline-block;min-width:36px;text-align:center;font-weight:700;border-radius:9px;padding:1px 7px;background:rgba(62,207,142,.18);color:var(--green)}\n.dbf .score.s2{background:rgba(255,150,60,.2);color:#ff9f43}.dbf .score.s3{background:rgba(255,80,80,.2);color:var(--red)}\n.dbf .seuils{display:grid;gap:8px;max-width:680px}.dbf .seuils label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0;color:var(--ink)}.dbf .seuils input{width:96px;flex:none}\n.dbf .expl{margin:0 0 8px;padding-left:18px}\n.dbfm .sheet.xw .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}\n.dbfm .det{grid-template-columns:130px 1fr}\n.dbfm textarea{min-height:84px;resize:vertical}\n.dbfm .nbox{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}.dbfm .nbox.g{border-color:var(--green)}\n.dbfm .mu{color:var(--mut);font-size:var(--fs)}\n.dbfm .tw{overflow:auto;border:1px solid var(--line);border-radius:12px}.dbfm td,.dbfm th{padding:7px 10px;font-size:var(--fs)}\n.dbfm .cma{flex-wrap:wrap;margin-top:16px}\n.dbfm .sheet .cma .s.dg,.dbfm .sheet .cma .s.dr,.dbfm .sheet .cma .s.do{border:0!important;color:#fff!important}\n.dbfm .sheet .cma .s.dg{background:#1c8f4e!important}.dbfm .sheet .cma .s.dg:hover{background:#167a41!important}\n.dbfm .sheet .cma .s.dr{background:#c4141d!important}.dbfm .sheet .cma .s.dr:hover{background:#a80f17!important}\n.dbfm .sheet .cma .s.do{background:#c97700!important}.dbfm .sheet .cma .s.do:hover{background:#aa6400!important}\n.dbfm .rrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}\n.dbfm .chkl{display:flex;gap:9px;align-items:flex-start;margin:8px 0 0;color:var(--ink)}.dbfm .chkl input{width:20px;height:20px;padding:0;flex:none}\n.dbfm .banner{border:1px solid var(--line);border-left:6px solid rgb(255,138,31);border-radius:12px;padding:9px 13px;margin-top:10px;font-size:var(--fs)}\n.dbfm .status{margin-top:8px;font-size:var(--fs);color:var(--mut)}\n@media (max-width:980px){.dbf .split{grid-template-columns:minmax(0,1fr)}}\n@media (max-width:700px){.dbfm .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr)}.dbf .cubes{grid-template-columns:repeat(3,minmax(0,1fr))}.dbf .cube{flex-direction:column;align-items:flex-start;gap:0;padding:7px 8px 7px 13px}.dbf .stk{position:static}}\n.dbf .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}\n.dbf .rfilt{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 12px}.dbf .rfilt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}\n.dbf .card .qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dbf .card .qa .s{flex:1 1 auto;border:0!important;color:#fff!important;min-height:34px}\n.dbf .card .qa .s.dg{background:#1c8f4e!important}.dbf .card .qa .s.dg:hover{background:#167a41!important}.dbf .card .qa .s.dr{background:#c4141d!important}.dbf .card .qa .s.dr:hover{background:#a80f17!important}\n.dbf .card .qa .s.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px currentColor!important}\n\n/* v4.285 : routes plus grandes */\n.dbfhost .card .rcat{width:40px}.dbfhost .card .rcat span{font-size:14px;width:2.4em}.dbfhost .card.hascat{padding-left:54px}.dbfhost .card.hascat:before{width:40px}.dbfhost .card.hascat:hover:before{width:43px}html[data-dense=\"1\"] .dbfhost .card.hascat{padding-left:50px}html[data-ultra=\"1\"] .dbfhost .card.hascat{padding-left:46px}\n";
 var LS='watson.dbf.decisions'+(window.ME&&ME.agence&&ME.agence!=='ag0001'?'.'+ME.agence:'');
 var TG={ko:'u',ok:'ok',wn:'wn',nt:'',cp:'go'}, lastA=null, host=null, root=null, lhost=null, layer=null, mode='import', dayDate='', daySt={}, stash=null;
 var IDX=null, SET={}, idxBusy=false, tab=null, anDate='', selRoute='', selMotif='', saveT=null;
@@ -389,7 +462,9 @@ var DIC={
  note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
  pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
- mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ odd:'<path d="M4 12h11"/><path d="M11 7l5 5-5 5"/><path d="M20 5v14"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'
 };
 var dico=function(n,s){return '<span class="dbic'+(s?' '+s:'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+DIC[n]+'</svg></span>';};
 
@@ -400,8 +475,13 @@ var SECTIONS=[
  {type:'AUTH',ic:'mail',title:'Dépôt BAL',desc:'Livraisons dont la mention est « AS AUTHORISED BY CONSIGNEE » ou « AS AUTHORISED BY SHIPPER ».',cols:['route','customer','phone','bord','cmt','st']},
  {type:'TW',ic:'clock',title:'Hors TW',desc:'',cols:['route','customer','address','cp','tw','cmt','st']},
  {type:'GEO',ic:'pin',title:'Géoloc à vérifier',desc:'',cols:['route','customer','address','cp','cmt','st']},
+ {type:'ODD',ic:'odd',title:'ODD non respectés',desc:'ODD « point relais » dont le colis a été déposé dans un point relais portant un autre code.',cols:['route','customer','address','bord','why','cmt','st']},
+ {type:'PRSO',ic:'box',title:'PR sans ODD',desc:'Colis déposé dans un point relais sans demande ODD « point relais ».',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
 ];
+/* ODD / PR sans ODD : règles en cours de validation, analyse désactivée (CD.analyse(…, {odd:true}) pour la réactiver) */
+var ODD_ON=false;
+if(!ODD_ON) SECTIONS=SECTIONS.filter(function(x){return x.type!=='ODD'&&x.type!=='PRSO';});
 var HEAD={route:'Route',customer:'Nom du client',address:'Adresse',bord:'Bordereau (HWB)',cp:'Checkpoint',why:'Anomalie',sig:'Signataire',rem:'Mention',phone:'Téléphone',lines:'Lignes concernées',tw:'Écart TW',cmt:'Commentaire',st:'Statut'};
 /* colonnes des exports : Excel (avec statut) et mail (sans statut) */
 var CV={
@@ -420,8 +500,8 @@ var CV={
  status:['Statut',function(a){var s=dec(a).status;return s==='confirmed'?'Confirmée':(s==='check'?'À vérifier':'À statuer');}],
  cmt:['Commentaire',function(a){return dec(a).comment||'';}]
 };
-var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
-var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ROUTEA:['route','lines','cmt']};
+var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ODD:['route','partner','customer','address','bord','why','status','cmt'],PRSO:['route','partner','customer','address','bord','why','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
+var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ODD:['route','customer','address','bord','why','cmt'],PRSO:['route','customer','address','bord','why','cmt'],ROUTEA:['route','lines','cmt']};
 
 var resetArm=false, resetT=null, loading=false, files=[], result=null, showExc={}, uid=0, view='work', errs=[], groupBy='route', showFiles=true;
 function persist(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
@@ -533,7 +613,7 @@ function checks(){
   list.push((has('NR')||has('FP'))?{s:'ok',d:''}:{s:'nt',d:'NR et FP absents.'});
   return list;
 }
-function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3}[type]].s!=='nt';}
+function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ODD:1,PRSO:1,ROUTEA:2,TW:3,GEO:3}[type]].s!=='nt';}
 function partialMsg(type){
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
@@ -592,14 +672,16 @@ function rowHTML(a){
   var d=dec(a), pp=partnerOf(a), s=sectionOf(a.type);
   var h='<div class="card hascat'+stCls(d)+(dirtyIds[a.id]?' sync':'')+'" data-id="'+esc(a.id)+'" tabindex="0">'+rcat(a.routeLabel)+
     '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
-  if(a.type==='DB'||a.type==='TW'||a.type==='GEO') h+='<div class="m">'+esc(a.address)+'</div>';
+  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='ODD'||a.type==='PRSO') h+='<div class="m">'+esc(a.address)+'</div>';
+  if(a.type==='ODD'||a.type==='PRSO') h+='<div class="m">'+esc(a.comment)+'</div>';
   if(a.type==='SIGN') h+='<div class="m">Signataire : <b>'+esc(a.signataire)+'</b></div>';
   if(a.type==='AUTH') h+='<div class="m">'+esc(a.phone||'—')+'</div>';
-  if((a.type==='AUTH'||a.type==='SIGN')&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
+  if((a.type==='AUTH'||a.type==='SIGN'||a.type==='ODD'||a.type==='PRSO')&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
   if(a.type==='ROUTEA') h+='<div class="m">'+a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis</div>';
   if(d.comment) h+='<div class="usernote">'+esc(d.comment)+'</div>';
   var foot='';
-  if(a.type==='TW') foot+='<span class="tag u">'+esc(a.twDiff)+'</span>';
+  if(a.type==='TW') foot+='<span class="tag u">'+esc(a.twDiff)+'</span><span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+'</span>';
+  if(a.type==='DB'&&a.near) foot+=a.near.length?'<span class="tag wn" title="Lignes NR, FP ou PU Completed qui ressemblent : clique pour les voir">'+a.near.length+' ligne'+(a.near.length>1?'s':'')+' proche'+(a.near.length>1?'s':'')+'</span>':'<span class="tag ok" title="Aucune ligne ne ressemble">Aucune proche</span>';
   if(a.type==='GEO') foot+=String(a.checkpoint).split(' / ').map(function(c){return '<span class="tag go">'+esc(c)+'</span>';}).join('');
   if(pp) foot+='<span class="tag" title="'+(pp.kind==='L'?'Livreur DHL':'Sous-traitant')+'">'+esc(pp.name)+'</span>';
   var nl=String(a.routeLabel).split(', ').filter(function(l){return notesOfLabel(l).length;});
@@ -759,7 +841,9 @@ function openModal(id){
   if(a.type!=='ROUTEA'){ if(a.hwbs&&a.hwbs.length) rows.push(['Bordereau',a.hwbs.join(', ')]); else if(a.ref) rows.push(['Bkg Ref',a.ref]); }
   var pp=partnerOf(a); if(pp) rows.push([pp.kind==='L'?'Livreur DHL':'Sous-traitant',pp.name]);
   if(a.signataire!=null&&a.type!=='AUTH') rows.push(['Signataire',a.signataire]);
-  if(a.type==='TW') rows.push(['Écart TW',a.twDiff]);
+  if(a.type==='TW'){ rows.push(['Écart TW',a.twDiff]); rows.push(['Checkpoint',a.checkpoint]); }
+  if(a.odd) rows.push(['ODD demandé',(a.odd.sxb||'?')+' · '+a.odd.name+(a.odd.k?' ('+a.odd.k+')':'')+(a.odd.addr?' · '+a.odd.addr:'')]);
+  if(a.drop) rows.push(['Déposé au relais',(a.drop.k||'—')+' · '+a.drop.name]);
   if(a.type==='GEO') rows.push(['Lignes',a.cpsText]);
   rows.push(['Anomalie',a.comment+(a.type==='ROUTEA'?' ('+a.stops+' arrêt'+(a.stops>1?'s':'')+', '+a.parcels+' colis)':'')]);
   $('#m-dl').innerHTML=rows.map(function(r){var v=r[0]==='Bordereau'?hwbLinks(a.hwbs):(r[0]==='Anomalie'?'<span class="tag u">'+esc(r[1])+'</span>':esc(r[1])); return '<dt>'+esc(r[0])+'</dt><dd>'+v+'</dd>';}).join('');
@@ -772,6 +856,13 @@ function openModal(id){
   }
   if(a.members&&a.members.length>1){
     x+='<div class="mu" style="margin:8px 0 4px">Lignes regroupées ('+a.members.length+')</div><div class="tw" style="max-height:240px;overflow:auto"><table class="simple"><thead><tr><th>Nom du client</th><th>Bordereau / Bkg Ref</th></tr></thead><tbody>'+a.members.map(function(m){return '<tr><td>'+esc(m.customer)+'</td><td class="bord">'+(m.hwb?hwbLink(m.hwb):(m.ref?'Bkg '+esc(m.ref):'—'))+'</td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  if(a.type==='DB'){
+    var SRC={NR:'NR',FP:'FP',OK:'PU Completed'};
+    x+='<div class="mu" style="margin:10px 0 4px">Lignes proches (NR, FP, PU Completed) : pour juger si c\'est un vrai faux DB</div>';
+    if(a.near===undefined) x+='<div class="mu">Détail non disponible : cette journée a été enregistrée avant cette fonction (réimporte les fichiers pour l\'obtenir).</div>';
+    else if(!a.near.length) x+='<div class="status" style="color:var(--ok)">Aucune ligne proche trouvée : c\'est très probablement un vrai faux DB.</div>';
+    else x+='<div class="tw" style="max-height:260px;overflow:auto"><table class="simple"><thead><tr><th>Source</th><th>Route</th><th>Nom du client</th><th>Adresse</th><th>Ressemblance</th></tr></thead><tbody>'+a.near.map(function(n){return '<tr><td><span class="tag go">'+esc(SRC[n.src]||n.src)+'</span></td><td>'+esc(n.route)+'</td><td>'+esc(n.customer)+'</td><td>'+esc(n.address)+'</td><td>'+esc((n.why||[]).join(' · '))+'</td></tr>';}).join('')+'</tbody></table></div>';
   }
   if(rule) x+='<div class="status" style="color:var(--ok)">Ce client est toujours excusé pour ce type d\'anomalie.</div>';
   $('#m-extra').innerHTML=x;
@@ -835,7 +926,7 @@ function buildXlsx(){
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
-  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ROUTEA:'Route en A'};
+  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ODD:'ODD non respectés',PRSO:'PR sans ODD',ROUTEA:'Route en A'};
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){
     var cols=XCOLS[s.type], rows=[cols.map(function(k){return CV[k][0];})];
     listOf(s).forEach(function(a){rows.push(cols.map(function(k){return CV[k][1](a);}));});
@@ -962,10 +1053,15 @@ function pdfReport(btn,key){
   }).then(function(){flashBtn(btn,'PDF prêt ✓');},function(){ if(off&&off.parentNode) off.parentNode.removeChild(off); flashBtn(btn,'Échec PDF'); });
 }
 /* ---------- analyse des fichiers ---------- */
+/* liste des points relais de Watson (codes SXB… ↔ Relais Colis K…) pour comparer l'ODD et le dépôt */
+var prBusy=false;
+function prList(){ try{ return (typeof cache!=='undefined'&&cache.PR)||[]; }catch(e){ return []; } }
+function prLoad(){ try{ if(typeof cache!=='undefined'&&!cache.PR&&!prBusy&&window.ME&&ME.rights&&ME.rights.PR){ prBusy=true; api('list',{module:'PR',archives:false}).then(function(r){ cache.PR=r; prBusy=false; if(result&&files.length) run(); },function(){ prBusy=false; }); } }catch(e){ prBusy=false; } }
 function run(){
   var d={NR:[],DB:[],FP:[],DLV:[],PCK:[],notes:[]};
   files.forEach(function(f){ if(f.kind==='DEBRIEF') d.notes=d.notes.concat(f.notes); else if(d[f.kind]) d[f.kind]=d[f.kind].concat(f.rows); });
-  result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{}) : null;
+  prLoad();
+  result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{pr:prList()}) : null;
   if(!files.length||!result){view='work';showFiles=true;}
   render();
 }
@@ -1005,7 +1101,7 @@ function collect(complet){
 function sameAnomaly(x,y){
   if(x.type!==y.type) return false;
   if(keyOf(x)===keyOf(y)) return true;
-  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH')) return false;
+  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&x.type!=='ODD'&&x.type!=='PRSO')) return false;
   if((x.signataire||'')!==(y.signataire||'')) return false;
   var k={}; x.members.forEach(function(m){k[mKey(m)]=1;}); return y.members.some(function(m){return k[mKey(m)];});
 }
@@ -1017,8 +1113,9 @@ function merge(old,neu){
   neu.a.forEach(function(a){
     var e=o.a.filter(function(x){return sameAnomaly(x,a);})[0];
     if(!e){o.a.push(a);return;}
+    if(a.near){e.near=union(e.near,a.near,function(n){return [n.src,C(n.customer),C(n.address)].join('|');}).slice(0,10);}
     if(a.members){e.members=union(e.members,a.members,mKey); if(e.type==='GEO'){e.cpc={}; e.members.forEach(function(m){e.cpc[m.cp]=(e.cpc[m.cp]||0)+1;}); e.checkpoint=Object.keys(e.cpc).join(' / '); e.cpsText=Object.keys(e.cpc).map(function(c){return c+(e.cpc[c]>1?' ×'+e.cpc[c]:'');}).join(' · '); e.count=e.members.length;}}
-    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
+    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'||e.type==='ODD'||e.type==='PRSO'){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
     if(a.items){e.items=union(e.items,a.items,function(i){return [i.cp,i.hwb,C(i.customer),C(i.address)].join('|');}); e.parcels=e.count=e.items.length; e.stops=new Set(e.items.map(function(i){return i.customer+'|'+i.address;})).size;}
     e.d=e.d||{};
     if(a.d&&a.d.status&&!a.d.auto){e.d.status=a.d.status;delete e.d.auto;}
@@ -1046,7 +1143,8 @@ function stats(d){
     if(l.m){var k=l.f+' · '+l.m; st.md[k]=(st.md[k]||0)+1;}
   });
   if(d.ok||(d.s.NR&&d.s.FP&&d.s.DB)) st.pu=n;
-  d.a.forEach(function(a){ if(effective(a)!=='excused') st.an[a.type]=(st.an[a.type]||0)+1; });
+  st.cf={};
+  d.a.forEach(function(a){ var e=effective(a); if(e!=='excused') st.an[a.type]=(st.an[a.type]||0)+1; if(e==='confirmed') st.cf[a.type]=(st.cf[a.type]||0)+1; });
   return st;
 }
 function toRow(route,d){ var p=d.p||{}; return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:'',nh:'',ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p})}; }
@@ -1214,6 +1312,11 @@ function tile(label,c){
   return '<div class="kpi"><span class="kl">'+esc(label)+'</span><b>'+AN.fmt(c.cur)+'</b><div class="kd"><span>J-1 '+AN.fmt(c.j1)+'</span>'+delta(c.cur,c.j1)+'</div><div class="kd"><span>S-1 '+AN.fmt(c.s1)+'</span>'+delta(c.cur,c.s1)+'</div></div>';
 }
 function daySum(A,f){ return function(d){ var l=Object.values(A.routes).map(function(r){return r.days[d];}).filter(function(x){return x&&x.pu!==null;}); return l.length?l.reduce(function(t,x){return t+(f(x)||0);},0):null; }; }
+/* anomalies confirmées (decision « Confirmer l'anomalie ») : null quand la journée a été enregistrée avant ce suivi */
+function cfOf(x,t){ return x&&x.st&&x.st.cf?(x.st.cf[t]||0):null; }
+function daySumCf(A,t){ return function(d){ var l=Object.values(A.routes).map(function(r){return r.days[d];}).filter(function(x){return x&&x.pu!==null&&cfOf(x,t)!==null;}); return l.length?l.reduce(function(n,x){return n+cfOf(x,t);},0):null; }; }
+function cfTotal(x){ return x&&x.st&&x.st.cf?Object.keys(x.st.cf).reduce(function(n,k){return n+(x.st.cf[k]||0);},0):null; }
+var CF_TYPES=['DB','SIGN','AUTH','TW','GEO'].concat(ODD_ON?['ODD','PRSO']:[]);
 function chart(dates,vals,label){
   var have=vals.filter(function(v){return v!==null;});
   if(!have.length) return '<div class="empty">Pas encore de données.</div>';
@@ -1254,11 +1357,16 @@ function briefView(){
   if(incomplete) h+='<div class="partial">'+incomplete+' route'+(incomplete>1?'s':'')+' sans chiffre complet ce jour-là (NR, FP ou DB manquant) : non comptée'+(incomplete>1?'s':'')+'.</div>';
   h+='<div class="kpis">'+tile('PU loupés',cmp(function(d){return A.avg[d]?A.avg[d].total:null;}))+tile('Not Ready',cmp(daySum(A,function(x){return x.st.nr;})))+tile('Futile Pickup',cmp(daySum(A,function(x){return x.st.fp;})))+tile('Faux DB',cmp(daySum(A,function(x){return x.st.db;})))+
     '<div class="kpi off"><span class="kl">Volume · Taux · NH · CA</span><b>—</b><div class="kd"><span>Source à définir dans le Rapport de Debrief</span></div></div></div>';
+  var cfTiles='<h3 class="rh">Anomalies confirmées</h3><div class="kpis">'+CF_TYPES.map(function(t){return tile(sectionOf(t).title,cmp(daySumCf(A,t)));}).join('')+'</div><div class="mu" style="margin:-4px 0 10px">Confirmées = celles que tu as marquées « Confirmer l\'anomalie » (hors excusées et à statuer). Les journées enregistrées avant ce suivi n\'ont pas ce chiffre.</div>';
   var zone=function(ic,t,corps){return '<section class="zone"><div class="zh"><h2>'+bico(ic)+esc(t)+'</h2></div>'+corps+'</section>';};
   var carte=function(r,cls,titre,droite,detail){return '<div class="card hascat '+cls+'" data-route="'+esc(r.route)+'" tabindex="0">'+rcat(r.route)+'<div class="r1"><div class="name">'+esc(titre)+'</div>'+droite+'</div><div class="m">'+esc(detail)+'</div>'+(r.partner?'<div class="r2"><span class="tag">'+esc(r.partner)+'</span></div>':'')+'</div>';};
   var cap=function(t){return t.charAt(0).toUpperCase()+t.slice(1);};
+  h+=cfTiles;
+  var cfr=day.filter(function(o){return cfTotal(o.x)>0;}).sort(function(p,q){return cfTotal(q.x)-cfTotal(p.x);});
+  h+=zone('warn','Anomalies confirmées par route',cfr.length?'<div class="grid">'+cfr.map(function(o){var cf=o.x.st.cf; return '<div class="card hascat red" data-route="'+esc(o.r.route)+'" tabindex="0">'+rcat(o.r.route)+'<div class="r1"><div class="name">'+cfTotal(o.x)+' anomalie'+(cfTotal(o.x)>1?'s':'')+' confirmée'+(cfTotal(o.x)>1?'s':'')+'</div></div><div class="r2">'+CF_TYPES.filter(function(t){return cf[t];}).map(function(t){return '<span class="tag u">'+esc(sectionOf(t).title)+' : '+cf[t]+'</span>';}).join('')+(o.r.partner?'<span class="tag">'+esc(o.r.partner)+'</span>':'')+'</div></div>';}).join('')+'</div>':'<div class="empty">Aucune anomalie confirmée ce jour-là.</div>');
   h+=zone('warn','Routes nécessitant une attention',att.length?'<div class="grid">'+att.map(function(o){return carte(o.r,'red',cap(o.x.reasons.map(function(z){return z.l.toLowerCase();}).join(' · ')),'<span class="score s'+(o.x.score>=60?3:o.x.score>=35?2:1)+'">'+o.x.score+'/100</span>',o.x.reasons.map(function(z){return z.d;}).join(' ; '));}).join('')+'</div>':'<div class="empty">Aucune route à signaler.</div>');
   h+=zone('up','Améliorations constatées',good.length?'<div class="grid">'+good.map(function(o){return carte(o.r,'green',cap(o.t),'<span class="tag ok">Mieux</span>','Route '+o.r.route);}).join('')+'</div>':'<div class="empty">Pas d\'amélioration marquante.</div>');
+  h+=recurZones(D);
   h+=zone('aim','Actions recommandées',act.length?'<div class="panel"><ul class="actl">'+act.map(function(a){return '<li>'+esc(a)+'</li>';}).join('')+'</ul></div>':'<div class="empty">Rien de particulier à faire.</div>');
   if(dates.length<3) h+='<div class="mu" style="margin-top:8px">'+dates.length+' journée'+(dates.length>1?'s':'')+' enregistrée'+(dates.length>1?'s':'')+' : les alertes de récidive et de dégradation deviennent fiables à partir de 3 journées.</div>';
   h+='</section>';
@@ -1267,9 +1375,47 @@ function briefView(){
   var ev=[]; Object.values(A.routes).forEach(function(r){ev=ev.concat(r.events);}); ev=ev.filter(function(e){return e.date<=D;}).sort(function(a,b){return b.date.localeCompare(a.date)||a.route.localeCompare(b.route);}).slice(0,60);
   return h+'<section class="zone panel"><div class="zh"><h2>Historique des statuts</h2></div>'+eventsHTML(ev,true)+'</section>';
 }
+/* ---------- clients récurrents (NR / FP / faux DB sur plusieurs journées) ---------- */
+function lineOut(d,l){
+  var t=l.f==='DB'?'DB':'GEO';
+  var same=function(m){return C(m.customer)===C(l.c)&&C(m.address)===C(l.ad);};
+  return d.a.some(function(a){
+    if(!((a.type==='GEO'||a.type==='DB'||a.type==='TW')&&effective(a)==='excused')) return false;
+    if(a.type==='TW') return a.checkpoint===l.f&&(a.ref&&l.ref?String(a.ref)===l.ref:same(a));
+    return a.type===t&&(a.members||[]).some(function(m){
+      if(t==='GEO'&&m.cp&&m.cp!==l.f) return false;
+      return (m.ref&&l.ref&&String(m.ref)===l.ref)||same(m);});});
+}
+/* regroupe les lignes d'un même client (même adresse et nom proche) sur les journées enregistrées jusqu'à D, fenêtre de 30 jours */
+function recurrents(D,only){
+  var all=[]; (IDX||[]).forEach(function(r){ if(!r.date||r.date>D) return; var d=parseData(r); d.l.forEach(function(l){ if(only&&l.f!==only) return; if(lineOut(d,l)) return; all.push({date:r.date,route:r.route,f:l.f,c:l.c,ad:l.ad}); }); });
+  var lim=new Date(D+'T12:00:00'); lim.setDate(lim.getDate()-30); var from=lim.toISOString().slice(0,10);
+  all=all.filter(function(x){return x.date>=from;});
+  var cl=[];
+  all.forEach(function(x){
+    var pa=CD.addrParse(x.ad), pn=CD.nameParse(x.c), g=null;
+    for(var i=0;i<cl.length&&!g;i++){ var c=cl[i], m=CD.addrMatch(c.pa,pa).ok, shared=false; c.pn.forEach(function(t){if(pn.has(t)) shared=true;});
+      if(m&&(shared||C(c.name)===C(x.c))) g=c; }
+    if(!g){ g={name:x.c,ad:x.ad,pa:pa,pn:pn,dates:{},routes:{},n:{NR:0,FP:0,DB:0},lines:0}; cl.push(g); }
+    g.dates[x.date]=1; g.routes[x.route]=(g.routes[x.route]||0)+1; g.n[x.f]=(g.n[x.f]||0)+1; g.lines++;
+    if(x.c.length<g.name.length) g.name=x.c;
+  });
+  return cl.filter(function(g){return Object.keys(g.dates).length>=2;}).map(function(g){ var ds=Object.keys(g.dates).sort(); return {name:g.name,ad:g.ad,days:ds.length,dates:ds,last:ds[ds.length-1],routes:Object.keys(g.routes).sort(function(a,b){return g.routes[b]-g.routes[a];}),n:g.n,lines:g.lines}; })
+    .sort(function(a,b){return b.days-a.days||b.lines-a.lines;}).slice(0,25);
+}
+function recurTable(list,cols){
+  if(!list.length) return '<div class="empty">Aucun client concerné sur les 30 derniers jours enregistrés.</div>';
+  return '<div class="tw"><table class="simple"><thead><tr><th>Client</th><th>Adresse</th><th>Jours</th>'+cols.map(function(k){return '<th>'+k+'</th>';}).join('')+'<th>Routes</th><th>Dernier</th></tr></thead><tbody>'+list.map(function(g){
+    return '<tr><td>'+esc(g.name)+'</td><td>'+esc(g.ad)+'</td><td><b>'+g.days+'</b></td>'+cols.map(function(k){return '<td>'+(g.n[k]||0)+'</td>';}).join('')+'<td>'+g.routes.slice(0,3).map(function(r){return esc(CD.routeBase(r));}).join(', ')+(g.routes.length>3?' …':'')+'</td><td>'+esc(fdate(g.last))+'</td></tr>';}).join('')+'</tbody></table></div>';
+}
+function recurZones(D){
+  var a=recurrents(D), b=recurrents(D,'DB');
+  return '<section class="zone"><div class="zh"><h2>'+bico('warn')+'Clients récurrents (NR · FP · faux DB)</h2></div><div class="mu" style="margin-bottom:8px">Même client sur au moins 2 journées enregistrées, 30 derniers jours. Hors lignes excusées.</div>'+recurTable(a,['NR','FP','DB'])+'</section>'
+    +'<section class="zone"><div class="zh"><h2>'+bico('warn')+'Faux DB qui reviennent (à corriger à la source)</h2></div><div class="mu" style="margin-bottom:8px">Clients pour lesquels un faux DB est revenu sur au moins 2 journées : le doublon de réservation vient sans doute de la création des bookings.</div>'+recurTable(b,['DB'])+'</section>';
+}
 function topMotif(x){ var k=Object.keys(x.motifs).sort(function(a,b){return x.motifs[b]-x.motifs[a];})[0]; return k?k+' (×'+x.motifs[k]+')':'—'; }
 /* motifs d'une série de journées (route ou ensemble) : nouveau, en hausse, persistant */
-function motifTable(dates,get,D,S,clic){
+function motifTable(dates,get,D,S,clic,lab){
   var names={}; dates.forEach(function(d){var m=get(d); if(m) Object.keys(m).forEach(function(k){names[k]=1;});});
   var obs=dates.filter(function(d){return d<=D&&get(d);});
   var l=Object.keys(names).map(function(k){
@@ -1284,17 +1430,17 @@ function motifTable(dates,get,D,S,clic){
     return {k:k,c:c,tags:tags};
   }).filter(function(o){return o.c.cur>0||o.c.j1>0;}).sort(function(a,b){return (b.c.cur||0)-(a.c.cur||0)||a.k.localeCompare(b.k);});
   if(!l.length) return '<div class="empty">Aucun motif ce jour-là.</div>';
-  return '<div class="tw"><table class="simple"><thead><tr><th>Motif</th><th>Ce jour</th><th>J-1</th><th>Moy. S-1</th><th>Évolution</th></tr></thead><tbody>'+l.map(function(o){return '<tr'+(clic&&selMotif===o.k?' class="sel"':'')+'><td>'+(clic?'<button type="button" class="lk" data-motif="'+esc(o.k)+'">'+esc(o.k)+'</button>':esc(o.k))+'</td><td><b>'+AN.fmt(o.c.cur)+'</b></td><td>'+AN.fmt(o.c.j1)+'</td><td>'+AN.fmt(o.c.s1)+'</td><td>'+o.tags.map(function(t){return '<span class="tag '+TG[t[0]]+'">'+t[1]+'</span>';}).join(' ')+'</td></tr>';}).join('')+'</tbody></table></div>';
+  return '<div class="tw"><table class="simple"><thead><tr><th>'+(lab||'Motif')+'</th><th>Ce jour</th><th>J-1</th><th>Moy. S-1</th><th>Évolution</th></tr></thead><tbody>'+l.map(function(o){return '<tr'+(clic&&selMotif===o.k?' class="sel"':'')+'><td>'+(clic?'<button type="button" class="lk" data-motif="'+esc(o.k)+'">'+esc(o.k)+'</button>':esc(o.k))+'</td><td><b>'+AN.fmt(o.c.cur)+'</b></td><td>'+AN.fmt(o.c.j1)+'</td><td>'+AN.fmt(o.c.s1)+'</td><td>'+o.tags.map(function(t){return '<span class="tag '+TG[t[0]]+'">'+t[1]+'</span>';}).join(' ')+'</td></tr>';}).join('')+'</tbody></table></div>';
 }
 function routesView(){
   var A=an(), D=anDate;
   var l=Object.values(A.routes).map(function(r){return {r:r,x:r.days[D]&&r.days[D].pu!==null?r.days[D]:null};});
   l.sort(function(p,q){return (q.x?q.x.score:-1)-(p.x?p.x.score:-1)||p.r.route.localeCompare(q.r.route);});
   if(!selRoute||!A.routes[selRoute]) selRoute=l[0]?l[0].r.route:'';
-  var h='<div class="split"><section class="zone panel"><div class="zh"><h2>Routes</h2><span class="mu">classées par note de surveillance</span></div><div class="tw"><table class="simple"><thead><tr><th>Route</th><th>Note</th><th>Statut</th><th>PU</th><th>J-1</th><th>S-1</th><th>Motif principal</th></tr></thead><tbody>';
+  var h='<div class="split"><section class="zone panel"><div class="zh"><h2>Routes</h2><span class="mu">classées par note de surveillance</span></div><div class="tw"><table class="simple"><thead><tr><th>Route</th><th>Note</th><th>Statut</th><th>PU</th><th>J-1</th><th>S-1</th><th>Confirmées</th><th>Motif principal</th></tr></thead><tbody>';
   l.forEach(function(o){
     var r=o.r, c=AN.compare(function(d){var x=r.days[d]; return x?x.pu:null;},A.dates,D), x=o.x;
-    h+='<tr data-route="'+esc(r.route)+'" tabindex="0" class="pick'+(selRoute===r.route?' sel':'')+'"><td><b>'+esc(r.route)+'</b>'+(r.partner?'<div class="mu">'+esc(r.partner)+'</div>':'')+'</td><td>'+(x?'<span class="score s'+(x.score>=60?3:x.score>=35?2:1)+'">'+x.score+'</span>':'—')+'</td><td>'+badge(x)+'</td><td><b>'+AN.fmt(c.cur)+'</b></td><td>'+delta(c.cur,c.j1)+'</td><td>'+delta(c.cur,c.s1)+'</td><td>'+esc(x?topMotif(x):'—')+'</td></tr>';
+    h+='<tr data-route="'+esc(r.route)+'" tabindex="0" class="pick'+(selRoute===r.route?' sel':'')+'"><td><b>'+esc(r.route)+'</b>'+(r.partner?'<div class="mu">'+esc(r.partner)+'</div>':'')+'</td><td>'+(x?'<span class="score s'+(x.score>=60?3:x.score>=35?2:1)+'">'+x.score+'</span>':'—')+'</td><td>'+badge(x)+'</td><td><b>'+AN.fmt(c.cur)+'</b></td><td>'+delta(c.cur,c.j1)+'</td><td>'+delta(c.cur,c.s1)+'</td><td>'+(x&&cfTotal(x)!==null?(cfTotal(x)?'<span class="tag u">'+cfTotal(x)+'</span>':'0'):'—')+'</td><td>'+esc(x?topMotif(x):'—')+'</td></tr>';
   });
   h+='</tbody></table></div></section>';
   var r=A.routes[selRoute];
@@ -1305,7 +1451,7 @@ function routesView(){
     h+='<h3 class="rh">PU loupés par journée</h3>'+chart(dts,dts.map(function(d){var y=r.days[d];return y?y.pu:null;}),'PU loupés de la route '+r.route);
     h+='<h3 class="rh">Motifs au '+fdate(D)+'</h3>'+motifTable(dts,function(d){var y=r.days[d];return y&&y.pu!==null?y.motifs:null;},D,A.S,false);
     h+='<h3 class="rh">Changements de statut</h3>'+eventsHTML(r.events.filter(function(e){return e.date<=D;}).slice().reverse(),false);
-    h+='<h3 class="rh">Autres anomalies au '+fdate(D)+'</h3><div class="tb">'+(x&&x.st.an?SECTIONS.map(function(s){var n=x.st.an[s.type]||0; return '<span class="tag '+TG[n?'wn':'nt']+'">'+esc(s.title)+' : '+n+'</span>';}).join(''):'<span class="mu">pas de données</span>')+'</div></section>';
+    h+='<h3 class="rh">Autres anomalies au '+fdate(D)+'</h3><div class="tb">'+(x&&x.st.an?SECTIONS.map(function(s){var n=x.st.an[s.type]||0, cf=x.st.cf?(x.st.cf[s.type]||0):0; return '<span class="tag '+TG[n?'wn':'nt']+'">'+esc(s.title)+' : '+n+(cf?' · '+cf+' confirmée'+(cf>1?'s':''):'')+'</span>';}).join(''):'<span class="mu">pas de données</span>')+'</div></section>';
   }
   return h+'</div>';
 }
@@ -1319,7 +1465,10 @@ function motifsView(){
     var rs=Object.values(A.routes).map(function(r){var x=r.days[D];return {r:r.route,n:x&&x.pu!==null?(x.motifs[selMotif]||0):0};}).filter(function(o){return o.n;}).sort(function(a,b){return b.n-a.n;});
     h+='<h3 class="rh">Routes concernées le '+fdate(D)+'</h3>'+(rs.length?'<div class="tb">'+rs.map(function(o){return '<button type="button" class="s" data-route="'+esc(o.r)+'">'+esc(o.r)+' ×'+o.n+'</button>';}).join('')+'</div>':'<div class="empty">Aucune.</div>');
   } else h+='<div class="empty">Clique sur un motif pour voir sa courbe et les routes concernées.</div>';
-  return h+'</section></div>';
+  h+='</section></div>';
+  var cfTot=function(d){ var out=null; Object.values(A.routes).forEach(function(r){var x=r.days[d]; if(!x||x.pu===null||!x.st.cf) return; out=out||{}; CF_TYPES.forEach(function(t){ if(x.st.cf[t]) out[sectionOf(t).title]=(out[sectionOf(t).title]||0)+x.st.cf[t]; }); }); return out; };
+  var cc={}, getCf=function(d){return d in cc?cc[d]:(cc[d]=cfTot(d));};
+  return h+'<section class="zone panel"><div class="zh"><h2>Anomalies confirmées, toutes routes</h2></div>'+motifTable(A.dates,getCf,D,A.S,false,'Anomalie')+'</section>';
 }
 var SLAB=[['hautMin','Taux élevé : minimum de PU loupés sur la journée'],['hautRatio','Taux élevé : combien de fois la moyenne des routes'],['recid','Récidive : même motif tant de jours saisis de suite'],['degr','Dégradation : PU loupés en plus par rapport à la moyenne récente'],['base','Dégradation : nombre de journées de cette moyenne récente'],['amel','Amélioration : baisse moyenne de PU loupés'],['rechute','Retour en surveillance = récidive s\'il revient avant tant de journées']];
 function setView(){
