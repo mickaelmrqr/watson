@@ -2666,8 +2666,7 @@ html body header #bMsg{display:none!important}
 .mem .memn{margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:#ff8a1f;color:#fff;font-size:11.5px;line-height:20px;text-align:center}
 .mem .memn:empty{display:none}
 /* Annuaire */
-.mod[data-m="ANNUAIRE"],.pg[data-m="ANNUAIRE"]{--mc:240,170,60}
-.pg[data-m="ANNUAIRE"] .pgbody{min-height:0}
+.pg[data-m="PR"] .pgbody,.pg[data-m="ENTREPRISES"] .pgbody{min-height:0}
 /* ===== v257 ===== */
 /* photo de la personne de l'étape, en bas de la bande de couleur (PC) */
 .rcat:has(.rav){padding-bottom:30px}
@@ -2883,7 +2882,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.285</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.286</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -4359,7 +4358,8 @@ function frameMain(label){
   const ab = w.querySelector('.abh .abr');
   ['#eXls', '#eNew'].forEach(s => { const b = w.querySelector(s); if (b) { b.classList.remove('p'); b.classList.add('s'); ab.appendChild(b); } });
 }
-{ const _re = renderEnt; renderEnt = function () { const r = _re.apply(this, arguments); frameMain('Annuaire'); const pg = document.querySelector('#main > .pg'); if (pg) pg.dataset.m = 'ANNUAIRE'; const h = document.querySelector('#main .pg > .abh'); if (h) { h.insertAdjacentHTML('afterend', annTabs('ent')); annBind(); } annSel(); return r; }; }
+// v4.286 : Entreprises et Points relais ont chacun leur entrée de menu (plus d'« Annuaire »)
+{ const _re = renderEnt; renderEnt = function () { const r = _re.apply(this, arguments); frameMain('Entreprises'); return r; }; }
 { const _dc = drawCards; drawCards = function () {
     const prev = new Set(), prevSync = new Set(); let hadTmp = false;
     document.querySelectorAll('.card[data-id]').forEach(c => { prev.add(c.dataset.id); if (c.classList.contains('sync')) prevSync.add(c.dataset.id); if (c.classList.contains('tmpc')) hadTmp = true; });
@@ -4479,7 +4479,7 @@ $('#bRef').onclick = () => { if (failed && pending === 0 && SERR.length) return 
 sdot(); setSync();
 
 // ------------------------------------------------------------ Liste
-async function openMod(m){ if (m === 'ENTREPRISES' || m === 'PR') { PGT.ANNUAIRE = m === 'PR' ? 'pr' : 'ent'; m = 'ANNUAIRE'; } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
+async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : m) && !b.dataset.new));
@@ -6493,14 +6493,12 @@ IC.link = ic('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path
 const PGS = {
   CARTE: {label: 'Carte', tabs: null},
   OUTILS: {label: 'Outils', tabs: null},
-  ANNUAIRE: {label: 'Annuaire', tabs: null},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']},
   ACTIONS: {label: 'Suivi Actions', tabs: null}
 };
 IC.pz = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
-IC.ANNUAIRE = ic('<path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z"/><path d="M5 3v18"/><circle cx="12" cy="10" r="2.6"/><path d="M8 17c.6-2.2 2.1-3.3 4-3.3s3.4 1.1 4 3.3"/><path d="M19 7h2M19 12h2M19 17h2"/>');
 IC.ACTIONS = ic('<path d="M4 4h16v16H4z"/><path d="m7.5 15 3-3.5 2.5 2 3.5-4.5"/><path d="M7.5 8h3"/>');
 IC.SUIVI = ic('<path d="M11 20l-8-4V8l8-4 8 4v2"/><path d="M3 8l8 4 8-4M11 12v3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l3 3"/>');
 const PGT = {};
@@ -6513,6 +6511,7 @@ MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', show
 IC.PPWK = ic('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>');
 function navOrder(list) {
   const base = list.filter(m => !PGS[m] && m !== 'ENTREPRISES' && m !== 'RTO'), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && p !== 'CARTE' && p !== 'PR' && ME.rights[p]);
+  { const ann = ['ENTREPRISES', 'PR'].filter(m => ME.rights[m]), oi = pg.indexOf('OUTILS'); pg.splice(oi >= 0 ? oi + 1 : pg.length, 0, ...ann); }   // v4.286 : Entreprises puis Points relais, à la place d'« Annuaire »
   let at = -1; base.forEach((m, i) => { if (['AWB', 'SPARK', 'DOM', 'SECURITY'].includes(m)) at = i; });
   base.splice(at + 1, 0, ...pg); const dbi = base.indexOf('DEBRIEF'); if (dbi >= 0) base.push(base.splice(dbi, 1)[0]); { const ei = base.indexOf('ENTREPRISES'), pi = base.indexOf('PR'); if (ei > pi && pi >= 0) base.splice(pi, 0, base.splice(ei, 1)[0]); }
   // « Suivi Spark » à la place qui suivait les anciennes pages de suivi
@@ -6749,7 +6748,7 @@ document.addEventListener('click', e => {
   $('#f_adresse').value = a.label; $('#f_geo').value = geoStr(a); $('#f_adresse_sg').innerHTML = '';
 });
 // ------------------------------------------------------------ Outils : conversion image vers PDF (tout reste dans le navigateur, rien n'est enregistré)
-function ensureOutils(){ try { if (ME && ME.rights) { if (ME.rights.PARAMETRES === 'admin') ME.rights.ACTIONS = 'lecture'; else delete ME.rights.ACTIONS; } } catch (e) {} try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; if (ME && ME.rights) { if (ME.rights.ENTREPRISES || ME.rights.PR) ME.rights.ANNUAIRE = 'lecture'; else delete ME.rights.ANNUAIRE; } } catch (e) {} }
+function ensureOutils(){ try { if (ME && ME.rights) { if (ME.rights.PARAMETRES === 'admin') ME.rights.ACTIONS = 'lecture'; else delete ME.rights.ACTIONS; } } catch (e) {} try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; } catch (e) {} }
 const ITP = {items: [], lvl: 1, page: 'img', seq: 0, busy: 0, cur: null, host: null, name: '', drag: null, cov: {on: false, title: '', date: '', dateOn: true, text: ''}, ft: {on: false, text: '', num: true, tpos: 'l', npos: 'r', cover: false}};
 const ITP_LV = [{k: 'Faible', dim: 3000, q: 0.9}, {k: 'Moyenne', dim: 2000, q: 0.75}, {k: 'Forte', dim: 1280, q: 0.55}];
 const ITP_W = {'’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '–': 0x96, '—': 0x97, '€': 0x80, 'œ': 0x9c, 'Œ': 0x8c, '…': 0x85, '•': 0x95};
@@ -8024,19 +8023,6 @@ function outTabs(k){
 }
 function outBind(){ document.querySelectorAll('#main .pgtab[data-ok]').forEach(b => b.onclick = () => { PGT.OUTILS = b.dataset.ok; openMod('OUTILS'); }); }
 function outSel(){ document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === 'OUTILS')); try { moveInd(); } catch (e) {} }
-// v255 : Annuaire = Entreprises + Points relais (PC)
-const ANN_TABS = () => [['ent', 'Entreprises', IC.ENTREPRISES, ME.rights.ENTREPRISES], ['pr', 'Points relais', IC.PR, ME.rights.PR]].filter(x => x[3]);
-function annTabs(k){ return '<div class="pgtabs" role="tablist">' + ANN_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ak="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>'; }
-function annBind(){ document.querySelectorAll('#main .pgtab[data-ak]').forEach(b => b.onclick = () => { PGT.ANNUAIRE = b.dataset.ak; openMod('ANNUAIRE'); }); }
-function annSel(){ document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === 'ANNUAIRE')); try { moveInd(); } catch (e) {} }
-function renderAnnuaire(){
-  const T = ANN_TABS(); if (!T.length) return openMod('_home');
-  let k = PGT.ANNUAIRE; if (!T.some(x => x[0] === k)) k = PGT.ANNUAIRE = T[0][0];
-  if (k === 'ent') return renderEnt();
-  cur = 'ANNUAIRE'; closePop(); closeDet(); $('#bSet').classList.remove('on'); annSel();
-  $('#main').innerHTML = '<div class="pg absb" data-m="ANNUAIRE"><div class="abh"><h3>Annuaire</h3></div>' + annTabs(k) + '<div class="pgbody" data-t="pr"><div id="prBox"></div></div></div>';
-  annBind(); prInit();
-}
 function renderOutils(){
   const T = OUT_TABS(); let k = PGT.OUTILS; if (!T.some(x => x[0] === k)) k = PGT.OUTILS = T[0][0];
   if (k === 'ent') return renderEnt();
@@ -8048,7 +8034,6 @@ function renderOutils(){
 }
 function renderPg(m) {
   if (m === 'OUTILS') return renderOutils();
-  if (m === 'ANNUAIRE') return renderAnnuaire();
   cur = m; closePop(); closeDet();
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#bSet').classList.remove('on');
