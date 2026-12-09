@@ -364,7 +364,7 @@ html[data-theme=light] .bb.wk{color:#C22B31}
 #login h2{font:700 32px var(--disp);margin:16px 0 6px}
 #login p{color:var(--mut)}
 #lerr{color:var(--red)}
-.toast{position:fixed;bottom:54px;left:50%;transform:translate(-50%,20px);background:var(--raised);border:1px solid var(--line);color:var(--ink);padding:12px 20px;border-radius:12px;z-index:120;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.toast{position:fixed;bottom:54px;left:50%;transform:translate(-50%,20px);background:var(--raised);border:1px solid var(--line);color:var(--ink);padding:12px 20px;border-radius:12px;z-index:1200;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
 td,th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
@@ -2882,7 +2882,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.286</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.287</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -10064,7 +10064,7 @@ function actEdit(id, after) {
     };
     const del = ov.querySelector('#aeDel'); if (del) del.onclick = async () => {
       if (!del.dataset.sure) { del.dataset.sure = '1'; del.innerHTML = IC.trash + 'Confirmer la suppression'; setTimeout(() => { if (del.isConnected) { delete del.dataset.sure; del.innerHTML = IC.trash + 'Supprimer'; } }, 3000); return; }
-      try { await wait(() => api('act_del', { id: a.id })); ACT.items = ACT.items.filter(x => x.id !== a.id); dirty = false; close(true); toast('Action supprimée'); if (after) after(); actSumDraw(); } catch (e) { toast(e.message); }
+      try { await wait(() => api('act_del', { id: a.id })); ACT.items = ACT.items.filter(x => x.id !== a.id); dirty = false; close(true); toast('Action supprimée'); if (after) after(); actSumDraw(); } catch (e) { try { console.error('act_del', e); } catch (x) {} if (del.isConnected) { delete del.dataset.sure; del.innerHTML = IC.trash + 'Supprimer'; } toast('Suppression impossible : ' + (e && e.message ? e.message : 'le serveur n’a pas répondu')); }
     };
   };
   draw(); ov.classList.add('on'); document.addEventListener('keydown', esc2);
