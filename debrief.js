@@ -299,6 +299,38 @@ const CD = (() => {
     return { liv: g('L:Completed'), ho: g('L:Handed Over'), dex: g('L:Exceptions'), nh: g('DX:NH'), ca: g('DX:CA'), nd: g('DX:ND'), pu: g('P:Completed'), pux: g('P:Exceptions'), nr: g('PX:NR'), fp: g('PX:FP'), db: g('PX:DB'), vol: g('P:Completed') + g('P:Exceptions') };
   }
 
+  /* ---- GPS bêta : enchaînements de scans impossibles, à partir des adresses géolocalisées ---- */
+  const hav = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(Math.min(1, x))); };
+  // stops : [{ route, t (minutes), cp, customer, address, hwb, ref, g: { lat, lon, low } }] ; low = position approximative (commune)
+  function gpsCheck(stops, o) {
+    o = Object.assign({ vmax: 100, dmin: 5, dminLow: 12 }, o || {});
+    const byR = {}, out = [];
+    (stops || []).forEach(x => { if (x.g && x.t !== null && x.t !== undefined) (byR[x.route] = byR[x.route] || []).push(x); });
+    Object.keys(byR).forEach(route => {
+      const l = byR[route].slice().sort((p, q) => p.t - q.t), st = [];
+      l.forEach(x => { const z = st[st.length - 1]; if (z && hav(z.g, x.g) < 0.3) { z.t1 = x.t; z.items.push(x); } else st.push({ g: x.g, t0: x.t, t1: x.t, items: [x] }); });
+      const bad = (a, b) => { const d = hav(a.g, b.g), dt = Math.max(1, b.t0 - a.t1), lim = (a.g.low || b.g.low) ? o.dminLow : o.dmin; return d >= lim && d / dt * 60 > o.vmax ? { d, dt, v: d / dt * 60 } : null; };
+      for (let i = 1; i < st.length; i++) {
+        const j = bad(st[i - 1], st[i]); if (!j) continue;
+        const k = i + 1 < st.length ? bad(st[i], st[i + 1]) : null;
+        if (k && !bad(st[i - 1], st[i + 1])) { out.push({ route, kind: 'OUT', stop: st[i], prev: st[i - 1], next: st[i + 1], d: Math.min(j.d, k.d), dt: j.dt, v: j.v }); i++; continue; }
+        out.push({ route, kind: 'JUMP', stop: st[i], prev: st[i - 1], d: j.d, dt: j.dt, v: j.v });
+      }
+    });
+    return out;
+  }
+  // CSV renvoyé par le géocodage en lot
+  function csvRows(t) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; } else if (c !== '\r') f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+
   /* ---- Analyse complète ---- */
   // data: { NR, DB, FP : objets[] ; DLV (livraisons completed), PCK (ramasses completed, optionnel) ; notes : [] }
   function analyse(data, opts) {
@@ -563,7 +595,7 @@ const CD = (() => {
     return null;
   }
 
-  return { analyse, toObjects, parseNotes, parsePartners, parseRouteStatus, parseTotals, totSum, parseMeta, parseLivreurs, authIssue, addrParse, addrMatch, nameParse, signerIssue, routeBase, routeSuffix, clean };
+  return { analyse, toObjects, parseNotes, parsePartners, parseRouteStatus, parseTotals, totSum, gpsCheck, csvRows, hmin, hhmm, hav, parseMeta, parseLivreurs, authIssue, addrParse, addrMatch, nameParse, signerIssue, routeBase, routeSuffix, clean };
 })();
 
 
@@ -714,11 +746,15 @@ var SECTIONS=[
  {type:'SAFE',ic:'home',title:'Lieu sûr sans accord',desc:'Colis déposé en lieu sûr (SAFE PLACE) sans consigne LISP ou « Leave in safe place » du client, ni ODD « sans signature ».',cols:['route','customer','address','bord','cmt','st']},
  {type:'CRN',ic:'clock',title:'Créneaux non respectés',desc:'Premium livré en retard, livré avant le jour choisi par le client, créneau du jour dépassé ou devancé, ramasse faite après l\'heure de fermeture (écart toléré réglable, Premium sans tolérance).',cols:['route','customer','bord','time','win','tw','why','st']},
  {type:'HOR',ic:'clock',title:'Horaires de tournée',desc:'Onglet Route Status du Rapport : pause de moins de 30 min, trop longue ou jamais fermée, retour sans debrief, debrief tardif, temps sans scan hors pause, échecs scannés au dépôt.',cols:['route','why','det','cmt','st']},
+ {type:'GPS',ic:'pin',title:'Trajets impossibles (GPS bêta)',desc:'Option GPS bêta : les adresses sont placées sur la carte (Géoplateforme IGN) et les scans de chaque route remis dans l\'ordre. Signale un enchaînement à plus de 100 km/h à vol d\'oiseau : scan sans doute fait ailleurs qu\'à l\'adresse, ou adresse mal placée (à vérifier).',cols:['route','customer','address','bord','time','why','det','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
 ];
 /* ODD / PR sans ODD : règles en cours de validation, analyse désactivée (CD.analyse(…, {odd:true}) pour la réactiver) */
 var ODD_ON=false;
 if(!ODD_ON) SECTIONS=SECTIONS.filter(function(x){return x.type!=='ODD'&&x.type!=='PRSO';});
+var SEC_ALL=SECTIONS.slice(); SECTIONS=SECTIONS.filter(function(x){return x.type!=='GPS';});
+/* la section GPS n'apparaît que si l'option est activée, ou si la journée en contient */
+function syncSec(){ var on=GPS_ON||!!(result&&result.anomalies&&result.anomalies.some(function(a){return a.type==='GPS';})); SECTIONS=SEC_ALL.filter(function(x){return x.type!=='GPS'||on;}); }
 var HEAD={route:'Route',customer:'Nom du client',address:'Adresse',bord:'Bordereau (HWB)',cp:'Checkpoint',why:'Anomalie',sig:'Signataire',rem:'Mention',phone:'Téléphone',lines:'Lignes concernées',tw:'Écart TW',det:'Détail',time:'Heure',win:'Créneau',cmt:'Commentaire',st:'Statut'};
 /* colonnes des exports : Excel (avec statut) et mail (sans statut) */
 var CV={
@@ -740,8 +776,8 @@ var CV={
  status:['Statut',function(a){var s=dec(a).status;return s==='confirmed'?'Confirmée':(s==='check'?'À vérifier':'À statuer');}],
  cmt:['Commentaire',function(a){return dec(a).comment||'';}]
 };
-var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ODD:['route','partner','customer','address','bord','why','status','cmt'],PRSO:['route','partner','customer','address','bord','why','status','cmt'],PRSD:['route','partner','customer','address','bord','why','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],PRMD:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],SAFE:['route','partner','customer','address','bord','time','status','cmt'],HOR:['route','partner','why','det','status','cmt'],CRN:['route','partner','customer','address','bord','time','win','tw','why','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
-var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ODD:['route','customer','address','bord','why','cmt'],PRSO:['route','customer','address','bord','why','cmt'],PRSD:['route','customer','address','bord','why','cmt'],PRAU:['route','customer','address','bord','why','cmt'],PRMD:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],SAFE:['route','customer','address','bord','time','cmt'],HOR:['route','why','det','cmt'],CRN:['route','customer','bord','time','win','tw','why','cmt'],ROUTEA:['route','lines','cmt']};
+var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ODD:['route','partner','customer','address','bord','why','status','cmt'],PRSO:['route','partner','customer','address','bord','why','status','cmt'],PRSD:['route','partner','customer','address','bord','why','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],PRMD:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],SAFE:['route','partner','customer','address','bord','time','status','cmt'],HOR:['route','partner','why','det','status','cmt'],CRN:['route','partner','customer','address','bord','time','win','tw','why','status','cmt'],GPS:['route','partner','customer','address','bord','time','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
+var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ODD:['route','customer','address','bord','why','cmt'],PRSO:['route','customer','address','bord','why','cmt'],PRSD:['route','customer','address','bord','why','cmt'],PRAU:['route','customer','address','bord','why','cmt'],PRMD:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],SAFE:['route','customer','address','bord','time','cmt'],HOR:['route','why','det','cmt'],CRN:['route','customer','bord','time','win','tw','why','cmt'],GPS:['route','customer','address','bord','time','why','det','cmt'],ROUTEA:['route','lines','cmt']};
 
 var resetArm=false, resetT=null, loading=false, files=[], result=null, showExc={}, uid=0, view='work', errs=[], groupBy='route', showFiles=true;
 function persist(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
@@ -798,7 +834,7 @@ var twTol=0;
 function anoms(){return result.anomalies.filter(function(a){return a.type!=='TW'||a.twMin>twTol;});}
 function twLabel(){return twTol===0?'Strict':twTol+' mn';}
 function has(k){return files.some(function(f){return f.kind===k;});}
-function sectionOf(t){return SECTIONS.filter(function(s){return s.type===t;})[0];}
+function sectionOf(t){return SEC_ALL.filter(function(s){return s.type===t;})[0];}
 
 /* ---------- lecture des fichiers ---------- */
 function classify(sheet,name,rows){
@@ -857,9 +893,10 @@ function checks(){
   list.push(has('HO')?{s:'ok',d:''}:{s:'nt',d:'DEL Handed Over absent.'});
   list.push(has('DEX')?{s:'ok',d:''}:{s:'nt',d:'DEL Exceptions absent.'});
   list.push(files.some(function(f){return f.kind==='DEBRIEF'&&(mode==='day'||(f.rs&&Object.keys(f.rs).length));})?{s:'ok',d:''}:{s:'nt',d:'Rapport de Debrief absent.'});
+  list.push(mode==='day'||(GPS_ON&&gpsSt&&!gpsSt.busy&&!gpsSt.err)?{s:'ok',d:''}:{s:'nt',d:'Option GPS (bêta) désactivée ou en cours.'});
   return list;
 }
-function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ODD:1,PRSO:1,ROUTEA:2,TW:3,GEO:3,PRSD:4,PRAU:4,PRMD:4,DEX:5,SAFE:1,HOR:6,CRN:1}[type]].s!=='nt';}
+function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ODD:1,PRSO:1,ROUTEA:2,TW:3,GEO:3,PRSD:4,PRAU:4,PRMD:4,DEX:5,SAFE:1,HOR:6,CRN:1,GPS:7}[type]].s!=='nt';}
 function partialMsg(type){
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
@@ -922,19 +959,20 @@ function rowHTML(a){
   var h='<div class="card hascat'+stCls(d)+(dirtyIds[a.id]?' sync':'')+'" data-id="'+esc(a.id)+'" tabindex="0">'+rcat(a.routeLabel)+
     '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
   var rl=/^PR(SD|AU|MD)$/.test(a.type), dx=a.type==='DEX';
-  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='ODD'||a.type==='PRSO'||rl||dx||a.type==='SAFE'||a.type==='CRN') h+='<div class="m">'+esc(a.address)+'</div>';
-  if(a.type==='HOR'||a.type==='CRN') h+='<div class="m">'+esc(a.detail)+'</div>';
+  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='ODD'||a.type==='PRSO'||rl||dx||a.type==='SAFE'||a.type==='CRN'||a.type==='GPS') h+='<div class="m">'+esc(a.address)+'</div>';
+  if(a.type==='HOR'||a.type==='CRN'||a.type==='GPS') h+='<div class="m">'+esc(a.detail)+'</div>';
   if(a.type==='ODD'||a.type==='PRSO'||rl) h+='<div class="m">'+esc(a.comment)+'</div>';
   if(dx){ h+='<div class="m">'+esc(a.remark||'Sans motif')+'</div>'; if(a.dem) h+='<div class="m">Demande du client : <b>'+esc(a.dem)+'</b></div>'; if(a.hc) h+='<div class="m">Hors créneau : <b>'+esc(a.hc)+'</b></div>'; if(a.autoExc) h+='<div class="m mu">Excusé d\'office : '+esc(a.autoExc)+'</div>'; }
   if(a.type==='SIGN') h+='<div class="m">Signataire : <b>'+esc(a.signataire)+'</b></div>';
   if(a.type==='AUTH') h+='<div class="m">'+esc(a.phone||'—')+'</div>';
-  if((a.type==='AUTH'||a.type==='SIGN'||a.type==='ODD'||a.type==='PRSO'||rl||dx||a.type==='SAFE'||a.type==='CRN')&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
+  if((a.type==='AUTH'||a.type==='SIGN'||a.type==='ODD'||a.type==='PRSO'||rl||dx||a.type==='SAFE'||a.type==='CRN'||a.type==='GPS')&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
   if(a.type==='ROUTEA') h+='<div class="m">'+a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis</div>';
   if(d.comment) h+='<div class="usernote">'+esc(d.comment)+'</div>';
   var foot='';
   if(a.type==='TW') foot+='<span class="tag u">'+esc(a.twDiff)+'</span><span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+'</span>';
   if(a.type==='DB'&&a.near) foot+=a.near.length?'<span class="tag wn" title="Lignes NR, FP ou PU Completed qui ressemblent : clique pour les voir">'+a.near.length+' ligne'+(a.near.length>1?'s':'')+' proche'+(a.near.length>1?'s':'')+'</span>':'<span class="tag ok" title="Aucune ligne ne ressemble">Aucune proche</span>';
   if(dx){ foot+='<span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+(a.time?' · '+esc(a.time):'')+'</span>'; if(a.dem) foot+='<span class="tag u">Demande non suivie</span>'; if(a.hc) foot+='<span class="tag u">Hors créneau</span>'; if(a.aj) foot+='<span class="tag wn">À justifier</span>'; }
+  if(a.type==='GPS') foot+='<span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+(a.time?' · '+esc(a.time):'')+'</span><span class="tag u">'+esc(a.km)+' km en '+esc(a.dt)+' min</span>'+(a.ech?'<span class="tag wn">Échec</span>':'')+'<a class="tag" href="'+esc(a.maps)+'" target="_blank" rel="noopener" title="Voir le trajet dans Google Maps">Itinéraire</a>';
   if(a.type==='CRN') foot+='<span class="tag u" title="Écart au créneau">'+esc(a.twDiff)+'</span><span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+(a.time?' · '+esc(a.time):'')+'</span>'+(a.product?'<span class="tag" title="Produit">'+esc(a.product)+'</span>':'');
   if(a.type==='SAFE') foot+='<span class="tag go" title="Livraison">OK'+(a.time?' · '+esc(a.time):'')+'</span>'+(a.product?'<span class="tag" title="Produit">'+esc(a.product)+'</span>':'');
   if(rl&&a.relais) foot+='<span class="tag go" title="Point relais du dépôt">'+esc(a.relais)+(a.time?' · '+esc(a.time):'')+'</span>';
@@ -947,7 +985,7 @@ function rowHTML(a){
   return h+(foot?'<div class="r2">'+foot+'</div>':'')+'<div class="qa">'+q('excused','Excuser','dg')+q('confirmed','Confirmer l\'anomalie','dr')+'</div></div>';
 }
 /* échecs de livraison : demande non suivie, puis hors créneau, puis à justifier, en tête de liste */
-function prio(a){if(a.type==='CRN') return {PREM:0,AVJ:1,RTWL:2,PUF:3,RTWE:4}[a.code]; return a.type!=='DEX'?0:(a.dem?0:(a.hc?1:(a.aj?2:3)));}
+function prio(a){if(a.type==='GPS') return a.ech?0:1; if(a.type==='CRN') return {PREM:0,AVJ:1,RTWL:2,PUF:3,RTWE:4}[a.code]; return a.type!=='DEX'?0:(a.dem?0:(a.hc?1:(a.aj?2:3)));}
 function cardsHTML(list){
   return '<div class="grid">'+list.slice().sort(function(x,y){return prio(x)-prio(y)||sortFn(x,y);}).map(rowHTML).join('')+'</div>';
 }
@@ -1003,6 +1041,7 @@ function workView(){
   errs.forEach(function(e){h+='<div class="banner bad">Fichier non lu — '+esc(e)+'</div>';});
   if(files.some(function(f){return f.kind==='UNK';})) h+='<div class="banner bad">Un fichier n\'a pas été reconnu : choisis son type dans la liste des fichiers.</div>';
   if(!result) return h;
+  if(GPS_ON&&mode==='import') h+=gpsBanner();
   SECTIONS.forEach(function(s){h+=sectionHTML(s,false);});
   h+='<section class="zone" id="sec-NOTES"><div class="zh"><div><h2>'+dico('note')+'<span class="u">Route Notes</span> <span class="tag">'+noteRoutes()+' route'+(noteRoutes()>1?'s':'')+'</span></h2></div></div>'+notesCards()+'</section>';
   return h;
@@ -1109,6 +1148,7 @@ function openModal(id){
   if(/^PR(SD|AU|MD)$/.test(a.type)){ rows.push(['Déposé au relais',(a.relais||'—')+(a.time?' à '+a.time:'')]); rows.push(['Demande du client',a.ins||'Aucune']); if(a.pro) rows.push(['Proactive','Oui']); }
   if(a.type==='GEO') rows.push(['Lignes',a.cpsText]);
   if(a.type==='SAFE'){ rows.push(['Livré à',a.time||'—']); rows.push(['Consigne du client',a.ins||'Aucune']); }
+  if(a.type==='GPS'){ rows.push(['Constat',a.detail||'—']); rows.push(['Scan précédent',a.from||'—']); if(a.to2) rows.push(['Scan suivant',a.to2]); rows.push(['Position','approximative (GPS bêta, adresse géolocalisée)'+(a.low?', au niveau de la commune':'')]); }
   if(a.type==='CRN'){ rows.push(['Constat',a.detail||'—']); rows.push(['Créneau',a.win||'—']); rows.push(['Écart',a.twDiff||'—']); if(a.checkpoint==='OK') rows.push(['Consigne du client',a.ins||'Aucune']); }
   if(a.type==='HOR'){ rows.push(['Constat',a.detail||'—']); rows.push(['Horaires du jour',a.tl||'—']); }
   rows.push(['Anomalie',a.comment+(a.type==='ROUTEA'?' ('+a.stops+' arrêt'+(a.stops>1?'s':'')+', '+a.parcels+' colis)':'')]);
@@ -1192,7 +1232,7 @@ function buildXlsx(){
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
-  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ODD:'ODD non respectés',PRSO:'PR sans ODD',PRSD:'Relais sans demande',PRAU:'Autre relais',PRMD:'Relais malgré la demande',DEX:'Échecs de livraison',SAFE:'Lieu sûr sans accord',HOR:'Horaires de tournée',CRN:'Créneaux',ROUTEA:'Route en A'};
+  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ODD:'ODD non respectés',PRSO:'PR sans ODD',PRSD:'Relais sans demande',PRAU:'Autre relais',PRMD:'Relais malgré la demande',DEX:'Échecs de livraison',SAFE:'Lieu sûr sans accord',HOR:'Horaires de tournée',CRN:'Créneaux',GPS:'Trajets GPS',ROUTEA:'Route en A'};
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){
     var cols=XCOLS[s.type], rows=[cols.map(function(k){return CV[k][0];})];
     listOf(s).forEach(function(a){rows.push(cols.map(function(k){return CV[k][1](a);}));});
@@ -1328,7 +1368,89 @@ function run(){
   files.forEach(function(f){ if(f.kind==='DEBRIEF'){ d.notes=d.notes.concat(f.notes); if(f.rs) Object.keys(f.rs).forEach(function(r){ if(!d.RS[r]) d.RS[r]=f.rs[r]; }); } else if(d[f.kind]) d[f.kind]=d[f.kind].concat(f.rows); });
   prLoad();
   result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{pr:prList(),hor:horS()}) : null;
+  if(result&&GPS_ON&&mode==='import') gpsRun(d,result); else { gpsRun_++; gpsSt=null; }
   if(!files.length||!result){view='work';showFiles=true;}
+  render();
+}
+
+/* ---------- GPS bêta : géocodage des adresses (Géoplateforme IGN, en lot) et trajets impossibles ---------- */
+var GPS_ON=false, GEO={}, gpsSt=null, gpsRun_=0;
+try{ GPS_ON=localStorage.getItem('watson.dbf.gps')==='1'; }catch(e){}
+try{ GEO=JSON.parse(localStorage.getItem('watson.dbf.geo')||'{}')||{}; }catch(e){ GEO={}; }
+function geoKey(a){ return String(a||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/g,' ').trim().slice(0,160); }
+function geoSave(){ try{ var k=Object.keys(GEO); if(k.length>8000) k.slice(0,k.length-6000).forEach(function(x){ delete GEO[x]; }); localStorage.setItem('watson.dbf.geo',JSON.stringify(GEO)); }catch(e){} }
+var cpOf=function(a){ var m=String(a||'').match(/(\d{5})(?!.*\d{5})/); return m?m[1]:''; };
+function geoBatch(list){
+  var csv='adresse,cp\n'+list.map(function(x){ return '"'+String(x.a).replace(/"/g,'""').replace(/[\r\n]+/g,' ')+'",'+x.cp; }).join('\n')+'\n';
+  var fd=new FormData(); fd.append('data',new Blob([csv],{type:'text/csv'}),'adresses.csv'); fd.append('columns','adresse'); fd.append('postcode','cp');
+  return fetch('https://data.geopf.fr/geocodage/search/csv',{method:'POST',body:fd}).then(function(r){ if(!r.ok) throw new Error('géocodage indisponible ('+r.status+')'); return r.text(); }).then(function(t){
+    var rows=CD.csvRows(t), head=rows.shift()||[], ix=function(n){ return head.indexOf(n); };
+    var iLa=ix('latitude'), iLo=ix('longitude'), iSc=ix('result_score'), iTy=ix('result_type'), iCp=ix('result_postcode');
+    if(iLa<0||iLo<0) throw new Error('réponse du géocodage illisible');
+    list.forEach(function(x,i){
+      var r=rows[i]||[], la=parseFloat(r[iLa]), lo=parseFloat(r[iLo]), sc=parseFloat(r[iSc]), ty=r[iTy]||'', cp=r[iCp]||'';
+      GEO[x.k]=(isFinite(la)&&isFinite(lo)&&sc>=0.45&&(!x.cp||cp===x.cp))?[Math.round(la*1e5)/1e5,Math.round(lo*1e5)/1e5,/^(municipality|locality)$/.test(ty)?1:0]:0;
+    });
+  });
+}
+function gpsStops(d){
+  var out=[];
+  var push=function(rows,col,cp){ (rows||[]).forEach(function(r){
+    var a=String(r['Address']||'').trim(), rt=String(r['Route ID']||'').trim(), t=CD.hmin(r[col]); if(!a||!rt||t===null) return;
+    out.push({route:rt,t:t,cp:cp||String(r['Chkpt']||'').trim().toUpperCase(),customer:String(r['Shipper']||r['Customer']||'').trim(),address:a,hwb:String(r['HWB']==null?'':r['HWB']).trim(),ref:String(r['Bkg Ref']==null?'':r['Bkg Ref']).trim(),k:geoKey(a)});
+  }); };
+  push(d.DLV,'Chkpt Time','OK'); push(d.DEX,'Chkpt Time'); push(d.PCK,'Event Time','PU'); push(d.NR,'Event Time','NR'); push(d.FP,'Event Time','FP');
+  return out;
+}
+function gpsAnoms(found){
+  var EX=/^(NH|CA|ND|BA|RD|NR|FP)$/;
+  var who=function(st){ var x=st.items.filter(function(i){return EX.test(i.cp);})[0]||st.items[0]; return x; };
+  var lbl=function(st){ var x=st.items[0]; return x.customer+' ('+x.cp+' à '+CD.hhmm(st.t0)+(st.t1!==st.t0?'–'+CD.hhmm(st.t1):'')+')'; };
+  return found.map(function(f,n){
+    var x=who(f.stop), km=Math.round(f.d*10)/10, ech=f.stop.items.some(function(i){return EX.test(i.cp);});
+    var det=f.kind==='OUT'?'À '+String(km).replace('.',',')+' km de l\'arrêt précédent et du suivant, qui sont proches l\'un de l\'autre : scan fait ailleurs, ou adresse mal placée'
+      :String(km).replace('.',',')+' km en '+f.dt+' min depuis '+lbl(f.prev)+', soit plus de '+Math.round(f.v)+' km/h à vol d\'oiseau';
+    var hw=f.stop.items.map(function(i){return i.hwb;}).filter(Boolean);
+    return {id:'GPS|g'+n, type:'GPS', route:f.route, routeLabel:CD.routeBase(f.route), customer:x.customer, address:x.address, bordereau:hw.join(', '), hwbs:hw, ref:x.ref||'', checkpoint:x.cp, time:CD.hhmm(x.t),
+      members:f.stop.items.map(function(i){return {customer:i.customer,address:i.address,hwb:i.hwb,ref:i.ref,cp:i.cp};}), count:f.stop.items.length,
+      comment:f.kind==='OUT'?'Scan isolé, loin du reste de la tournée':'Trajet impossible', detail:det, km:String(km).replace('.',','), dt:f.dt, ech:ech, low:!!f.stop.g.low,
+      from:lbl(f.prev)+' · '+f.prev.items[0].address, to2:f.next?lbl(f.next)+' · '+f.next.items[0].address:'', xkey:'GPS|'+CD.hhmm(x.t)+'|'+(hw[0]||x.ref||''),
+      maps:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(f.prev.items[0].address)+'&destination='+encodeURIComponent(x.address)};
+  });
+}
+function gpsRun(d,res){
+  var my=++gpsRun_, stops=gpsStops(d), need={};
+  stops.forEach(function(x){ if(!(x.k in GEO)&&!need[x.k]) need[x.k]={k:x.k,a:x.address,cp:cpOf(x.address)}; });
+  var list=Object.keys(need).map(function(k){return need[k];}), done=0;
+  gpsSt={busy:true,done:0,total:list.length,err:''};
+  var finish=function(){
+    if(my!==gpsRun_||result!==res) return;
+    stops.forEach(function(x){ var g=GEO[x.k]; x.g=g?{lat:g[0],lon:g[1],low:!!g[2]}:null; });
+    var f=CD.gpsCheck(stops);
+    res.anomalies=res.anomalies.filter(function(a){return a.type!=='GPS';}).concat(gpsAnoms(f));
+    gpsSt.busy=false; gpsSt.found=f.length; gpsSt.placed=stops.filter(function(x){return x.g;}).length; gpsSt.n=stops.length;
+    render();
+  };
+  var step=function(){
+    if(my!==gpsRun_) return;
+    if(done>=list.length){ finish(); return; }
+    var chunk=list.slice(done,done+400);
+    geoBatch(chunk).then(function(){ done+=chunk.length; if(my!==gpsRun_) return; gpsSt.done=done; geoSave(); render(); step(); },
+      function(e){ if(my!==gpsRun_) return; geoSave(); gpsSt.err=(e&&e.message)||'géocodage impossible'; finish(); });
+  };
+  Promise.resolve().then(step);
+}
+function gpsBanner(){
+  if(!gpsSt) return '';
+  if(gpsSt.busy) return '<div class="banner">GPS (bêta) : géolocalisation des adresses… '+gpsSt.done+' / '+gpsSt.total+'</div>';
+  var h='<div class="mu" style="margin:0 0 8px">GPS (bêta) : '+gpsSt.placed+' scans placés sur '+gpsSt.n+' · '+gpsSt.found+' trajet'+(gpsSt.found>1?'s':'')+' impossible'+(gpsSt.found>1?'s':'')+'. Positions déduites des adresses, pas du terminal : à vérifier avant de confirmer.</div>';
+  if(gpsSt.err) h='<div class="banner bad">GPS (bêta) : '+esc(gpsSt.err)+'. Les adresses déjà placées sont gardées, réessaie plus tard.</div>'+h;
+  return h;
+}
+function gpsToggle(){
+  GPS_ON=!GPS_ON; try{ localStorage.setItem('watson.dbf.gps',GPS_ON?'1':'0'); }catch(e){}
+  if(GPS_ON){ toast('GPS (bêta) activé'); if(mode==='import'&&result){ run(); return; } }
+  else { gpsRun_++; gpsSt=null; if(mode==='import'&&result) result.anomalies=result.anomalies.filter(function(a){return a.type!=='GPS';}); toast('GPS (bêta) désactivé'); }
   render();
 }
 
@@ -1367,7 +1489,7 @@ function collect(complet){
 function sameAnomaly(x,y){
   if(x.type!==y.type) return false;
   if(keyOf(x)===keyOf(y)) return true;
-  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&x.type!=='ODD'&&x.type!=='PRSO'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX'&&x.type!=='SAFE'&&x.type!=='CRN')) return false;
+  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&x.type!=='ODD'&&x.type!=='PRSO'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX'&&x.type!=='SAFE'&&x.type!=='CRN'&&x.type!=='GPS')) return false;
   if((x.signataire||'')!==(y.signataire||'')) return false;
   var k={}; x.members.forEach(function(m){k[mKey(m)]=1;}); return y.members.some(function(m){return k[mKey(m)];});
 }
@@ -1541,6 +1663,7 @@ function toolsHTML(){
   var h='<div class="seg2" role="tablist">'+TABS.map(function(t){return '<button type="button" class="'+(tab===t[0]?'on':'')+'" role="tab" aria-selected="'+(tab===t[0])+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div class="dbf-r">';
   var dates=savedDates().slice().reverse();
   if(tab==='anom'){
+    h+='<button type="button" class="'+(GPS_ON?'p':'s')+'" id="gpsBtn" aria-pressed="'+GPS_ON+'" title="Option GPS (bêta) : place les adresses sur la carte et signale les trajets impossibles entre deux scans">'+(GPS_ON?'✓ ':'')+'GPS (bêta)</button>';
     h+='<select id="daySel" aria-label="Journée affichée"><option value="">Nouvel import</option>'+dates.map(function(d){return '<option value="'+d+'"'+(mode==='day'&&dayDate===d?' selected':'')+'>'+fdate(d)+' (enregistrée)</option>';}).join('')+'</select>';
     if(result){
       if(mode==='import') h+='<button type="button" class="p" id="saveBtn">Enregistrer</button><button type="button" class="s" id="filesBtn">Fichiers</button>';
@@ -1558,6 +1681,7 @@ function toolsHTML(){
 function dayHead(){ return '<div class="banner ok">Journée enregistrée du '+esc(jour(dayDate))+' : tes décisions et commentaires sont sauvegardés automatiquement.</div>'; }
 function render(){
   if(!root) return;
+  syncSec();
   var dates=savedDates();
   if(tab===null&&IDX!==null) tab=dates.length?'brief':'anom';
   if(!anDate||dates.indexOf(anDate)<0) anDate=dates[dates.length-1]||'';
@@ -1583,7 +1707,7 @@ function daySum(A,f){ return function(d){ var l=Object.values(A.routes).map(func
 function cfOf(x,t){ return x&&x.st&&x.st.cf?(x.st.cf[t]||0):null; }
 function daySumCf(A,t){ return function(d){ var l=Object.values(A.routes).map(function(r){return r.days[d];}).filter(function(x){return x&&x.pu!==null&&cfOf(x,t)!==null;}); return l.length?l.reduce(function(n,x){return n+cfOf(x,t);},0):null; }; }
 function cfTotal(x){ return x&&x.st&&x.st.cf?Object.keys(x.st.cf).reduce(function(n,k){return n+(x.st.cf[k]||0);},0):null; }
-var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRSD','PRAU','PRMD','DEX','SAFE','HOR','CRN'].concat(ODD_ON?['ODD','PRSO']:[]);
+var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRSD','PRAU','PRMD','DEX','SAFE','HOR','CRN','GPS'].concat(ODD_ON?['ODD','PRSO']:[]);
 function chart(dates,vals,label){
   var have=vals.filter(function(v){return v!==null;});
   if(!have.length) return '<div class="empty">Pas encore de données.</div>';
@@ -1787,7 +1911,7 @@ function setView(){
 /* ---------- événements ---------- */
 function onClick(e){
   var t=e.target;
-  if(t.closest('a.hl')) return;
+  if(t.closest('a.hl')||t.closest('a[target="_blank"]')) return;
   var tb=t.closest('[data-tab]'); if(tb){tab=tb.getAttribute('data-tab'); render(); return;}
   if(t.closest('#retry')){loadIndex();return;}
   if(t.closest('#pick')){$('#file').click();return;}
@@ -1802,6 +1926,7 @@ function onClick(e){
   if(t.closest('#xlsBtn')){downloadXlsx();return;}
   if(t.closest('#sdef')){SET={};render();return;}
   if(t.closest('#pcopy')){copyPartners();return;}
+  if(t.closest('#gpsBtn')){gpsToggle();return;}
   if(t.closest('#ssave')){
     var o={}; root.querySelectorAll('[data-seuil]').forEach(function(i){var v=parseFloat(i.value); if(v>0) o[i.getAttribute('data-seuil')]=v;});
     SET=o; if(mode!=='day'&&files.length) run(); render(); FX.on('mod','#main .dbf .seuils');
