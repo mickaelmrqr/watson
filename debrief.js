@@ -261,6 +261,44 @@ const CD = (() => {
     return null;
   }
 
+  /* ---- Rapport de Debrief : horaires (onglet Route Status) et totaux par route ---- */
+  const hmin = v => { if (typeof v === 'number' && v >= 0 && v < 1) return Math.round(v * 1440); const m = String(v == null ? '' : v).match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+  const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const dur = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0');
+  function parseRouteStatus(aoa) {
+    const out = {}; let cur = null;
+    for (const row of aoa || []) {
+      const a = String(row[0] == null ? '' : row[0]).trim();
+      if (/^SX\w+-[A-Z0-9]$/i.test(a)) { cur = out[a] = { kind: /courier/i.test(row[1]) ? 'L' : (/partner/i.test(row[1]) ? 'E' : ''), ev: [] }; continue; }
+      if (!cur || !a || /^event$/i.test(a)) continue;
+      const t = hmin(row[1]); if (t === null) continue;
+      cur.ev.push({ e: a, t, by: String(row[2] == null ? '' : row[2]).trim() });
+    }
+    return out;
+  }
+  // onglets Deliveries, Pickups, Delivery Exceptions, Pickup Exceptions : une ligne par route, une colonne par compteur
+  function parseTotals(get) {
+    const out = {};
+    [['Deliveries', 'L'], ['Pickups', 'P'], ['Delivery Exceptions', 'DX'], ['Pickup Exceptions', 'PX']].forEach(([n, p]) => {
+      const aoa = get(n); if (!aoa) return;
+      const hi = aoa.findIndex(r => r && String(r[0] == null ? '' : r[0]).trim() === '' && r.slice(1).some(v => String(v == null ? '' : v).trim()));
+      if (hi < 0) return;
+      const head = aoa[hi].map(v => String(v == null ? '' : v).trim());
+      for (const r of aoa.slice(hi + 1)) {
+        const rt = String(r[0] == null ? '' : r[0]).trim(); if (!/^SX\w+-[A-Z0-9]$/i.test(rt)) continue;
+        const o = out[rt] || (out[rt] = {});
+        head.forEach((h, i) => { if (!i || !h) return; const v = parseInt(r[i], 10); o[p + ':' + h] = isNaN(v) ? 0 : v; });
+      }
+    });
+    return out;
+  }
+  // totaux utiles d'une route (pour les journées enregistrées)
+  function totSum(t) {
+    if (!t) return null;
+    const g = k => +t[k] || 0;
+    return { liv: g('L:Completed'), ho: g('L:Handed Over'), dex: g('L:Exceptions'), nh: g('DX:NH'), ca: g('DX:CA'), nd: g('DX:ND'), pu: g('P:Completed'), pux: g('P:Exceptions'), nr: g('PX:NR'), fp: g('PX:FP'), db: g('PX:DB'), vol: g('P:Completed') + g('P:Exceptions') };
+  }
+
   /* ---- Analyse complète ---- */
   // data: { NR, DB, FP : objets[] ; DLV (livraisons completed), PCK (ramasses completed, optionnel) ; notes : [] }
   function analyse(data, opts) {
@@ -270,7 +308,8 @@ const CD = (() => {
 
     const dec = v => String(v == null ? '' : v).replace(/&apos;|&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     const norm = (rows, cp) => (rows || []).filter(r => String(r['Shipper'] || r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Shipper'] || r['Customer'] || ''), address: dec(r['Address'] || ''),
-      hwb: r['HWB'] || idOf(r['Instruction'], r['Remark']).hwb || idOf(r['Instruction'], r['Remark']).jd || '', ref: r['Bkg Ref'] || '', acc: String(r['Acc No'] == null ? '' : r['Acc No']).trim(), cp: cp || r['Event'] || r['Chkpt'] || '', remark: r['Remark'], phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), tw: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim(), ins: String(r['Instruction'] == null ? '' : r['Instruction']).trim() }));
+      hwb: r['HWB'] || idOf(r['Instruction'], r['Remark']).hwb || idOf(r['Instruction'], r['Remark']).jd || '', ref: r['Bkg Ref'] || '', acc: String(r['Acc No'] == null ? '' : r['Acc No']).trim(), cp: cp || r['Event'] || r['Chkpt'] || '', remark: r['Remark'], phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), tw: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim(), ins: String(r['Instruction'] == null ? '' : r['Instruction']).trim(),
+      time: String(r['Chkpt Time'] || r['Event Time'] || '').trim(), product: String(r['Product'] == null ? '' : r['Product']).trim() }));
     const NR = norm(data.NR, 'NR'), FP = norm(data.FP, 'FP'), DB = norm(data.DB, 'DB');
     const DLV = norm(data.DLV, 'OK'), PCK = norm(data.PCK, 'OK');
 
@@ -367,6 +406,61 @@ const CD = (() => {
         comment: (CPL[r.cp] || r.cp || '?') + ' · ' + (r.remark || 'sans motif') + (dem ? ' · Demande non suivie : ' + dem : '') + (hc ? ' · Hors créneau (' + hc + ')' : '') + (aj ? ' · À justifier' : '') });
     }
 
+    // 8. Lieu sûr sans accord : « SAFE PLACE » sans consigne LISP / « leave in safe place » ni ODD sans signature (SigRel) du client
+    for (const r of DLV) {
+      if (!/^\s*SAFE\s*PLACE/i.test(String(r.remark || ''))) continue;
+      if (/\bLISP\b|LEAVE\s+(IN|AT)\s+(A\s+|THE\s+)?SAFE\s*PLACE|\bSigRel\b/i.test(r.ins)) continue;
+      add('SAFE', { route: r.route, customer: r.customer, address: r.address, bordereau: r.hwb || '', hwbs: r.hwb ? [r.hwb] : [], ref: '', phone: r.phone,
+        members: [{ customer: r.customer, address: r.address, hwb: r.hwb || '', ref: '' }], checkpoint: 'OK', count: 1, time: r.time, ins: r.ins, product: r.product,
+        comment: 'Lieu sûr sans accord du client' + (r.ins ? ' (consigne : ' + r.ins + ')' : '') });
+    }
+
+    // 9. Horaires de tournée (onglet Route Status) : pauses, debrief, temps sans scan, échecs scannés au dépôt
+    const H = Object.assign({ pauseMin: 30, pauseLong: 120, sansScan: 60, debTard: 60, ampMin: 360 }, opts.hor || {});
+    const RS = data.RS || {};
+    if (Object.keys(RS).length) {
+      const scans = {};
+      const addS = (rows, col, cp) => (rows || []).forEach(r => { const rt = String(r['Route ID'] || '').trim(), t = hmin(r[col]); if (!rt || t === null) return; (scans[rt] = scans[rt] || []).push({ t, cp: String(cp || r['Chkpt'] || '').trim().toUpperCase() }); });
+      addS(data.DLV, 'Chkpt Time', 'OK'); addS(data.DEX, 'Chkpt Time'); addS(data.PCK, 'Event Time', 'PU'); addS(data.NR, 'Event Time', 'NR'); addS(data.FP, 'Event Time', 'FP');
+      const EVL = { 'Sign On': 'Prise de poste', 'Depart': 'Départ', 'On Break': 'Pause', 'Break End': 'Fin de pause', 'Arrive': 'Retour', 'Sign Off': 'Fin de service', 'Debrief': 'Debrief' };
+      Object.keys(RS).forEach(route => {
+        const ev = RS[route].ev.map((x, i) => Object.assign({ i }, x)).sort((p, q) => p.t - q.t || p.i - q.i);
+        const deps = ev.filter(x => x.e === 'Depart');
+        if (!deps.length) return;
+        const tl = ev.map(x => (EVL[x.e] || x.e) + ' ' + hhmm(x.t) + (x.e === 'Debrief' && x.by ? ' (' + x.by + ')' : '')).join(' · ');
+        const brk = []; let open = null;
+        ev.forEach(x => { if (/^on break$/i.test(x.e)) { if (open === null) open = x.t; } else if (/^break end$/i.test(x.e) && open !== null) { brk.push([open, x.t]); open = null; } });
+        const pause = brk.reduce((n, b) => n + b[1] - b[0], 0);
+        const arrs = ev.filter(x => x.e === 'Arrive'), debs = ev.filter(x => x.e === 'Debrief');
+        const son = ev.find(x => x.e === 'Sign On'), t0 = son ? son.t : deps[0].t, t1 = ev[ev.length - 1].t, amp = t1 - t0;
+        const d0 = deps[0].t, a1 = arrs.length ? arrs[arrs.length - 1].t : null, tour = a1 !== null ? a1 - d0 : null;
+        const segs = []; let s0 = null;
+        ev.forEach(x => { if (x.e === 'Depart' && s0 === null) s0 = x.t; else if (x.e === 'Arrive' && s0 !== null) { segs.push([s0, x.t]); s0 = null; } });
+        if (s0 !== null) segs.push([s0, 24 * 60]);
+        const hor = (code, comment, detail) => add('HOR', { route, customer: '', address: '', bordereau: '', hwbs: [], ref: '', checkpoint: '', count: 1, xkey: code, comment, detail, tl, pause, amp, tour });
+        if (open !== null) hor('POPEN', 'Pause jamais fermée', 'Pause commencée à ' + hhmm(open) + ', aucune fin de pause enregistrée');
+        if (amp >= H.ampMin && pause < H.pauseMin) hor('PMIN', pause ? 'Pause de ' + pause + ' min' : 'Aucune pause déclarée', 'Moins de ' + H.pauseMin + ' min de pause pour ' + dur(amp) + ' de présence (' + hhmm(t0) + ' – ' + hhmm(t1) + ')');
+        if (tour !== null && pause > tour) hor('PLONG', 'Pauses plus longues que la tournée', dur(pause) + ' de pause en ' + brk.length + ' fois pour ' + dur(tour) + ' de tournée : une pause n\'a sans doute pas été fermée');
+        else if (pause >= H.pauseLong) hor('PLONG', 'Pause de ' + dur(pause), brk.length + ' pause' + (brk.length > 1 ? 's' : '') + ' : ' + brk.map(b => hhmm(b[0]) + '–' + hhmm(b[1])).join(', '));
+        if (a1 !== null && !debs.length) hor('NODEB', 'Retour sans debrief', 'Retour à ' + hhmm(a1) + ', aucun debrief enregistré');
+        else if (a1 !== null && debs[debs.length - 1].t - a1 > H.debTard) { const db = debs[debs.length - 1]; hor('DEBT', 'Debrief ' + dur(db.t - a1) + ' après le retour', 'Retour à ' + hhmm(a1) + ', debrief à ' + hhmm(db.t) + (db.by ? ' par ' + db.by : '')); }
+        const sc = (scans[route] || []).slice().sort((p, q) => p.t - q.t);
+        if (sc.length) {
+          let w = null;
+          segs.forEach(([a, b]) => {
+            const pts = [a].concat(sc.map(x => x.t).filter(t => t >= a && t <= b), [b]);
+            for (let i = 1; i < pts.length; i++) {
+              const g0 = pts[i - 1], g1 = pts[i], ov = brk.reduce((n, [x, y]) => n + Math.max(0, Math.min(y, g1) - Math.max(x, g0)), 0), net = g1 - g0 - ov;
+              if (!w || net > w.net) w = { g0, g1, net, ov, first: i === 1, last: i === pts.length - 1 && b < 24 * 60 };
+            }
+          });
+          if (w && w.net > H.sansScan) hor('SCAN', 'Aucun scan pendant ' + dur(w.net), 'Entre ' + hhmm(w.g0) + (w.first ? ' (départ)' : '') + ' et ' + hhmm(w.g1) + (w.last ? ' (retour)' : '') + (w.ov ? ', ' + dur(w.ov) + ' de pause déclarée déduite' : ', aucune pause déclarée'));
+          const dep = sc.filter(x => /^(NH|CA|NR)$/.test(x.cp) && !segs.some(([a, b]) => x.t >= a && x.t <= b));
+          if (dep.length) hor('DEPOT', dep.length > 1 ? dep.length + ' échecs scannés au dépôt' : 'Échec scanné au dépôt', dep.map(x => x.cp + ' à ' + hhmm(x.t)).join(', ') + ' : en dehors de la tournée (avant le départ ou après le retour)');
+        }
+      });
+    }
+
     // 3. Route en /A : une seule anomalie par route
     const ra = new Map();
     for (const r of [].concat(NR, DB, FP, DLV, PCK)) {
@@ -406,14 +500,14 @@ const CD = (() => {
         g.members = (g.members || []).concat(a.members || []);
         if (a.near && a.near.length) g.near = (g.near || []).concat(a.near).slice(0, 10);
         for (const h of a.hwbs || []) if (!g.hwbs.includes(h)) g.hwbs.push(h);
-        if (type === 'SIGN' || type === 'AUTH' || type === 'ODD' || type === 'PRSO' || /^PR(SD|AU|MD)$/.test(type) || type === 'DEX') g.bordereau = g.hwbs.join(', ');
+        if (type === 'SIGN' || type === 'AUTH' || type === 'ODD' || type === 'PRSO' || /^PR(SD|AU|MD)$/.test(type) || type === 'DEX' || type === 'SAFE') g.bordereau = g.hwbs.join(', ');
         if (a.cpc) for (const c of Object.keys(a.cpc)) g.cpc[c] = (g.cpc[c] || 0) + a.cpc[c];
       }
       for (let i = anomalies.length - 1; i >= 0; i--) if (absorbed.has(anomalies[i].id)) anomalies.splice(i, 1);
       out.forEach(a => { delete a._pa; delete a._n; });
     };
     mergeType('DB', {}); mergeType('SIGN', { sig: true }); mergeType('AUTH', { sig: true }); mergeType('GEO', { sameName: true }); mergeType('ODD', { sameName: true }); mergeType('PRSO', { sameName: true });
-    mergeType('PRSD', { sameName: true, cmt: true }); mergeType('PRAU', { sameName: true, cmt: true }); mergeType('PRMD', { sameName: true, cmt: true }); mergeType('DEX', { sameName: true, cmt: true });
+    mergeType('PRSD', { sameName: true, cmt: true }); mergeType('PRAU', { sameName: true, cmt: true }); mergeType('PRMD', { sameName: true, cmt: true }); mergeType('DEX', { sameName: true, cmt: true }); mergeType('SAFE', { sameName: true });
     anomalies.filter(a => a.type === 'GEO').forEach(a => { a.checkpoint = Object.keys(a.cpc).join(' / '); a.cpsText = Object.keys(a.cpc).map(c => c + (a.cpc[c] > 1 ? ' ×' + a.cpc[c] : '')).join(' · '); });
     anomalies.forEach(a => { a.routeLabel = a.routes ? [...new Set(a.routes.map(routeBase))].join(', ') : routeBase(a.route); });
     const notes = (data.notes || []).map(n => Object.assign({}, n, { routeLabel: routeBase(n.route) }));
@@ -452,7 +546,7 @@ const CD = (() => {
     return null;
   }
 
-  return { analyse, toObjects, parseNotes, parsePartners, parseMeta, parseLivreurs, authIssue, addrParse, addrMatch, nameParse, signerIssue, routeBase, routeSuffix, clean };
+  return { analyse, toObjects, parseNotes, parsePartners, parseRouteStatus, parseTotals, totSum, parseMeta, parseLivreurs, authIssue, addrParse, addrMatch, nameParse, signerIssue, routeBase, routeSuffix, clean };
 })();
 
 
@@ -600,12 +694,14 @@ var SECTIONS=[
  {type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'PRMD',ic:'boxx',title:'Relais malgré la demande',desc:'Le client avait demandé autre chose (autre jour, voisin, sans signature…), le colis a été remis en point relais.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA…) de l\'export DEL Exceptions.',cols:['route','customer','address','cp','bord','why','cmt','st']},
+ {type:'SAFE',ic:'home',title:'Lieu sûr sans accord',desc:'Colis déposé en lieu sûr (SAFE PLACE) sans consigne LISP ou « Leave in safe place » du client, ni ODD « sans signature ».',cols:['route','customer','address','bord','cmt','st']},
+ {type:'HOR',ic:'clock',title:'Horaires de tournée',desc:'Onglet Route Status du Rapport : pause de moins de 30 min, trop longue ou jamais fermée, retour sans debrief, debrief tardif, temps sans scan hors pause, échecs scannés au dépôt.',cols:['route','why','det','cmt','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
 ];
 /* ODD / PR sans ODD : règles en cours de validation, analyse désactivée (CD.analyse(…, {odd:true}) pour la réactiver) */
 var ODD_ON=false;
 if(!ODD_ON) SECTIONS=SECTIONS.filter(function(x){return x.type!=='ODD'&&x.type!=='PRSO';});
-var HEAD={route:'Route',customer:'Nom du client',address:'Adresse',bord:'Bordereau (HWB)',cp:'Checkpoint',why:'Anomalie',sig:'Signataire',rem:'Mention',phone:'Téléphone',lines:'Lignes concernées',tw:'Écart TW',cmt:'Commentaire',st:'Statut'};
+var HEAD={route:'Route',customer:'Nom du client',address:'Adresse',bord:'Bordereau (HWB)',cp:'Checkpoint',why:'Anomalie',sig:'Signataire',rem:'Mention',phone:'Téléphone',lines:'Lignes concernées',tw:'Écart TW',det:'Détail',time:'Heure',cmt:'Commentaire',st:'Statut'};
 /* colonnes des exports : Excel (avec statut) et mail (sans statut) */
 var CV={
  route:['Route',function(a){return a.routeLabel;}],
@@ -619,12 +715,14 @@ var CV={
  phone:['Téléphone',function(a){return a.phone||'';}],
  rem:['Mention',function(a){return a.signataire||'';}],
  why:['Anomalie',function(a){return a.comment+((a.type==='SIGN'||a.type==='AUTH')&&a.count>1?' ('+a.count+' colis)':'');}],
+ det:['Détail',function(a){return a.detail||'';}],
+ time:['Heure',function(a){return a.time||'';}],
  lines:['Lignes concernées',function(a){return a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis';}],
  status:['Statut',function(a){var s=dec(a).status;return s==='confirmed'?'Confirmée':(s==='check'?'À vérifier':'À statuer');}],
  cmt:['Commentaire',function(a){return dec(a).comment||'';}]
 };
-var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ODD:['route','partner','customer','address','bord','why','status','cmt'],PRSO:['route','partner','customer','address','bord','why','status','cmt'],PRSD:['route','partner','customer','address','bord','why','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],PRMD:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
-var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ODD:['route','customer','address','bord','why','cmt'],PRSO:['route','customer','address','bord','why','cmt'],PRSD:['route','customer','address','bord','why','cmt'],PRAU:['route','customer','address','bord','why','cmt'],PRMD:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],ROUTEA:['route','lines','cmt']};
+var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ODD:['route','partner','customer','address','bord','why','status','cmt'],PRSO:['route','partner','customer','address','bord','why','status','cmt'],PRSD:['route','partner','customer','address','bord','why','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],PRMD:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],SAFE:['route','partner','customer','address','bord','time','status','cmt'],HOR:['route','partner','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
+var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ODD:['route','customer','address','bord','why','cmt'],PRSO:['route','customer','address','bord','why','cmt'],PRSD:['route','customer','address','bord','why','cmt'],PRAU:['route','customer','address','bord','why','cmt'],PRMD:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],SAFE:['route','customer','address','bord','time','cmt'],HOR:['route','why','det','cmt'],ROUTEA:['route','lines','cmt']};
 
 var resetArm=false, resetT=null, loading=false, files=[], result=null, showExc={}, uid=0, view='work', errs=[], groupBy='route', showFiles=true;
 function persist(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
@@ -701,7 +799,7 @@ function readFile0(f){
     if(!window.XLSX) throw new Error("la bibliothèque de lecture Excel n'a pas pu se charger (connexion bloquée ?)");
     var wb=XLSX.read(buf,{type:'array'});
     var aoaOf=function(n){return XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});};
-    if(wb.SheetNames.indexOf('Route Notes')>=0){ var a=aoaOf('Route Notes'); var pt={}; if(wb.SheetNames.indexOf('Route Status')>=0) pt=CD.parsePartners(aoaOf('Route Status')); return {id:++uid,name:f.name,kind:'DEBRIEF',notes:CD.parseNotes(a),partners:pt,meta:CD.parseMeta(a,f.name)}; }
+    if(wb.SheetNames.indexOf('Route Notes')>=0){ var a=aoaOf('Route Notes'); var pt={}; if(wb.SheetNames.indexOf('Route Status')>=0) pt=CD.parsePartners(aoaOf('Route Status')); var rs=wb.SheetNames.indexOf('Route Status')>=0?CD.parseRouteStatus(aoaOf('Route Status')):{}, tot=CD.parseTotals(function(n){return wb.SheetNames.indexOf(n)>=0?aoaOf(n):null;}); return {id:++uid,name:f.name,kind:'DEBRIEF',notes:CD.parseNotes(a),partners:pt,rs:rs,tot:tot,meta:CD.parseMeta(a,f.name)}; }
     var sn=wb.SheetNames[0], rows=CD.toObjects(aoaOf(sn)).rows, kind=classify(sn,f.name,rows);
     if(kind==='UNK'){ var lb=CD.parseLivreurs(wb.SheetNames,aoaOf); if(lb) return {id:++uid,name:f.name,kind:'LB',lb:lb}; }
     return {id:++uid,name:f.name,kind:kind,rows:rows,meta:CD.parseMeta([],f.name)};
@@ -739,9 +837,10 @@ function checks(){
   list.push((has('NR')||has('FP'))?{s:'ok',d:''}:{s:'nt',d:'NR et FP absents.'});
   list.push(has('HO')?{s:'ok',d:''}:{s:'nt',d:'DEL Handed Over absent.'});
   list.push(has('DEX')?{s:'ok',d:''}:{s:'nt',d:'DEL Exceptions absent.'});
+  list.push(files.some(function(f){return f.kind==='DEBRIEF'&&(mode==='day'||(f.rs&&Object.keys(f.rs).length));})?{s:'ok',d:''}:{s:'nt',d:'Rapport de Debrief absent.'});
   return list;
 }
-function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ODD:1,PRSO:1,ROUTEA:2,TW:3,GEO:3,PRSD:4,PRAU:4,PRMD:4,DEX:5}[type]].s!=='nt';}
+function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ODD:1,PRSO:1,ROUTEA:2,TW:3,GEO:3,PRSD:4,PRAU:4,PRMD:4,DEX:5,SAFE:1,HOR:6}[type]].s!=='nt';}
 function partialMsg(type){
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
@@ -771,6 +870,8 @@ function cell(col,a,o){
     case 'sig': return '<td class="sig">'+esc(a.signataire)+'</td>';
     case 'cmt': return '<td class="cmt">'+(d.comment?'<div class="usernote">'+esc(d.comment)+'</div>':'')+'</td>';
     case 'st': return '<td>'+stPill(d)+'</td>';
+    case 'det': return '<td>'+esc(a.detail||'')+'</td>';
+    case 'time': return '<td class="mono">'+esc(a.time||'')+'</td>';
   }
   return '<td></td>';
 }
@@ -801,18 +902,20 @@ function rowHTML(a){
   var h='<div class="card hascat'+stCls(d)+(dirtyIds[a.id]?' sync':'')+'" data-id="'+esc(a.id)+'" tabindex="0">'+rcat(a.routeLabel)+
     '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
   var rl=/^PR(SD|AU|MD)$/.test(a.type), dx=a.type==='DEX';
-  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='ODD'||a.type==='PRSO'||rl||dx) h+='<div class="m">'+esc(a.address)+'</div>';
+  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='ODD'||a.type==='PRSO'||rl||dx||a.type==='SAFE') h+='<div class="m">'+esc(a.address)+'</div>';
+  if(a.type==='HOR') h+='<div class="m">'+esc(a.detail)+'</div>';
   if(a.type==='ODD'||a.type==='PRSO'||rl) h+='<div class="m">'+esc(a.comment)+'</div>';
   if(dx){ h+='<div class="m">'+esc(a.remark||'Sans motif')+'</div>'; if(a.dem) h+='<div class="m">Demande du client : <b>'+esc(a.dem)+'</b></div>'; if(a.hc) h+='<div class="m">Hors créneau : <b>'+esc(a.hc)+'</b></div>'; if(a.autoExc) h+='<div class="m mu">Excusé d\'office : '+esc(a.autoExc)+'</div>'; }
   if(a.type==='SIGN') h+='<div class="m">Signataire : <b>'+esc(a.signataire)+'</b></div>';
   if(a.type==='AUTH') h+='<div class="m">'+esc(a.phone||'—')+'</div>';
-  if((a.type==='AUTH'||a.type==='SIGN'||a.type==='ODD'||a.type==='PRSO'||rl||dx)&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
+  if((a.type==='AUTH'||a.type==='SIGN'||a.type==='ODD'||a.type==='PRSO'||rl||dx||a.type==='SAFE')&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
   if(a.type==='ROUTEA') h+='<div class="m">'+a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis</div>';
   if(d.comment) h+='<div class="usernote">'+esc(d.comment)+'</div>';
   var foot='';
   if(a.type==='TW') foot+='<span class="tag u">'+esc(a.twDiff)+'</span><span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+'</span>';
   if(a.type==='DB'&&a.near) foot+=a.near.length?'<span class="tag wn" title="Lignes NR, FP ou PU Completed qui ressemblent : clique pour les voir">'+a.near.length+' ligne'+(a.near.length>1?'s':'')+' proche'+(a.near.length>1?'s':'')+'</span>':'<span class="tag ok" title="Aucune ligne ne ressemble">Aucune proche</span>';
   if(dx){ foot+='<span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+(a.time?' · '+esc(a.time):'')+'</span>'; if(a.dem) foot+='<span class="tag u">Demande non suivie</span>'; if(a.hc) foot+='<span class="tag u">Hors créneau</span>'; if(a.aj) foot+='<span class="tag wn">À justifier</span>'; }
+  if(a.type==='SAFE') foot+='<span class="tag go" title="Livraison">OK'+(a.time?' · '+esc(a.time):'')+'</span>'+(a.product?'<span class="tag" title="Produit">'+esc(a.product)+'</span>':'');
   if(rl&&a.relais) foot+='<span class="tag go" title="Point relais du dépôt">'+esc(a.relais)+(a.time?' · '+esc(a.time):'')+'</span>';
   if(rl&&a.pro) foot+='<span class="tag wn" title="Colonne Proactive = Yes dans l\'export">Proactif</span>';
   if(a.type==='GEO') foot+=String(a.checkpoint).split(' / ').map(function(c){return '<span class="tag go">'+esc(c)+'</span>';}).join('');
@@ -923,7 +1026,7 @@ function repContent(key){
   SECTIONS.forEach(function(s){
     var list=mailList(s); if(!list.length) return; any=true;
     var cols=MCOLS[s.type].filter(function(k){return k!=='route';});
-    if(s.type!=='ROUTEA'&&s.type!=='AUTH'&&cols.indexOf('bord')<0) cols.splice(cols.indexOf('cmt')<0?cols.length:cols.indexOf('cmt'),0,'bord');
+    if(s.type!=='ROUTEA'&&s.type!=='AUTH'&&s.type!=='HOR'&&cols.indexOf('bord')<0) cols.splice(cols.indexOf('cmt')<0?cols.length:cols.indexOf('cmt'),0,'bord');
     h+='<h2 class="rsec">'+dico(s.ic)+'<span class="u">'+esc(s.title+(s.type==='TW'?' — tolérance '+twLabel():''))+'</span> <span class="tag">('+list.length+')</span></h2>';
     byRoute(list,function(a){return a.routeLabel;}).forEach(function(rg){
       var l=rg[1], cc=cols.filter(function(k){return k!=='cmt'||l.some(function(a){return dec(a).comment;});});
@@ -984,6 +1087,8 @@ function openModal(id){
   if(a.type==='DEX'){ rows.push(['Checkpoint',a.checkpoint+(a.time?' à '+a.time:'')]); rows.push(['Motif',a.remark||'—']); rows.push(['Demande du client',a.ins||'Aucune']); if(a.tw||a.twDiff) rows.push(['Créneau du client',(a.tw||'—')+(a.twDiff?' (écart '+a.twDiff+')':'')]); if(a.autoExc) rows.push(['Excusé d\'office',a.autoExc]); }
   if(/^PR(SD|AU|MD)$/.test(a.type)){ rows.push(['Déposé au relais',(a.relais||'—')+(a.time?' à '+a.time:'')]); rows.push(['Demande du client',a.ins||'Aucune']); if(a.pro) rows.push(['Proactive','Oui']); }
   if(a.type==='GEO') rows.push(['Lignes',a.cpsText]);
+  if(a.type==='SAFE'){ rows.push(['Livré à',a.time||'—']); rows.push(['Consigne du client',a.ins||'Aucune']); }
+  if(a.type==='HOR'){ rows.push(['Constat',a.detail||'—']); rows.push(['Horaires du jour',a.tl||'—']); }
   rows.push(['Anomalie',a.comment+(a.type==='ROUTEA'?' ('+a.stops+' arrêt'+(a.stops>1?'s':'')+', '+a.parcels+' colis)':'')]);
   $('#m-dl').innerHTML=rows.map(function(r){var v=r[0]==='Bordereau'?hwbLinks(a.hwbs):(r[0]==='Anomalie'?'<span class="tag u">'+esc(r[1])+'</span>':esc(r[1])); return '<dt>'+esc(r[0])+'</dt><dd>'+v+'</dd>';}).join('');
   var x='';
@@ -1065,7 +1170,7 @@ function buildXlsx(){
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
-  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ODD:'ODD non respectés',PRSO:'PR sans ODD',PRSD:'Relais sans demande',PRAU:'Autre relais',PRMD:'Relais malgré la demande',DEX:'Échecs de livraison',ROUTEA:'Route en A'};
+  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ODD:'ODD non respectés',PRSO:'PR sans ODD',PRSD:'Relais sans demande',PRAU:'Autre relais',PRMD:'Relais malgré la demande',DEX:'Échecs de livraison',SAFE:'Lieu sûr sans accord',HOR:'Horaires de tournée',ROUTEA:'Route en A'};
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){
     var cols=XCOLS[s.type], rows=[cols.map(function(k){return CV[k][0];})];
     listOf(s).forEach(function(a){rows.push(cols.map(function(k){return CV[k][1](a);}));});
@@ -1124,7 +1229,7 @@ function repMailHTML(key,cp){
   SECTIONS.forEach(function(s){
     var list=mailList(s); if(!list.length) return; any=true;
     var cols=MCOLS[s.type].filter(function(k){return k!=='route';});
-    if(s.type!=='ROUTEA'&&s.type!=='AUTH'&&cols.indexOf('bord')<0) cols.splice(cols.indexOf('cmt')<0?cols.length:cols.indexOf('cmt'),0,'bord');
+    if(s.type!=='ROUTEA'&&s.type!=='AUTH'&&s.type!=='HOR'&&cols.indexOf('bord')<0) cols.splice(cols.indexOf('cmt')<0?cols.length:cols.indexOf('cmt'),0,'bord');
     h+=sec(s.title+(s.type==='TW'?' — tolérance '+twLabel():''),list.length);
     byRoute(list,function(a){return a.routeLabel;}).forEach(function(rg){
       var l=rg[1], cc=cols.filter(function(k){return k!=='cmt'||l.some(function(a){return dec(a).comment;});});
@@ -1197,10 +1302,10 @@ var prBusy=false;
 function prList(){ try{ return (typeof cache!=='undefined'&&cache.PR)||[]; }catch(e){ return []; } }
 function prLoad(){ try{ if(typeof cache!=='undefined'&&!cache.PR&&!prBusy&&window.ME&&ME.rights&&ME.rights.PR){ prBusy=true; api('list',{module:'PR',archives:false}).then(function(r){ cache.PR=r; prBusy=false; if(result&&files.length) run(); },function(){ prBusy=false; }); } }catch(e){ prBusy=false; } }
 function run(){
-  var d={NR:[],DB:[],FP:[],DLV:[],PCK:[],HO:[],DEX:[],notes:[]};
-  files.forEach(function(f){ if(f.kind==='DEBRIEF') d.notes=d.notes.concat(f.notes); else if(d[f.kind]) d[f.kind]=d[f.kind].concat(f.rows); });
+  var d={NR:[],DB:[],FP:[],DLV:[],PCK:[],HO:[],DEX:[],notes:[],RS:{}};
+  files.forEach(function(f){ if(f.kind==='DEBRIEF'){ d.notes=d.notes.concat(f.notes); if(f.rs) Object.keys(f.rs).forEach(function(r){ if(!d.RS[r]) d.RS[r]=f.rs[r]; }); } else if(d[f.kind]) d[f.kind]=d[f.kind].concat(f.rows); });
   prLoad();
-  result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{pr:prList()}) : null;
+  result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{pr:prList(),hor:horS()}) : null;
   if(!files.length||!result){view='work';showFiles=true;}
   render();
 }
@@ -1219,7 +1324,7 @@ function collect(complet){
   var line=function(f,route,c,ad,ref,rem){ if(!route) return; get(route).l.push({f:f,c:c,ad:ad,ref:String(ref||''),m:C(rem).slice(0,40)}); };
   var dec_=function(v){return String(v==null?'':v).replace(/&apos;|&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');};
   files.forEach(function(f){
-    if(f.kind==='DEBRIEF'){ Object.keys(f.partners||{}).forEach(function(r){get(r);}); return; }
+    if(f.kind==='DEBRIEF'){ Object.keys(f.partners||{}).forEach(function(r){get(r);}); Object.keys(f.tot||{}).forEach(function(r){get(r).t=f.tot[r];}); return; }
     if(!f.rows||f.kind==='UNK'||f.kind==='MP') return;
     f.rows.forEach(function(r){
       if(!String(r['Shipper']||r['Customer']||r['Address']||'').trim()) return;
@@ -1240,7 +1345,7 @@ function collect(complet){
 function sameAnomaly(x,y){
   if(x.type!==y.type) return false;
   if(keyOf(x)===keyOf(y)) return true;
-  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&x.type!=='ODD'&&x.type!=='PRSO'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX')) return false;
+  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&x.type!=='ODD'&&x.type!=='PRSO'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX'&&x.type!=='SAFE')) return false;
   if((x.signataire||'')!==(y.signataire||'')) return false;
   var k={}; x.members.forEach(function(m){k[mKey(m)]=1;}); return y.members.some(function(m){return k[mKey(m)];});
 }
@@ -1248,13 +1353,13 @@ function union(a,b,key){var seen={}, out=[]; (a||[]).concat(b||[]).forEach(funct
 function merge(old,neu){
   var o=JSON.parse(JSON.stringify(old));
   o.s=Object.assign({},o.s,neu.s); o.ok=o.ok||neu.ok; o.fac=o.fac||neu.fac; o.p=(o.p&&o.p.name)?o.p:neu.p;
-  o.l=union(o.l,neu.l,lineKey); o.n=union(o.n,neu.n,noteKey);
+  o.l=union(o.l,neu.l,lineKey); o.n=union(o.n,neu.n,noteKey); o.t=neu.t||o.t;
   neu.a.forEach(function(a){
     var e=o.a.filter(function(x){return sameAnomaly(x,a);})[0];
     if(!e){o.a.push(a);return;}
     if(a.near){e.near=union(e.near,a.near,function(n){return [n.src,C(n.customer),C(n.address)].join('|');}).slice(0,10);}
     if(a.members){e.members=union(e.members,a.members,mKey); if(e.type==='GEO'){e.cpc={}; e.members.forEach(function(m){e.cpc[m.cp]=(e.cpc[m.cp]||0)+1;}); e.checkpoint=Object.keys(e.cpc).join(' / '); e.cpsText=Object.keys(e.cpc).map(function(c){return c+(e.cpc[c]>1?' ×'+e.cpc[c]:'');}).join(' · '); e.count=e.members.length;}}
-    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'||e.type==='ODD'||e.type==='PRSO'||/^PR(SD|AU|MD)$/.test(e.type)||e.type==='DEX'){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
+    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'||e.type==='ODD'||e.type==='PRSO'||/^PR(SD|AU|MD)$/.test(e.type)||e.type==='DEX'||e.type==='SAFE'){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
     if(a.items){e.items=union(e.items,a.items,function(i){return [i.cp,i.hwb,C(i.customer),C(i.address)].join('|');}); e.parcels=e.count=e.items.length; e.stops=new Set(e.items.map(function(i){return i.customer+'|'+i.address;})).size;}
     e.d=e.d||{};
     if(a.d&&a.d.status&&!a.d.auto){e.d.status=a.d.status;delete e.d.auto;}
@@ -1284,9 +1389,10 @@ function stats(d){
   if(d.ok||(d.s.NR&&d.s.FP&&d.s.DB)) st.pu=n;
   st.cf={};
   d.a.forEach(function(a){ var e=effective(a); if(e!=='excused') st.an[a.type]=(st.an[a.type]||0)+1; if(e==='confirmed') st.cf[a.type]=(st.cf[a.type]||0)+1; });
+  if(d.t) st.t=CD.totSum(d.t);
   return st;
 }
-function toRow(route,d){ var p=d.p||{}; return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:'',nh:'',ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p})}; }
+function toRow(route,d){ var p=d.p||{}, x=CD.totSum(d.t); return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:x?x.vol:'',nh:x?x.nh:'',ca:x?x.ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p,t:d.t})}; }
 function parseData(r){ var d={}; try{d=JSON.parse(r.data||'{}')||{};}catch(e){} d.a=d.a||[];d.l=d.l||[];d.n=d.n||[];d.s=d.s||{}; return d; }
 var fdate=function(d){return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';};
 var jour=function(d){return d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';};
@@ -1455,7 +1561,7 @@ function daySum(A,f){ return function(d){ var l=Object.values(A.routes).map(func
 function cfOf(x,t){ return x&&x.st&&x.st.cf?(x.st.cf[t]||0):null; }
 function daySumCf(A,t){ return function(d){ var l=Object.values(A.routes).map(function(r){return r.days[d];}).filter(function(x){return x&&x.pu!==null&&cfOf(x,t)!==null;}); return l.length?l.reduce(function(n,x){return n+cfOf(x,t);},0):null; }; }
 function cfTotal(x){ return x&&x.st&&x.st.cf?Object.keys(x.st.cf).reduce(function(n,k){return n+(x.st.cf[k]||0);},0):null; }
-var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRSD','PRAU','PRMD','DEX'].concat(ODD_ON?['ODD','PRSO']:[]);
+var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRSD','PRAU','PRMD','DEX','SAFE','HOR'].concat(ODD_ON?['ODD','PRSO']:[]);
 function chart(dates,vals,label){
   var have=vals.filter(function(v){return v!==null;});
   if(!have.length) return '<div class="empty">Pas encore de données.</div>';
@@ -1576,10 +1682,10 @@ function routesView(){
   var l=Object.values(A.routes).map(function(r){return {r:r,x:r.days[D]&&r.days[D].pu!==null?r.days[D]:null};});
   l.sort(function(p,q){return (q.x?q.x.score:-1)-(p.x?p.x.score:-1)||p.r.route.localeCompare(q.r.route);});
   if(!selRoute||!A.routes[selRoute]) selRoute=l[0]?l[0].r.route:'';
-  var h='<div class="split"><section class="zone panel"><div class="zh"><h2>Routes</h2><span class="mu">classées par note de surveillance</span></div><div class="tw"><table class="simple"><thead><tr><th>Route</th><th>Note</th><th>Statut</th><th>PU</th><th>J-1</th><th>S-1</th><th>Confirmées</th><th>Motif principal</th></tr></thead><tbody>';
+  var h='<div class="split"><section class="zone panel"><div class="zh"><h2>Routes</h2><span class="mu">classées par note de surveillance</span></div><div class="tw"><table class="simple"><thead><tr><th>Route</th><th>Note</th><th>Statut</th><th>PU</th><th title="PU loupés / ramasses du jour (Rapport)">Taux</th><th title="Absents / fermés (Rapport)">NH / CA</th><th>J-1</th><th>S-1</th><th>Confirmées</th><th>Motif principal</th></tr></thead><tbody>';
   l.forEach(function(o){
     var r=o.r, c=AN.compare(function(d){var x=r.days[d]; return x?x.pu:null;},A.dates,D), x=o.x;
-    h+='<tr data-route="'+esc(r.route)+'" tabindex="0" class="pick'+(selRoute===r.route?' sel':'')+'"><td><b>'+esc(r.route)+'</b>'+(r.partner||livOf(r.route)?'<div class="mu">'+esc([r.partner,livOf(r.route)].filter(Boolean).join(' · '))+'</div>':'')+'</td><td>'+(x?'<span class="score s'+(x.score>=60?3:x.score>=35?2:1)+'">'+x.score+'</span>':'—')+'</td><td>'+badge(x)+'</td><td><b>'+AN.fmt(c.cur)+'</b></td><td>'+delta(c.cur,c.j1)+'</td><td>'+delta(c.cur,c.s1)+'</td><td>'+(x&&cfTotal(x)!==null?(cfTotal(x)?'<span class="tag u">'+cfTotal(x)+'</span>':'0'):'—')+'</td><td>'+esc(x?topMotif(x):'—')+'</td></tr>';
+    h+='<tr data-route="'+esc(r.route)+'" tabindex="0" class="pick'+(selRoute===r.route?' sel':'')+'"><td><b>'+esc(r.route)+'</b>'+(r.partner||livOf(r.route)?'<div class="mu">'+esc([r.partner,livOf(r.route)].filter(Boolean).join(' · '))+'</div>':'')+'</td><td>'+(x?'<span class="score s'+(x.score>=60?3:x.score>=35?2:1)+'">'+x.score+'</span>':'—')+'</td><td>'+badge(x)+'</td><td><b>'+AN.fmt(c.cur)+'</b></td>'+totTds(x)+'<td>'+delta(c.cur,c.j1)+'</td><td>'+delta(c.cur,c.s1)+'</td><td>'+(x&&cfTotal(x)!==null?(cfTotal(x)?'<span class="tag u">'+cfTotal(x)+'</span>':'0'):'—')+'</td><td>'+esc(x?topMotif(x):'—')+'</td></tr>';
   });
   h+='</tbody></table></div></section>';
   var r=A.routes[selRoute];
@@ -1590,9 +1696,44 @@ function routesView(){
     h+='<h3 class="rh">PU loupés par journée</h3>'+chart(dts,dts.map(function(d){var y=r.days[d];return y?y.pu:null;}),'PU loupés de la route '+r.route);
     h+='<h3 class="rh">Motifs au '+fdate(D)+'</h3>'+motifTable(dts,function(d){var y=r.days[d];return y&&y.pu!==null?y.motifs:null;},D,A.S,false);
     h+='<h3 class="rh">Changements de statut</h3>'+eventsHTML(r.events.filter(function(e){return e.date<=D;}).slice().reverse(),false);
+    if(x&&x.st&&x.st.t){ var tt=x.st.t; h+='<h3 class="rh">Totaux du Rapport au '+fdate(D)+'</h3><div class="tb">'+[['Livrés',tt.liv],['En relais',tt.ho],['NH',tt.nh],['CA',tt.ca],['ND',tt.nd],['Ramasses faites',tt.pu],['NR',tt.nr],['FP',tt.fp],['DB',tt.db]].map(function(z){return '<span class="tag'+(z[1]&&/^(NH|CA|ND|NR|FP)$/.test(z[0])?' wn':'')+'">'+z[0]+' : '+z[1]+'</span>';}).join('')+'</div>'; }
     h+='<h3 class="rh">Autres anomalies au '+fdate(D)+'</h3><div class="tb">'+(x&&x.st.an?SECTIONS.map(function(s){var n=x.st.an[s.type]||0, cf=x.st.cf?(x.st.cf[s.type]||0):0; return '<span class="tag '+TG[n?'wn':'nt']+'">'+esc(s.title)+' : '+n+(cf?' · '+cf+' confirmée'+(cf>1?'s':''):'')+'</span>';}).join(''):'<span class="mu">pas de données</span>')+'</div></section>';
   }
-  return h+'</div>';
+  return h+'</div>'+partnerTable(D);
+}
+function totTds(x){
+  if(!x) return '<td>—</td><td>—</td>';
+  return '<td>'+(x.rate!==null&&x.rate!==undefined?AN.fmt(x.rate)+' %<div class="mu">'+x.vol+' ramasse'+(x.vol>1?'s':'')+'</div>':'—')+'</td><td>'+(x.nh!==null||x.ca!==null?(x.nh||0)+' / '+(x.ca||0):'—')+'</td>';
+}
+/* totaux du Rapport par sous-traitant (livreurs DHL ensemble), pour Perf dialog */
+var PCOLS=[['routes','Routes'],['liv','Livrés'],['ho','En relais'],['nh','NH'],['ca','CA'],['nd','ND'],['pu','Ramasses'],['nr','NR'],['fp','FP'],['db','DB'],['miss','PU loupés'],['cf','Anomalies confirmées']];
+function partnerRows(D){
+  var g={}, o=[];
+  (IDX||[]).forEach(function(r){
+    if(r.date!==D) return;
+    var st={}; try{ st=typeof r.stats==='string'?JSON.parse(r.stats||'{}'):(r.stats||{}); }catch(e){ st={}; }
+    var k=r.kind==='L'?'Livreurs DHL':(r.partenaire||'Sans sous-traitant');
+    var x=g[k]; if(!x){ x=g[k]={n:k,routes:0,tot:0,miss:0,cf:0,liv:0,ho:0,nh:0,ca:0,nd:0,pu:0,nr:0,fp:0,db:0}; o.push(x); }
+    x.routes++;
+    if(st.t){ x.tot++; ['liv','ho','nh','ca','nd','pu','nr','fp','db'].forEach(function(f){ x[f]+=+st.t[f]||0; }); }
+    if(st.pu!==null&&st.pu!==undefined) x.miss+=+st.pu||0;
+    if(st.cf) Object.keys(st.cf).forEach(function(t){ x.cf+=+st.cf[t]||0; });
+  });
+  return o.sort(function(a,b){ return (a.n==='Livreurs DHL')-(b.n==='Livreurs DHL')||b.routes-a.routes||a.n.localeCompare(b.n); });
+}
+function partnerTable(D){
+  var o=partnerRows(D); if(!o.length) return '';
+  var tot=o.some(function(x){return x.tot;});
+  var h='<section class="zone panel"><div class="zh"><h2>Par sous-traitant au '+fdate(D)+'</h2><div class="tb"><button type="button" class="s" id="pcopy" title="Copier le tableau pour Perf dialog">Copier</button></div></div>';
+  if(!tot) h+='<div class="mu" style="margin-bottom:6px">Les totaux du Rapport (livrés, relais, NH, CA, ramasses) s\'affichent pour les journées enregistrées avec le Rapport de Debrief, à partir de la v4.293.</div>';
+  h+='<div class="tw"><table class="simple"><thead><tr><th>Sous-traitant</th>'+PCOLS.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'</tr></thead><tbody>'+
+    o.map(function(x){ return '<tr><td><b>'+esc(x.n)+'</b></td>'+PCOLS.map(function(c){ var v=x[c[0]]; var noT=!x.tot&&/^(liv|ho|nh|ca|nd|pu|nr|fp|db)$/.test(c[0]); return '<td>'+(noT?'—':v)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></section>';
+  return h;
+}
+function copyPartners(){
+  var o=partnerRows(anDate); if(!o.length) return;
+  var t=['Sous-traitant'].concat(PCOLS.map(function(c){return c[1];})).join('\t')+'\n'+o.map(function(x){ return [x.n].concat(PCOLS.map(function(c){ return !x.tot&&/^(liv|ho|nh|ca|nd|pu|nr|fp|db)$/.test(c[0])?'':x[c[0]]; })).join('\t'); }).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ toast('Tableau copié : colle-le dans Perf dialog ou Excel'); },function(){ toast('Copie impossible sur cet appareil'); });
 }
 function motifsView(){
   var A=an(), D=anDate;
@@ -1610,9 +1751,13 @@ function motifsView(){
   return h+'<section class="zone panel"><div class="zh"><h2>Anomalies confirmées, toutes routes</h2></div>'+motifTable(A.dates,getCf,D,A.S,false,'Anomalie')+'</section>';
 }
 var SLAB=[['hautMin','Taux élevé : minimum de PU loupés sur la journée'],['hautRatio','Taux élevé : combien de fois la moyenne des routes'],['recid','Récidive : même motif tant de jours saisis de suite'],['degr','Dégradation : PU loupés en plus par rapport à la moyenne récente'],['base','Dégradation : nombre de journées de cette moyenne récente'],['amel','Amélioration : baisse moyenne de PU loupés'],['rechute','Retour en surveillance = récidive s\'il revient avant tant de journées']];
+var HSEUILS={pauseMin:30,pauseLong:120,sansScan:60,debTard:60};
+var HLAB=[['pauseMin','Pause minimale (min) pour plus de 6 h de présence'],['pauseLong','Pause trop longue à partir de (min)'],['sansScan','Temps sans scan hors pause, à partir de (min)'],['debTard','Debrief tardif : délai après le retour (min)']];
+function horS(){ var o={}; Object.keys(HSEUILS).forEach(function(k){ o[k]=SET&&SET[k]>0?+SET[k]:HSEUILS[k]; }); return o; }
 function setView(){
-  var S=Object.assign({},AN.SEUILS,SET);
+  var S=Object.assign({},AN.SEUILS,HSEUILS,SET);
   var h='<section class="zone panel"><div class="zh"><h2>Seuils des alertes</h2><div class="tb"><button type="button" class="s" id="sdef">Valeurs de départ</button><button type="button" class="p" id="ssave">Enregistrer les seuils</button></div></div><div class="seuils">'+SLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="'+(s[0]==='hautRatio'?'0.5':'1')+'" data-seuil="'+s[0]+'" value="'+esc(S[s[0]])+'"></label>';}).join('')+'</div></section>';
+  h+='<section class="zone panel"><div class="zh"><h2>Horaires de tournée</h2><span class="mu">s\'appliquent à la prochaine analyse des fichiers</span></div><div class="seuils">'+HLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="1" data-seuil="'+s[0]+'" value="'+esc(S[s[0]])+'"></label>';}).join('')+'</div></section>';
   h+='<section class="zone panel"><div class="zh"><h2>Note de surveillance (sur 100)</h2></div><ul class="expl"><li>Niveau de PU loupés sur les dernières journées : jusqu\'à 35 points</li><li>Fréquence des journées avec PU loupés : jusqu\'à 20 points</li><li>Récurrence d\'un même motif : jusqu\'à 25 points</li><li>Dégradation récente : jusqu\'à 20 points</li><li>Amélioration en cours : 15 points en moins</li></ul><div class="mu">Une journée sans données n\'est jamais comptée comme zéro. Les journées sont conservées 6 mois.</div></section>';
   return h;
 }
@@ -1634,9 +1779,10 @@ function onClick(e){
   if(t.closest('#repBtn')){view=view==='report'?'work':'report';render();return;}
   if(t.closest('#xlsBtn')){downloadXlsx();return;}
   if(t.closest('#sdef')){SET={};render();return;}
+  if(t.closest('#pcopy')){copyPartners();return;}
   if(t.closest('#ssave')){
     var o={}; root.querySelectorAll('[data-seuil]').forEach(function(i){var v=parseFloat(i.value); if(v>0) o[i.getAttribute('data-seuil')]=v;});
-    SET=o; render(); FX.on('mod','#main .dbf .seuils');
+    SET=o; if(mode!=='day'&&files.length) run(); render(); FX.on('mod','#main .dbf .seuils');
     enqueue(function(){ return api('dbf_cfg_save',{cle:'seuils',valeur:o}).then(function(){toast('Seuils enregistrés');}); }, null, 'dbf'); return;
   }
   var mo=t.closest('[data-motif]'); if(mo){selMotif=mo.getAttribute('data-motif');render();return;}
