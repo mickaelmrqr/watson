@@ -308,6 +308,34 @@ const CD = (() => {
       add('PRMD', Object.assign(o, { demande: lab, comment: 'Demande : ' + lab + ' · ' + at + tail }));
     }
 
+    // 7. Échecs de livraison (export DEL Exceptions) : une carte par échec, mentions et excuses d'office
+    const DEX = (data.DEX || []).filter(r => String(r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Customer'] || ''), address: dec(r['Address'] || ''),
+      hwb: String(r['HWB'] == null ? '' : r['HWB']).trim(), cp: String(r['Chkpt'] == null ? '' : r['Chkpt']).trim().toUpperCase(), time: String(r['Chkpt Time'] == null ? '' : r['Chkpt Time']).trim(),
+      remark: dec(String(r['Remark'] == null ? '' : r['Remark']).trim()), ins: dec(String(r['Instruction'] == null ? '' : r['Instruction']).trim()), phone: String(r['Phone'] == null ? '' : r['Phone']).trim(),
+      tw: String(r['TW'] == null ? '' : r['TW']).trim(), twd: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim() }));
+    const livres = new Set(DLV.map(r => String(r.hwb || '').trim()).filter(Boolean));
+    const CPL = { NH: 'Absent (NH)', CA: 'Fermé (CA)', ND: 'Non livré (ND)', BA: 'Mauvaise adresse (BA)' };
+    for (const r of DEX) {
+      const p = r.ins.split('/').map(x => x.trim()), odd = /^ODD/i.test(p[0] || ''), t = odd ? (p[1] || '') : '';
+      let dem = '';
+      if ((r.cp === 'NH' || r.cp === 'CA') && odd) {
+        if (/^SVPDlv$/i.test(t)) { const od = oddSvp(r.ins); dem = od && /DHL EXPRESS/i.test(od.name) ? 'retrait au dépôt DHL' : 'relais ' + ((od && od.sxb) || '?') + (od && od.name ? ' (' + od.name + ')' : ''); }
+        else if (/^SigRel$/i.test(t)) dem = 'dépôt sans signature' + (p[2] ? ' (' + p[2] + ')' : '');
+        else if (/^AltAdr$/i.test(t)) dem = 'livraison à une autre adresse';
+        else if (/^Nghbor$/i.test(t)) dem = 'livraison chez un voisin' + (p[2] ? ' (' + p[2] + ')' : '');
+      }
+      const hc = r.twd && r.cp !== 'ND' ? 'créneau ' + (r.tw || '?') + ', écart ' + r.twd : '';
+      const aj = r.cp === 'ND' && /BAD\s*WEATHER/i.test(r.remark);
+      let exc = '';
+      if (r.cp === 'ND' && /CONSIGNEE\s+REQUEST/i.test(r.remark) && odd) exc = 'demande du client (' + (t || 'ODD') + ')';
+      else if (r.cp === 'ND' && /ROUTE\s+MISSORT/i.test(r.remark)) exc = 'erreur de tri du dépôt';
+      else if (r.hwb && livres.has(r.hwb)) exc = 'livré plus tard le même jour';
+      add('DEX', { route: r.route, customer: r.customer, address: r.address, bordereau: r.hwb, hwbs: r.hwb ? [r.hwb] : [], ref: '', phone: r.phone,
+        members: [{ customer: r.customer, address: r.address, hwb: r.hwb, ref: '' }], checkpoint: r.cp, count: 1, time: r.time, remark: r.remark, ins: r.ins, tw: r.tw, twDiff: r.twd,
+        dem, hc, aj, autoExc: exc, xkey: r.cp,
+        comment: (CPL[r.cp] || r.cp || '?') + ' · ' + (r.remark || 'sans motif') + (dem ? ' · Demande non suivie : ' + dem : '') + (hc ? ' · Hors créneau (' + hc + ')' : '') + (aj ? ' · À justifier' : '') });
+    }
+
     // 3. Route en /A : une seule anomalie par route
     const ra = new Map();
     for (const r of [].concat(NR, DB, FP, DLV, PCK)) {
@@ -347,18 +375,18 @@ const CD = (() => {
         g.members = (g.members || []).concat(a.members || []);
         if (a.near && a.near.length) g.near = (g.near || []).concat(a.near).slice(0, 10);
         for (const h of a.hwbs || []) if (!g.hwbs.includes(h)) g.hwbs.push(h);
-        if (type === 'SIGN' || type === 'AUTH' || type === 'ODD' || type === 'PRSO' || /^PR(SD|AU|MD)$/.test(type)) g.bordereau = g.hwbs.join(', ');
+        if (type === 'SIGN' || type === 'AUTH' || type === 'ODD' || type === 'PRSO' || /^PR(SD|AU|MD)$/.test(type) || type === 'DEX') g.bordereau = g.hwbs.join(', ');
         if (a.cpc) for (const c of Object.keys(a.cpc)) g.cpc[c] = (g.cpc[c] || 0) + a.cpc[c];
       }
       for (let i = anomalies.length - 1; i >= 0; i--) if (absorbed.has(anomalies[i].id)) anomalies.splice(i, 1);
       out.forEach(a => { delete a._pa; delete a._n; });
     };
     mergeType('DB', {}); mergeType('SIGN', { sig: true }); mergeType('AUTH', { sig: true }); mergeType('GEO', { sameName: true }); mergeType('ODD', { sameName: true }); mergeType('PRSO', { sameName: true });
-    mergeType('PRSD', { sameName: true, cmt: true }); mergeType('PRAU', { sameName: true, cmt: true }); mergeType('PRMD', { sameName: true, cmt: true });
+    mergeType('PRSD', { sameName: true, cmt: true }); mergeType('PRAU', { sameName: true, cmt: true }); mergeType('PRMD', { sameName: true, cmt: true }); mergeType('DEX', { sameName: true, cmt: true });
     anomalies.filter(a => a.type === 'GEO').forEach(a => { a.checkpoint = Object.keys(a.cpc).join(' / '); a.cpsText = Object.keys(a.cpc).map(c => c + (a.cpc[c] > 1 ? ' ×' + a.cpc[c] : '')).join(' · '); });
     anomalies.forEach(a => { a.routeLabel = a.routes ? [...new Set(a.routes.map(routeBase))].join(', ') : routeBase(a.route); });
     const notes = (data.notes || []).map(n => Object.assign({}, n, { routeLabel: routeBase(n.route) }));
-    return { anomalies, notes, stats: { NR: NR.length, DB: DB.length, FP: FP.length, DLV: DLV.length, PCK: PCK.length, HO: HO.length, dbFaux, dbTrue: DB.length - dbFaux }, dbDetail: res };
+    return { anomalies, notes, stats: { NR: NR.length, DB: DB.length, FP: FP.length, DLV: DLV.length, PCK: PCK.length, HO: HO.length, DEX: DEX.length, dbFaux, dbTrue: DB.length - dbFaux }, dbDetail: res };
   }
 
   return { analyse, toObjects, parseNotes, parsePartners, parseMeta, authIssue, addrParse, addrMatch, nameParse, signerIssue, routeBase, routeSuffix, clean };
@@ -475,7 +503,7 @@ function saveRules(){ var snap=JSON.parse(JSON.stringify(rules)); enqueue(functi
 function dec(a){
   var d=mode==='day'?(a.d&&!a.d.auto?a.d:{comment:a.d&&a.d.comment}):(store[keyOf(a)]||{});
   if(d.status) return d;
-  if(hasRule(a)) return {status:'excused',auto:true,comment:d.comment};
+  if(hasRule(a)||a.autoExc) return {status:'excused',auto:true,comment:d.comment};
   return d;
 }
 
@@ -491,11 +519,12 @@ var DIC={
  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  odd:'<path d="M4 12h11"/><path d="M11 7l5 5-5 5"/><path d="M20 5v14"/>',
  box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
- boxx:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M9 10l6 6M15 10l-6 6"/>'
+ boxx:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M9 10l6 6M15 10l-6 6"/>',
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 13l4 4M14 13l-4 4"/>'
 };
 var dico=function(n,s){return '<span class="dbic'+(s?' '+s:'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+DIC[n]+'</svg></span>';};
 
-var KINDS={NR:'NR',DB:'DB',FP:'FP',PCK:'PU Completed',DLV:'DEL Completed',HO:'DEL Handed Over',DEBRIEF:'Rapport de Debrief',MP:'MP (ignoré)',UNK:'À préciser'};
+var KINDS={NR:'NR',DB:'DB',FP:'FP',PCK:'PU Completed',DLV:'DEL Completed',HO:'DEL Handed Over',DEX:'DEL Exceptions',DEBRIEF:'Rapport de Debrief',MP:'MP (ignoré)',UNK:'À préciser'};
 var SECTIONS=[
  {type:'DB',ic:'dup',title:'Faux DB',desc:'Aucune ligne du même client (nom et adresse) dans les NR, FP ou PU Completed.',cols:['route','customer','address','why','cmt','st']},
  {type:'SIGN',ic:'pen',title:'Signature NC',desc:'Colonne Remark des Completed : prénom seul, entreprise, fonction, « Contact », « ... ».',cols:['route','customer','bord','sig','why','cmt','st']},
@@ -507,6 +536,7 @@ var SECTIONS=[
  {type:'PRSD',ic:'box',title:'Relais sans demande',desc:'Colis remis en point relais (DEL Handed Over) sans demande ODD du client.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'PRMD',ic:'boxx',title:'Relais malgré la demande',desc:'Le client avait demandé autre chose (autre jour, voisin, sans signature…), le colis a été remis en point relais.',cols:['route','customer','address','bord','why','cmt','st']},
+ {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA…) de l\'export DEL Exceptions.',cols:['route','customer','address','cp','bord','why','cmt','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
 ];
 /* ODD / PR sans ODD : règles en cours de validation, analyse désactivée (CD.analyse(…, {odd:true}) pour la réactiver) */
@@ -530,8 +560,8 @@ var CV={
  status:['Statut',function(a){var s=dec(a).status;return s==='confirmed'?'Confirmée':(s==='check'?'À vérifier':'À statuer');}],
  cmt:['Commentaire',function(a){return dec(a).comment||'';}]
 };
-var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ODD:['route','partner','customer','address','bord','why','status','cmt'],PRSO:['route','partner','customer','address','bord','why','status','cmt'],PRSD:['route','partner','customer','address','bord','why','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],PRMD:['route','partner','customer','address','bord','why','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
-var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ODD:['route','customer','address','bord','why','cmt'],PRSO:['route','customer','address','bord','why','cmt'],PRSD:['route','customer','address','bord','why','cmt'],PRAU:['route','customer','address','bord','why','cmt'],PRMD:['route','customer','address','bord','why','cmt'],ROUTEA:['route','lines','cmt']};
+var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],ODD:['route','partner','customer','address','bord','why','status','cmt'],PRSO:['route','partner','customer','address','bord','why','status','cmt'],PRSD:['route','partner','customer','address','bord','why','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],PRMD:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
+var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],ODD:['route','customer','address','bord','why','cmt'],PRSO:['route','customer','address','bord','why','cmt'],PRSD:['route','customer','address','bord','why','cmt'],PRAU:['route','customer','address','bord','why','cmt'],PRMD:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],ROUTEA:['route','lines','cmt']};
 
 var resetArm=false, resetT=null, loading=false, files=[], result=null, showExc={}, uid=0, view='work', errs=[], groupBy='route', showFiles=true;
 function persist(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
@@ -594,6 +624,7 @@ function sectionOf(t){return SECTIONS.filter(function(s){return s.type===t;})[0]
 function classify(sheet,name,rows){
   var s=(sheet+' '+name).toUpperCase();
   if(/HANDED[_ ]?OVER/.test(s)) return 'HO';
+  if(/DELIVER\w*[_ ]EXCEPTION/.test(s)) return 'DEX';
   if(/COMPLETED/.test(s)){ if(/DELIVER/.test(s)) return 'DLV'; if(/PICK/.test(s)) return 'PCK'; return 'DLV'; }
   var m=s.match(/EXCEPTIONS[_ ](NR|DB|FP|MP)\b/); if(m) return m[1];
   if(rows.length&&rows[0]['Event']){ var e=String(rows[0]['Event']).toUpperCase(); if(KINDS[e]) return e; }
@@ -643,9 +674,10 @@ function checks(){
   list.push(any?{s:'ok',d:''}:{s:'nt',d:'Aucun fichier de lignes chargé.'});
   list.push((has('NR')||has('FP'))?{s:'ok',d:''}:{s:'nt',d:'NR et FP absents.'});
   list.push(has('HO')?{s:'ok',d:''}:{s:'nt',d:'DEL Handed Over absent.'});
+  list.push(has('DEX')?{s:'ok',d:''}:{s:'nt',d:'DEL Exceptions absent.'});
   return list;
 }
-function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ODD:1,PRSO:1,ROUTEA:2,TW:3,GEO:3,PRSD:4,PRAU:4,PRMD:4}[type]].s!=='nt';}
+function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ODD:1,PRSO:1,ROUTEA:2,TW:3,GEO:3,PRSD:4,PRAU:4,PRMD:4,DEX:5}[type]].s!=='nt';}
 function partialMsg(type){
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
@@ -704,17 +736,19 @@ function rowHTML(a){
   var d=dec(a), pp=partnerOf(a), s=sectionOf(a.type);
   var h='<div class="card hascat'+stCls(d)+(dirtyIds[a.id]?' sync':'')+'" data-id="'+esc(a.id)+'" tabindex="0">'+rcat(a.routeLabel)+
     '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
-  var rl=/^PR(SD|AU|MD)$/.test(a.type);
-  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='ODD'||a.type==='PRSO'||rl) h+='<div class="m">'+esc(a.address)+'</div>';
+  var rl=/^PR(SD|AU|MD)$/.test(a.type), dx=a.type==='DEX';
+  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='ODD'||a.type==='PRSO'||rl||dx) h+='<div class="m">'+esc(a.address)+'</div>';
   if(a.type==='ODD'||a.type==='PRSO'||rl) h+='<div class="m">'+esc(a.comment)+'</div>';
+  if(dx){ h+='<div class="m">'+esc(a.remark||'Sans motif')+'</div>'; if(a.dem) h+='<div class="m">Demande du client : <b>'+esc(a.dem)+'</b></div>'; if(a.hc) h+='<div class="m">Hors créneau : <b>'+esc(a.hc)+'</b></div>'; if(a.autoExc) h+='<div class="m mu">Excusé d\'office : '+esc(a.autoExc)+'</div>'; }
   if(a.type==='SIGN') h+='<div class="m">Signataire : <b>'+esc(a.signataire)+'</b></div>';
   if(a.type==='AUTH') h+='<div class="m">'+esc(a.phone||'—')+'</div>';
-  if((a.type==='AUTH'||a.type==='SIGN'||a.type==='ODD'||a.type==='PRSO'||rl)&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
+  if((a.type==='AUTH'||a.type==='SIGN'||a.type==='ODD'||a.type==='PRSO'||rl||dx)&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
   if(a.type==='ROUTEA') h+='<div class="m">'+a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis</div>';
   if(d.comment) h+='<div class="usernote">'+esc(d.comment)+'</div>';
   var foot='';
   if(a.type==='TW') foot+='<span class="tag u">'+esc(a.twDiff)+'</span><span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+'</span>';
   if(a.type==='DB'&&a.near) foot+=a.near.length?'<span class="tag wn" title="Lignes NR, FP ou PU Completed qui ressemblent : clique pour les voir">'+a.near.length+' ligne'+(a.near.length>1?'s':'')+' proche'+(a.near.length>1?'s':'')+'</span>':'<span class="tag ok" title="Aucune ligne ne ressemble">Aucune proche</span>';
+  if(dx){ foot+='<span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+(a.time?' · '+esc(a.time):'')+'</span>'; if(a.dem) foot+='<span class="tag u">Demande non suivie</span>'; if(a.hc) foot+='<span class="tag u">Hors créneau</span>'; if(a.aj) foot+='<span class="tag wn">À justifier</span>'; }
   if(rl&&a.relais) foot+='<span class="tag go" title="Point relais du dépôt">'+esc(a.relais)+(a.time?' · '+esc(a.time):'')+'</span>';
   if(rl&&a.pro) foot+='<span class="tag wn" title="Colonne Proactive = Yes dans l\'export">Proactif</span>';
   if(a.type==='GEO') foot+=String(a.checkpoint).split(' / ').map(function(c){return '<span class="tag go">'+esc(c)+'</span>';}).join('');
@@ -724,8 +758,10 @@ function rowHTML(a){
   var q=function(st,l,c){return '<button type="button" class="s '+c+(d.status===st&&!d.auto?' on':'')+'" data-qa="'+st+'" aria-pressed="'+(d.status===st&&!d.auto)+'">'+l+'</button>';};
   return h+(foot?'<div class="r2">'+foot+'</div>':'')+'<div class="qa">'+q('excused','Excuser','dg')+q('confirmed','Confirmer l\'anomalie','dr')+'</div></div>';
 }
+/* échecs de livraison : demande non suivie, puis hors créneau, puis à justifier, en tête de liste */
+function prio(a){return a.type!=='DEX'?0:(a.dem?0:(a.hc?1:(a.aj?2:3)));}
 function cardsHTML(list){
-  return '<div class="grid">'+list.slice().sort(sortFn).map(rowHTML).join('')+'</div>';
+  return '<div class="grid">'+list.slice().sort(function(x,y){return prio(x)-prio(y)||sortFn(x,y);}).map(rowHTML).join('')+'</div>';
 }
 function listHTML(s,list,forReport){
   if(forReport&&groupBy==='hwb'&&s.type!=='ROUTEA') return tableHTML(s,list);
@@ -746,7 +782,7 @@ function barHTML(){
   return h+'<button type="button" class="cube dbnt" data-go="NOTES" aria-label="Route Notes : '+noteRoutes()+' routes"><span class="l">Route Notes</span><span class="n">'+noteRoutes()+'</span></button></div>';
 }
 function filesZone(closable){
-  var items=[['NR','NR'],['DB','DB'],['FP','FP'],['PCK','PU Completed'],['DLV','DEL Completed'],['HO','DEL Handed Over'],['DEBRIEF','Rapport de Debrief']];
+  var items=[['NR','NR'],['DB','DB'],['FP','FP'],['PCK','PU Completed'],['DLV','DEL Completed'],['HO','DEL Handed Over'],['DEX','DEL Exceptions'],['DEBRIEF','Rapport de Debrief']];
   var h='<section class="zone"><div class="zh"><h2>'+dico('up')+'<span class="u">Fichiers du jour</span></h2><div class="tb">'+(closable?'<button class="p" type="button" id="closeFiles">Fermer</button>':'')+'</div></div>';
   h+='<div class="drop" id="drop"><p><strong>Glisse les fichiers ici</strong>, ou choisis-les. Tu peux en ajouter plusieurs fois.</p><div class="tb"><button class="p" id="pick" type="button">Choisir des fichiers</button><button class="s" id="reset" type="button">Tout effacer</button></div><input type="file" id="file" accept=".xlsx,.xlsm" multiple hidden></div>';
   var unk=files.filter(function(f){return f.kind==='UNK';});
@@ -879,6 +915,7 @@ function openModal(id){
   if(a.type==='TW'){ rows.push(['Écart TW',a.twDiff]); rows.push(['Checkpoint',a.checkpoint]); }
   if(a.odd) rows.push(['ODD demandé',(a.odd.sxb||'?')+' · '+a.odd.name+(a.odd.k?' ('+a.odd.k+')':'')+(a.odd.addr?' · '+a.odd.addr:'')]);
   if(a.drop) rows.push(['Déposé au relais',(a.drop.k||'—')+' · '+a.drop.name]);
+  if(a.type==='DEX'){ rows.push(['Checkpoint',a.checkpoint+(a.time?' à '+a.time:'')]); rows.push(['Motif',a.remark||'—']); rows.push(['Demande du client',a.ins||'Aucune']); if(a.tw||a.twDiff) rows.push(['Créneau du client',(a.tw||'—')+(a.twDiff?' (écart '+a.twDiff+')':'')]); if(a.autoExc) rows.push(['Excusé d\'office',a.autoExc]); }
   if(/^PR(SD|AU|MD)$/.test(a.type)){ rows.push(['Déposé au relais',(a.relais||'—')+(a.time?' à '+a.time:'')]); rows.push(['Demande du client',a.ins||'Aucune']); if(a.pro) rows.push(['Proactive','Oui']); }
   if(a.type==='GEO') rows.push(['Lignes',a.cpsText]);
   rows.push(['Anomalie',a.comment+(a.type==='ROUTEA'?' ('+a.stops+' arrêt'+(a.stops>1?'s':'')+', '+a.parcels+' colis)':'')]);
@@ -962,7 +999,7 @@ function buildXlsx(){
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
-  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ODD:'ODD non respectés',PRSO:'PR sans ODD',PRSD:'Relais sans demande',PRAU:'Autre relais',PRMD:'Relais malgré la demande',ROUTEA:'Route en A'};
+  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',ODD:'ODD non respectés',PRSO:'PR sans ODD',PRSD:'Relais sans demande',PRAU:'Autre relais',PRMD:'Relais malgré la demande',DEX:'Échecs de livraison',ROUTEA:'Route en A'};
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){
     var cols=XCOLS[s.type], rows=[cols.map(function(k){return CV[k][0];})];
     listOf(s).forEach(function(a){rows.push(cols.map(function(k){return CV[k][1](a);}));});
@@ -1094,7 +1131,7 @@ var prBusy=false;
 function prList(){ try{ return (typeof cache!=='undefined'&&cache.PR)||[]; }catch(e){ return []; } }
 function prLoad(){ try{ if(typeof cache!=='undefined'&&!cache.PR&&!prBusy&&window.ME&&ME.rights&&ME.rights.PR){ prBusy=true; api('list',{module:'PR',archives:false}).then(function(r){ cache.PR=r; prBusy=false; if(result&&files.length) run(); },function(){ prBusy=false; }); } }catch(e){ prBusy=false; } }
 function run(){
-  var d={NR:[],DB:[],FP:[],DLV:[],PCK:[],HO:[],notes:[]};
+  var d={NR:[],DB:[],FP:[],DLV:[],PCK:[],HO:[],DEX:[],notes:[]};
   files.forEach(function(f){ if(f.kind==='DEBRIEF') d.notes=d.notes.concat(f.notes); else if(d[f.kind]) d[f.kind]=d[f.kind].concat(f.rows); });
   prLoad();
   result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{pr:prList()}) : null;
@@ -1137,7 +1174,7 @@ function collect(complet){
 function sameAnomaly(x,y){
   if(x.type!==y.type) return false;
   if(keyOf(x)===keyOf(y)) return true;
-  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&x.type!=='ODD'&&x.type!=='PRSO'&&!/^PR(SD|AU|MD)$/.test(x.type))) return false;
+  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&x.type!=='ODD'&&x.type!=='PRSO'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX')) return false;
   if((x.signataire||'')!==(y.signataire||'')) return false;
   var k={}; x.members.forEach(function(m){k[mKey(m)]=1;}); return y.members.some(function(m){return k[mKey(m)];});
 }
@@ -1151,7 +1188,7 @@ function merge(old,neu){
     if(!e){o.a.push(a);return;}
     if(a.near){e.near=union(e.near,a.near,function(n){return [n.src,C(n.customer),C(n.address)].join('|');}).slice(0,10);}
     if(a.members){e.members=union(e.members,a.members,mKey); if(e.type==='GEO'){e.cpc={}; e.members.forEach(function(m){e.cpc[m.cp]=(e.cpc[m.cp]||0)+1;}); e.checkpoint=Object.keys(e.cpc).join(' / '); e.cpsText=Object.keys(e.cpc).map(function(c){return c+(e.cpc[c]>1?' ×'+e.cpc[c]:'');}).join(' · '); e.count=e.members.length;}}
-    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'||e.type==='ODD'||e.type==='PRSO'||/^PR(SD|AU|MD)$/.test(e.type)){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
+    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'||e.type==='ODD'||e.type==='PRSO'||/^PR(SD|AU|MD)$/.test(e.type)||e.type==='DEX'){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
     if(a.items){e.items=union(e.items,a.items,function(i){return [i.cp,i.hwb,C(i.customer),C(i.address)].join('|');}); e.parcels=e.count=e.items.length; e.stops=new Set(e.items.map(function(i){return i.customer+'|'+i.address;})).size;}
     e.d=e.d||{};
     if(a.d&&a.d.status&&!a.d.auto){e.d.status=a.d.status;delete e.d.auto;}
@@ -1159,7 +1196,7 @@ function merge(old,neu){
   });
   return o;
 }
-function effective(a){ var d=a.d||{}; if(d.status&&!d.auto) return d.status; return hasRule(a)?'excused':''; }
+function effective(a){ var d=a.d||{}; if(d.status&&!d.auto) return d.status; return (hasRule(a)||a.autoExc)?'excused':''; }
 /* chiffres d'une route : un PU loupé = ligne NR, FP ou faux DB non excusée */
 function stats(d){
   var st={pu:null,nr:0,fp:0,db:0,exc:0,an:{},m:{},md:{}};
@@ -1352,7 +1389,7 @@ function daySum(A,f){ return function(d){ var l=Object.values(A.routes).map(func
 function cfOf(x,t){ return x&&x.st&&x.st.cf?(x.st.cf[t]||0):null; }
 function daySumCf(A,t){ return function(d){ var l=Object.values(A.routes).map(function(r){return r.days[d];}).filter(function(x){return x&&x.pu!==null&&cfOf(x,t)!==null;}); return l.length?l.reduce(function(n,x){return n+cfOf(x,t);},0):null; }; }
 function cfTotal(x){ return x&&x.st&&x.st.cf?Object.keys(x.st.cf).reduce(function(n,k){return n+(x.st.cf[k]||0);},0):null; }
-var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRSD','PRAU','PRMD'].concat(ODD_ON?['ODD','PRSO']:[]);
+var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRSD','PRAU','PRMD','DEX'].concat(ODD_ON?['ODD','PRSO']:[]);
 function chart(dates,vals,label){
   var have=vals.filter(function(v){return v!==null;});
   if(!have.length) return '<div class="empty">Pas encore de données.</div>';
@@ -1598,7 +1635,7 @@ function build(){
     if(id==='m-exc') decide(a,'excused');
     else if(id==='m-chk') decide(a,'check');
     else if(id==='m-conf') decide(a,'confirmed');
-    else if(id==='m-reset') decide(a,hasRule(a)?'todo':null);
+    else if(id==='m-reset') decide(a,(hasRule(a)||a.autoExc)?'todo':null);
     else if(id==='m-always') decide(a,null,'rule');
     else if(id==='m-unrule') decide(a,null,'unrule');
   });
