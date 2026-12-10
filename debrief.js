@@ -67,6 +67,31 @@ const CD = (() => {
     const [s, l] = ka.length <= kb.length ? [ka, kb] : [kb, ka];
     return s.length >= 5 && l.includes(s) ? 1 : 0;
   }
+  // nom très proche, quand l'adresse est la même : un mot à une lettre près (SENSTRONIC / SENTRONIC) ou collé à la suite (EUROFINS / EUROFINSANALYSES)
+  function nameNear(a, b) {
+    for (const x of a) for (const y of b) {
+      if (lev1(x, y)) return true;
+      const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+      if (s.length >= 5 && s !== l && l.startsWith(s)) return true;
+    }
+    return false;
+  }
+  // même adresse au sens large : même numéro et même rue, même si la commune diffère (Molsheim / Altorf) ou que la rue est écrite autrement (LAFAYETTE / LA FAYETTE)
+  function streetKey(raw) {
+    const toks = clean(raw).split(' ').filter(Boolean).map(t => ABBR[t] || t);
+    const nums = toks.filter(t => /^\d{1,4}[A-Z]?$/.test(t)).map(t => String(parseInt(t, 10)));
+    let key = '';
+    const i = toks.findIndex(t => STREET.has(t));
+    if (i >= 0) for (let j = i + 1; j < toks.length && !/\d/.test(toks[j]); j++) key += toks[j];
+    return { nums, key };
+  }
+  function sameStreet(x, y) {
+    const a = streetKey(x), b = streetKey(y);
+    if (!a.key || !b.key) return false;
+    if (a.nums.length && b.nums.length && !a.nums.some(n => b.nums.includes(n))) return false;
+    let k = 0; while (k < a.key.length && k < b.key.length && a.key[k] === b.key[k]) k++;
+    return k >= 5 && k >= Math.min(8, a.key.length, b.key.length);
+  }
 
   /* ---- 1. Faux Duplicate Booking ---- */
   const digits = v => String(v == null ? '' : v).replace(/\D/g, '');
@@ -102,9 +127,15 @@ const CD = (() => {
         for (const p of prep[k]) {
           const m = addrMatch(a, p.a);
           if (!m.ok) continue;
-          const sh = nameShared(n2, p.n2);
+          const sh = nameShared(n2, p.n2) || (nameNear(n2, p.n2) ? 1 : 0);
           if (sh >= 1) { matches.push({ src: k, customer: p.r.customer, address: p.r.address, route: p.r.route }); break; }
         }
+      }
+      // même n° de compte le même jour, à la même adresse : vrai doublon (le nom peut différer : « STRASBOURG » pour BA&SH)
+      const acc = String(row.acc || '').trim();
+      if (!matches.length && acc) for (const k of Object.keys(prep)) {
+        const p = prep[k].find(p => String(p.r.acc || '').trim() === acc && (addrMatch(a, p.a).ok || sameStreet(row.address, p.r.address)));
+        if (p) { matches.push({ src: k, customer: p.r.customer, address: p.r.address, route: p.r.route, how: 'compte' }); break; }
       }
       out.push({ row, matches, near: matches.length ? [] : nearLines(row, a, n, n2, prep) });
     }
@@ -239,7 +270,7 @@ const CD = (() => {
 
     const dec = v => String(v == null ? '' : v).replace(/&apos;|&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     const norm = (rows, cp) => (rows || []).filter(r => String(r['Shipper'] || r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Shipper'] || r['Customer'] || ''), address: dec(r['Address'] || ''),
-      hwb: r['HWB'] || idOf(r['Instruction'], r['Remark']).hwb || idOf(r['Instruction'], r['Remark']).jd || '', ref: r['Bkg Ref'] || '', cp: cp || r['Event'] || r['Chkpt'] || '', remark: r['Remark'], phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), tw: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim(), ins: String(r['Instruction'] == null ? '' : r['Instruction']).trim() }));
+      hwb: r['HWB'] || idOf(r['Instruction'], r['Remark']).hwb || idOf(r['Instruction'], r['Remark']).jd || '', ref: r['Bkg Ref'] || '', acc: String(r['Acc No'] == null ? '' : r['Acc No']).trim(), cp: cp || r['Event'] || r['Chkpt'] || '', remark: r['Remark'], phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), tw: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim(), ins: String(r['Instruction'] == null ? '' : r['Instruction']).trim() }));
     const NR = norm(data.NR, 'NR'), FP = norm(data.FP, 'FP'), DB = norm(data.DB, 'DB');
     const DLV = norm(data.DLV, 'OK'), PCK = norm(data.PCK, 'OK');
 
