@@ -303,11 +303,21 @@ const CD = (() => {
   const hav = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(Math.min(1, x))); };
   // stops : [{ route, t (minutes), cp, customer, address, hwb, ref, g: { lat, lon, low } }] ; low = position approximative (commune)
   function gpsCheck(stops, o) {
-    o = Object.assign({ vmax: 100, dmin: 5, dminLow: 12 }, o || {});
-    const byR = {}, out = [];
+    o = Object.assign({ vmax: 100, dmin: 5, dminLow: 12, zone: 80, tol: 5 }, o || {});
+    const byR = {}, out = [], segs = o.segs || {};
     (stops || []).forEach(x => { if (x.g && x.t !== null && x.t !== undefined) (byR[x.route] = byR[x.route] || []).push(x); });
     Object.keys(byR).forEach(route => {
-      const l = byR[route].slice().sort((p, q) => p.t - q.t), st = [];
+      let l = byR[route].slice().sort((p, q) => p.t - q.t);
+      // route jamais partie de l'agence (comptoir) : rien à suivre ; sinon seulement les scans faits pendant la tournée
+      const sg = segs[route];
+      if (sg) { if (!sg.length) return; l = l.filter(x => sg.some(z => x.t >= z[0] - o.tol && x.t <= z[1] + o.tol)); }
+      // adresse loin de tout le reste de la tournée (autre région) : erreur d'adresse ou mauvais tri, pas un trajet
+      if (l.length >= 3) {
+        const med = a => { const b = a.slice().sort((p, q) => p - q), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+        const c = { lat: med(l.map(x => x.g.lat)), lon: med(l.map(x => x.g.lon)) };
+        l = l.filter(x => hav(c, x.g) <= o.zone);
+      }
+      const st = [];
       l.forEach(x => { const z = st[st.length - 1]; if (z && hav(z.g, x.g) < 0.3) { z.t1 = x.t; z.items.push(x); } else st.push({ g: x.g, t0: x.t, t1: x.t, items: [x] }); });
       const bad = (a, b) => { const d = hav(a.g, b.g), dt = Math.max(1, b.t0 - a.t1), lim = (a.g.low || b.g.low) ? o.dminLow : o.dmin; return d >= lim && d / dt * 60 > o.vmax ? { d, dt, v: d / dt * 60 } : null; };
       for (let i = 1; i < st.length; i++) {
@@ -318,6 +328,30 @@ const CD = (() => {
       }
     });
     return out;
+  }
+  // segments Départ → Retour d'une route (Route Status) ; [] = jamais partie ; null = pas d'info
+  function roadSegs(rs) {
+    if (!rs || !rs.ev || !rs.ev.length) return null;
+    const ev = rs.ev.map((x, i) => Object.assign({ i }, x)).filter(x => x.t !== null && x.t !== undefined).sort((p, q) => p.t - q.t || p.i - q.i), segs = []; let s0 = null;
+    ev.forEach(x => { if (x.e === 'Depart' && s0 === null) s0 = x.t; else if (x.e === 'Arrive' && s0 !== null) { segs.push([s0, x.t]); s0 = null; } });
+    if (s0 !== null) segs.push([s0, 24 * 60]);
+    return segs;
+  }
+  // le géocodage a-t-il trouvé la bonne commune et la bonne rue ?
+  const GW = new Set('RUE R AVENUE AV AVE BOULEVARD BD BLVD CHEMIN CHE CH ROUTE RTE IMPASSE IMP PLACE PL ALLEE ALL QUAI COURS CRS SQUARE SQ SENTIER PASSAGE CITE LOTISSEMENT LOT RESIDENCE RES PARC ZONE ZA ZI ZAC VOIE DE DU DES LA LE LES L D ET A AU AUX EN SUR SOUS SAINT SAINTE ST STE'.split(' '));
+  const gN = v => String(v == null ? '' : v).toUpperCase().replace(/Œ/g, 'OE').replace(/Æ/g, 'AE').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9]+/g, ' ').trim();
+  function geoOk(addr, r, cp) {
+    if (!r || !(r.score >= 0.45)) return false;
+    if (cp && r.postcode !== cp) return false;
+    const A = ' ' + gN(addr) + ' ', toks = A.trim().split(' ');
+    const has = w => A.indexOf(' ' + w + ' ') >= 0 || (w.length >= 5 && toks.some(t => t.length >= 5 && t.slice(0, 5) === w.slice(0, 5)));
+    const words = v => gN(v).split(' ').filter(w => w.length >= 2 && !GW.has(w) && !/^\d+[A-Z]?$/.test(w));
+    const fit = v => { const w = words(v); return !w.length || w.filter(has).length >= Math.ceil(w.length / 2); };
+    const cities = [r.city, r.oldcity, r.district].filter(Boolean);
+    if (cities.length && !cities.some(c => { const w = words(c); return w.length && w.every(has); })) return false;
+    if (r.type === 'housenumber') return fit(r.street || String(r.name || '').replace(/^\S+\s+/, ''));
+    if (r.type === 'street' || r.type === 'locality') return fit(r.name);
+    return true;
   }
   // CSV renvoyé par le géocodage en lot
   function csvRows(t) {
@@ -595,7 +629,7 @@ const CD = (() => {
     return null;
   }
 
-  return { analyse, toObjects, parseNotes, parsePartners, parseRouteStatus, parseTotals, totSum, gpsCheck, csvRows, hmin, hhmm, hav, parseMeta, parseLivreurs, authIssue, addrParse, addrMatch, nameParse, signerIssue, routeBase, routeSuffix, clean };
+  return { analyse, toObjects, parseNotes, parsePartners, parseRouteStatus, parseTotals, totSum, gpsCheck, roadSegs, geoOk, csvRows, hmin, hhmm, hav, parseMeta, parseLivreurs, authIssue, addrParse, addrMatch, nameParse, signerIssue, routeBase, routeSuffix, clean };
 })();
 
 
@@ -1376,20 +1410,22 @@ function run(){
 /* ---------- GPS bêta : géocodage des adresses (Géoplateforme IGN, en lot) et trajets impossibles ---------- */
 var GPS_ON=false, GEO={}, gpsSt=null, gpsRun_=0;
 try{ GPS_ON=localStorage.getItem('watson.dbf.gps')==='1'; }catch(e){}
-try{ GEO=JSON.parse(localStorage.getItem('watson.dbf.geo')||'{}')||{}; }catch(e){ GEO={}; }
+try{ GEO=JSON.parse(localStorage.getItem('watson.dbf.geo2')||'{}')||{}; localStorage.removeItem('watson.dbf.geo'); }catch(e){ GEO={}; }
 function geoKey(a){ return String(a||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/g,' ').trim().slice(0,160); }
-function geoSave(){ try{ var k=Object.keys(GEO); if(k.length>8000) k.slice(0,k.length-6000).forEach(function(x){ delete GEO[x]; }); localStorage.setItem('watson.dbf.geo',JSON.stringify(GEO)); }catch(e){} }
+function geoSave(){ try{ var k=Object.keys(GEO); if(k.length>8000) k.slice(0,k.length-6000).forEach(function(x){ delete GEO[x]; }); localStorage.setItem('watson.dbf.geo2',JSON.stringify(GEO)); }catch(e){} }
 var cpOf=function(a){ var m=String(a||'').match(/(\d{5})(?!.*\d{5})/); return m?m[1]:''; };
 function geoBatch(list){
   var csv='adresse,cp\n'+list.map(function(x){ return '"'+String(x.a).replace(/"/g,'""').replace(/[\r\n]+/g,' ')+'",'+x.cp; }).join('\n')+'\n';
   var fd=new FormData(); fd.append('data',new Blob([csv],{type:'text/csv'}),'adresses.csv'); fd.append('columns','adresse'); fd.append('postcode','cp');
   return fetch('https://data.geopf.fr/geocodage/search/csv',{method:'POST',body:fd}).then(function(r){ if(!r.ok) throw new Error('géocodage indisponible ('+r.status+')'); return r.text(); }).then(function(t){
     var rows=CD.csvRows(t), head=rows.shift()||[], ix=function(n){ return head.indexOf(n); };
-    var iLa=ix('latitude'), iLo=ix('longitude'), iSc=ix('result_score'), iTy=ix('result_type'), iCp=ix('result_postcode');
+    var iLa=ix('latitude'), iLo=ix('longitude');
     if(iLa<0||iLo<0) throw new Error('réponse du géocodage illisible');
+    var v=function(r,n){ var i=ix(n); return i<0?'':(r[i]||''); };
     list.forEach(function(x,i){
-      var r=rows[i]||[], la=parseFloat(r[iLa]), lo=parseFloat(r[iLo]), sc=parseFloat(r[iSc]), ty=r[iTy]||'', cp=r[iCp]||'';
-      GEO[x.k]=(isFinite(la)&&isFinite(lo)&&sc>=0.45&&(!x.cp||cp===x.cp))?[Math.round(la*1e5)/1e5,Math.round(lo*1e5)/1e5,/^(municipality|locality)$/.test(ty)?1:0]:0;
+      var r=rows[i]||[], la=parseFloat(r[iLa]), lo=parseFloat(r[iLo]), ty=v(r,'result_type');
+      var ok=isFinite(la)&&isFinite(lo)&&CD.geoOk(x.a,{score:parseFloat(v(r,'result_score')),type:ty,postcode:v(r,'result_postcode'),city:v(r,'result_city'),oldcity:v(r,'result_oldcity'),district:v(r,'result_district'),street:v(r,'result_street'),name:v(r,'result_name')},x.cp);
+      GEO[x.k]=ok?[Math.round(la*1e5)/1e5,Math.round(lo*1e5)/1e5,/^(municipality|locality)$/.test(ty)?1:0]:0;
     });
   });
 }
@@ -1426,7 +1462,8 @@ function gpsRun(d,res){
   var finish=function(){
     if(my!==gpsRun_||result!==res) return;
     stops.forEach(function(x){ var g=GEO[x.k]; x.g=g?{lat:g[0],lon:g[1],low:!!g[2]}:null; });
-    var f=CD.gpsCheck(stops);
+    var segs={}; Object.keys(d.RS||{}).forEach(function(r){ var z=CD.roadSegs(d.RS[r]); if(z) segs[r]=z; });
+    var f=CD.gpsCheck(stops,{segs:segs});
     res.anomalies=res.anomalies.filter(function(a){return a.type!=='GPS';}).concat(gpsAnoms(f));
     gpsSt.busy=false; gpsSt.found=f.length; gpsSt.placed=stops.filter(function(x){return x.g;}).length; gpsSt.n=stops.length;
     render();
@@ -1748,7 +1785,7 @@ function briefView(){
   if(incomplete) h+='<div class="partial">'+incomplete+' route'+(incomplete>1?'s':'')+' sans chiffre complet ce jour-là (NR, FP ou DB manquant) : non comptée'+(incomplete>1?'s':'')+'.</div>';
   h+='<div class="kpis">'+tile('PU loupés',cmp(function(d){return A.avg[d]?A.avg[d].total:null;}))+tile('Not Ready',cmp(daySum(A,function(x){return x.st.nr;})))+tile('Futile Pickup',cmp(daySum(A,function(x){return x.st.fp;})))+tile('Faux DB',cmp(daySum(A,function(x){return x.st.db;})))+
     '<div class="kpi off"><span class="kl">Volume · Taux · NH · CA</span><b>—</b><div class="kd"><span>Source à définir dans le Rapport de Debrief</span></div></div></div>';
-  var cfTiles='<h3 class="rh">Anomalies confirmées</h3><div class="kpis">'+CF_TYPES.map(function(t){return tile(sectionOf(t).title,cmp(daySumCf(A,t)));}).join('')+'</div><div class="mu" style="margin:-4px 0 10px">Confirmées = celles que tu as marquées « Confirmer l\'anomalie » (hors excusées et à statuer). Les journées enregistrées avant ce suivi n\'ont pas ce chiffre.</div>';
+  var cfTiles='<h3 class="rh">Anomalies confirmées</h3><div class="kpis">'+CF_TYPES.filter(function(t){return t!=='GPS'||GPS_ON;}).map(function(t){return tile(sectionOf(t).title,cmp(daySumCf(A,t)));}).join('')+'</div><div class="mu" style="margin:-4px 0 10px">Confirmées = celles que tu as marquées « Confirmer l\'anomalie » (hors excusées et à statuer). Les journées enregistrées avant ce suivi n\'ont pas ce chiffre.</div>';
   var zone=function(ic,t,corps){return '<section class="zone"><div class="zh"><h2>'+bico(ic)+esc(t)+'</h2></div>'+corps+'</section>';};
   var carte=function(r,cls,titre,droite,detail){return '<div class="card hascat '+cls+'" data-route="'+esc(r.route)+'" tabindex="0">'+rcat(r.route)+'<div class="r1"><div class="name">'+esc(titre)+'</div>'+droite+'</div><div class="m">'+esc(detail)+'</div>'+(r.partner?'<div class="r2"><span class="tag">'+esc(r.partner)+'</span></div>':'')+'</div>';};
   var cap=function(t){return t.charAt(0).toUpperCase()+t.slice(1);};
