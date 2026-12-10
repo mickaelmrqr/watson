@@ -2882,7 +2882,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.287</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.288</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -4061,7 +4061,7 @@ function wbPeekBody(x, d){
     const M = MODS[x.module];
     fields = M.fields.map(f => {
       if (f.t === 'photos' || f.t === 'file' || f.k === 'visibilite') return '';
-      if (f.k === 'contacter_client') return row(f.l, r.contacter_client === false ? 'Ne surtout pas contacter le client !' : r.contact_fait_le ? 'Client contacté le ' + fdate(r.contact_fait_le, true) : 'À contacter');
+      if (f.k === 'contacter_client') return row(f.l, r.contacter_client === false ? 'Ne surtout pas contacter le client !' : r.contact_fait_le ? 'Client contacté le ' + fdate(r.contact_fait_le, true) : ctcPB(r) ? 'Pas besoin de contacter le client' : r.contact_fait_le ? 'Client contacté le ' + fdate(r.contact_fait_le, true) : 'À contacter');
       if (f.t === 'bool') return r[f.k] === true ? row(f.l, 'Oui') : '';
       const v = viewCell(f, r); return v && v !== '—' ? row(f.l, v) : '';
     }).join('');
@@ -4570,7 +4570,7 @@ const stLabel = (code, m = cur) => { const s = ME.etapes.find(e => e.module === 
 const motifTxt = r => [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? String(r.motif_libre) : ''].filter(Boolean).join(' · ');
 function cardSec(r){
   const kind = kindOf(r), tmp = r._tmp === true, w = canWrite(), mt = motifTxt(r);
-  const cbub = r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
+  const cbub = ctcPB(r) && !r.contact_fait_le ? `<span class="cb stop" title="Pas besoin de contacter le client">${IC.phone}Pas besoin de contacter</span>` : (ctcPB(r) && r.contact_fait_le) ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
     : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
   const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
   const rk = showArch ? 2 : secRank('SECURITY', r), alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
@@ -4742,7 +4742,7 @@ function sxHtml(x){
     rows.push(line([urg, etp]));
   } else if (m === 'SECURITY') {
     var miss = scmsMissing(c) ? lab('sxu', IC.alert + 'SCMS à créer') : '';
-    var ct = c.contact_fait_le ? lab('sxt ok', SXI.ok, 'Client déjà contacté') : (c.contacter_client === false ? lab('sxt no sxbn', SXI.ban + 'Ne pas informer le client', 'Ne rien dire au client') : lab('sxt go', SXI.tel, 'Client à contacter'));
+    var ct = c.contact_fait_le ? lab('sxt ok', SXI.ok, 'Client déjà contacté') : (c.contacter_client === false ? lab('sxt no sxbn', SXI.ban + 'Ne pas informer le client', 'Ne rien dire au client') : ctcPB(c) ? lab('sxt', SXI.tel, 'Pas besoin de contacter le client') : lab('sxt go', SXI.tel, 'Client à contacter'));
     rows.push(line([c.date_decouverte ? lab('sxd', 'Découverte <b>' + fdateD(c.date_decouverte) + '</b>') : '', c.scms_le ? lab('sxd', 'SCMS créé <b>' + fdateD(c.scms_le) + '</b>') : '', miss, ct]));
     rows.push(line([etp]));
   } else if (m === 'CCTV') {   // v258 : date de la demande ; « Consultation » pour ceux qui n'ont pas le droit CCTV
@@ -5001,7 +5001,7 @@ const who = e => { e = String(e || '').toLowerCase(); return (ME.annuaire && ME.
 const SYS = e => String(e).toLowerCase() === 'auto' ? 'Automatique' : who(e);
 function histHtml(h, m){
   const M = MODS[m], lab = k => ({categorie_id:'Catégorie', contacter_client:'Client', photos:'Photos', fichier:'Fichier', contact:'Contact client', motif_cb:'CB active', motif_cash:'Argent liquide', motif_libre:'Autre motif', paye:'Payé', paye_le:'Date de paiement'})[k] || (M.fields.find(f => f.k === k) || {}).l || k;
-  const fv = (k, v) => { if (k === 'contacter_client') return (v === true || v === 'TRUE') ? 'Contacter le client' : 'Ne pas contacter le client'; if (v === '' || v == null) return '—'; if (v === true || v === 'TRUE') return 'Oui'; if (v === false || v === 'FALSE') return 'Non';
+  const fv = (k, v) => { if (k === 'contacter_client') return (v === true || v === 'TRUE') ? 'Contacter le client' : v === 'pas_besoin' ? 'Pas besoin de contacter le client' : 'Ne pas contacter le client'; if (v === '' || v == null) return '—'; if (v === true || v === 'TRUE') return 'Oui'; if (v === false || v === 'FALSE') return 'Non';
     if (k === 'categorie_id') { const c = ME.categories_awb.find(c => c.id === v); return c ? c.libelle : v; }
     if (k === 'visibilite') return v === 'prive' ? 'Privé' : 'Partagé'; const t = String(v); return t.length > 80 ? t.slice(0, 77) + '…' : t; };
   const ftime = v => new Date(v).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', second:'2-digit', ...((ME.prefs && ME.prefs.tz) ? {timeZone: ME.prefs.tz} : {})});
@@ -5056,7 +5056,7 @@ function editCell(x, v){
   const val = v[x.k] ?? '', id = 'f_' + x.k;
   if (x.t === 'addr') return '<div class="adr"><input id="' + id + '" value="' + esc(val) + '" autocomplete="off" placeholder="Rechercher une adresse…"><input type="hidden" id="f_geo" value="' + esc(v.geo || '') + '"><div class="cres adsg" id="f_adresse_sg"></div></div>';
   if (x.t === 'bool') return `<input type="checkbox" id="${id}" ${val === true ? 'checked' : ''}>`;
-  if (x.t === 'ctc') return `<select id="${id}"><option value="oui" ${v.contacter_client !== false ? 'selected' : ''}>Contacter le client</option><option value="non" ${v.contacter_client === false ? 'selected' : ''}>Ne surtout pas contacter le client !</option></select>`;
+  if (x.t === 'ctc') return `<select id="${id}"><option value="oui" ${v.contacter_client !== false && v.contacter_client !== 'pas_besoin' ? 'selected' : ''}>Contacter le client</option><option value="pb" ${v.contacter_client === 'pas_besoin' ? 'selected' : ''}>Pas besoin de contacter le client</option><option value="non" ${v.contacter_client === false ? 'selected' : ''}>Ne surtout pas contacter le client !</option></select>`;
   if (x.t === 'date') return `<input type="date" id="${id}" value="${esc(isoD(val))}">`;
   if (x.t === 'motif') return `<div style="flex:1"><label class="chk" style="margin:2px 0"><input type="checkbox" id="f_motif_cb" ${v.motif_cb === true ? 'checked' : ''}> CB active</label><label class="chk" style="margin:2px 0"><input type="checkbox" id="f_motif_cash" ${v.motif_cash === true ? 'checked' : ''}> Argent liquide</label><textarea id="f_motif_libre" rows="1" placeholder="Autre motif (facultatif)" style="margin-top:6px">${esc(v.motif_libre || '')}</textarea></div>`;
   if (x.t === 'vis') return `<input type="hidden" id="${id}" value="${val === 'prive' ? 'prive' : 'agence'}"><div class="vsel" data-for="${id}"><button type="button" class="s vb${val === 'prive' ? '' : ' on'}" data-v="agence" onclick="vsel(this)">${IC.users}Partagé dans l'agence</button><button type="button" class="s vb${val === 'prive' ? ' on' : ''}" data-v="prive" onclick="vsel(this)">${IC.lock}Privé (moi seul)</button></div>`;
@@ -5183,7 +5183,7 @@ function renderDet(){
         }
         if (x.t === 'addr') { data.adresse = $('#f_adresse').value.trim(); data.geo = data.adresse ? $('#f_geo').value : ''; continue; }
     const e2 = $('#f_' + x.k);
-        if (x.t === 'ctc') { data[x.k] = e2.value === 'oui'; continue; }
+        if (x.t === 'ctc') { data[x.k] = e2.value === 'pb' ? 'pas_besoin' : e2.value === 'oui'; continue; }
         if (x.t === 'bool') data[x.k] = e2.checked;
         else if (x.t === 'multi') data[x.k] = [...e2.querySelectorAll('input:checked')].map(i => i.value).join(' ; ');
         else data[x.k] = x.up ? e2.value.trim().toUpperCase() : e2.value.trim();
@@ -5281,11 +5281,12 @@ function photosBlock(r){
 }
 function contactBox(r){
   const w = canWrite() && !showArch;
-  if (r.contacter_client !== true) return `<div class="cbox no"><div class="cbh"><span class="ci">${IC.stop}</span><div class="ct"><b>Ne surtout pas contacter le client !</b><small>Aucun contact ne doit être pris avec le client.</small></div></div></div>`;
+  if (r.contacter_client !== true && !ctcPB(r)) return `<div class="cbox no"><div class="cbh"><span class="ci">${IC.stop}</span><div class="ct"><b>Ne surtout pas contacter le client !</b><small>Aucun contact ne doit être pris avec le client.</small></div></div></div>`;
   let l = CT[r.id]; if (l && !l.length && r.contact_fait_le) l = [{par:r.contact_fait_par, le:r.contact_fait_le, moyen:r.contact_moyen, commentaire:r.contact_commentaire}];
   const done = l ? l.length > 0 : !!r.contact_fait_le, n = l ? l.length : (r.contact_fait_le ? 1 : 0);
   const btn = w ? `<button class="s go" id="bContact">${IC.phone}${done ? 'Nouveau contact' : "J'ai contacté le client"}</button>` : '';
   const list = l && l.length ? `<div class="ctls">${l.map(c => `<div class="ctl"><b>${esc(c.moyen || '')}</b><span>${esc(who(c.par))}</span><small>${fdate(c.le, true)}</small>${c.commentaire ? `<em>${esc(c.commentaire)}</em>` : ''}</div>`).join('')}</div>` : '';
+  if (ctcPB(r) && !done) return `<div class="cbox pb"><div class="cbh"><span class="ci">${IC.phone}</span><div class="ct"><b>Pas besoin de contacter le client</b><small>Aucune alerte si le client n'est pas contacté.</small></div>${btn}</div></div>`;
   const al = !done && r.archive !== true && !scmsMissing(r) && kindOfM('SECURITY', r) !== 'ok';
   return `<div class="cbox ${done ? 'done' : 'todo'}${al ? ' al' : ''}${done && scmsRelC(r) ? ' rel' : ''}"><div class="cbh"><span class="ci">${IC.phone}</span><div class="ct"><b>${done ? 'Client contacté' + (n > 1 ? ' · ' + n + ' fois' : '') : 'Client à contacter'}</b><small>${done ? 'Dernier contact : ' + fdate(l ? l[0].le : r.contact_fait_le, true) : 'Aucun contact enregistré.'}</small></div>${btn}</div>${list}</div>`;
 }
@@ -5320,6 +5321,7 @@ function addComment(r){
   enqueue(async () => { const id = await api('comment_add', {module:m, ref_id:r.id, texte}); tmp.id = id; tmp._sync = false; if (det && det.r === r) drawX(); },
     () => { CMT[r.id] = (CMT[r.id] || []).filter(x => x !== tmp); if (det && det.r === r) drawX(); });
 }
+const ctcPB = r => r && r.contacter_client === 'pas_besoin';   // v4.288 : « Pas besoin » de contacter le client, sans alerte
 const scmsMissing = r => r && r.archive !== true && !r.scms_le && r.etape !== 'SCMS_CREE' && !String(r.id || '').startsWith('tmp_') && kindOfM('SECURITY', r) !== 'ok';
 // v260 : relance SCMS en cours (client contacté sans retour, ou SCMS créé sans suite) : orange
 const scmsRelC = r => r && r.archive !== true && kindOfM('SECURITY', r) !== 'ok' && r.rappel_contact === 'oui' && !!r.contact_fait_le && !(r.etape_le && new Date(r.etape_le) > new Date(r.contact_fait_le));
@@ -5357,7 +5359,7 @@ function afterExtra(r, ed){
       FLOAD[id] = true;
       api('files_list', {module:cur, ref_id:id, inline:true}).then(l => { FILES[id] = l.filter(f => f.kind === 'photo'); }).catch(() => { FILES[id] = []; }).finally(() => { delete FLOAD[id]; if (det && det.r && det.r.id === id) drawX(); });
     }
-    if (CT[id] === undefined && !CLOAD[id] && r.contacter_client === true) {
+    if (CT[id] === undefined && !CLOAD[id] && (r.contacter_client === true || ctcPB(r))) {
       CLOAD[id] = true;
       api('sec_contacts', {id}).then(l => { CT[id] = l; }).catch(() => { CT[id] = []; }).finally(() => { delete CLOAD[id]; if (det && det.r && det.r.id === id) drawX(); });
     }
@@ -8706,7 +8708,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.ag) openGrp();
   else if (b.dataset.ac) { const [id, d] = b.dataset.ac.split('|'); (absPAdm(id) ? openAbsEdit : absMine(id) ? openAbsMine : openAbsView)(id, d); }
 });
-function closeAbs(){ $('#mAbs').classList.remove('on'); $('#sAbs').className = 'sheet'; $('#sAbs').onclick = null; $('#sAbs').onchange = null; ABS.ed = null; ABS.mgr = false; }
+function closeAbs(){ $('#mAbs').classList.remove('on'); $('#sAbs').className = 'sheet'; $('#sAbs').onclick = null; $('#sAbs').onchange = null; $('#sAbs').oninput = null; try { DS.edit = null; AB.edit = null; } catch (e) {} ABS.ed = null; ABS.mgr = false; }
 $('#mAbs').addEventListener('mousedown', e => { if (e.target.id === 'mAbs') closeAbs(); });
 const absReload = async () => { ABS.rows = await absLoad(); ABS.t = Date.now(); absDraw(); drawAbsTile(); };
 const absDate = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
@@ -9302,18 +9304,33 @@ async function openAbsReq(pre){
   }
   $('#abC').onchange = () => { const c = $('#abC').value; $('#abLd').classList.toggle('hide', c !== 'RTT'); $('#abLh').classList.toggle('hide', !AB_H.includes(c)); };
   $('#abDu').onchange = () => { if ($('#abAu').value < $('#abDu').value) $('#abAu').value = $('#abDu').value; };
+  // v4.288 : comme la daysheet, le PDF reflète toujours les champs : toute modification après « Valider » le régénère (Imprimer / Ouvrir rebâtissent si besoin)
+  const abChk = () => { const c = $('#abC').value; if (!c) return 'Choisis un code absence'; if (!$('#abDu').value || !$('#abAu').value) return 'Renseigne les dates'; if ($('#abAu').value < $('#abDu').value) return 'La date de fin précède la date de début'; return ''; };
+  const abVals = () => { const c = $('#abC').value; return {nom: $('#abN').value.trim(), prenom: $('#abP').value.trim(), matricule: $('#abMt').value.trim(), date: $('#abDd').value, code: c, du: $('#abDu').value, au: $('#abAu').value,
+      demi: c === 'RTT' ? $('#abDm').value : '', h1: AB_H.includes(c) ? $('#abH1').value : '', h2: AB_H.includes(c) ? $('#abH2').value : ''}; };
+  let ready = false, dirty = false, gen = null, tm = 0;
+  const abMake = async () => {
+    const my = {}; gen = my; dirty = false;
+    const bytes = await abBuild(abVals());
+    if (gen !== my) return false;   // une modification plus récente est passée
+    if (AB.url) URL.revokeObjectURL(AB.url); AB.url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'})); return true;
+  };
+  const abSync = async () => { const er = abChk(); if (er) { toast(er); return false; } while (dirty || gen === null) { try { if (!await abMake() && dirty) continue; } catch (e) { toast(e.message || 'Création du PDF impossible'); return false; } } return true; };
+  AB.edit = () => {
+    if (!ready || !$('#abPr')) return;
+    dirty = true; clearTimeout(tm); const m = $('#abM'); if (m) m.textContent = 'Mise à jour du PDF avec tes modifications…';
+    tm = setTimeout(async () => { if (abChk()) { if ($('#abM')) $('#abM').textContent = abChk() + ' : le PDF sera refait ensuite.'; return; } if (await abSync() && $('#abM')) $('#abM').textContent = 'PDF mis à jour avec tes modifications. Imprime-le ou ouvre-le.'; }, 450);
+  };
+  $('#sAbs').oninput = $('#sAbs').onchange = () => AB.edit && AB.edit();
   $('#abOk').onclick = async () => {
-    const c = $('#abC').value;
-    if (!c) return toast('Choisis un code absence');
-    if (!$('#abDu').value || !$('#abAu').value) return toast('Renseigne les dates');
-    if ($('#abAu').value < $('#abDu').value) return toast('La date de fin précède la date de début');
-    const v = {nom: $('#abN').value.trim(), prenom: $('#abP').value.trim(), matricule: $('#abMt').value.trim(), date: $('#abDd').value, code: c, du: $('#abDu').value, au: $('#abAu').value,
-      demi: c === 'RTT' ? $('#abDm').value : '', h1: AB_H.includes(c) ? $('#abH1').value : '', h2: AB_H.includes(c) ? $('#abH2').value : ''};
-    let bytes; try { bytes = await wait(() => abBuild(v), true); } catch (e) { return toast(e.message || 'Création du PDF impossible'); }
-    if (AB.url) URL.revokeObjectURL(AB.url); AB.url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
-    $('#abM').textContent = 'PDF prêt. La fenêtre d’impression doit s’ouvrir ; sinon, ouvre le PDF et imprime-le depuis le navigateur.';
+    const er = abChk(); if (er) return toast(er);
+    let ok; try { ok = await wait(() => abSync(), true); } catch (e) { return toast(e.message || 'Création du PDF impossible'); }
+    if (!ok) return; ready = true;
+    $('#abM').textContent = 'PDF prêt. La fenêtre d’impression doit s’ouvrir ; sinon, ouvre le PDF et imprime-le depuis le navigateur. Si tu modifies un champ, le PDF est refait automatiquement.';
     $('#abB').innerHTML = `<button class="s" id="abCn">Fermer</button><button class="s" id="abOp">Ouvrir le PDF</button><button class="p" id="abPr">Imprimer</button>`;
-    $('#abCn').onclick = closeAbs; $('#abOp').onclick = () => window.open(AB.url, '_blank'); $('#abPr').onclick = () => dsPrint(AB.url);
+    $('#abCn').onclick = closeAbs;
+    $('#abOp').onclick = async () => { clearTimeout(tm); if (dirty || gen === null) { if (!await abSync()) return; } window.open(AB.url, '_blank'); };
+    $('#abPr').onclick = async () => { clearTimeout(tm); if (dirty || gen === null) { if (!await abSync()) return; } dsPrint(AB.url); };
     if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) dsPrint(AB.url);
   };
   $('#mAbs').classList.add('on');
