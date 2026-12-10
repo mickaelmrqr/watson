@@ -2882,7 +2882,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.291</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.292</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -2905,7 +2905,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
 <div class="modal" id="mQR"><div class="sheet"><div class="sh"><div class="tt"><h3>Mes identifiants</h3></div><button class="ico sm" id="qrX" aria-label="Fermer" title="Fermer"></button></div><div class="ids">
   <div class="idc"><b>Identifiant</b><div class="qrt" id="qrId"></div></div>
   <div class="idc"><b>Mot de passe</b><div class="qrt" id="qrPw"></div></div></div></div></div>
-<div class="modal top" id="mSearch"><div class="sheet"><input id="sq" placeholder="Rechercher un nom, un bordereau, un PID…" aria-label="Rechercher" autocomplete="off"><div class="sug static" id="sug"></div></div></div>
+<div class="modal top" id="mSearch"><div class="sheet"><input id="sq" placeholder="Rechercher un nom, une route, un bordereau, un PID…" aria-label="Rechercher" autocomplete="off"><div class="sug static" id="sug"></div></div></div>
 <div class="modal mm" id="mMsg"><aside class="drawer mmd" id="msgp"></aside></div>
 <div class="modal right" id="mDrawer"><aside class="drawer" id="drawer"></aside></div>
 <div class="modal" id="mMap"><div class="sheet" id="sMap"><div class="sh"><div class="tt"><h3>Carte</h3></div><button class="ico sm" id="mpX" aria-label="Fermer" title="Fermer"></button></div><div id="mpBody"></div></div></div>
@@ -4665,6 +4665,32 @@ function userHits(q){
   return ANU.l.filter(u => flat(u.prenom + ' ' + u.nom).includes(f) || flat(u.nom + ' ' + u.prenom).includes(f) || (isNum && String(u.tel).replace(/\D/g, '').includes(num)))
     .slice(0, 6).map(u => ({kind: 'user', module: 'USER', id: u.email, title: ((u.prenom + ' ' + u.nom).trim() || u.email), tel: u.tel, photo: u.photo, part: u.part}));
 }
+// Livreurs par route (fichier LB envoyé dans Debrief > Analyse) : une route tapée donne d'abord son livreur
+const LIVR = {v: null, t: 0};
+async function livLoad(){
+  if (!ME || ME.rights.PARTENAIRE || Date.now() - LIVR.t < 300000) return;
+  LIVR.t = Date.now();
+  try { const v = await api('livreurs'); if (v && v.routes) { LIVR.v = v; if ($('#mSearch').classList.contains('on') && sQ.length >= 2) drawSug(sItems); } } catch (e) {}
+}
+function livHits(q){
+  const v = LIVR.v; if (!v || !v.routes || !q || q.length < 2) return [];
+  const flat = t => String(t || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), Q = flat(q).replace(/\s+/g, ' ').trim(), R = Q.replace(/[\s-]+/g, '');
+  const keys = Object.keys(v.routes).sort(), out = [], by = {};
+  const mr = Q.replace(/\s+/g, '').match(/^([A-Z]{2}[A-Z0-9]{2})(?:-?[A-Z0-9])?$/);
+  const rk = mr && v.routes[mr[1]] ? [mr[1]] : (/^[A-Z]{2}[A-Z0-9]?$/.test(R) && R.length >= 3 ? keys.filter(k => k.startsWith(R)) : []);
+  rk.slice(0, 8).forEach(k => out.push({kind: 'driver', module: 'DRV', id: 'r:' + k, title: v.routes[k], routes: [k], first: true}));
+  if (!rk.length && Q.length >= 2) keys.forEach(k => { const n = v.routes[k]; if (flat(n).includes(Q)) (by[n] = by[n] || []).push(k); });
+  Object.keys(by).slice(0, 4).forEach(n => out.push({kind: 'driver', module: 'DRV', id: 'n:' + n, title: n, routes: by[n], first: false}));
+  return out;
+}
+function drvRow(x, i){
+  const v = LIVR.v || {}, d = v.date ? new Date(v.date + 'T12:00:00').toLocaleDateString('fr-FR', {day: '2-digit', month: '2-digit'}) : v.feuille;
+  return `<button data-i="${i}" class="sugu sudrv" title="Copier le nom"><span class="si">${STEP_IC2.LIVRAISON || IC.users}</span><span class="st"><b>${esc(x.title)}</b><small>Livreur · route <strong>${esc(x.routes.join(', '))}</strong>${d ? ' · liste du ' + esc(d) : ''}</small></span></button>`;
+}
+function pickDrv(it){
+  const t = it.title + ' (' + it.routes.join(', ') + ')', done = () => toast('Copié : ' + t);
+  try { navigator.clipboard.writeText(it.title).then(done, () => toast(t)); } catch (e) { toast(t); }
+}
 function userRow(x, i){
   const a = nextAbs(x.id);
   return `<button data-i="${i}" class="sugu" title="${x.tel ? 'Copier le numéro' : ''}"><span class="si">${/^data:image\//.test(x.photo || '') ? '<img src="' + esc(x.photo) + '" alt="">' : IC.users}</span><span class="st"><b>${esc(x.title)}</b><small>${x.part ? 'Partenaire' : 'Utilisateur'} · ${x.tel ? '<strong>' + esc(x.tel) + '</strong>' : 'pas de numéro'}</small></span>${a ? '<span class="sua">' + esc(a) + '</span>' : ''}</button>`;
@@ -4675,7 +4701,7 @@ function pickUser(it){
   const done = () => toast('Numéro copié : ' + it.tel);
   try { navigator.clipboard.writeText(it.tel).then(done, () => toast(it.tel)); } catch (e) { toast(it.tel); }
 }
-function openSearch(){ SXRO = {}; SXROP = {}; anuLoad(); if (ME.rights.PR) prLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
+function openSearch(){ SXRO = {}; SXROP = {}; anuLoad(); livLoad(); if (ME.rights.PR) prLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
 function closeSearch(){ $('#mSearch').classList.remove('on'); }
 function initSearch(){
   const q = $('#sq'), box = $('#sug');
@@ -4787,7 +4813,7 @@ function sxDecorate(){
   try {
     document.querySelectorAll('#sug button[data-i]').forEach(function (b) {
       var x = sItems[+b.dataset.i], st = b.querySelector('.st');
-      if (!x || !st || x.kind === 'user') return;
+      if (!x || !st || x.kind === 'user' || x.kind === 'driver') return;
       var wro = x.ro && x.module !== 'CCTV' && !SXRO[String(x.id)];
       var ph = b.querySelector('.sxph'); if (ph && !wro) { ph.remove(); b.classList.remove('hsx'); }
       if (b.querySelector('.sx')) return;
@@ -4804,17 +4830,17 @@ document.addEventListener('click', function (e) {
   var done = function () { c.classList.add('ok'); setTimeout(function () { c.classList.remove('ok'); }, 1200); };
   try { navigator.clipboard.writeText(c.getAttribute('data-cp')).then(done, done); } catch (_) {}
 }, true);
-function drawSug(items, loading, hint){ items = (items || []).filter(function (x) { return x.kind !== 'user'; }); if (!hint) items = userHits(sQ).concat(items); var dl = function (x) { return x && x.kind === 'hist' && !x.alive; }; items = (items || []).filter(function (x) { return !dl(x); }).concat((items || []).filter(dl)); try { return drawSug0(items, loading, hint); } finally { sxDecorate(); sxSep(); sxRoLoad(); sxLoad(loading); } }
+function drawSug(items, loading, hint){ items = (items || []).filter(function (x) { return x.kind !== 'user' && x.kind !== 'driver'; }); if (!hint) { var lh = livHits(sQ); items = lh.filter(function (x) { return x.first; }).concat(userHits(sQ), lh.filter(function (x) { return !x.first; }), items); } var dl = function (x) { return x && x.kind === 'hist' && !x.alive; }; items = (items || []).filter(function (x) { return !dl(x); }).concat((items || []).filter(dl)); try { return drawSug0(items, loading, hint); } finally { sxDecorate(); sxSep(); sxRoLoad(); sxLoad(loading); } }
 function lockRow(x, i){
   return `<button data-i="${i}" class="sulk" data-tip="Dossier privé : petite fiche en lecture"><span class="si">${IC[x.module] || IC.lock}</span><span class="st"><b>${esc(x.nom || x.title || '—')}</b><small>${esc([wbLabel(x), x.wb || x.sub, x.etape ? stLabel(x.etape, x.module) : '', x.archive ? 'archivé' : ''].filter(Boolean).join(' · '))}</small></span><span class="lkw">${x.pe ? upic(x.pe, 22) : ''}${esc(x.par || '')}<span class="lkm">${IC.lock}Privé</span></span></button>`;
 }
 function drawSug0(items, loading, hint){
   sItems = items; sHl = -1; const box = $('#sug');
-  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'user' ? userRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${(MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? '<div class="none"><span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span></div>' : '')
+  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'user' ? userRow(x, i) : x.kind === 'driver' ? drvRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${(MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? '<div class="none"><span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span></div>' : '')
     : `<div class="none">${hint ? 'Écris au moins 2 lettres : nom, bordereau, PID, remarque…' : loading ? '<span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span>' : 'Aucun résultat'}</div>`;
 }
 async function pickSug(it){
-  if (!it || it.kind === 'locked') return; if (it.kind === 'user') return pickUser(it); closeSearch();
+  if (!it || it.kind === 'locked') return; if (it.kind === 'user') return pickUser(it); if (it.kind === 'driver') return pickDrv(it); closeSearch();
   if (it.module === 'PR') return openPr(it.id);
   if (it.ro) return it.module === 'CCTV' ? openCctvRO(it) : openScmsRO(it);
   if (it.kind === 'hist' && !it.alive) return openGhost(it);
@@ -8060,7 +8086,7 @@ function dbfOpen(box) {
   if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = '<p class="mpb">Chargement…</p>';
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=235'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=236'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
