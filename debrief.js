@@ -300,6 +300,7 @@ const CD = (() => {
   }
 
   /* ---- GPS bêta : enchaînements de scans impossibles, à partir des adresses géolocalisées ---- */
+  const GEX = /^(NH|CA|ND|BA|RD|NR|FP)$/;
   const hav = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(Math.min(1, x))); };
   // stops : [{ route, t (minutes), cp, customer, address, hwb, ref, g: { lat, lon, low } }] ; low = position approximative (commune)
   function gpsCheck(stops, o) {
@@ -320,11 +321,16 @@ const CD = (() => {
       const st = [];
       l.forEach(x => { const z = st[st.length - 1]; if (z && hav(z.g, x.g) < 0.3) { z.t1 = x.t; z.items.push(x); } else st.push({ g: x.g, t0: x.t, t1: x.t, items: [x] }); });
       const bad = (a, b) => { const d = hav(a.g, b.g), dt = Math.max(1, b.t0 - a.t1), lim = (a.g.low || b.g.low) ? o.dminLow : o.dmin; return d >= lim && d / dt * 60 > o.vmax ? { d, dt, v: d / dt * 60 } : null; };
+      const isEx = s => s.items.some(x => GEX.test(x.cp)), flag = new Set();
       for (let i = 1; i < st.length; i++) {
         const j = bad(st[i - 1], st[i]); if (!j) continue;
         const k = i + 1 < st.length ? bad(st[i], st[i + 1]) : null;
-        if (k && !bad(st[i - 1], st[i + 1])) { out.push({ route, kind: 'OUT', stop: st[i], prev: st[i - 1], next: st[i + 1], d: Math.min(j.d, k.d), dt: j.dt, v: j.v }); i++; continue; }
-        out.push({ route, kind: 'JUMP', stop: st[i], prev: st[i - 1], d: j.d, dt: j.dt, v: j.v });
+        if (k && !bad(st[i - 1], st[i + 1])) { out.push({ route, kind: 'OUT', stop: st[i], prev: st[i - 1], next: st[i + 1], d: Math.min(j.d, k.d), dt: j.dt, v: j.v }); flag.add(st[i]); i++; continue; }
+        // on repart d'un arrêt déjà signalé : on complète sa carte au lieu d'en créer une deuxième
+        if (flag.has(st[i - 1])) { const f = out[out.length - 1]; if (f && f.stop === st[i - 1] && f.kind === 'JUMP' && !f.next) Object.assign(f, { next: st[i], d2: j.d, dt2: j.dt, v2: j.v }); continue; }
+        // un échec suivi d'un arrêt normal impossible à atteindre : c'est l'échec qui a sans doute été scanné ailleurs
+        if (isEx(st[i - 1]) && !isEx(st[i])) { out.push({ route, kind: 'JUMPN', stop: st[i - 1], prev: i >= 2 ? st[i - 2] : null, next: st[i], d: j.d, dt: j.dt, v: j.v }); flag.add(st[i - 1]); continue; }
+        out.push({ route, kind: 'JUMP', stop: st[i], prev: st[i - 1], d: j.d, dt: j.dt, v: j.v }); flag.add(st[i]);
       }
     });
     return out;
@@ -1444,14 +1450,17 @@ function gpsAnoms(found){
   var lbl=function(st){ var x=st.items[0]; return x.customer+' ('+x.cp+' à '+CD.hhmm(st.t0)+(st.t1!==st.t0?'–'+CD.hhmm(st.t1):'')+')'; };
   return found.map(function(f,n){
     var x=who(f.stop), km=Math.round(f.d*10)/10, ech=f.stop.items.some(function(i){return EX.test(i.cp);});
-    var det=f.kind==='OUT'?'À '+String(km).replace('.',',')+' km de l\'arrêt précédent et du suivant, qui sont proches l\'un de l\'autre : scan fait ailleurs, ou adresse mal placée'
-      :String(km).replace('.',',')+' km en '+f.dt+' min depuis '+lbl(f.prev)+', soit plus de '+Math.round(f.v)+' km/h à vol d\'oiseau';
+    var K=function(v){ return String(Math.round(v*10)/10).replace('.',','); };
+    var det=f.kind==='OUT'?'À '+K(f.d)+' km de l\'arrêt précédent et du suivant, qui sont proches l\'un de l\'autre : scan fait ailleurs, ou adresse mal placée'
+      :f.kind==='JUMPN'?K(f.d)+' km en '+f.dt+' min jusqu\'à '+lbl(f.next)+', soit plus de '+Math.round(f.v)+' km/h à vol d\'oiseau : échec sans doute scanné ailleurs qu\'à l\'adresse'
+      :K(f.d)+' km en '+f.dt+' min depuis '+lbl(f.prev)+(f.d2?', puis '+K(f.d2)+' km en '+f.dt2+' min jusqu\'à '+lbl(f.next)+' : scan sans doute fait ailleurs':', soit plus de '+Math.round(f.v)+' km/h à vol d\'oiseau');
+    var o1=f.kind==='JUMPN'?x.address:f.prev.items[0].address, o2=f.kind==='JUMPN'?f.next.items[0].address:x.address;
     var hw=f.stop.items.map(function(i){return i.hwb;}).filter(Boolean);
     return {id:'GPS|g'+n, type:'GPS', route:f.route, routeLabel:CD.routeBase(f.route), customer:x.customer, address:x.address, bordereau:hw.join(', '), hwbs:hw, ref:x.ref||'', checkpoint:x.cp, time:CD.hhmm(x.t),
       members:f.stop.items.map(function(i){return {customer:i.customer,address:i.address,hwb:i.hwb,ref:i.ref,cp:i.cp};}), count:f.stop.items.length,
-      comment:f.kind==='OUT'?'Scan isolé, loin du reste de la tournée':'Trajet impossible', detail:det, km:String(km).replace('.',','), dt:f.dt, ech:ech, low:!!f.stop.g.low,
-      from:lbl(f.prev)+' · '+f.prev.items[0].address, to2:f.next?lbl(f.next)+' · '+f.next.items[0].address:'', xkey:'GPS|'+CD.hhmm(x.t)+'|'+(hw[0]||x.ref||''),
-      maps:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(f.prev.items[0].address)+'&destination='+encodeURIComponent(x.address)};
+      comment:f.kind==='OUT'?'Scan isolé, loin du reste de la tournée':f.kind==='JUMPN'?'Échec scanné loin de la suite de la tournée':'Trajet impossible', detail:det, km:String(km).replace('.',','), dt:f.dt, ech:ech, low:!!f.stop.g.low,
+      from:f.prev?lbl(f.prev)+' · '+f.prev.items[0].address:'', to2:f.next?lbl(f.next)+' · '+f.next.items[0].address:'', xkey:'GPS|'+CD.hhmm(x.t)+'|'+(hw[0]||x.ref||''),
+      maps:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o1)+'&destination='+encodeURIComponent(o2)};
   });
 }
 function gpsRun(d,res){
