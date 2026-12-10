@@ -319,7 +319,9 @@ const CD = (() => {
         l = l.filter(x => hav(c, x.g) <= o.zone);
       }
       const st = [];
-      l.forEach(x => { const z = st[st.length - 1]; if (z && hav(z.g, x.g) < 0.3) { z.t1 = x.t; z.items.push(x); } else st.push({ g: x.g, t0: x.t, t1: x.t, items: [x] }); });
+      const nm = v => gN(v).replace(/[^A-Z]/g, '').slice(0, 5);
+      const same = (z, x) => { const y = z.items[z.items.length - 1]; return x.t === z.t1 && nm(x.customer).length >= 4 && nm(x.customer) === nm(y.customer); };
+      l.forEach(x => { const z = st[st.length - 1]; if (z && (hav(z.g, x.g) < 0.3 || same(z, x))) { z.t1 = x.t; z.items.push(x); } else st.push({ g: x.g, t0: x.t, t1: x.t, items: [x] }); });
       const bad = (a, b) => { const d = hav(a.g, b.g), dt = Math.max(1, b.t0 - a.t1), lim = (a.g.low || b.g.low) ? o.dminLow : o.dmin; return d >= lim && d / dt * 60 > o.vmax ? { d, dt, v: d / dt * 60 } : null; };
       const isEx = s => s.items.some(x => GEX.test(x.cp)), flag = new Set();
       for (let i = 1; i < st.length; i++) {
@@ -1447,19 +1449,20 @@ function gpsStops(d){
 function gpsAnoms(found){
   var EX=/^(NH|CA|ND|BA|RD|NR|FP)$/;
   var who=function(st){ var x=st.items.filter(function(i){return EX.test(i.cp);})[0]||st.items[0]; return x; };
-  var lbl=function(st){ var x=st.items[0]; return x.customer+' ('+x.cp+' à '+CD.hhmm(st.t0)+(st.t1!==st.t0?'–'+CD.hhmm(st.t1):'')+')'; };
+  var lbl=function(st,fin){ var x=fin?st.items[st.items.length-1]:st.items[0]; return x.customer+' ('+x.cp+' à '+CD.hhmm(x.t)+')'; };
+  var adr=function(st,fin){ return (fin?st.items[st.items.length-1]:st.items[0]).address; };
   return found.map(function(f,n){
     var x=who(f.stop), km=Math.round(f.d*10)/10, ech=f.stop.items.some(function(i){return EX.test(i.cp);});
     var K=function(v){ return String(Math.round(v*10)/10).replace('.',','); };
     var det=f.kind==='OUT'?'À '+K(f.d)+' km de l\'arrêt précédent et du suivant, qui sont proches l\'un de l\'autre : scan fait ailleurs, ou adresse mal placée'
       :f.kind==='JUMPN'?K(f.d)+' km en '+f.dt+' min jusqu\'à '+lbl(f.next)+', soit plus de '+Math.round(f.v)+' km/h à vol d\'oiseau : échec sans doute scanné ailleurs qu\'à l\'adresse'
-      :K(f.d)+' km en '+f.dt+' min depuis '+lbl(f.prev)+(f.d2?', puis '+K(f.d2)+' km en '+f.dt2+' min jusqu\'à '+lbl(f.next)+' : scan sans doute fait ailleurs':', soit plus de '+Math.round(f.v)+' km/h à vol d\'oiseau');
-    var o1=f.kind==='JUMPN'?x.address:f.prev.items[0].address, o2=f.kind==='JUMPN'?f.next.items[0].address:x.address;
+      :K(f.d)+' km en '+f.dt+' min depuis '+lbl(f.prev,1)+(f.d2?', puis '+K(f.d2)+' km en '+f.dt2+' min jusqu\'à '+lbl(f.next)+' : scan sans doute fait ailleurs':', soit plus de '+Math.round(f.v)+' km/h à vol d\'oiseau');
+    var o1=f.kind==='JUMPN'?x.address:adr(f.prev,1), o2=f.kind==='JUMPN'?adr(f.next):x.address;
     var hw=f.stop.items.map(function(i){return i.hwb;}).filter(Boolean);
     return {id:'GPS|g'+n, type:'GPS', route:f.route, routeLabel:CD.routeBase(f.route), customer:x.customer, address:x.address, bordereau:hw.join(', '), hwbs:hw, ref:x.ref||'', checkpoint:x.cp, time:CD.hhmm(x.t),
       members:f.stop.items.map(function(i){return {customer:i.customer,address:i.address,hwb:i.hwb,ref:i.ref,cp:i.cp};}), count:f.stop.items.length,
       comment:f.kind==='OUT'?'Scan isolé, loin du reste de la tournée':f.kind==='JUMPN'?'Échec scanné loin de la suite de la tournée':'Trajet impossible', detail:det, km:String(km).replace('.',','), dt:f.dt, ech:ech, low:!!f.stop.g.low,
-      from:f.prev?lbl(f.prev)+' · '+f.prev.items[0].address:'', to2:f.next?lbl(f.next)+' · '+f.next.items[0].address:'', xkey:'GPS|'+CD.hhmm(x.t)+'|'+(hw[0]||x.ref||''),
+      from:f.prev?lbl(f.prev,1)+' · '+adr(f.prev,1):'', to2:f.next?lbl(f.next)+' · '+adr(f.next):'', xkey:'GPS|'+CD.hhmm(x.t)+'|'+(hw[0]||x.ref||''),
       maps:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o1)+'&destination='+encodeURIComponent(o2)};
   });
 }
