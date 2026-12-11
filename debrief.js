@@ -313,7 +313,7 @@ const CD = (() => {
     groups.forEach(g => add(g.auth ? 'AUTH' : 'SIGN', { phone: g.r.phone, members: g.members, route: g.routes.join(' / '), routes: g.routes, customer: g.r.customer, address: g.r.address,
       bordereau: [...new Set(g.hwbs.filter(Boolean))].join(', '), hwbs: [...new Set(g.hwbs.filter(Boolean))], checkpoint: 'OK', signataire: String(g.r.remark).trim() || '(vide)', comment: g.why, count: g.hwbs.length }));
 
-    // 6. Remises en point relais (export DEL Handed Over) : sans demande, autre relais, malgré une autre demande
+    // 6. Remises en point relais (export DEL Handed Over) : autre relais que celui demandé par le client
     const HO = (data.HO || []).filter(r => String(r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Customer'] || ''), address: dec(r['Address'] || ''),
       hwb: String(r['HWB'] == null ? '' : r['HWB']).trim(), remark: String(r['Remark'] == null ? '' : r['Remark']).trim(), ins: dec(String(r['Instruction'] == null ? '' : r['Instruction']).trim()),
       phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), time: String(r['Chkpt Time'] == null ? '' : r['Chkpt Time']).trim(), pro: /^(y|yes|oui|true|1)$/i.test(String(r['Proactive'] == null ? '' : r['Proactive']).trim()) }));
@@ -324,7 +324,7 @@ const CD = (() => {
       const o = { route: r.route, customer: r.customer, address: r.address, bordereau: r.hwb, hwbs: r.hwb ? [r.hwb] : [], ref: '', phone: r.phone,
         members: [{ customer: r.customer, address: r.address, hwb: r.hwb, ref: '' }], checkpoint: 'HN', count: 1, relais: rel, ins: r.ins, pro: r.pro, time: r.time };
       const p = r.ins.split('/').map(x => x.trim());
-      if (!/^ODD/i.test(p[0] || '')) { add('PRSD', Object.assign(o, { comment: 'Sans demande du client' + (r.ins ? ' (consigne : ' + r.ins + ')' : '') + ' · ' + at + tail })); continue; }
+      if (!/^ODD/i.test(p[0] || '')) continue;
       const t = p[1] || '';
       if (/^SVPDlv$/i.test(t)) {
         const od = oddSvp(r.ins);
@@ -332,10 +332,6 @@ const CD = (() => {
         add('PRAU', Object.assign(o, { odd: od, comment: 'Relais demandé ' + ((od && od.sxb) || '?') + (od && od.name ? ' (' + od.name + ')' : '') + ' · ' + at + (od && od.sxb ? '' : ', code du relais demandé absent : à vérifier') + tail }));
         continue;
       }
-      const lab = /^SchDlv$/i.test(t) ? 'livraison programmée le ' + (p[2] || '?') : /^SigRel$/i.test(t) ? 'dépôt sans signature' + (p[2] ? ' (' + p[2] + ')' : '') :
-        /^Nghbor$/i.test(t) ? 'livraison chez un voisin' + (p[2] ? ' (' + p[2] + ')' : '') : /^AltAdr$/i.test(t) ? 'livraison à une autre adresse' :
-        /^CS$/i.test(t) ? 'consigne « ' + p.slice(2).join('/').split(':').pop().trim() + ' »' : 'demande ODD ' + t;
-      add('PRMD', Object.assign(o, { demande: lab, comment: 'Demande : ' + lab + ' · ' + at + tail }));
     }
 
     // 7. Échecs de livraison (export DEL Exceptions) : une carte par échec, mentions et excuses d'office
@@ -366,13 +362,10 @@ const CD = (() => {
         comment: (CPL[r.cp] || r.cp || '?') + ' · ' + (r.remark || 'sans motif') + (dem ? ' · Demande non suivie : ' + dem : '') + (hc ? ' · Hors créneau (' + hc + ')' : '') + (aj ? ' · À justifier' : '') });
     }
 
-    // 9. Horaires de tournée (onglet Route Status) : pauses, debrief, temps sans scan, échecs scannés au dépôt
-    const H = Object.assign({ pauseMin: 29, pauseLong: 120, sansScan: 60, debTard: 60, ampMin: 360 }, opts.hor || {});
+    // 9. Pauses (onglet Route Status) : moins de H.pauseMin min de pause pour au moins 6 h de présence
+    const H = Object.assign({ pauseMin: 29, ampMin: 360 }, opts.hor || {});
     const RS = data.RS || {};
     if (Object.keys(RS).length) {
-      const scans = {};
-      const addS = (rows, col, cp) => (rows || []).forEach(r => { const rt = String(r['Route ID'] || '').trim(), t = hmin(r[col]); if (!rt || t === null) return; (scans[rt] = scans[rt] || []).push({ t, cp: String(cp || r['Chkpt'] || '').trim().toUpperCase() }); });
-      addS(data.DLV, 'Chkpt Time', 'OK'); addS(data.DEX, 'Chkpt Time'); addS(data.PCK, 'Event Time', 'PU'); addS(data.NR, 'Event Time', 'NR'); addS(data.FP, 'Event Time', 'FP');
       const EVL = { 'Sign On': 'Prise de poste', 'Depart': 'Départ', 'On Break': 'Pause', 'Break End': 'Fin de pause', 'Arrive': 'Retour', 'Sign Off': 'Fin de service', 'Debrief': 'Debrief' };
       Object.keys(RS).forEach(route => {
         const ev = RS[route].ev.map((x, i) => Object.assign({ i }, x)).sort((p, q) => p.t - q.t || p.i - q.i);
@@ -382,33 +375,11 @@ const CD = (() => {
         const brk = []; let open = null;
         ev.forEach(x => { if (/^on break$/i.test(x.e)) { if (open === null) open = x.t; } else if (/^break end$/i.test(x.e) && open !== null) { brk.push([open, x.t]); open = null; } });
         const pause = brk.reduce((n, b) => n + b[1] - b[0], 0);
-        const arrs = ev.filter(x => x.e === 'Arrive'), debs = ev.filter(x => x.e === 'Debrief');
+        const arrs = ev.filter(x => x.e === 'Arrive');
         const son = ev.find(x => x.e === 'Sign On'), t0 = son ? son.t : deps[0].t, t1 = ev[ev.length - 1].t, amp = t1 - t0;
         const d0 = deps[0].t, a1 = arrs.length ? arrs[arrs.length - 1].t : null, tour = a1 !== null ? a1 - d0 : null;
-        const segs = []; let s0 = null;
-        ev.forEach(x => { if (x.e === 'Depart' && s0 === null) s0 = x.t; else if (x.e === 'Arrive' && s0 !== null) { segs.push([s0, x.t]); s0 = null; } });
-        if (s0 !== null) segs.push([s0, 24 * 60]);
         const hor = (code, comment, detail) => add('HOR', { route, customer: '', address: '', bordereau: '', hwbs: [], ref: '', checkpoint: '', count: 1, xkey: code, comment, detail, tl, pause, amp, tour });
-        if (open !== null) hor('POPEN', 'Pause jamais fermée', 'Pause commencée à ' + hhmm(open) + ', aucune fin de pause enregistrée');
-        if (amp >= H.ampMin && pause < H.pauseMin) hor('PMIN', pause ? 'Pause de ' + pause + ' min' : 'Aucune pause déclarée', 'Moins de ' + H.pauseMin + ' min de pause pour ' + dur(amp) + ' de présence (' + hhmm(t0) + ' – ' + hhmm(t1) + ')');
-        if (tour !== null && pause > tour) hor('PLONG', 'Pauses plus longues que la tournée', dur(pause) + ' de pause en ' + brk.length + ' fois pour ' + dur(tour) + ' de tournée : une pause n\'a sans doute pas été fermée');
-        else if (pause >= H.pauseLong) hor('PLONG', 'Pause de ' + dur(pause), brk.length + ' pause' + (brk.length > 1 ? 's' : '') + ' : ' + brk.map(b => hhmm(b[0]) + '–' + hhmm(b[1])).join(', '));
-        if (a1 !== null && !debs.length) hor('NODEB', 'Retour sans debrief', 'Retour à ' + hhmm(a1) + ', aucun debrief enregistré');
-        else if (a1 !== null && debs[debs.length - 1].t - a1 > H.debTard) { const db = debs[debs.length - 1]; hor('DEBT', 'Debrief ' + dur(db.t - a1) + ' après le retour', 'Retour à ' + hhmm(a1) + ', debrief à ' + hhmm(db.t) + (db.by ? ' par ' + db.by : '')); }
-        const sc = (scans[route] || []).slice().sort((p, q) => p.t - q.t);
-        if (sc.length) {
-          let w = null;
-          segs.forEach(([a, b]) => {
-            const pts = [a].concat(sc.map(x => x.t).filter(t => t >= a && t <= b), [b]);
-            for (let i = 1; i < pts.length; i++) {
-              const g0 = pts[i - 1], g1 = pts[i], ov = brk.reduce((n, [x, y]) => n + Math.max(0, Math.min(y, g1) - Math.max(x, g0)), 0), net = g1 - g0 - ov;
-              if (!w || net > w.net) w = { g0, g1, net, ov, first: i === 1, last: i === pts.length - 1 && b < 24 * 60 };
-            }
-          });
-          if (w && w.net > H.sansScan) hor('SCAN', 'Aucun scan pendant ' + dur(w.net), 'Entre ' + hhmm(w.g0) + (w.first ? ' (départ)' : '') + ' et ' + hhmm(w.g1) + (w.last ? ' (retour)' : '') + (w.ov ? ', ' + dur(w.ov) + ' de pause déclarée déduite' : ', aucune pause déclarée'));
-          const dep = sc.filter(x => /^(NH|CA|NR)$/.test(x.cp) && !segs.some(([a, b]) => x.t >= a && x.t <= b));
-          if (dep.length) hor('DEPOT', dep.length > 1 ? dep.length + ' échecs scannés au dépôt' : 'Échec scanné au dépôt', dep.map(x => x.cp + ' à ' + hhmm(x.t)).join(', ') + ' : en dehors de la tournée (avant le départ ou après le retour)');
-        }
+        if (amp >= H.ampMin && pause < H.pauseMin) hor('PMIN', pause ? 'Pause de ' + pause + ' min' : 'Aucune pause déclarée', 'Moins de ' + H.pauseMin + ' min de pause pour ' + dur(amp) + ' de présence (' + hhmm(t0) + ' – ' + hhmm(t1) + ')' + (open !== null ? ' ; pause commencée à ' + hhmm(open) + ' et jamais fermée' : ''));
       });
     }
 
@@ -458,7 +429,7 @@ const CD = (() => {
       out.forEach(a => { delete a._pa; delete a._n; });
     };
     mergeType('DB', {}); mergeType('SIGN', { sig: true }); mergeType('AUTH', { sig: true }); mergeType('GEO', { sameName: true });
-    mergeType('PRSD', { sameName: true, cmt: true }); mergeType('PRAU', { sameName: true, cmt: true }); mergeType('PRMD', { sameName: true, cmt: true }); mergeType('DEX', { sameName: true, cmt: true });
+    mergeType('PRAU', { sameName: true, cmt: true }); mergeType('DEX', { sameName: true, cmt: true });
     anomalies.filter(a => a.type === 'GEO').forEach(a => { a.checkpoint = Object.keys(a.cpc).join(' / '); a.cpsText = Object.keys(a.cpc).map(c => c + (a.cpc[c] > 1 ? ' ×' + a.cpc[c] : '')).join(' · '); });
     anomalies.forEach(a => { a.routeLabel = a.routes ? [...new Set(a.routes.map(routeBase))].join(', ') : routeBase(a.route); });
     const notes = (data.notes || []).map(n => Object.assign({}, n, { routeLabel: routeBase(n.route) }));
@@ -649,15 +620,13 @@ var SECTIONS=[
  {type:'AUTH',ic:'mail',title:'Dépôt BAL',desc:'Livraisons dont la mention est « AS AUTHORISED BY CONSIGNEE » ou « AS AUTHORISED BY SHIPPER ».',cols:['route','customer','phone','bord','cmt','st']},
  {type:'TW',ic:'clock',title:'Hors TW',desc:'',cols:['route','customer','address','cp','tw','cmt','st']},
  {type:'GEO',ic:'pin',title:'Géoloc à vérifier',desc:'',cols:['route','customer','address','cp','cmt','st']},
- {type:'PRSD',ic:'box',title:'Relais sans demande',desc:'Colis remis en point relais (DEL Handed Over) sans demande ODD du client.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
- {type:'PRMD',ic:'boxx',title:'Relais malgré la demande',desc:'Le client avait demandé autre chose (autre jour, voisin, sans signature…), le colis a été remis en point relais.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA…) de l\'export DEL Exceptions.',cols:['route','customer','address','cp','bord','why','cmt','st']},
- {type:'HOR',ic:'clock',title:'Horaires de tournée',desc:'Onglet Route Status du Rapport : pause de moins de 29 min, trop longue ou jamais fermée, retour sans debrief, debrief tardif, temps sans scan hors pause, échecs scannés au dépôt.',cols:['route','why','det','cmt','st']},
+ {type:'HOR',ic:'clock',title:'Pauses',desc:'Onglet Route Status du Rapport de Debrief : moins de 29 min de pause pour au moins 6 h de présence.',cols:['route','why','det','cmt','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
 ];
-/* types d'anomalies retirés (ODD, PR sans ODD, lieu sûr, créneaux, GPS bêta) : ignorés dans les journées enregistrées avant leur retrait */
-var OLD_TYPES={ODD:1,PRSO:1,SAFE:1,CRN:1,GPS:1};
+/* types d'anomalies retirés (ODD, PR sans ODD, lieu sûr, créneaux, GPS bêta, relais sans demande, relais malgré la demande) : ignorés dans les journées enregistrées avant leur retrait */
+var OLD_TYPES={ODD:1,PRSO:1,SAFE:1,CRN:1,GPS:1,PRSD:1,PRMD:1};
 var HEAD={route:'Route',customer:'Nom du client',address:'Adresse',bord:'Bordereau (HWB)',cp:'Checkpoint',why:'Anomalie',sig:'Signataire',rem:'Mention',phone:'Téléphone',lines:'Lignes concernées',tw:'Écart TW',det:'Détail',time:'Heure',cmt:'Commentaire',st:'Statut'};
 /* colonnes des exports : Excel (avec statut) et mail (sans statut) */
 var CV={
@@ -678,8 +647,8 @@ var CV={
  status:['Statut',function(a){var s=dec(a).status;return s==='confirmed'?'Confirmée':(s==='check'?'À vérifier':'À statuer');}],
  cmt:['Commentaire',function(a){return dec(a).comment||'';}]
 };
-var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],PRSD:['route','partner','customer','address','bord','why','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],PRMD:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],HOR:['route','partner','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
-var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],PRSD:['route','customer','address','bord','why','cmt'],PRAU:['route','customer','address','bord','why','cmt'],PRMD:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],HOR:['route','why','det','cmt'],ROUTEA:['route','lines','cmt']};
+var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],HOR:['route','partner','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
+var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],PRAU:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],HOR:['route','why','det','cmt'],ROUTEA:['route','lines','cmt']};
 
 var loading=false, files=[], result=null, showExc={}, uid=0, view='work', errs=[], showFiles=true;
 function persist(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
@@ -795,7 +764,7 @@ function checks(){
   list.push(files.some(function(f){return f.kind==='DEBRIEF'&&(mode==='day'||(f.rs&&Object.keys(f.rs).length));})?{s:'ok',d:''}:{s:'nt',d:'Rapport de Debrief absent.'});
   return list;
 }
-function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3,PRSD:4,PRAU:4,PRMD:4,DEX:5,HOR:6}[type]].s!=='nt';}
+function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3,PRAU:4,DEX:5,HOR:6}[type]].s!=='nt';}
 function partialMsg(type){
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
@@ -1092,7 +1061,7 @@ function buildXlsx(){
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
-  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',PRSD:'Relais sans demande',PRAU:'Autre relais',PRMD:'Relais malgré la demande',DEX:'Échecs de livraison',HOR:'Horaires de tournée',ROUTEA:'Route en A'};
+  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc à vérifier',PRAU:'Autre relais',DEX:'Échecs de livraison',HOR:'Pauses',ROUTEA:'Route en A'};
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){
     var cols=XCOLS[s.type], rows=[cols.map(function(k){return CV[k][0];})];
     listOf(s).forEach(function(a){rows.push(cols.map(function(k){return CV[k][1](a);}));});
@@ -1197,7 +1166,7 @@ function copyReport(btn,key){
   }catch(e){ fallback(); }
 }
 /* ---------- rapport PDF : mise en page native (jsPDF + autoTable), une catégorie par page ---------- */
-var PDFC={DB:[212,5,17],SIGN:[123,63,228],AUTH:[47,111,222],TW:[224,122,0],GEO:[14,154,167],PRSD:[183,121,31],PRAU:[182,95,207],PRMD:[217,79,112],DEX:[91,100,117],HOR:[46,139,87],ROUTEA:[61,68,81],NOTES:[31,41,55]};
+var PDFC={DB:[212,5,17],SIGN:[123,63,228],AUTH:[47,111,222],TW:[224,122,0],GEO:[14,154,167],PRAU:[182,95,207],DEX:[91,100,117],HOR:[46,139,87],ROUTEA:[61,68,81],NOTES:[31,41,55]};
 /* texte compatible avec les polices standard du PDF (pas d'emoji ni de caractères hors Latin-1) */
 function pdfT(v){
   return String(v==null?'':v).replace(/[‘’‛′]/g,"'").replace(/[“”„″]/g,'"').replace(/[–—−]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/←/g,'<-')
@@ -1449,7 +1418,7 @@ function stats(d){
 function toRow(route,d){ var p=d.p||{}, x=CD.totSum(d.t); return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:x?x.vol:'',nh:x?x.nh:'',ca:x?x.ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p,t:d.t})}; }
 function parseData(r){ var d={}; try{d=JSON.parse(r.data||'{}')||{};}catch(e){} d.a=(d.a||[]).filter(keepOld);d.l=d.l||[];d.n=d.n||[];d.s=d.s||{}; return d; }
 /* journées enregistrées : types retirés ignorés ; pause courte recalculée avec le seuil actuel (moins de 29 min par défaut) */
-function keepOld(a){ if(!a||OLD_TYPES[a.type]) return false; if(a.type==='HOR'&&a.xkey==='PMIN'&&typeof a.pause==='number'&&a.pause>=horS().pauseMin) return false; return true; }
+function keepOld(a){ if(!a||OLD_TYPES[a.type]) return false; if(a.type==='HOR'&&a.xkey&&a.xkey!=='PMIN') return false; if(a.type==='HOR'&&a.xkey==='PMIN'&&typeof a.pause==='number'&&a.pause>=horS().pauseMin) return false; return true; }
 var fdate=function(d){return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';};
 var jour=function(d){return d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';};
 var savedDates=function(){return IDX?[...new Set(IDX.map(function(r){return r.date;}))].sort():[];};
@@ -1626,7 +1595,7 @@ function daySumT(A,f){ return function(d){ var l=Object.values(A.routes).map(fun
 function cfOf(x,t){ return x&&x.st&&x.st.cf?(x.st.cf[t]||0):null; }
 function daySumCf(A,t){ return function(d){ var l=Object.values(A.routes).map(function(r){return r.days[d];}).filter(function(x){return x&&x.pu!==null&&cfOf(x,t)!==null;}); return l.length?l.reduce(function(n,x){return n+cfOf(x,t);},0):null; }; }
 function cfTotal(x){ return x&&x.st&&x.st.cf?CF_TYPES.reduce(function(n,k){return n+(x.st.cf[k]||0);},0):null; }
-var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRSD','PRAU','PRMD','DEX','HOR'];
+var CF_TYPES=['DB','SIGN','AUTH','TW','GEO','PRAU','DEX','HOR'];
 function chart(dates,vals,label){
   var have=vals.filter(function(v){return v!==null;});
   if(!have.length) return '<div class="empty">Pas encore de données.</div>';
@@ -1815,13 +1784,13 @@ function motifsView(){
   return h+'<section class="zone panel"><div class="zh"><h2>Anomalies confirmées, toutes routes</h2></div>'+motifTable(A.dates,getCf,D,A.S,false,'Anomalie')+'</section>';
 }
 var SLAB=[['hautMin','Taux élevé : minimum de PU loupés sur la journée'],['hautRatio','Taux élevé : combien de fois la moyenne des routes'],['recid','Récidive : même motif tant de jours saisis de suite'],['degr','Dégradation : PU loupés en plus par rapport à la moyenne récente'],['base','Dégradation : nombre de journées de cette moyenne récente'],['amel','Amélioration : baisse moyenne de PU loupés'],['rechute','Retour en surveillance = récidive s\'il revient avant tant de journées']];
-var HSEUILS={pauseMin:29,pauseLong:120,sansScan:60,debTard:60};
-var HLAB=[['pauseMin','Pause trop courte : moins de (min), pour plus de 6 h de présence'],['pauseLong','Pause trop longue à partir de (min)'],['sansScan','Temps sans scan hors pause, à partir de (min)'],['debTard','Debrief tardif : délai après le retour (min)']];
+var HSEUILS={pauseMin:29};
+var HLAB=[['pauseMin','Pause trop courte : moins de (min), pour au moins 6 h de présence']];
 function horS(){ var o={}; Object.keys(HSEUILS).forEach(function(k){ o[k]=SET&&SET[k]>0?+SET[k]:HSEUILS[k]; }); if(o.pauseMin===30) o.pauseMin=29; return o; }
 function setView(){
   var S=Object.assign({},AN.SEUILS,HSEUILS,SET,{pauseMin:horS().pauseMin});
   var h='<section class="zone panel"><div class="zh"><h2>Seuils des alertes</h2><div class="tb"><button type="button" class="s" id="sdef">Valeurs de départ</button><button type="button" class="p" id="ssave">Enregistrer les seuils</button></div></div><div class="seuils">'+SLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="'+(s[0]==='hautRatio'?'0.5':'1')+'" data-seuil="'+s[0]+'" value="'+esc(S[s[0]])+'"></label>';}).join('')+'</div></section>';
-  h+='<section class="zone panel"><div class="zh"><h2>Horaires de tournée</h2><span class="mu">s\'appliquent à la prochaine analyse des fichiers</span></div><div class="seuils">'+HLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="1" data-seuil="'+s[0]+'" value="'+esc(S[s[0]])+'"></label>';}).join('')+'</div></section>';
+  h+='<section class="zone panel"><div class="zh"><h2>Pauses</h2><span class="mu">s\'appliquent à la prochaine analyse des fichiers</span></div><div class="seuils">'+HLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="1" data-seuil="'+s[0]+'" value="'+esc(S[s[0]])+'"></label>';}).join('')+'</div></section>';
   h+='<section class="zone panel"><div class="zh"><h2>Note de surveillance (sur 100)</h2></div><ul class="expl"><li>Niveau de PU loupés sur les dernières journées : jusqu\'à 35 points</li><li>Fréquence des journées avec PU loupés : jusqu\'à 20 points</li><li>Récurrence d\'un même motif : jusqu\'à 25 points</li><li>Dégradation récente : jusqu\'à 20 points</li><li>Amélioration en cours : 15 points en moins</li></ul><div class="mu">Une journée sans données n\'est jamais comptée comme zéro. Les journées sont conservées 6 mois.</div></section>';
   return h;
 }
