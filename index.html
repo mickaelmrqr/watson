@@ -3075,7 +3075,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.315</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.316</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4895,7 +4895,7 @@ const kindOf = r => {
   if (i <= 0) return '';
   return ME.etapes.some(x => x.defaut !== undefined) ? (st[i].final === true ? 'ok' : 'go') : ((n >= 4 && i >= n - 2) || (n < 4 && i === n - 1) ? 'ok' : 'go');
 };
-const stLabel = (code, m = cur) => { const s = ME.etapes.find(e => e.module === m && e.code === code); return s ? s.libelle_etat : code; };
+const stLabel = (code, m = cur, cat) => { const s = (cat ? ME.etapes.find(e => e.module === m && e.code === code && String(e.categorie_id || '') === String(cat)) : null) || ME.etapes.find(e => e.module === m && e.code === code); return s ? s.libelle_etat : code; };   // v4.316 : libellé propre à la catégorie PPWK
 const motifTxt = r => [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? String(r.motif_libre) : ''].filter(Boolean).join(' · ');
 function cardSec(r){
   const kind = kindOf(r), tmp = r._tmp === true, w = canWrite(), mt = motifTxt(r);
@@ -4907,7 +4907,7 @@ function cardSec(r){
     <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
 }
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
-const stLabR = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? 'En cours par ' + who(r.etape_par) : (isAwb(cur) && r.etape === 'EN_ATTENTE' && r.etape_par ? 'Mis en attente par ' + who(r.etape_par) : stLabel(r.etape));
+const stLabR = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? 'En cours par ' + who(r.etape_par) : (isAwb(cur) && r.etape === 'EN_ATTENTE' && r.etape_par ? 'Mis en attente par ' + who(r.etape_par) : stLabel(r.etape, cur, cur === 'PPWK' ? r.categorie_id : ''));
 const ecCls = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? (String(r.etape_par).toLowerCase() === ME.email ? ' ec-me' : ' ec-ot') : '';
 const clh = (r, cl) => { const p = 'En cours par '; if (ecCls(r) === ' ec-me' && String(cl).indexOf(p) === 0) return esc(p) + '<b class="ecn">' + esc(String(cl).slice(p.length)) + '</b>'; return esc(cl); };
 const waitB = r => r.suppr_par ? `<span class="bb wait" title="Le créateur doit valider la suppression">${IC.trash}En attente de suppression</span>` : '';
@@ -5398,6 +5398,10 @@ const WB2 = {waybill_atr: 'ATR', waybill_rt: 'RT'};
 // v252 : le bordereau de retour (RT) est proposé dans toutes les catégories PPWK ; l'ATR reste propre à sa catégorie
 const wb2On = (cat, k) => k === 'waybill_rt' || wb2Key(cat) === k;
 const wb2Key = id => { const c = catsFor('PPWK').find(x => x.id === id), l = c ? String(c.libelle).toUpperCase() : ''; return /A(TR|CR)\b.*SIGN/.test(l) ? 'waybill_atr' : /PPWK\s*RTO/.test(l) ? 'waybill_rt' : ''; };
+// v4.316 : colonne « À imprimer » : bordereau, titre, nom du client seulement ; le titre n'existe que pour elle
+const PPCAT = {titre: 1, remarque: 1, location: 1};
+const isImpCat = id => { const c = catsFor('PPWK').find(x => x.id === id); return !!c && String(c.libelle || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim() === 'a imprimer'; };
+const catOn = (cat, k) => isImpCat(cat) ? k === 'titre' : k === 'titre' ? false : WB2[k] ? wb2On(cat, k) : true;
 function viewCell(x, r){
   const v = r[x.k];
   if (x.t === 'addr') return v ? '<span class="adrow"><span class="adrv">' + esc(v) + '</span>' + mapBtn(v, r.geo, '', (MODS[cur] && MODS[cur].name) ? MODS[cur].name(r) : '') + '</span>' : '';
@@ -5429,7 +5433,7 @@ function editCell(x, v){
   return `<input id="${id}" class="${x.up ? 'up' : ''}" value="${esc(val)}" autocomplete="off">`;
 }
 
-document.addEventListener('click', e => { const b = e.target.closest('.cch'); if (!b) return; const p = b.closest('.catp'), h = $('#f_categorie_id'); if (!h) return; h.value = b.dataset.cv; p.classList.remove('err'); p.querySelectorAll('.cch').forEach(x => x.classList.toggle('on', x === b)); const k = cur === 'PPWK' ? wb2Key(h.value) : ''; document.querySelectorAll('#sDet [data-wb2]').forEach(x => x.hidden = !wb2On(h.value, x.dataset.wb2)); });
+document.addEventListener('click', e => { const b = e.target.closest('.cch'); if (!b) return; const p = b.closest('.catp'), h = $('#f_categorie_id'); if (!h) return; h.value = b.dataset.cv; p.classList.remove('err'); p.querySelectorAll('.cch').forEach(x => x.classList.toggle('on', x === b)); const k = cur === 'PPWK' ? wb2Key(h.value) : ''; document.querySelectorAll('#sDet [data-wb2]').forEach(x => x.hidden = !catOn(h.value, x.dataset.wb2)); });
 function renderDet(){
   if (!det) return;
   const M = MODS[cur], r = det.r, ed = det.editing, el = $('#sDet'), w = canWrite(); 
@@ -5458,8 +5462,13 @@ function renderDet(){
   const hideView = k => k === 'urgent' || k === 'visibilite' || k === 'wrong_ok' || k === 'paye';
   const fields = M.fields.map(x => {
     if (x.t === 'photos' || x.t === 'file') return '';
-    if (WB2[x.k]) {
-      const on = wb2On(v.categorie_id, x.k);
+    if (cur === 'PPWK' && PPCAT[x.k]) {
+      const on = catOn(v.categorie_id, x.k);
+      if (ed) return `<dt data-wb2="${x.k}"${on ? '' : ' hidden'}>${x.l}</dt><dd class="ed" data-wb2="${x.k}"${on ? '' : ' hidden'}>${editCell(x, v)}</dd>`;
+      if (!on) return '';
+    }
+    else if (WB2[x.k]) {
+      const on = catOn(v.categorie_id, x.k);
       if (ed) return `<dt data-wb2="${x.k}"${on ? '' : ' hidden'}>${x.l}</dt><dd class="ed" data-wb2="${x.k}"${on ? '' : ' hidden'}>${editCell(x, v)}</dd>`;
       if (!on) return '';
       const h2 = viewCell(x, r);
@@ -6887,7 +6896,7 @@ IC.OUTILS = ic('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-
 IC.CARTE = ic('<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z"/><path d="M9 4v13M15 7v13"/>');
 IC.DEBRIEF = ic('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>');
 IC.PR = ic('<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>');
-MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', show: ['categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'waybill' ? [f, {k: 'waybill_atr', l: 'Waybill envoi ATR', t: 'scan'}, {k: 'waybill_rt', l: 'Waybill RT', t: 'scan'}] : f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
+MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', title: r => r.titre, show: ['titre', 'categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'waybill' ? [f, {k: 'titre', l: 'Titre', t: 'text'}, {k: 'waybill_atr', l: 'Waybill envoi ATR', t: 'scan'}, {k: 'waybill_rt', l: 'Waybill RT', t: 'scan'}] : f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
 IC.PPWK = ic('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>');
 function navOrder(list) {
   const base = list.filter(m => !PGS[m] && m !== 'ENTREPRISES' && m !== 'RTO'), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && p !== 'CARTE' && p !== 'PR' && ME.rights[p]);
