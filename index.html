@@ -3069,7 +3069,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.310</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.311</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4067,7 +4067,7 @@ function navBadges(){
   `<dl class="det"><dt>Type</dt><dd class="ed">${vs('f_type',[['info','Information'],['demande','Demande']],F.type)}</dd>
   <dt>Titre${d?' <small>(facultatif)</small>':''}</dt><dd class="ed"><input id="svT" value="${e(F.titre)}" autocomplete="off"></dd>
   <dt>Nom du client</dt><dd class="ed"><input id="svNc" class="up${F.ncAuto&&F.nc===F.ncAuto?' wbauto':''}" value="${e(F.nc)}" autocomplete="off" style="text-transform:uppercase"></dd>
-  ${d?`<dt>Bordereau(x)</dt><dd class="ed"><div>${F.bordereaux.map((b,n)=>`<span class="svch">${e(b)}<i data-a="f_bdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svBi" placeholder="Numéro, puis Entrée (plusieurs possibles)" autocomplete="off"></dd>
+  ${d?`<dt>Bordereau(x) <small>(facultatif)</small></dt><dd class="ed"><div>${F.bordereaux.map((b,n)=>`<span class="svch">${e(b)}<i data-a="f_bdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svBi" placeholder="Numéro, puis Entrée (plusieurs possibles)" autocomplete="off"></dd>
   <dt>Motif</dt><dd class="ed"><select id="svMs">${S.motifs.map(m=>`<option${F.motifSel===m?' selected':''}>${e(m)}</option>`).join('')}<option value="__o"${F.motifSel==='__o'?' selected':''}>Autre…</option></select>${F.motifSel==='__o'?`<input id="svMc" placeholder="Motif personnalisé" value="${e(F.motifC)}" style="margin-top:6px">`:''}</dd>
   <dt>Route(s)</dt><dd class="ed"><div>${F.routes.map((b,n)=>`<span class="svch r">${e(b)}<i data-a="f_rdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svRi" list="svRl" placeholder="Route, puis Entrée" autocomplete="off"><datalist id="svRl">${routesList().map(r=>`<option value="${e(r)}">`).join('')}</datalist></dd>`:''}
   <dt>Détails</dt><dd class="ed"><textarea id="svDt" rows="4">${e(F.details)}</textarea></dd>
@@ -4088,7 +4088,7 @@ function navBadges(){
   else if(a==='f_cancel'){const id=F.id;S.F=null;if(id)openDetail(id);else closeM()}
   else if(a==='f_save'){
    const d=F.type==='demande';const motif=d?(F.motifSel==='__o'?F.motifC.trim():F.motifSel):'';
-   if(d&&!F.bordereaux.length){toast('Ajoutez au moins un bordereau');return}
+   // v4.311 : bordereau facultatif
    if(d&&!motif){toast('Choisissez un motif');return}
    const titre=F.titre.trim();if(!titre&&!d){toast('Titre obligatoire');return}
    const data={type:F.type,titre,nom_client:F.nc.trim().toUpperCase(),bordereaux:d?F.bordereaux:[],motif,routes:d?F.routes:[],details:F.details,priorite:F.prio,destinataires:F.dest};
