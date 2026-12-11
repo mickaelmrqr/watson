@@ -3053,6 +3053,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
 :root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch i svg{width:13px;height:13px}
 :root:root:root:root:root:root:root:root:root:root:root:root .card.cv2 .r2,:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2 .r2 .refs{flex-wrap:wrap;row-gap:3px}
 :root:root:root:root:root:root:root:root:root:root:root:root .card.cv2.hascat{min-height:92px}
+
+/* v4.312 : références Spark */
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd.svsk{align-items:center}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd.svsk small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-right:8px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd.svsk .svch{font-weight:600;color:var(--tx,inherit)}
 </style>
 </head>
 <body>
@@ -3069,7 +3074,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.311</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.312</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3941,7 +3946,7 @@ function navBadges(){
   const bd=(i.bordereaux||[]).map(b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('');
   const rp=i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:'';
   const btn=canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:'';
-  return `<div class="svc sv2 ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b${i.nom_client?'':' class="svtl"'}>${e(tit)}</b>${rt?`<span>${rt}</span>`:''}</div>${bd?`<div class="svbd">${bd}</div>`:''}${sub?`<div class="svsub">${e(sub)}</div>`:''}${rp}</div>${btn}</div>`}
+  return `<div class="svc sv2 ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b${i.nom_client?'':' class="svtl"'}>${e(tit)}</b>${rt?`<span>${rt}</span>`:''}</div>${bd?`<div class="svbd">${bd}</div>`:''}${(i.spark||[]).length?`<div class="svbd svsk"><small>Spark</small>${i.spark.map(b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('')}</div>`:''}${sub?`<div class="svsub">${e(sub)}</div>`:''}${rp}</div>${btn}</div>`}
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -4004,8 +4009,9 @@ function navBadges(){
   const raz=(canStep(i)&&!i.archive&&!done(i)?`<button type="button" class="ico sm svraz" data-a="raz" title="Remettre le compteur à zéro" aria-label="Remettre le compteur à zéro">${IC.raz}</button>`:'')+(i.compteur_le&&!done(i)?`<small class="svrz">remis à zéro le ${fd(i.compteur_le)} par ${e(pname(i.compteur_par))}</small>`:'');   // v4.310
   const rowp=(l,v,on)=>on?`<dt class="${pb}">${l}</dt><dd class="${pb}">${v}</dd>`:row(l,v);
   const chip=b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;
+  const skc=b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;   // v4.312
   const dest=(i.destinataires||[]).map(pname).join(', ');
-  const dl=(i.nom_client?row('Nom du client',e(i.nom_client)):'')+row('Priorité',urg(i)?'<b style="color:#E5484D">Urgent</b>':'Normal')+((i.bordereaux||[]).length?row('Bordereau(x)',(i.bordereaux||[]).map(chip).join('')):'')+(i.motif?row('Motif',e(i.motif)):'')+((i.routes||[]).length?row('Route(s)',i.routes.map(r=>`<span class="svch r">${e(r)}</span>`).join('')):'')+(i.details?row('Détails','<span style="white-space:pre-wrap">'+e(i.details)+'</span>'):'')+row('Demande',fd(i.cree_le)+' · '+e(pname(i.cree_par)))
+  const dl=(i.nom_client?row('Nom du client',e(i.nom_client)):'')+row('Priorité',urg(i)?'<b style="color:#E5484D">Urgent</b>':'Normal')+((i.bordereaux||[]).length?row('Bordereau(x)',(i.bordereaux||[]).map(chip).join('')):'')+((i.spark||[]).length?row('Référence(s) Spark',i.spark.map(skc).join('')):'')+(i.motif?row('Motif',e(i.motif)):'')+((i.routes||[]).length?row('Route(s)',i.routes.map(r=>`<span class="svch r">${e(r)}</span>`).join('')):'')+(i.details?row('Détails','<span style="white-space:pre-wrap">'+e(i.details)+'</span>'):'')+row('Demande',fd(i.cree_le)+' · '+e(pname(i.cree_par)))
    +(i.prise_le?row('Prise en charge',fd(i.prise_le)+' · '+fm(i.d_prise)):done(i)?'':rowp('Prise en charge','<span class="svrv">en attente depuis '+fm(live(i,i.d_prise))+raz+'</span>',true))
    +(done(i)&&i.resolu_le?row('Réponse',fd(i.resolu_le)+' · '+fm(i.d_res)):i.prise_le&&!done(i)?rowp('Réponse','<span class="svrv">en cours depuis '+fm(live(i,i.d_res))+raz+'</span>',true):'')
    +(dest?row('Destinataires',e(dest)):'');
@@ -4040,7 +4046,7 @@ function navBadges(){
   else if(a==='mo_save'){const m=q('#svMo').value.split('\n').map(x=>x.trim()).filter(Boolean);await api('suivi_motifs_set',{motifs:m});S.motifs=m;toast('Motifs enregistrés');closeM()}
   }catch(x){toast(x.message||'Erreur')}
  }
- function onK(ev){if(ev.key!=='Enter')return;const id=ev.target.id;if(id==='svBi'||id==='svRi'){ev.preventDefault();syncF();draw2();const n=q('#'+id);if(n)n.focus()}}
+ function onK(ev){if(ev.key!=='Enter')return;const id=ev.target.id;if(id==='svBi'||id==='svRi'||id==='svSi'){ev.preventDefault();syncF();draw2();const n=q('#'+id);if(n)n.focus()}}
  async function onCh(ev){const id=ev.target.id;
   if(id==='svFu'){const fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;try{await wait(async()=>{for(const f of fs)await upl(S.cur,f)},true);toast('Pièce(s) jointe(s) ajoutée(s)');await reload();await refD()}catch(x){toast(x.message)}}
   else if(id==='svFq'){const fs=[...ev.target.files];S.F.files.push(...fs);ev.target.value='';syncF();draw2()}
@@ -4054,10 +4060,10 @@ function navBadges(){
   if(b64.length>11e6)throw new Error('Fichier trop volumineux (8 Mo max)');
   await api('suivi_file_add',{id,name:f.name,mime,b64,thumb})}
  function openForm(i){
-  S.F=i?{id:i.id,type:i.type,titre:i.titre,nc:i.nom_client||'',details:i.details||'',bordereaux:(i.bordereaux||[]).slice(),routes:(i.routes||[]).slice(),dest:(i.destinataires||[]).slice(),prio:urg(i)?3:1,motifSel:S.motifs.includes(i.motif)||!i.motif?(i.motif||S.motifs[0]||''):'__o',motifC:S.motifs.includes(i.motif)?'':(i.motif||''),files:[]}:{id:null,type:'demande',titre:'',nc:'',details:'',bordereaux:[],routes:[],dest:[],prio:1,motifSel:S.motifs[0]||'__o',motifC:'',files:[]};
+  S.F=i?{id:i.id,type:i.type,titre:i.titre,nc:i.nom_client||'',details:i.details||'',bordereaux:(i.bordereaux||[]).slice(),spark:(i.spark||[]).slice(),routes:(i.routes||[]).slice(),dest:(i.destinataires||[]).slice(),prio:urg(i)?3:1,motifSel:S.motifs.includes(i.motif)||!i.motif?(i.motif||S.motifs[0]||''):'__o',motifC:S.motifs.includes(i.motif)?'':(i.motif||''),files:[]}:{id:null,type:'demande',titre:'',nc:'',details:'',bordereaux:[],spark:[],routes:[],dest:[],prio:1,motifSel:S.motifs[0]||'__o',motifC:'',files:[]};
   mod();draw2()}
  function syncF(){const F=S.F;if(!F||!q('#svT'))return;F.titre=q('#svT').value;F.details=q('#svDt').value;if(q('#svNc'))F.nc=q('#svNc').value;
-  if(F.type==='demande'){const b=q('#svBi'),r=q('#svRi'),m=q('#svMs'),mc=q('#svMc');if(b){b.value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!F.bordereaux.includes(x))F.bordereaux.push(x)});b.value=''}if(r){const v=r.value.trim();if(v&&!F.routes.includes(v))F.routes.push(v);r.value=''}if(m)F.motifSel=m.value;if(mc)F.motifC=mc.value}}
+  if(F.type==='demande'){const sk=q('#svSi');if(sk){sk.value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!F.spark.includes(x))F.spark.push(x)});sk.value=''}const b=q('#svBi'),r=q('#svRi'),m=q('#svMs'),mc=q('#svMc');if(b){b.value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!F.bordereaux.includes(x))F.bordereaux.push(x)});b.value=''}if(r){const v=r.value.trim();if(v&&!F.routes.includes(v))F.routes.push(v);r.value=''}if(m)F.motifSel=m.value;if(mc)F.motifC=mc.value}}
  function routesList(){const s=new Set();try{(cache.ENTREPRISES||[]).forEach(r=>entR(r).forEach(x=>{const n=String(x.nom||'').trim();if(n)s.add(n)}))}catch(x){}S.items.forEach(i=>(i.routes||[]).forEach(r=>s.add(r)));return [...s].sort()}
  function draw2(){const F=S.F,o=q('#svS');if(!F||!o)return;
   o.classList.remove('wbx','svw');
@@ -4068,6 +4074,7 @@ function navBadges(){
   <dt>Titre${d?' <small>(facultatif)</small>':''}</dt><dd class="ed"><input id="svT" value="${e(F.titre)}" autocomplete="off"></dd>
   <dt>Nom du client</dt><dd class="ed"><input id="svNc" class="up${F.ncAuto&&F.nc===F.ncAuto?' wbauto':''}" value="${e(F.nc)}" autocomplete="off" style="text-transform:uppercase"></dd>
   ${d?`<dt>Bordereau(x) <small>(facultatif)</small></dt><dd class="ed"><div>${F.bordereaux.map((b,n)=>`<span class="svch">${e(b)}<i data-a="f_bdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svBi" placeholder="Numéro, puis Entrée (plusieurs possibles)" autocomplete="off"></dd>
+  <dt>Référence(s) Spark <small>(facultatif)</small></dt><dd class="ed"><div>${F.spark.map((b,n)=>`<span class="svch">${e(b)}<i data-a="f_sdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svSi" placeholder="Référence, puis Entrée (plusieurs possibles)" autocomplete="off"></dd>
   <dt>Motif</dt><dd class="ed"><select id="svMs">${S.motifs.map(m=>`<option${F.motifSel===m?' selected':''}>${e(m)}</option>`).join('')}<option value="__o"${F.motifSel==='__o'?' selected':''}>Autre…</option></select>${F.motifSel==='__o'?`<input id="svMc" placeholder="Motif personnalisé" value="${e(F.motifC)}" style="margin-top:6px">`:''}</dd>
   <dt>Route(s)</dt><dd class="ed"><div>${F.routes.map((b,n)=>`<span class="svch r">${e(b)}<i data-a="f_rdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svRi" list="svRl" placeholder="Route, puis Entrée" autocomplete="off"><datalist id="svRl">${routesList().map(r=>`<option value="${e(r)}">`).join('')}</datalist></dd>`:''}
   <dt>Détails</dt><dd class="ed"><textarea id="svDt" rows="4">${e(F.details)}</textarea></dd>
@@ -4083,6 +4090,7 @@ function navBadges(){
   if(a==='f_type'){F.type=v;draw2()}
   else if(a==='f_prio'){F.prio=+v;draw2()}
   else if(a==='f_bdel'){F.bordereaux.splice(n,1);draw2()}
+  else if(a==='f_sdel'){F.spark.splice(n,1);draw2()}
   else if(a==='f_rdel'){F.routes.splice(n,1);draw2()}
   else if(a==='f_fdel'){F.files.splice(n,1);draw2()}
   else if(a==='f_cancel'){const id=F.id;S.F=null;if(id)openDetail(id);else closeM()}
@@ -4091,7 +4099,7 @@ function navBadges(){
    // v4.311 : bordereau facultatif
    if(d&&!motif){toast('Choisissez un motif');return}
    const titre=F.titre.trim();if(!titre&&!d){toast('Titre obligatoire');return}
-   const data={type:F.type,titre,nom_client:F.nc.trim().toUpperCase(),bordereaux:d?F.bordereaux:[],motif,routes:d?F.routes:[],details:F.details,priorite:F.prio,destinataires:F.dest};
+   const data={type:F.type,titre,nom_client:F.nc.trim().toUpperCase(),bordereaux:d?F.bordereaux:[],spark:d?F.spark:[],motif,routes:d?F.routes:[],details:F.details,priorite:F.prio,destinataires:F.dest};
    // la case et la fenêtre changent tout de suite, l'enregistrement suit
    const now=new Date().toISOString(),av=S.items.slice(),files=F.files.slice(),edit=!!F.id,tid=F.id||'tmp_'+Date.now();
    if(edit){const it=S.items.find(x=>x.id===tid);if(it){const copy=Object.assign({},it,data,{destinataires:data.destinataires,modifie_le:now});S.items=S.items.map(x=>x.id===tid?copy:x)}}
