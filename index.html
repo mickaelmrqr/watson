@@ -2882,7 +2882,7 @@ html[data-navpos="l"]:root:root:root:root:root:root:root:root:root:root #app #na
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.298</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.299</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:15px">v4.281</span></div>
@@ -3160,7 +3160,7 @@ const parSum = p => Object.keys(p || {}).map(k => { const v = p[k]; return typeo
 // Une liste demandée avant (ou pendant) une modification peut revenir avec l'ancien état : on la redemande
 let WSEQ = 0, WFLY = 0;
 const API_W = /(_(add|set|save|del|delete|create|update|archive|unarchive|purge|import|sync|order|request|resolve|state|report|send|contact|main|spark)$)|^(save|step|archive|unarchive)$/;
-const API_R = /^(list|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
+const API_R = /^(batch|list|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
 async function api(action, p = {}) {
   if (API_W.test(action)) { // un envoi de fichier, long, ne fait pas patienter les listes
     const f = /(file|cvt)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f; try { return await apiRaw(action, p); } finally { WSEQ++; WFLY -= f; } }
@@ -3189,7 +3189,64 @@ async function sdLoad(m, list){
   try { if (bandR && SD[bandR.id] && $('#mBand').classList.contains('on')) drawBand(); } catch (e) {}
   try { const sh = document.getElementById('mobSheet'); if (sh && sh.querySelector('.msl') && MOB.dm === m && SD[MOB.did]) { const r = mobFind(m, MOB.did); if (r) sh.innerHTML = mobSheetHtml(m, r); } } catch (e) {}
 }
-async function apiRaw(action, p = {}) {
+// ------------------------------------------------------------ v4.299 : copie locale (IndexedDB) + lectures groupées avec empreintes
+// Au lancement, l'appli s'affiche tout de suite avec la dernière copie gardée sur ce poste, puis vérifie auprès du serveur.
+// Les lectures demandées en même temps partent ensemble (une requête pour 6 lectures) ; chaque lecture porte l'empreinte de la copie locale :
+// si rien n'a changé, le serveur ne renvoie que l'empreinte.
+const lcClone = d => { try { return structuredClone(d); } catch (e) { return d === undefined ? d : JSON.parse(JSON.stringify(d)); } };
+const skey = p => { const o = {}; Object.keys(p || {}).sort().forEach(k => { if (p[k] !== undefined) o[k] = p[k]; }); return JSON.stringify(o); };
+const LC = (() => {
+  let dbp = null, pre = '', mem = {};
+  const open = () => dbp || (dbp = new Promise(ok => { try { const r = indexedDB.open('watson-lc', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch (e) { ok(null); } }));
+  const run = async (mode, f) => { const db = await open(); if (!db) return null; return new Promise(ok => { try { const t = db.transaction('kv', mode), q = f(t.objectStore('kv')); t.oncomplete = () => ok(q && q.result !== undefined ? q.result : null); t.onerror = t.onabort = () => ok(null); } catch (e) { ok(null); } }); };
+  return {
+    // charge la copie du dernier utilisateur de ce poste (si c'est bien la même agence)
+    async load(){
+      try {
+        const last = await run('readonly', st => st.get('last'));
+        if (!last || !last.who || !token || (AGA && last.ag !== AGA)) return false;
+        pre = last.who + '|' + last.ag + '|';
+        const db = await open(); if (!db) return false;
+        await new Promise(ok => { try { const t = db.transaction('kv', 'readonly'), c = t.objectStore('kv').openCursor(IDBKeyRange.bound(pre, pre + '\uffff')); c.onsuccess = () => { const x = c.result; if (!x) return; mem[String(x.key).slice(pre.length)] = x.value; x.continue(); }; t.oncomplete = t.onerror = t.onabort = () => ok(); } catch (e) { ok(); } });
+        return !!mem.me;
+      } catch (e) { return false; }
+    },
+    bind(who, ag){ const p = String(who || '').toLowerCase() + '|' + (ag || '') + '|'; if (p !== pre) { mem = {}; pre = p; } run('readwrite', st => st.put({who: String(who || '').toLowerCase(), ag: ag || ''}, 'last')); },
+    get: k => mem[k],
+    put(k, h, d){ mem[k] = {h, d: lcClone(d)}; if (pre) { const v = {h, d: mem[k].d, t: Date.now()}; run('readwrite', st => st.put(v, pre + k)); } },
+    clear(){ mem = {}; pre = ''; return run('readwrite', st => st.clear()); }
+  };
+})();
+window.lcPeek = (action, p) => { const c = LC.get(action + '|' + skey(p || {})); return c ? lcClone(c.d) : null; };
+const BATCHABLE = /^(list|lib_list|ent_list|profile_get|my_creds|notifs_list|users_list|grp_all|grp_mine|params_get|pr_list|abs_list|abs_users|suivi_list|dbf_index|step_dates|agences_list|admin_summary|zones_get|help_get)$/;
+const LC_KEEP = /^(list|lib_list|ent_list|notifs_list|users_list|grp_all|grp_mine|params_get|pr_list|abs_list|abs_users|suivi_list|dbf_index|agences_list|admin_summary|zones_get|help_get)$/; // pas les identifiants (profil, mots de passe)
+let BQ = [], BT = 0, BATCH_OFF = false;
+function apiRaw(action, p = {}) {
+  if (BATCH_OFF || !BATCHABLE.test(action)) return apiRaw1(action, p);
+  return new Promise((ok, ko) => { BQ.push({action, p, ok, ko}); if (!BT) BT = setTimeout(bFlush, 20); });
+}
+function bFlush(){ const q = BQ; BQ = []; BT = 0; for (let i = 0; i < q.length; i += 6) bSend(q.slice(i, i + 6)); }
+async function bSend(q){
+  const items = q.map((x, i) => { x.lk = LC_KEEP.test(x.action) ? x.action + '|' + skey(x.p) : ''; const c = x.lk && LC.get(x.lk); return {k: String(i), a: x.action, p: x.p, h: c && c.h ? c.h : undefined}; });
+  const one = x => apiRaw1(x.action, x.p).then(d => { if (x.lk) LC.put(x.lk, '', d); x.ok(d); }, x.ko);
+  let res;
+  try { res = await apiRaw1('batch', {items}); }
+  catch (e) {
+    if (/Action inconnue/i.test(e.message)) { BATCH_OFF = true; q.forEach(one); return; } // serveur pas encore à jour
+    q.forEach(x => { const er = new Error(e.message); er.act = x.action; er.par = parSum(x.p); x.ko(er); }); return;
+  }
+  q.forEach((x, i) => {
+    const r = res && res[String(i)];
+    if (!r) return one(x);
+    if (r.e) { const er = new Error(r.e); er.act = x.action; er.par = parSum(x.p); return x.ko(er); }
+    if ('d' in r) { if (x.lk) LC.put(x.lk, r.h, r.d); return x.ok(r.d); }
+    const c = x.lk && LC.get(x.lk);
+    if (!c || c.h !== r.h) return one(x);
+    const d = lcClone(c.d); if (d && typeof d === 'object') try { Object.defineProperty(d, '_same', {value: true}); } catch (e) {}
+    x.ok(d); // rien n'a changé : on garde la copie locale
+  });
+}
+async function apiRaw1(action, p = {}) {
   let j;
   try {
     const r = await fetch(WATSON.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -3314,6 +3371,7 @@ function setDisplay(o){ ME.prefs = Object.assign({}, ME.prefs, o); applyDisplay(
 
 window.onload = () => {
   initSearch();
+  if (token) start(); // v4.299 : session déjà ouverte, pas besoin d'attendre le script de connexion Google
   const w = setInterval(() => { if (window.google && google.accounts) { clearInterval(w); initGoogle(); } }, 100);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   $('#bAdm').innerHTML = IC.admin; $('#bAdm').onclick = () => footGo('ADMIN'); $('#bRm').onclick = () => footGo('ROADMAP');
@@ -3322,27 +3380,59 @@ window.onload = () => {
 };
 function initGoogle(){
   google.accounts.id.initialize({client_id: WATSON.CLIENT_ID, callback: r => { token = r.credential; sessionStorage.setItem('wtk', token); start(); }, auto_select: true});
-  if (token) start(); else google.accounts.id.renderButton($('#gbtn'), {theme:'filled_black', size:'large', text:'signin_with', locale:'fr'});
+  if (token) { if (!started) start(); } else google.accounts.id.renderButton($('#gbtn'), {theme:'filled_black', size:'large', text:'signin_with', locale:'fr'});
 }
-function logout(){ sessionStorage.removeItem('wtk'); try { localStorage.removeItem('wst'); } catch (e) {} token = null; location.reload(); }
+function logout(){ sessionStorage.removeItem('wtk'); try { localStorage.removeItem('wst'); } catch (e) {} token = null; Promise.race([LC.clear(), new Promise(r => setTimeout(r, 800))]).then(() => location.reload()); }
 $('#bOut').onclick = () => envQuitter();
 $('#bSet').onclick = () => { setSec = 'aff'; $('#mSet').classList.add('on'); renderAdmin(); };
 const closeSet = () => $('#mSet').classList.remove('on');
 $('#mSet').addEventListener('mousedown', e => { if (e.target.id === 'mSet') closeSet(); });
 
+let started = false;
 async function start(){
+  started = true;
+  const dev = {device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'Smartphone' : 'Navigateur', ua: navigator.userAgent};
+  let snap = false; try { snap = await LC.load(); } catch (e) { snap = false; }
+  if (snap) { // v4.299 : affichage immédiat avec la copie locale, puis vérification en arrière-plan
+    const m0 = LC.get('me').d;
+    try { bootApp(lcClone(m0), true); } catch (e) { snap = false; try { console.error(e); } catch (_) {} }
+    if (snap) { api('me', dev).then(m => meFresh(m, m0)).catch(() => {}); return; }
+  }
   try {
-    ME = await wait(() => api('me', {device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'Smartphone' : 'Navigateur', ua: navigator.userAgent})); window.ME = ME;
-    ensureOutils(); if (ME.session) { token = ME.session; try { localStorage.setItem('wst', token); } catch (e) {} }
-    if (ME.agence) agGarde(ME.agence);
-    agEntete();
-    $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#foot').classList.remove('hide');
-    ['#bOut', '#bQR', '#bSearch', '#bBell', '#bMsg', '#bRef', '#hs2'].forEach(s => $(s).classList.remove('hide'));
-    $('#bSet').classList.remove('hide');
-    envInit();
-    const mods = Object.keys(MODS).filter(m => ME.rights[m]); buildNav();
-    applyDisplay(); setSync(); (() => { let b = null; try { b = JSON.parse(sessionStorage.getItem('wback') || 'null'); sessionStorage.removeItem('wback'); } catch (e) {} if (b && b.m && (b.m === '_home' || ME.rights[b.m] || PGS[b.m])) { showArch = !!b.a; openMod(b.m); } else openMod('_home'); })(); preload(mods); if (window.svPreload) window.svPreload(); startPoll(); warm(); preloadPages();
+    const m = await wait(() => api('me', dev));
+    bootApp(m, false);
   } catch (e) { $('#lerr').textContent = e.message; sessionStorage.removeItem('wtk'); token = null; try { if (/AUTH|expir|refus/i.test(e.message)) localStorage.removeItem('wst'); } catch (_) {} if (window.google && google.accounts) google.accounts.id.renderButton($('#gbtn'), {theme:'filled_black', size:'large', text:'signin_with', locale:'fr'}); }
+}
+const listKey = m => m === 'LIBRARY' ? 'lib_list|{}' : m === 'ENTREPRISES' ? 'ent_list|{}' : 'list|' + skey({module: m, archives: false});
+function bootApp(m, snap){
+  if (!snap) { const st = Object.assign({}, m); delete st.session; LC.bind(m.email, m.agence || AGA); LC.put('me', '', st); }
+  ME = m; window.ME = ME;
+  ensureOutils(); if (ME.session) { token = ME.session; try { localStorage.setItem('wst', token); } catch (e) {} }
+  if (ME.agence) agGarde(ME.agence);
+  agEntete();
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#foot').classList.remove('hide');
+  ['#bOut', '#bQR', '#bSearch', '#bBell', '#bMsg', '#bRef', '#hs2'].forEach(s => $(s).classList.remove('hide'));
+  $('#bSet').classList.remove('hide');
+  envInit();
+  const mods = Object.keys(MODS).filter(x => ME.rights[x]);
+  if (snap) [...mods, 'LIBRARY', 'ENTREPRISES', 'DOCUMENTS'].forEach(x => { const c = LC.get(listKey(x)); if (c && ME.rights[x] && !cache[x]) cache[x] = lcClone(c.d); });
+  buildNav();
+  applyDisplay(); setSync(); (() => { let b = null; try { b = JSON.parse(sessionStorage.getItem('wback') || 'null'); sessionStorage.removeItem('wback'); } catch (e) {} if (b && b.m && (b.m === '_home' || ME.rights[b.m] || PGS[b.m])) { showArch = !!b.a; openMod(b.m); } else openMod('_home'); })();
+  if (snap) drawTiles();
+  preload(mods, snap); if (window.svPreload) window.svPreload(); startPoll(); warm(); preloadPages();
+}
+// réponse du serveur à « me » après un lancement sur la copie locale : on n'applique que si quelque chose a changé
+function meFresh(m, m0){
+  if (!m) return;
+  if (m.session) { token = m.session; try { localStorage.setItem('wst', token); } catch (e) {} }
+  if (String(m.email || '').toLowerCase() !== String(m0.email || '').toLowerCase() || (m.agence || '') !== (m0.agence || '')) { LC.clear().then(() => location.reload()); return; }
+  const st = Object.assign({}, m); delete st.session;
+  if (JSON.stringify(st) === JSON.stringify(m0)) return;
+  LC.put('me', '', st);
+  ME = m; window.ME = ME; ensureOutils(); agEntete(); applyDisplay();
+  const sv = $('#svM'), saisie = (det && det.editing) || !!(sv && sv.classList.contains('on') && sv.querySelector('#svT')) || !!document.querySelector('.modal.on');
+  buildNav();
+  if (!saisie && cur && pending === 0) { try { openMod(cur); } catch (e) {} }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ME) { pollNotifs(); if (cur === '_home') renderHome(); else if (cur === 'LIBRARY') { if (pending === 0) reloadLib(); } else if (cur === 'ENTREPRISES') { if (pending === 0 && !ENT.edit) reloadEnt(); } else if (cur && cur !== '_admin' && pending === 0) refresh(); } });
 const NGRP = [
@@ -3816,7 +3906,7 @@ function preloadPages(){
     const t = [];
     if (r.PR) t.push(run(() => prLoad()));
     if (r.ABSENCES) t.push(run(async () => { if (!ABS.rows) { const l = await absLoad(); ABS.rows = l; ABS.t = Date.now(); } }));
-    ['LIBRARY', 'ENTREPRISES', 'DOCUMENTS'].forEach(m => { if (r[m] && !cache[m]) t.push(run(async () => { const l = await fetchList(m, false); if (!cache[m]) cache[m] = l; })); });
+    ['LIBRARY', 'ENTREPRISES', 'DOCUMENTS'].forEach(m => { if (r[m]) t.push(run(async () => { const had = !!cache[m], l = await fetchList(m, false); if (!had && !cache[m]) cache[m] = l; else if (had) lcApply(m, l); })); });
     await Promise.all(t);
     if (isAdmin()) { // Administration : compteurs, utilisateurs, réglages et groupes prêts avant le premier clic
       run(admFetch); run(async () => { US = await api('users_list'); }); run(async () => { if (!PARAMS) PARAMS = await api('params_get'); }); run(async () => { GRPD = await api('grp_all'); });
@@ -3824,8 +3914,18 @@ function preloadPages(){
     if (r.CARTE) { run(loadLeaflet); run(dep67); run(zonesData); }
   }, 1200);
 }
-async function preload(mods){
-  await Promise.all(mods.filter(m => !cache[m]).map(async m => { try { cache[m] = await fetchList(m, false); } catch (e) {} drawTiles(); }));
+async function preload(mods, all){
+  await Promise.all(mods.filter(m => all || !cache[m]).map(async m => { try { const fresh = await fetchList(m, false); if (all && cache[m]) lcApply(m, fresh); else cache[m] = fresh; } catch (e) {} drawTiles(); }));
+}
+// v4.299 : remplace une liste affichée depuis la copie locale par la version du serveur
+function lcApply(m, fresh){
+  if (!fresh || fresh._same || pending > 0 || WFLY > 0) return;
+  cache[m] = fresh;
+  try {
+    if (todoOn()) { if (tdMods().includes(m)) tdDraw(); }
+    else if (cur === m && !showArch) { rows = fresh; relinkDet(); if (!(det && det.editing)) drawCards(); }
+    else if (cur === '_home') renderHome();
+  } catch (e) {}
 }
 
 // ------------------------------------------------------------ Pages en colonnes : « Todo » (AWB, DOM, HP, RTO, Spark à ouvrir) et « PPWK » (une colonne par catégorie)
@@ -8086,7 +8186,7 @@ function dbfOpen(box) {
   if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = '<p class="mpb">Chargement…</p>';
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=242'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=243'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
