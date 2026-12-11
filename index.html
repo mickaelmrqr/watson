@@ -3083,7 +3083,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.318</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.319</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4122,7 +4122,7 @@ function navBadges(){
    catch(x){S.items=av;draw();toast(x.message||'Erreur');S.F=F;mod();draw2()}}}
  function openMotifs(){S.F=null;const o=mod();o.innerHTML=hd('Motifs proposés',`<button class="ico sm ok ic0" data-a="mo_save" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button>`)+`<dl class="det"><dt>Motifs</dt><dd class="ed"><textarea id="svMo" rows="8" placeholder="Un motif par ligne">${e(S.motifs.join('\n'))}</textarea></dd></dl>`}
  const badge=()=>{try{navBadges()}catch(x){}};
- window.svTodo=()=>{if(!S.loadedArch&&(S.loaded||S.items.length))S.todoN=S.items.filter(i=>!i.archive&&i.etat==='A_FAIRE').length;return S.todoN||0};
+ window.svTodo=()=>{if(!S.loadedArch&&(S.loaded||S.items.length))S.todoN=S.items.filter(i=>!i.archive&&(i.etat==='A_FAIRE'||i.etat==='BLOQUE')).length;return S.todoN||0};
  window.svMotifs=async function(){try{if(!S.loaded)await wait(()=>load());openMotifs()}catch(x){toast(x.message)}};
  window.svPreload=function(){if(!(ME.rights&&ME.rights.SUIVI)||S.loaded||S.pending)return;S.pending=load().then(badge).catch(()=>{}).then(()=>{S.pending=null})};
  window.svInit=function(host){S.host=host;S.arch=false;const ok=()=>S.loaded&&!S.loadedArch;const fail=x=>{if(ok())toast(x.message||'Erreur');else host.innerHTML='<p class="m">'+e(x.message||'Erreur')+'</p>'};
