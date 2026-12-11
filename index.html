@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(t)d.dataset.theme=t;if(y==='sobre'||y==='aurore')d.dataset.style=y;d.dataset.menu='v';if(z)d.style.zoom=z;var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(t)d.dataset.theme=t;if(y==='sobre')d.dataset.style=y;d.dataset.menu='v';if(z)d.style.zoom=z;var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15181F">
@@ -3003,7 +3003,7 @@ html[data-style=aurore][data-theme=light] select option{background:#FFFBF4;color
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.305</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.306</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3459,7 +3459,7 @@ function applyDisplay(){
   try { t = localStorage.getItem('wtheme') || t || 'dark'; z = Number(localStorage.getItem('wzoom')) || z || 1; z = Math.min(1.4, Math.max(0.7, z)); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
   let sty = 'ardoise'; try { sty = localStorage.getItem('wstyle') || 'ardoise'; } catch (e) {}
-  if (sty !== 'sobre' && sty !== 'aurore') sty = 'ardoise';
+  if (sty !== 'sobre') { if (sty === 'aurore') try { localStorage.setItem('wstyle', 'ardoise'); } catch (e) {} sty = 'ardoise'; }   // v4.306 : style Aurore retiré pour l'instant (son CSS reste en place, inactif)
   document.documentElement.dataset.style = sty;
   document.documentElement.style.zoom = z === 1 ? '' : z;
   let dn = '0'; try { dn = localStorage.getItem('wdense'); if (dn === null) dn = P.dense === true ? '1' : '0'; if (dn !== '1' && dn !== '2') dn = '0'; localStorage.setItem('wdense', dn); } catch (e) {}
@@ -6472,7 +6472,7 @@ async function renderSec(){
   } else if (setSec === 'aff') {
     const th = document.documentElement.dataset.theme || P.theme || 'dark', zp = clampZ(Math.round((Number(localStorage.getItem('wzoom')) || P.zoom || 1) * 100)), dnv = document.documentElement.dataset.ultra === '1' ? '2' : (document.documentElement.dataset.dense === '1' ? '1' : '0');
     el.innerHTML = `<h3>Affichage</h3><p class="lead">Apparence de l'application.</p>
-      <div class="prow wide"><div><b>Style</b><div class="m">Ardoise (le design habituel), Sobre (épuré) ou Aurore (lumineux, couleurs DHL). Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['ardoise','Ardoise'],['sobre','Sobre'],['aurore','Aurore']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.style || 'ardoise') === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="prow wide"><div><b>Style</b><div class="m">Ardoise (le design habituel) ou Sobre (épuré). Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['ardoise','Ardoise'],['sobre','Sobre']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.style || 'ardoise') === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="prow"><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div></div>
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
       <div class="prow wide"><div><b>Densité de l'affichage</b><div class="m">Normal, condensé ou ultra condensé : réduit les marges et les espaces pour voir plus de choses à l'écran.</div></div><div class="seg2" id="aDense"><button data-v="0" class="${dnv === '0' ? 'on' : ''}">Normal</button><button data-v="1" class="${dnv === '1' ? 'on' : ''}">Condensé</button><button data-v="2" class="${dnv === '2' ? 'on' : ''}" title="Ultra condensé">Ultra</button></div></div>
