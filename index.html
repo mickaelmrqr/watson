@@ -3075,7 +3075,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.316</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.317</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3930,8 +3930,11 @@ function navBadges(){
  // minutes ouvrées écoulées, prolongées depuis le dernier chargement
  function live(i,v){if(v==null||i.reporte||done(i)||!S.ouvre)return v;const n=new Date(),h=n.getHours();if(h<S.heures[0]||h>=S.heures[1])return v;return v+Math.max(0,Math.floor((Date.now()-(S.at||Date.now()))/60000))}
  // état du délai qui court : '', g (vert), o (orange), r (rouge)
+ // v4.317 : délais, couleurs orange/rouge et rappels seulement avec une référence Spark ; sinon seul le rouge du lendemain reste
+ const hasSk=i=>!!(i.spark||[]).length;
  function run(i){
-  if(done(i))return {t:'Terminé'+(i.d_res!=null?' · réponse en '+fm(i.d_res):''),c:'g'};
+  if(done(i))return {t:'Terminé'+(hasSk(i)&&i.d_res!=null?' · réponse en '+fm(i.d_res):''),c:'g'};
+  if(!hasSk(i))return {t:'',c:i.reporte?'':i.veille?'r':'',v:null,p:!i.d_prise_fin};
   const p=!i.d_prise_fin,v=live(i,p?i.d_prise:i.d_res),th=((S.rel&&S.rel.couleurs)||{prise:[15,30],rep:[60,180]})[p?'prise':'rep'];
   const c=i.reporte?'':i.veille?'r':v==null?'':v<th[0]?'g':v<th[1]?'o':'r';
   return {t:(p?'Prise en charge':'Réponse')+' · '+fm(v),c:c,v:v,p:p}}
@@ -3939,10 +3942,10 @@ function navBadges(){
  const repTxt=i=>'Remis à demain par '+e(i.reporte_prenom||pname(i.reporte_par))+(i.reporte_motif?' — « '+e(i.reporte_motif)+' »':'');
  // v257 : délai en pause (hors heures ouvrées, jour non ouvré ou remis à demain)
  const pz=(i,x)=>{if(done(i)||x.v==null)return '';const h=new Date().getHours();return (i.reporte||!S.ouvre||h<S.heures[0]||h>=S.heures[1])?'<i class="svpz" title="Délai en pause">'+IC.pz+'</i>':''};
- const barTxt=(i,x)=>{ const v=done(i)?i.d_res:x.v; const d=v==null?'':' · '+fm(v).replace(' min',' mn'); return (urg(i)?'URGENT · ':'')+stl(i.etat)[1]+d; };
+ const barTxt=(i,x)=>{ const v=!hasSk(i)?null:done(i)?i.d_res:x.v; const d=v==null?'':' · '+fm(v).replace(' min',' mn'); return (urg(i)?'URGENT · ':'')+stl(i.etat)[1]+d; };
  function card(i){
   // v4.310 : titre (client, routes à droite), bordereaux, sous-titre (titre libre, sinon motif), bouton Étape à droite ; la bande ne montre que le délai
-  const k=stl(i.etat)[2],x=run(i),dv=done(i)?i.d_res:x.v,dl=dv==null?'':fm(dv).replace(' min',' mn'),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
+  const k=stl(i.etat)[2],x=run(i),dv=!hasSk(i)?null:done(i)?i.d_res:x.v,dl=dv==null?'':fm(dv).replace(' min',' mn'),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
   const tit=i.nom_client||i.titre||i.motif||(i.bordereaux||[])[0]||'Suivi',sub=[i.titre,i.motif].filter(v=>v&&v!==tit)[0]||'';
   const bd=(i.bordereaux||[]).map(b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('');
   const rp=i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:'';
@@ -4003,7 +4006,7 @@ function navBadges(){
  async function refD(){if(!S.cur)return;try{const [fl,cm]=await Promise.all([api('suivi_files',{id:S.cur}),api('suivi_comments',{id:S.cur})]);S.fl=fl||[];S.cm=cm||[];S.pre[S.cur]={fl:S.fl,cm:S.cm}}catch(x){}drawD()}
  function drawD(){
   const i=S.items.find(x=>x.id===S.cur);const o=q('#svS');if(o)o.classList.remove('wbx');if(!o)return;if(!i){closeM();return}
-  const w=!i.archive,x=run(i);
+  const w=!i.archive,x=run(i),sk=hasSk(i);
   const acts=(w&&done(i)&&(adm()||own(i))?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
   const stat=`<div class="dstat"><div class="dl">${w&&!done(i)&&!i.reporte&&canStep(i)?'<button type="button" class="s" data-a="report">Remettre à demain</button>':''}${i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:''}</div><div class="dr"><span class="tag ${done(i)?'ok':i.etat==='A_FAIRE'?'':'go'}">${stl(i.etat)[1]}</span>${canStep(i)?`<button class="s go stp" data-a="steps" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`;
   const al=alc(i),pb=al?'svpb '+al:'';
@@ -4013,8 +4016,8 @@ function navBadges(){
   const skc=b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;   // v4.312
   const dest=(i.destinataires||[]).map(pname).join(', ');
   const dl=(i.nom_client?row('Nom du client',e(i.nom_client)):'')+row('Priorité',urg(i)?'<b style="color:#E5484D">Urgent</b>':'Normal')+((i.bordereaux||[]).length?row('Bordereau(x)',(i.bordereaux||[]).map(chip).join('')):'')+((i.spark||[]).length?row('Référence(s) Spark',i.spark.map(skc).join('')):'')+(i.motif?row('Motif',e(i.motif)):'')+((i.routes||[]).length?row('Route(s)',i.routes.map(r=>`<span class="svch r">${e(r)}</span>`).join('')):'')+(i.details?row('Détails','<span style="white-space:pre-wrap">'+e(i.details)+'</span>'):'')+row('Demande',fd(i.cree_le)+' · '+e(pname(i.cree_par)))
-   +(i.prise_le?row('Prise en charge',fd(i.prise_le)+' · '+fm(i.d_prise)):done(i)?'':rowp('Prise en charge','<span class="svrv">en attente depuis '+fm(live(i,i.d_prise))+raz+'</span>',true))
-   +(done(i)&&i.resolu_le?row('Réponse',fd(i.resolu_le)+' · '+fm(i.d_res)):i.prise_le&&!done(i)?rowp('Réponse','<span class="svrv">en cours depuis '+fm(live(i,i.d_res))+raz+'</span>',true):'')
+   +(i.prise_le?row('Prise en charge',fd(i.prise_le)+(sk?' · '+fm(i.d_prise):'')):done(i)?'':rowp('Prise en charge',sk?'<span class="svrv">en attente depuis '+fm(live(i,i.d_prise))+raz+'</span>':'en attente',sk))
+   +(done(i)&&i.resolu_le?row('Réponse',fd(i.resolu_le)+(sk?' · '+fm(i.d_res):'')):i.prise_le&&!done(i)?rowp('Réponse',sk?'<span class="svrv">en cours depuis '+fm(live(i,i.d_res))+raz+'</span>':'en cours',sk):'')
    +(dest?row('Destinataires',e(dest)):'');
   const ph=S.fl.map((f,n)=>{const isI=/^image\//.test(f.mime||'');const th=f.thumb?(String(f.thumb).startsWith('data:')?f.thumb:'data:image/jpeg;base64,'+f.thumb):'';return `<div class="ph" data-a="fopen" data-i="${n}" title="${e(f.nom)}">${isI&&th?`<img alt="${e(f.nom)}" src="${th}">`:`<span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.nom)}</span>`}${w?`<button class="x" data-a="fdel" data-i="${n}" aria-label="Supprimer" title="Supprimer">${IC.close}</button>`:''}</div>`}).join('');
   const add=w?`<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFu" multiple hidden></label>`:'';
