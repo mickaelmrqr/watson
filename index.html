@@ -3059,6 +3059,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
 :root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd.svsk small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-right:8px}
 :root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch.sk{font-weight:700;font-size:15px;color:#1E7A46}
 :root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme=light]) .svc.sv2 .svbd .svch.sk{color:#4CC27F}
+
+/* v4.318 : Suivi Spark, cases Terminé et Remis à demain sur deux lignes */
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2.svmin .svt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex-shrink:1}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2.svmin .svbd{flex-wrap:nowrap;overflow:hidden}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2.svmin>.svrp{margin:0 6px 0 0;align-self:center;flex:none}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2.svmin .svt>span{display:flex;flex-wrap:nowrap;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2.svmin .svt>b{flex:1 0 auto;max-width:100%}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2.svmin>.svrp .s{padding:4px 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -3075,7 +3083,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.317</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.318</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3948,9 +3956,10 @@ function navBadges(){
   const k=stl(i.etat)[2],x=run(i),dv=!hasSk(i)?null:done(i)?i.d_res:x.v,dl=dv==null?'':fm(dv).replace(' min',' mn'),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
   const tit=i.nom_client||i.titre||i.motif||(i.bordereaux||[])[0]||'Suivi',sub=[i.titre,i.motif].filter(v=>v&&v!==tit)[0]||'';
   const bd=(i.bordereaux||[]).map(b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('');
-  const rp=i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:'';
+  // v4.318 : Terminé et Remis à demain : deux lignes (titre, bordereaux) et les boutons seulement
+  const mn=done(i)||isRp(i),rp=i.reporte&&!done(i)&&canStep(i)?'<div class="svrp"><button type="button" class="s" data-rep="1">Reprendre</button></div>':'';
   const btn=canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:'';
-  return `<div class="svc sv2 ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b${i.nom_client?'':' class="svtl"'}>${e(tit)}</b>${rt?`<span>${rt}</span>`:''}</div>${bd||(i.spark||[]).length?`<div class="svbd">${bd}${(i.spark||[]).map(b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('')}</div>`:''}${sub?`<div class="svsub">${e(sub)}</div>`:''}${rp}</div>${btn}</div>`}
+  return `<div class="svc sv2${mn?' svmin':''} ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b${i.nom_client?'':' class="svtl"'}>${e(tit)}</b>${rt?`<span>${rt}</span>`:''}</div>${bd||(i.spark||[]).length?`<div class="svbd">${bd}${(i.spark||[]).map(b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('')}</div>`:''}${sub&&!mn?`<div class="svsub">${e(sub)}</div>`:''}</div>${rp}${btn}</div>`}
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -3974,7 +3983,7 @@ function navBadges(){
    h.addEventListener('dragstart',ev=>{const c=ev.target.closest('.svc');if(!c||S.arch)return;ev.dataTransfer.setData('text/plain',c.dataset.id);ev.dataTransfer.effectAllowed='move';c.classList.add('drg')});
    h.addEventListener('dragend',()=>{h.querySelectorAll('.drg,.ov').forEach(x=>x.classList.remove('drg','ov'))});
    h.addEventListener('dragover',ev=>{const c=ev.target.closest('.svcol');if(!c)return;ev.preventDefault();h.querySelectorAll('.ov').forEach(x=>{if(x!==c)x.classList.remove('ov')});c.classList.add('ov')});
-   h.addEventListener('drop',ev=>{const c=ev.target.closest('.svcol');if(!c)return;ev.preventDefault();c.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id){if(c.dataset.st==='REPORTE')report(id,false);else move(id,c.dataset.st)}});
+   h.addEventListener('drop',ev=>{const c=ev.target.closest('.svcol');if(!c)return;ev.preventDefault();c.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id){if(c.dataset.st==='REPORTE'){if(isP())toast('Un partenaire ne peut pas remettre à demain');else report(id,false)}else move(id,c.dataset.st)}});
   }
  }
  setInterval(()=>{const h=S.host;if(h&&h.isConnected&&!S.arch&&!S.F&&!document.hidden&&!h.querySelector('.drg'))draw()},60000);
@@ -3985,7 +3994,7 @@ function navBadges(){
   const old=Object.assign({},i);i.etat=to;if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_state',{id,etat:to})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id)refD()}
  function askMotif(){return new Promise(res=>{let m=document.getElementById('svRp');if(m)m.remove();m=document.createElement('div');m.className='modal on';m.id='svRp';m.style.zIndex='80';m.innerHTML='<div class="sheet" style="max-width:420px"><h3>Remettre à demain</h3><p class="m">Indiquez le motif (obligatoire). Le suivi repasse à « À faire ».</p><textarea id="svRpT" rows="3" maxlength="300" placeholder="Motif" style="width:100%;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="s" id="svRpNo">Annuler</button><button type="button" class="s go" id="svRpOk" disabled>Remettre à demain</button></div></div>';document.body.appendChild(m);const t=m.querySelector('#svRpT'),ok=m.querySelector('#svRpOk');const end=v=>{m.remove();res(v)};t.oninput=()=>{ok.disabled=!t.value.trim()};ok.onclick=()=>{const v=t.value.trim();if(v)end(v)};m.querySelector('#svRpNo').onclick=()=>end(null);m.onmousedown=ev=>{if(ev.target===m)end(null)};t.onkeydown=ev=>{if(ev.key==='Escape'){ev.stopPropagation();end(null)}};setTimeout(()=>t.focus(),50)})}
-  async function report(id,annuler,motif){const i=S.items.find(x=>x.id===id);if(!i)return;if(!annuler&&motif==null){motif=await askMotif();if(!motif)return}const old=Object.assign({},i);i.reporte=!annuler;if(!annuler){i.reporte_prenom=ME.prenom||'';i.reporte_par=me();i.reporte_motif=motif;i.etat='A_FAIRE';i.resolu_le='';i.d_res_fin=false;i.veille=false}else i.reporte_motif='';draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
+  async function report(id,annuler,motif){const i=S.items.find(x=>x.id===id);if(!i||(!annuler&&isP()))return;if(!annuler&&motif==null){motif=await askMotif();if(!motif)return}const old=Object.assign({},i);i.reporte=!annuler;if(!annuler){i.reporte_prenom=ME.prenom||'';i.reporte_par=me();i.reporte_motif=motif;i.etat='A_FAIRE';i.resolu_le='';i.d_res_fin=false;i.veille=false}else i.reporte_motif='';draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_report',{id,annuler:!!annuler,motif:motif||''})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id&&!S.F)drawD()}
  async function retirer(i,kind,action){closeM();FX.out(kind,FX.card(i.id));const av=S.items;S.items=S.items.filter(x=>x.id!==i.id);draw();try{await api(action,{id:i.id})}catch(x){S.items=av;draw();toast(x.message)}await reload()}
  function closeSteps(){const m=q('#mBand');if(m)m.classList.remove('on')}
@@ -4008,7 +4017,7 @@ function navBadges(){
   const i=S.items.find(x=>x.id===S.cur);const o=q('#svS');if(o)o.classList.remove('wbx');if(!o)return;if(!i){closeM();return}
   const w=!i.archive,x=run(i),sk=hasSk(i);
   const acts=(w&&done(i)&&(adm()||own(i))?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
-  const stat=`<div class="dstat"><div class="dl">${w&&!done(i)&&!i.reporte&&canStep(i)?'<button type="button" class="s" data-a="report">Remettre à demain</button>':''}${i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:''}</div><div class="dr"><span class="tag ${done(i)?'ok':i.etat==='A_FAIRE'?'':'go'}">${stl(i.etat)[1]}</span>${canStep(i)?`<button class="s go stp" data-a="steps" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`;
+  const stat=`<div class="dstat"><div class="dl">${w&&!done(i)&&!i.reporte&&canStep(i)&&!isP()?'<button type="button" class="s" data-a="report">Remettre à demain</button>':''}${i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:''}</div><div class="dr"><span class="tag ${done(i)?'ok':i.etat==='A_FAIRE'?'':'go'}">${stl(i.etat)[1]}</span>${canStep(i)?`<button class="s go stp" data-a="steps" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`;
   const al=alc(i),pb=al?'svpb '+al:'';
   const raz=(canStep(i)&&!i.archive&&!done(i)?`<button type="button" class="ico sm svraz" data-a="raz" title="Remettre le compteur à zéro" aria-label="Remettre le compteur à zéro">${IC.raz}</button>`:'')+(i.compteur_le&&!done(i)?`<small class="svrz">remis à zéro le ${fd(i.compteur_le)} par ${e(pname(i.compteur_par))}</small>`:'');   // v4.310
   const rowp=(l,v,on)=>on?`<dt class="${pb}">${l}</dt><dd class="${pb}">${v}</dd>`:row(l,v);
