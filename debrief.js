@@ -917,11 +917,11 @@ function matrixModel(key){
   anoms().forEach(function(a){
     var rk=String(a.route||'').split(' / ')[0].trim(); if(routes.indexOf(rk)<0) return;
     if(a.type==='DEX'){ var c=String(a.checkpoint||'?').toUpperCase(); seen[c]=1; (cnt[rk]=cnt[rk]||{})[c]=((cnt[rk]||{})[c]||0)+(a.count||1); }
-    else if(a.type==='HOR'&&a.xkey==='PMIN') pau[rk]=(pau[rk]||0)+1;
+    else if(a.type==='HOR'&&a.xkey==='PMIN') pau[rk]=(typeof a.pause==='number'?a.pause:0)+' min';
   });
   var codes=MXBASE.concat(Object.keys(seen).filter(function(c){return MXBASE.indexOf(c)<0;}).sort());
   return {codes:codes, dex:dex, hor:hor, pmin:horS().pauseMin, rows:routes.map(function(r){
-    var c=cnt[r]||{}, tot=0; codes.forEach(function(k){tot+=c[k]||0;}); var p=pau[r]||0;
+    var c=cnt[r]||{}, tot=0; codes.forEach(function(k){tot+=c[k]||0;}); var p=pau[r]||'';
     return {route:r,c:c,p:p,none:!tot&&!p&&dex&&hor};
   })};
 }
@@ -930,17 +930,19 @@ function mxDate(){
   return m? m[1]+'-'+MXMON[+m[2]-1]+'-'+m[3] : dl;
 }
 function mxHTML(mx,F){
-  var B='border:1px solid #000;padding:1px 6px;font-size:14px;line-height:1.25;'+F;
-  var nc=mx.codes.length+1, o='<table cellspacing="0" cellpadding="2" style="border-collapse:collapse;margin:0;background:#fff;width:auto;min-width:420px">';
-  o+='<tr><td style="'+B+'font-weight:bold;color:#000;background:#fff">Date</td><td colspan="'+nc+'" style="'+B+'font-weight:bold;color:#000;background:#fff">'+esc(mxDate())+'</td></tr>';
-  o+='<tr><td style="'+B+'font-weight:bold;color:#000;background:#fff">Facility</td><td colspan="'+nc+'" style="'+B+'font-weight:bold;color:#000;background:#fff">'+esc(meta().fac||'')+'</td></tr>';
-  o+='<tr><td style="'+B+'background:#fff">&nbsp;</td>'+mx.codes.map(function(k){return '<td bgcolor="#1f6fe0" align="center" style="'+B+'background:#1f6fe0;color:#fff;font-weight:bold;text-align:center"><font color="#ffffff">'+esc(k)+'</font></td>';}).join('')+'<td bgcolor="#1f6fe0" align="center" title="Pauses de moins de '+mx.pmin+' min" style="'+B+'background:#1f6fe0;color:#fff;font-weight:bold;text-align:center"><font color="#ffffff">PAUSE &lt; '+mx.pmin+' MIN</font></td></tr>';
-  mx.rows.forEach(function(r){
-    o+='<tr><td bgcolor="#bfbfbf" style="'+B+'background:#bfbfbf;color:#000;font-weight:bold">'+esc(r.route)+'</td>';
-    if(r.none) o+='<td colspan="'+nc+'" style="'+B+'color:#000;background:#fff">No Records Found</td>';
+  var LN='#d9dde3', B='border:1px solid '+LN+';padding:6px 12px;font-size:14px;line-height:1.3;'+F;
+  var nc=mx.codes.length+1, o='<table cellspacing="0" cellpadding="6" style="border-collapse:collapse;margin:0;background:#fff;width:auto;min-width:420px;border:1px solid '+LN+'">';
+  var info=function(l,v){ return '<tr><td bgcolor="#f4f5f8" style="'+B+'background:#f4f5f8;color:#6b7280;font-weight:bold;font-size:12px;text-transform:uppercase;letter-spacing:.4px">'+l+'</td><td colspan="'+nc+'" bgcolor="#f4f5f8" style="'+B+'background:#f4f5f8;color:#1a1a1a;font-weight:bold">'+esc(v)+'</td></tr>'; };
+  o+=info('Date',mxDate())+info('Facility',meta().fac||'');
+  var H='border:1px solid #1f2937;padding:7px 12px;font-size:13px;font-weight:bold;text-align:center;background:#1f2937;color:#ffcc00;letter-spacing:.5px;'+F;
+  o+='<tr><td bgcolor="#1f2937" style="'+H+'">&nbsp;</td>'+mx.codes.map(function(k){return '<td bgcolor="#1f2937" align="center" style="'+H+'"><font color="#ffcc00">'+esc(k)+'</font></td>';}).join('')+'<td bgcolor="#1f2937" align="center" title="Pauses de moins de '+mx.pmin+' min" style="'+H+'"><font color="#ffcc00">PAUSE &lt; '+mx.pmin+' MIN</font></td></tr>';
+  mx.rows.forEach(function(r,i){
+    var bg=i%2?'#f7f8fa':'#ffffff';
+    o+='<tr><td bgcolor="#eceef2" style="'+B+'background:#eceef2;color:#1a1a1a;font-weight:bold;white-space:nowrap">'+esc(r.route)+'</td>';
+    if(r.none) o+='<td colspan="'+nc+'" bgcolor="'+bg+'" style="'+B+'background:'+bg+';color:#9aa1ad;font-style:italic">No Records Found</td>';
     else{
-      mx.codes.forEach(function(k){ o+='<td align="center" style="'+B+'color:#000;background:#fff;text-align:center;font-weight:bold">'+(mx.dex?(r.c[k]||''):'—')+'</td>'; });
-      o+='<td align="center" style="'+B+'color:#000;background:#fff;text-align:center;font-weight:bold">'+(mx.hor?(r.p||''):'—')+'</td>';
+      mx.codes.forEach(function(k){ var v=mx.dex?(r.c[k]||''):'—'; o+='<td align="center" bgcolor="'+bg+'" style="'+B+'background:'+bg+';text-align:center;font-weight:bold;color:'+(v&&v!=='—'?'#c4141d':'#9aa1ad')+'">'+v+'</td>'; });
+      var p=mx.hor?(r.p||''):'—'; o+='<td align="center" bgcolor="'+bg+'" style="'+B+'background:'+bg+';text-align:center;font-weight:bold;color:'+(p&&p!=='—'?'#b86a00':'#9aa1ad')+'">'+p+'</td>';
     }
     o+='</tr>';
   });
@@ -1284,22 +1286,22 @@ function pdfBuild(jsPDF,M,IC,secPages){
   }
 
   if(M.mx){
-    var X=M.mx, BLUE=[31,111,224];
+    var X=M.mx, BLUE=[31,41,55];
     need(90); font('bold',13); ink(INK); doc.text(pdfT('Échecs de livraison et pauses par route'),L,y); y+=8;
     var nc=X.codes.length+1;
-    var W0={fillColor:[255,255,255],textColor:[0,0,0],fontStyle:'bold',halign:'left'};
+    var W0={fillColor:[244,245,248],textColor:[26,26,26],fontStyle:'bold',halign:'left'};
     var body=[];
     X.rows.forEach(function(r){
-      var row=[{content:pdfT(r.route),styles:{fontStyle:'bold',fillColor:[191,191,191]}}];
+      var row=[{content:pdfT(r.route),styles:{fontStyle:'bold',fillColor:[236,238,242]}}];
       if(r.none) row.push({content:'No Records Found',colSpan:nc,styles:{halign:'left'}});
       else{ X.codes.forEach(function(k){row.push(X.dex?(r.c[k]?String(r.c[k]):''):'-');}); row.push(X.hor?(r.p?String(r.p):''):'-'); }
       body.push(row);
     });
     var hd=[''].concat(X.codes).concat(['PAUSE < '+X.pmin+' MIN']);
-    doc.autoTable({startY:y,margin:{left:L,right:L,top:64,bottom:44},theme:'grid',head:[[{content:'Date',styles:W0},{content:pdfT(X.date),colSpan:nc,styles:W0}],[{content:'Facility',styles:W0},{content:pdfT(X.fac),colSpan:nc,styles:W0}],hd.map(function(t){return {content:pdfT(t),styles:{fillColor:BLUE,textColor:255,fontStyle:'bold',halign:'center'}};})],body:body,
-      styles:{font:'helvetica',fontSize:9,cellPadding:{top:4,bottom:4,left:6,right:6},lineColor:[0,0,0],lineWidth:0.5,textColor:[0,0,0],valign:'middle',halign:'center'},
-      headStyles:{fillColor:BLUE,textColor:255,fontStyle:'bold',fontSize:8.5,halign:'center'},columnStyles:{0:{halign:'left',cellWidth:84}},
-      didParseCell:function(d){ if(d.section==='body'&&d.column.index>0&&d.cell.raw&&d.cell.raw.content!=='No Records Found') d.cell.styles.fontStyle='bold'; },
+    doc.autoTable({startY:y,margin:{left:L,right:L,top:64,bottom:44},theme:'grid',head:[[{content:'Date',styles:W0},{content:pdfT(X.date),colSpan:nc,styles:W0}],[{content:'Facility',styles:W0},{content:pdfT(X.fac),colSpan:nc,styles:W0}],hd.map(function(t){return {content:pdfT(t),styles:{fillColor:BLUE,textColor:[255,204,0],fontStyle:'bold',halign:'center'}};})],body:body,
+      styles:{font:'helvetica',fontSize:9,cellPadding:{top:4,bottom:4,left:6,right:6},lineColor:[217,221,227],lineWidth:0.5,textColor:[26,26,26],valign:'middle',halign:'center'},alternateRowStyles:{fillColor:[247,248,250]},
+      headStyles:{fillColor:BLUE,textColor:[255,204,0],fontStyle:'bold',fontSize:8.5,halign:'center'},columnStyles:{0:{halign:'left',cellWidth:84}},
+      didParseCell:function(d){ if(d.section==='body'&&d.column.index>0&&d.cell.raw&&d.cell.raw.content!=='No Records Found'){ d.cell.styles.fontStyle='bold'; var cv=String(d.cell.raw.content==null?d.cell.raw:d.cell.raw.content); if(cv&&cv!=='-') d.cell.styles.textColor=/min$/.test(cv)?[184,106,0]:[196,20,29]; } },
       didDrawPage:function(){} });
     y=doc.lastAutoTable.finalY+20;
   }
