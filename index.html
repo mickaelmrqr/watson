@@ -3018,6 +3018,41 @@ body:has(#wsp.on) #busy,html[data-sp="1"] #busy{visibility:hidden}
 @media (prefers-reduced-motion:reduce){#wsp .fl.go{animation:none;height:122px}#wsp svg.d circle{animation:none;opacity:1}}
 /* ===== v4.309 : Suivi Spark en 3 colonnes (Bloqués au-dessus de Terminés) ===== */
 .svg.svg3{grid-template-columns:repeat(3,minmax(220px,1fr))!important}
+
+/* ===== v4.310 : cases (AWB, DOM, Spark à ouvrir, Suivi Spark), boutons Étape en contour, icônes du menu plus fines ===== */
+:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2{padding-right:62px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2>.act{position:absolute!important;right:10px;top:50%;transform:translateY(-50%);margin:0!important;padding:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root .card .csub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+:root:root:root:root:root:root:root:root:root:root:root:root .card .csub .cpb{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,90,43,.12);color:#d9481c;border:1px solid rgba(255,90,43,.35)}
+:root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme=light]) .card .csub .cpb{color:#ff8a5c}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbx{flex:1 1 auto;min-width:0}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt{margin-bottom:3px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b{margin:0;font-size:15px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd{display:flex;flex-wrap:wrap;margin:0 0 2px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch{margin:1px 4px 1px 0;font-size:13px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsub{color:var(--mut);font-size:14px;line-height:1.35;word-break:break-word}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svrp{margin-top:6px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2>.s.stp{flex:none;align-self:center;margin:0}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svr span{font-size:12px;letter-spacing:.04em}
+:root:root:root:root:root:root:root:root:root:root:root:root button.s.go.stp{background:transparent!important;border:1.5px solid #FF5A2B!important;color:#FF5A2B!important;box-shadow:none!important;padding-left:9px!important;padding-right:9px!important;gap:6px}
+:root:root:root:root:root:root:root:root:root:root:root:root button.s.go.stp:hover{background:rgba(255,90,43,.10)!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root button.s.go.stp:active{background:rgba(255,90,43,.18)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root button.s.go.stp .i,:root:root:root:root:root:root:root:root:root:root:root:root button.s.go.stp svg{color:#FF5A2B!important;stroke:#FF5A2B}
+:root:root:root:root:root:root:root:root:root:root:root:root button.s.go.stp[disabled]{opacity:.45}
+:root:root:root:root:root:root:root:root:root:root:root:root .det dd .svrv{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;width:100%}
+:root:root:root:root:root:root:root:root:root:root:root:root .svrv .svrz{color:var(--mut);font-size:12px}
+:root:root:root:root:root:root:root:root:root:root:root:root .svrv .svraz{margin-left:auto}
+html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod .mi svg,html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod .mi svg *{stroke-width:1.7px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod.on .mi svg,html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>.mod.on .mi svg *{stroke-width:2.2px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root .svrv .svrz{flex-basis:100%}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b.svtl{text-transform:none}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch{border:0;padding:0;margin:0 14px 0 0;font-size:15px;gap:6px;background:none}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch a{font-weight:700;color:#2F6FDE}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch i{width:24px;height:24px;border:1px solid var(--line);border-radius:7px;display:inline-grid;place-items:center;opacity:1;color:var(--mut)}
+:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch i svg{width:13px;height:13px}
+:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2 .r2,:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2 .r2 .refs{flex-wrap:wrap;row-gap:3px}
+:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2.hascat{min-height:92px}
 </style>
 </head>
 <body>
@@ -3034,7 +3069,7 @@ body:has(#wsp.on) #busy,html[data-sp="1"] #busy{visibility:hidden}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.309</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.310</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3900,8 +3935,13 @@ function navBadges(){
  const pz=(i,x)=>{if(done(i)||x.v==null)return '';const h=new Date().getHours();return (i.reporte||!S.ouvre||h<S.heures[0]||h>=S.heures[1])?'<i class="svpz" title="Délai en pause">'+IC.pz+'</i>':''};
  const barTxt=(i,x)=>{ const v=done(i)?i.d_res:x.v; const d=v==null?'':' · '+fm(v).replace(' min',' mn'); return (urg(i)?'URGENT · ':'')+stl(i.etat)[1]+d; };
  function card(i){
-  const k=stl(i.etat)[2],x=run(i),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
-  return `<div class="svc ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(bt)}${pz(i,x)}</span></div>${i.nom_client||rt?`<div class="svt"><b>${e(i.nom_client||'')}</b><span>${rt}</span></div>`:''}<div class="svtit">${e(nom(i))}</div><div class="svft"><div class="svfl">${i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:''}<div class="svn">Commentaires : ${i.nc||0}</div></div>${canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`}
+  // v4.310 : titre (client, routes à droite), bordereaux, sous-titre (titre libre, sinon motif), bouton Étape à droite ; la bande ne montre que le délai
+  const k=stl(i.etat)[2],x=run(i),dv=done(i)?i.d_res:x.v,dl=dv==null?'':fm(dv).replace(' min',' mn'),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
+  const tit=i.nom_client||i.titre||i.motif||(i.bordereaux||[])[0]||'Suivi',sub=[i.titre,i.motif].filter(v=>v&&v!==tit)[0]||'';
+  const bd=(i.bordereaux||[]).map(b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('');
+  const rp=i.reporte&&!done(i)?`<div class="svrp"><span>${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-rep="1">Reprendre</button>':''}</div>`:'';
+  const btn=canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:'';
+  return `<div class="svc sv2 ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b${i.nom_client?'':' class="svtl"'}>${e(tit)}</b>${rt?`<span>${rt}</span>`:''}</div>${bd?`<div class="svbd">${bd}</div>`:''}${sub?`<div class="svsub">${e(sub)}</div>`:''}${rp}</div>${btn}</div>`}
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -3961,12 +4001,13 @@ function navBadges(){
   const acts=(w&&done(i)&&(adm()||own(i))?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
   const stat=`<div class="dstat"><div class="dl">${w&&!done(i)&&!i.reporte&&canStep(i)?'<button type="button" class="s" data-a="report">Remettre à demain</button>':''}${i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:''}</div><div class="dr"><span class="tag ${done(i)?'ok':i.etat==='A_FAIRE'?'':'go'}">${stl(i.etat)[1]}</span>${canStep(i)?`<button class="s go stp" data-a="steps" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`;
   const al=alc(i),pb=al?'svpb '+al:'';
+  const raz=(canStep(i)&&!i.archive&&!done(i)?`<button type="button" class="ico sm svraz" data-a="raz" title="Remettre le compteur à zéro" aria-label="Remettre le compteur à zéro">${IC.raz}</button>`:'')+(i.compteur_le&&!done(i)?`<small class="svrz">remis à zéro le ${fd(i.compteur_le)} par ${e(pname(i.compteur_par))}</small>`:'');   // v4.310
   const rowp=(l,v,on)=>on?`<dt class="${pb}">${l}</dt><dd class="${pb}">${v}</dd>`:row(l,v);
   const chip=b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;
   const dest=(i.destinataires||[]).map(pname).join(', ');
   const dl=(i.nom_client?row('Nom du client',e(i.nom_client)):'')+row('Priorité',urg(i)?'<b style="color:#E5484D">Urgent</b>':'Normal')+((i.bordereaux||[]).length?row('Bordereau(x)',(i.bordereaux||[]).map(chip).join('')):'')+(i.motif?row('Motif',e(i.motif)):'')+((i.routes||[]).length?row('Route(s)',i.routes.map(r=>`<span class="svch r">${e(r)}</span>`).join('')):'')+(i.details?row('Détails','<span style="white-space:pre-wrap">'+e(i.details)+'</span>'):'')+row('Demande',fd(i.cree_le)+' · '+e(pname(i.cree_par)))
-   +(i.prise_le?row('Prise en charge',fd(i.prise_le)+' · '+fm(i.d_prise)):done(i)?'':rowp('Prise en charge','en attente depuis '+fm(live(i,i.d_prise)),true))
-   +(done(i)&&i.resolu_le?row('Réponse',fd(i.resolu_le)+' · '+fm(i.d_res)):i.prise_le&&!done(i)?rowp('Réponse','en cours depuis '+fm(live(i,i.d_res)),true):'')
+   +(i.prise_le?row('Prise en charge',fd(i.prise_le)+' · '+fm(i.d_prise)):done(i)?'':rowp('Prise en charge','<span class="svrv">en attente depuis '+fm(live(i,i.d_prise))+raz+'</span>',true))
+   +(done(i)&&i.resolu_le?row('Réponse',fd(i.resolu_le)+' · '+fm(i.d_res)):i.prise_le&&!done(i)?rowp('Réponse','<span class="svrv">en cours depuis '+fm(live(i,i.d_res))+raz+'</span>',true):'')
    +(dest?row('Destinataires',e(dest)):'');
   const ph=S.fl.map((f,n)=>{const isI=/^image\//.test(f.mime||'');const th=f.thumb?(String(f.thumb).startsWith('data:')?f.thumb:'data:image/jpeg;base64,'+f.thumb):'';return `<div class="ph" data-a="fopen" data-i="${n}" title="${e(f.nom)}">${isI&&th?`<img alt="${e(f.nom)}" src="${th}">`:`<span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.nom)}</span>`}${w?`<button class="x" data-a="fdel" data-i="${n}" aria-label="Supprimer" title="Supprimer">${IC.close}</button>`:''}</div>`}).join('');
   const add=w?`<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFu" multiple hidden></label>`:'';
@@ -3983,6 +4024,7 @@ function navBadges(){
   try{
   if(a==='close')closeM();
   else if(a==='steps'&&i)steps(i);
+  else if(a==='raz'&&i){if(!await ask('Remettre le compteur à zéro ?','Le délai de « '+nom(i)+' » repart de 0 pour tout le monde. Les rappels orange et rouge repartent aussi.','Remettre à zéro'))return;const old=Object.assign({},i);i.compteur_le=new Date().toISOString();i.compteur_par=me();if(i.prise_le)i.d_res=0;else i.d_prise=0;S.at=Date.now();draw();drawD();try{await api('suivi_raz',{id:i.id});toast('Compteur remis à zéro')}catch(x){Object.assign(i,old);draw();drawD();toast(x.message)}await reload();if(S.cur===i.id&&!S.F)drawD()}
   else if(a==='report'&&i){await report(i.id,false)}
   else if(a==='reprendre'&&i){await report(i.id,true)}
   else if(a==='cmnew'){S.cmOpen=true;drawD();const x=q('#svCt');if(x)x.focus()}
@@ -4850,7 +4892,7 @@ function cardSec(r){
   const kind = kindOf(r), tmp = r._tmp === true, w = canWrite(), mt = motifTxt(r);
   const cbub = ctcPB(r) && !r.contact_fait_le ? `<span class="cb stop" title="Pas besoin de contacter le client">${IC.phone}Pas besoin de contacter</span>` : (ctcPB(r) && r.contact_fait_le) ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
     : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
-  const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
+  const acts = w && !showArch ? `<div class="act"><button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : '<div class="act" style="padding:0"></div>';
   const rk = showArch ? 2 : secRank('SECURITY', r), alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
   return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span>${rav(r)}</div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
     <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
@@ -4885,20 +4927,23 @@ function card(r){
     ? `<div class="r1">${urg}<div class="name" title="${esc(name)}">${esc(name)}</div>${bub}</div><div class="r2">${refs || '<div class="refs"></div>'}</div>`
     : `<div class="r1">${urg}${refs || '<div class="name">—</div>'}</div>`;
   const wk = cur === 'SPARK' && r.wrong_ok === true ? `<div class="rowb"><span class="bb wk">${IC.check}Wrong OK</span></div>` : '';
-  const lines = M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
+  const nv = ['AWB', 'DOM', 'SPARK'].includes(cur);   // v4.310 : sous-titre (problèmes en bulles puis remarque), bouton Étape à droite
+  const pbs = cur === 'SPARK' ? String(r.problemes || '').split(';').map(x => x.trim()).filter(Boolean).map(x => `<span class="cpb">${esc(x)}</span>`).join('') : '';
+  const lines = nv ? ((pbs || r.remarque) ? `<div class="m csub">${pbs}${r.remarque ? `<span class="crq">${esc(r.remarque)}</span>` : ''}</div>` : '')
+    : M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
   const rb = '';
-  const acts = w && !showArch ? `<div class="act">${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}Étape</button></div>` : '<div class="act" style="padding:0"></div>';
+  const acts = w && !showArch ? `<div class="act">${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : '<div class="act" style="padding:0"></div>';
   const rk = TD_MODS.includes(cur) ? tdRank(cur, r) : cur === 'CCTV' && !showArch ? secRank(cur, r) : 2;
   const alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : (cur === 'SECURITY' && scmsRel(r)) ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
-  return `<div class="card st-${kind}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span>${rav(r)}</div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span>${rav(r)}</div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
 const HLAB = {telechargement:'Téléchargement', suppression:'Supprimé définitivement', creation:'Création', etape:"Changement d'étape", modification:'Modification', archivage:'Archivage', desarchivage:'Désarchivage'};
-IC.step = ic('<path d="M10 20.777a8.942 8.942 0 0 1-2.48-.969"/><path d="M14 3.223a9.003 9.003 0 0 1 0 17.554"/><path d="M4.579 17.093a8.961 8.961 0 0 1-1.227-2.592"/><path d="M3.124 10.5c.16-.95.468-1.85.9-2.675l.169-.305"/><path d="M6.907 4.579a8.954 8.954 0 0 1 3.093-1.356"/><path d="M9 12l2 2l4-4"/>');
+IC.raz = ic('<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/>'); IC.step = ic('<path d="M10 20.777a8.942 8.942 0 0 1-2.48-.969"/><path d="M14 3.223a9.003 9.003 0 0 1 0 17.554"/><path d="M4.579 17.093a8.961 8.961 0 0 1-1.227-2.592"/><path d="M3.124 10.5c.16-.95.468-1.85.9-2.675l.169-.305"/><path d="M6.907 4.579a8.954 8.954 0 0 1 3.093-1.356"/><path d="M9 12l2 2l4-4"/>');
 IC.cmplus = ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6"/><path d="M9 10h6"/>');
 IC.bulb = ic('<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/>');
 const IC_HIST = ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
