@@ -3016,6 +3016,8 @@ html[data-theme=light] #wsp svg.b{stroke:#d3d8e0}
 #wsp>b{font:700 26px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2em;padding-left:.2em;color:#ff5a2b}
 body:has(#wsp.on) #busy,html[data-sp="1"] #busy{visibility:hidden}
 @media (prefers-reduced-motion:reduce){#wsp .fl.go{animation:none;height:122px}#wsp svg.d circle{animation:none;opacity:1}}
+/* ===== v4.309 : Suivi Spark en 3 colonnes (Bloqués au-dessus de Terminés) ===== */
+.svg.svg3{grid-template-columns:repeat(3,minmax(220px,1fr))!important}
 </style>
 </head>
 <body>
@@ -3032,7 +3034,7 @@ body:has(#wsp.on) #busy,html[data-sp="1"] #busy{visibility:hidden}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.308</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.309</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3915,7 +3917,7 @@ function navBadges(){
   const col=key=>{const [k,l,c]=stl(key),L=S.items.filter(i=>k==='REPORTE'?isRp(i):(i.etat===k&&!isRp(i)));return `<div class="svcol" data-st="${k}" style="--c:${c}"><div class="svh">${l} <small>${L.length}</small></div><div class="svls">${L.map(card).join('')}</div></div>`};
   const keep=[...h.querySelectorAll('.svls')].map(x=>[x.parentNode.dataset.st,x.scrollTop]);
   const body=S.arch?`<div class="svl">${S.items.map(card).join('')||'<div class="empty">Aucune archive</div>'}</div>`
-   :`<div class="svg svg4"><div class="svstack">${col('A_FAIRE')}${col('REPORTE')}</div>${col('EN_COURS')}${col('TERMINE')}${col('BLOQUE')}</div>`;
+   :`<div class="svg svg3"><div class="svstack">${col('A_FAIRE')}${col('REPORTE')}</div>${col('EN_COURS')}<div class="svstack">${col('BLOQUE')}${col('TERMINE')}</div></div>`;
   h.innerHTML=note+body;
   keep.forEach(([k,y])=>{const x=h.querySelector('.svcol[data-st="'+k+'"] .svls');if(x)x.scrollTop=y});
   if(!h._sv){h._sv=1;
