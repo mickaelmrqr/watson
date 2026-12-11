@@ -1280,6 +1280,28 @@ function pdfBuild(jsPDF,M,IC,secPages){
       headStyles:{fillColor:[31,41,55],textColor:255,fontStyle:'bold',fontSize:8.5},alternateRowStyles:{fillColor:SOFT},
       columnStyles:{0:{fontStyle:'bold',cellWidth:110},1:{halign:'center',cellWidth:62,fontStyle:'bold'},2:{halign:'center',cellWidth:66},3:{textColor:[60,64,72]}},
       didParseCell:function(d){ if(d.section==='body'&&d.column.index===2&&d.cell.raw!=='-'){d.cell.styles.textColor=ST.conf;d.cell.styles.fontStyle='bold';} }});
+    y=doc.lastAutoTable.finalY+26;
+  }
+
+  if(M.mx){
+    var X=M.mx, BLUE=[31,111,224];
+    need(90); font('bold',13); ink(INK); doc.text(pdfT('Échecs de livraison et pauses par route'),L,y); y+=8;
+    var nc=X.codes.length+1;
+    var W0={fillColor:[255,255,255],textColor:[0,0,0],fontStyle:'bold',halign:'left'};
+    var body=[];
+    X.rows.forEach(function(r){
+      var row=[{content:pdfT(r.route),styles:{fontStyle:'bold',fillColor:[191,191,191]}}];
+      if(r.none) row.push({content:'No Records Found',colSpan:nc,styles:{halign:'left'}});
+      else{ X.codes.forEach(function(k){row.push(X.dex?(r.c[k]?String(r.c[k]):''):'-');}); row.push(X.hor?(r.p?String(r.p):''):'-'); }
+      body.push(row);
+    });
+    var hd=[''].concat(X.codes).concat(['PAUSE < '+X.pmin+' MIN']);
+    doc.autoTable({startY:y,margin:{left:L,right:L,top:64,bottom:44},theme:'grid',head:[[{content:'Date',styles:W0},{content:pdfT(X.date),colSpan:nc,styles:W0}],[{content:'Facility',styles:W0},{content:pdfT(X.fac),colSpan:nc,styles:W0}],hd.map(function(t){return {content:pdfT(t),styles:{fillColor:BLUE,textColor:255,fontStyle:'bold',halign:'center'}};})],body:body,
+      styles:{font:'helvetica',fontSize:9,cellPadding:{top:4,bottom:4,left:6,right:6},lineColor:[0,0,0],lineWidth:0.5,textColor:[0,0,0],valign:'middle',halign:'center'},
+      headStyles:{fillColor:BLUE,textColor:255,fontStyle:'bold',fontSize:8.5,halign:'center'},columnStyles:{0:{halign:'left',cellWidth:84}},
+      didParseCell:function(d){ if(d.section==='body'&&d.column.index>0&&d.cell.raw&&d.cell.raw.content!=='No Records Found') d.cell.styles.fontStyle='bold'; },
+      didDrawPage:function(){} });
+    y=doc.lastAutoTable.finalY+20;
   }
 
   /* ===== une page par catégorie ===== */
@@ -1362,6 +1384,7 @@ function repModel(key){
   }
   M.byRoute=Object.keys(RT).sort(function(x,y){return x.localeCompare(y,undefined,{numeric:true});}).map(function(r){var o=RT[r]; return {route:r,n:o.n,conf:o.conf,det:o.o.map(function(t){return t+' '+o.c[t];}).join('  ·  ')};});
   M.tot.routes=M.byRoute.length;
+  var mx=matrixModel(key); if(mx) M.mx={date:mxDate(),fac:meta().fac||'',codes:mx.codes,pmin:mx.pmin,dex:mx.dex,hor:mx.hor,rows:mx.rows};
   mailG=keep; return M;
 }
 /* pictogrammes blancs des catégories (une fois par session) */
