@@ -71,13 +71,21 @@
   const data = () => { const d = norm(ME && ME.prefs && ME.prefs.tdl); Q.forEach(o => apply(d, o)); return d; };
   const keepSession = m => { if (m && m.session) { token = m.session; try { localStorage.setItem('wst', token); } catch (e) {} } };
   const remember = () => { try { const c = LC.get('me'); if (c) LC.put('me', '', Object.assign({}, c.d, {prefs: ME.prefs})); } catch (e) {} };
+  // Ce que le serveur doit avoir gardé (l'ordre, les étapes et le contenu de chaque todo)
+  const empreinte = d => JSON.stringify(purge(d).items.map(x => [x.id, x.s, x.sd, x.r, x.j, x.d, x.t.trim(), x.x.trim(), x.l.length]));
   async function flush() {
+    let essais = 0;
     try {
       while (Q.length) {
         const ops = Q.slice(), m = await api('me'); keepSession(m);
         const base = norm(m.prefs && m.prefs.tdl); ops.forEach(o => apply(base, o)); purge(base);
         await apiRaw('profile_set', {data: {prefs: Object.assign({}, m.prefs, {tdl: base})}});
-        ME.prefs = Object.assign({}, ME.prefs, {tdl: base}); remember();
+        // Relecture : si le serveur n'a pas gardé la modification, on la renvoie
+        const v = await api('me'); keepSession(v);
+        const lu = norm(v.prefs && v.prefs.tdl), voulu = norm(v.prefs && v.prefs.tdl); ops.forEach(o => apply(voulu, o));
+        if (empreinte(voulu) !== empreinte(lu)) { if (++essais < 3) continue; throw new Error('La Todo List n’a pas été enregistrée, nouvel essai automatique'); }
+        essais = 0;
+        ME.prefs = Object.assign({}, ME.prefs, {tdl: lu}); remember();
         Q.splice(0, ops.length);
         redraw();
       }
