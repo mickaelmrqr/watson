@@ -3169,6 +3169,31 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svpl:last-child{border-bottom:0}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svpl small{color:var(--mut)}
 /* ===== fin v4.330 ===== */
+/* ===== v4.332 : les boutons des cases ne sont plus coupés (marge de 6 à 8 px avec le bord) et le même bloc avatar + étape sert partout =====
+   Pour revenir en arrière : supprimer ce bloc jusqu'à « fin v4.332 ». */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card[class*="st-"]{padding-right:50px!important;min-height:62px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card[class*="st-"]>.act{right:8px;top:6px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] #main .card[class*="st-"]{min-height:56px;padding-right:48px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] #main .card[class*="st-"]>.act{right:8px;top:5px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card[class*="st-"]{min-height:52px;padding-right:48px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card[class*="st-"]>.act{right:8px;top:5px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card[class*="st-"]>.act .s,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card[class*="st-"]>.act .stp{height:20px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2{padding:5px 8px 5px 36px;min-height:62px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd{justify-content:space-between;gap:2px;min-width:36px;margin:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd .stp,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd .s.stp{width:36px;height:24px;min-height:0;padding:0;margin:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd .svav,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd .svav .upc{width:22px;height:22px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd .svav .upc{--s:22px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2{min-height:56px;padding-top:5px;padding-bottom:5px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2{min-height:52px;padding-top:5px;padding-bottom:5px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svsd .stp,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svsd .s.stp{height:20px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .rcat span,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svr span{word-break:normal;overflow-wrap:normal;hyphens:none;font-size:11.5px;letter-spacing:.02em}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card[class*="st-"] .refs .rc{flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card[class*="st-"] .refs .rc .cp{flex:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmo{right:8px;top:6px;bottom:6px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmi.mv{padding-right:46px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .tdlg .tdli .rmo{right:8px;top:6px;bottom:auto}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .tdlg .rmi.mv.tdli{padding-right:108px!important}
+/* ===== fin v4.332 ===== */
 /* ===== fin v4.327-b ===== */
 </style>
 </head>
@@ -3186,7 +3211,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.331</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.332</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
