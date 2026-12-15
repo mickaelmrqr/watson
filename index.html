@@ -3247,7 +3247,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.336</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.337</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -6106,6 +6106,16 @@ $('#cX').innerHTML = IC.close; $('#phX').innerHTML = IC.close;
 $('#cX').onclick = $('#cNo').onclick = () => $('#mContact').classList.remove('on');
 $('#mPhoto').onclick = () => $('#mPhoto').classList.remove('on');
 
+// ------------------------------------------------------------ Correction automatique des numéros scannés (v4.337)
+// « JJD… » devient « JD… » (un J en trop) ; « 0034… » devient « 34… » (le « 00 » en trop). Sur chaque numéro d'une saisie (espace, virgule ou point-virgule entre deux).
+const scanFix = v => String(v == null ? '' : v).replace(/(^|[\s,;]+)JJD(?=\d)/g, '$1JD').replace(/(^|[\s,;]+)0034/g, '$134');
+const SCAN_IN = /^(f_waybill(_atr|_rt)?|q_wb2|svBi|fWb|mobIn)$/;   // champs de numéro : caméra, douchette (clavier), collage ou saisie
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || t.tagName !== 'INPUT' || !SCAN_IN.test(t.id || '')) return;
+  const v = t.value, w = scanFix(v); if (w === v) return;
+  let p = null; try { p = t.selectionStart; } catch (x) {}
+  t.value = w; try { if (p != null) { const k = Math.max(0, p - (v.length - w.length)); t.setSelectionRange(k, k); } } catch (x) {}
+}, true);
 // ------------------------------------------------------------ Scan code-barres
 let reader = null;
 async function scanInto(inputId){
@@ -6113,7 +6123,7 @@ async function scanInto(inputId){
   try {
     reader = new ZXing.BrowserMultiFormatReader();
     await reader.decodeFromConstraints({video:{facingMode:'environment'}}, 'vid', res => {
-      if (res) { $('#' + inputId).value = res.getText(); $('#' + inputId).dispatchEvent(new Event('input', {bubbles: true})); stopScan(); toast('Scanné : ' + res.getText()); }
+      if (res) { const code = scanFix(res.getText()); $('#' + inputId).value = code; $('#' + inputId).dispatchEvent(new Event('input', {bubbles: true})); stopScan(); toast('Scanné : ' + code); }
     });
   } catch (e) { $('#scanMsg').textContent = 'Caméra indisponible : ' + e.message; }
 }
@@ -6842,6 +6852,7 @@ async function renderSec(){
       <div class="pfds"><b>Daysheet</b><div class="m">Nom et prénom : ceux de ton compte (${esc(pr.prenom)} ${esc(pr.nom)}).</div></div>
       <div class="pf2"><div class="fld"><label for="pMat">Matricule</label><input id="pMat" value="${esc(ds.matricule || '')}" autocomplete="off"></div>
         <div class="fld"><label for="pAct">Activité daysheet</label><input id="pAct" value="${esc(ds.activite || '')}" autocomplete="off"></div></div>
+      <div class="pf2"><div class="fld"><label for="pInt">Boîte d'intérim</label><input id="pInt" value="${esc(ds.interim || '')}" autocomplete="off" placeholder="Nom de l'agence d'intérim"></div><div class="m" style="align-self:end">Sur la daysheet, quand tu coches « Interim », ce nom remplace ton nom de famille.</div></div>
       <div class="pfhl">Horaires habituels</div>
       <div class="pf4">${[['pH1', 'Prise de poste', ds.h1], ['pH2', 'Pause', ds.h2], ['pH3', 'Fin de pause', ds.h3], ['pH4', 'Fin de poste', ds.h4]].map(([id, l, v]) => `<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="time" value="${esc(v || '')}"></div>`).join('')}</div>
       <p class="m" style="margin-top:12px">L'identifiant et le mot de passe sont affichés en QR code dans « Mes identifiants ».</p>
@@ -6850,7 +6861,7 @@ async function renderSec(){
     $('#pPhB').onclick = () => $('#pPhF').click();
     $('#pPhX').onclick = () => setPhoto('');
     $('#pPhF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await setPhoto(await smallPhoto(f)); } catch (x) { toast(x.message); } };
-    $('#pOk').onclick = async () => { try { const prefs = Object.assign({}, ME.prefs, {ds: {matricule: $('#pMat').value.trim(), activite: $('#pAct').value.trim(), h1: $('#pH1').value, h2: $('#pH2').value, h3: $('#pH3').value, h4: $('#pH4').value}}); await wait(() => api('profile_set', {data:{tel:$('#pTel').value, identifiant:$('#pId').value, mot_de_passe:$('#pPw').value, prefs}})); ME.prefs = prefs; $('#pPw').value = ''; PRO = null; CREDS = null; api('profile_get').then(x => PRO = x).catch(() => {}); api('my_creds').then(x => { CREDS = x; prepQR(); }).catch(() => {}); toast('Profil enregistré'); } catch (e) { toast(e.message); } };
+    $('#pOk').onclick = async () => { try { const prefs = Object.assign({}, ME.prefs, {ds: {matricule: $('#pMat').value.trim(), activite: $('#pAct').value.trim(), interim: $('#pInt').value.trim(), h1: $('#pH1').value, h2: $('#pH2').value, h3: $('#pH3').value, h4: $('#pH4').value}}); await wait(() => api('profile_set', {data:{tel:$('#pTel').value, identifiant:$('#pId').value, mot_de_passe:$('#pPw').value, prefs}})); ME.prefs = prefs; $('#pPw').value = ''; PRO = null; CREDS = null; api('profile_get').then(x => PRO = x).catch(() => {}); api('my_creds').then(x => { CREDS = x; prepQR(); }).catch(() => {}); toast('Profil enregistré'); } catch (e) { toast(e.message); } };
   } else if (setSec === 'aff') {
     const th = document.documentElement.dataset.theme || P.theme || 'dark', zp = clampZ(Math.round((Number(localStorage.getItem('wzoom')) || P.zoom || 1) * 100)), dnv = document.documentElement.dataset.ultra === '1' ? '2' : (document.documentElement.dataset.dense === '1' ? '1' : '0');
     el.innerHTML = `<h3>Affichage</h3><p class="lead">Apparence de l'application.</p>
@@ -8287,7 +8298,7 @@ async function mobCamStart(onCode) {
         if (Date.now() - t0 > 1000) { mobDiag((errs >= 6 ? 'zxing' : det.kind === 'zxing' ? 'zxing' : det.kind + '+zxing') + ' · ' + nb + ' img/s · ' + cv.width + '×' + cv.height + (by ? ' · lu par ' + by : '') + (MOB.camErr ? ' · ' + MOB.camErr.slice(0, 60) : '')); nb = 0; t0 = Date.now(); }
       }
       if (tok !== MOB.camTok) return;
-      if (t) { t = String(t).trim(); const n = Date.now(); if (t && !(t === MOB.last && n - MOB.lastT < 2500)) { MOB.last = t; MOB.lastT = n; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} onCode(t); } }
+      if (t) { t = scanFix(String(t).trim()); const n = Date.now(); if (t && !(t === MOB.last && n - MOB.lastT < 2500)) { MOB.last = t; MOB.lastT = n; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} onCode(t); } }
       if (tok === MOB.camTok) MOB.camT = setTimeout(loop, det.kind === 'zxing' || errs >= 6 ? 90 : 40);
     };
     loop();
@@ -9886,15 +9897,17 @@ function dsPrint(url){
 async function openDaysheet(){
   let pr = PRO; if (!pr) { try { pr = PRO = await wait(() => api('profile_get'), true); } catch (e) { return toast(e.message); } }
   const d = (ME.prefs && ME.prefs.ds) || {}, inp = (id, l, v) => `<label>${l}<input type="time" id="${id}" value="${esc(v || '')}"></label>`;
+  const fam = pr.nom || '', box = String(d.interim || '').trim(), int0 = (function(){ try { return localStorage.getItem('wds_st') === 'I'; } catch (e) { return false; } })();   // v4.337 : boîte d'intérim du profil
   ABS.ed = null; ABS.mgr = false; $('#sAbs').className = 'sheet';
   $('#sAbs').innerHTML = `<div class="sh"><div class="tt"><h3>Ma daysheet</h3><div class="sub">${esc(pr.prenom)} ${esc(pr.nom)}${d.matricule ? ' · ' + esc(d.matricule) : ''}</div></div><button class="ico sm" id="dsX" title="Fermer" aria-label="Fermer">${IC.close}</button></div>
-    <div class="sc2"><label>Nom<input id="dsN" value="${esc(pr.nom || '')}" autocomplete="off"></label><label>Prénom<input id="dsP" value="${esc(pr.prenom || '')}" autocomplete="off"></label><label>Matricule<input id="dsMt" value="${esc(d.matricule || '')}" autocomplete="off"></label><label>Date<input type="date" id="dsD" value="${absIso(new Date())}"></label></div>
+    <div class="sc2"><label>Nom<input id="dsN" value="${esc(int0 && box ? box : fam)}" autocomplete="off"></label><label>Prénom<input id="dsP" value="${esc(pr.prenom || '')}" autocomplete="off"></label><label>Matricule<input id="dsMt" value="${esc(d.matricule || '')}" autocomplete="off"></label><label>Date<input type="date" id="dsD" value="${absIso(new Date())}"></label></div>
     <label>Activité<input id="dsA" value="${esc(d.activite || '')}" autocomplete="off"></label> <div class="sc2" style="align-items:center"><label class="chk"><input type="checkbox" id="dsStD"${(function(){try{return localStorage.getItem('wds_st') === 'I' ? '' : ' checked'}catch(e){return ' checked'}})()}> DHL</label><label class="chk"><input type="checkbox" id="dsStI"${(function(){try{return localStorage.getItem('wds_st') === 'I' ? ' checked' : ''}catch(e){return ''}})()}> Interim</label></div>
     <div class="sc2">${inp('dsH1', 'Prise de poste', d.h1)}${inp('dsH2', 'Pause', d.h2)}${inp('dsH3', 'Fin de pause', d.h3)}${inp('dsH4', 'Fin de poste', d.h4)}</div>
     <p class="m" id="dsM">Vérifie les informations avant de valider : tu peux tout modifier ici (par exemple pour imprimer la daysheet d’un collègue) sans changer ton profil.</p>
     <div id="dsB" style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px"><button class="s" id="dsC">Annuler</button><button class="p" id="dsOk">Valider</button></div>`;
   $('#dsX').onclick = closeAbs;
-  ['dsStD', 'dsStI'].forEach(id => { $('#' + id).onchange = () => { const me = $('#' + id), other = $(id === 'dsStD' ? '#dsStI' : '#dsStD'); other.checked = !me.checked; }; }); $('#dsC').onclick = closeAbs;
+  const dsNom = () => { const n = $('#dsN'), cur = n.value.trim(); if (cur === '' || cur === fam || cur === box) n.value = ($('#dsStI').checked && box) ? box : fam; };   // « Interim » : nom de la boîte ; « DHL » : nom de famille ; un nom tapé à la main n'est pas touché
+  ['dsStD', 'dsStI'].forEach(id => { $('#' + id).onchange = () => { const me = $('#' + id), other = $(id === 'dsStD' ? '#dsStI' : '#dsStD'); other.checked = !me.checked; dsNom(); }; }); $('#dsC').onclick = closeAbs;
   // v4.285 : le PDF reflète toujours les champs : toute modification après « Valider » le régénère (et Imprimer / Ouvrir rebâtissent si besoin)
   const dsVals = () => ({nom: $('#dsN').value.trim(), prenom: $('#dsP').value.trim(), matricule: $('#dsMt').value.trim(), date: $('#dsD').value, activite: $('#dsA').value.trim(), h1: $('#dsH1').value, h2: $('#dsH2').value, h3: $('#dsH3').value, h4: $('#dsH4').value, statut: ((st) => { try { localStorage.setItem('wds_st', st === 'INT' ? 'I' : 'D'); } catch (e) {} return st; })($('#dsStI').checked ? 'INT' : 'DHL')});
   let ready = false, dirty = false, gen = null, tm = 0;
