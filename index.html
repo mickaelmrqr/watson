@@ -3195,9 +3195,35 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .tdlg .rmi.mv.tdli{padding-right:108px!important}
 /* ===== fin v4.332 ===== */
 /* ===== v4.333 : cases Todo « terminé » (une seule ligne) : assez hautes pour que les petits boutons ne soient pas coupés ===== */
-html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .tdlg .rmi.mv.tdli{min-height:40px}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmi.mv{min-height:56px}
 /* ===== fin v4.333 ===== */
+/* ===== v4.334 : UN SEUL FORMAT DE CASE pour toutes les pages (titre en majuscules, police des « Spark à ouvrir ») =====
+   Pour revenir en arrière : supprimer ce bloc jusqu'à « fin v4.334 ». */
+html{--uT:15px;--uS:13.5px}html[data-dense="1"]{--uT:14px;--uS:12.5px}html[data-ultra="1"]{--uT:13px;--uS:12px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b.svtl,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.lib .ltt,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .prc .prn,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.still b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.dcc .dtl{font-family:var(--disp)!important;font-weight:700!important;text-transform:uppercase!important;font-size:var(--uT)!important;line-height:1.2!important;letter-spacing:.2px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b.svtl{color:var(--hi);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2{border-radius:14px;padding:5px 8px 5px 42px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2{padding:5px 8px 5px 42px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svr{width:30px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .rcat span,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svr span{font-size:11px!important;letter-spacing:.02em!important;max-height:calc(100% - 2px)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svcl{font-size:var(--uS)!important;line-height:1.25}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch a,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch.sk{font-family:var(--disp);font-size:var(--uT)}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch a{color:#9cc3ff}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-theme=light] .svc.sv2 .svbd .svch a{color:#1F5FC9}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi{border-radius:14px!important;border-left-width:1px!important;position:relative;overflow:hidden;padding-left:42px!important;min-height:62px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .rmc[data-st] .rmi{min-height:56px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .rmc[data-st] .rmi{min-height:52px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:30px;background:rgb(var(--rc));display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:700 11px/1.2 var(--disp);letter-spacing:.02em;text-transform:uppercase;white-space:normal;text-align:center;color:var(--ink);opacity:1}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="wait"] .rmi::before{content:"Attente"}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="todo"] .rmi::before{content:"À faire"}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="doing"] .rmi::before{content:"En cours"}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="done"] .rmi::before{content:"Terminé"}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi span,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi .tdlx,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi .tdlr{font-size:var(--uS)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.lib .lex{font-size:var(--uS)}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb .msvt b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .tdlc .tdlo b{text-transform:uppercase}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.lib{padding-left:42px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.lib:before{width:30px!important}
+/* ===== fin v4.334 ===== */
 /* ===== fin v4.327-b ===== */
 </style>
 </head>
@@ -3215,7 +3241,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.333</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.334</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
