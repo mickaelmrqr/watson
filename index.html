@@ -3160,6 +3160,15 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card[class*="st-"] .r2{min-width:0;flex-wrap:wrap}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card[class*="st-"] .r2 .refs{flex:1 1 0;min-width:0;flex-wrap:wrap;row-gap:2px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card[class*="st-"] .r1{min-width:0}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card.dcc{padding:7px 12px 7px 18px;min-height:0}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mse{border-left-color:transparent!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mse .mav{display:grid;place-items:center;width:26px;height:26px;flex:none}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mse .mav .upc{--s:26px!important}
+/* ===== v4.330 ===== */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svls .svsep,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svrm .svsep{height:0;margin:6px 4px;border-top:1px solid var(--line);grid-column:1/-1}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svr span{width:auto;max-width:100%;text-align:center}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .msvsep{height:0;margin:8px 4px;border-top:1px solid var(--line)}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svpls{display:flex;flex-direction:column;width:100%}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svpl{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid var(--line)}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svpl:last-child{border-bottom:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svpl small{color:var(--mut)}
+/* ===== fin v4.330 ===== */
 /* ===== fin v4.327-b ===== */
 </style>
 </head>
@@ -3177,7 +3186,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.329</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.330</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4092,7 +4101,9 @@ function navBadges(){
  function boardClick(ev){const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;const sb=ev.target.closest('[data-step]');if(sb){ev.stopPropagation();const i=S.items.find(x=>x.id===sb.closest('.svc').dataset.id);if(i)steps(i);return}const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svc').dataset.id,true);return}const cd=ev.target.closest('.svc');if(cd){closeRep();openDetail(cd.dataset.id)}}
  // ---- v4.327 : fenêtre « Remis à demain » (mêmes cases que le tableau, mêmes boutons)
  function repBox(){let o=q('#svRM');if(!o){o=document.createElement('div');o.className='modal';o.id='svRM';o.innerHTML='<div class="sheet wide" id="svRS"></div>';document.body.appendChild(o);o.addEventListener('mousedown',ev=>{if(ev.target===o)closeRep()});o.addEventListener('click',ev=>{if(ev.target.closest('[data-a="close"]')){closeRep();return}boardClick(ev)});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&o.classList.contains('on')&&!q('#svM.on')&&!q('#mAsk.on')&&!q('#mBand.on')){ev.stopPropagation();closeRep()}},true)}return o}
- function drawRep(){const o=q('#svRM');if(!o||!o.classList.contains('on'))return;const L=S.items.filter(isRp);const sh=q('#svRS'),y=(sh.querySelector('.svrm')||{}).scrollTop||0;sh.innerHTML=hd('Remis à demain'+(L.length?' · '+L.length:''),'','close')+`<div class="svrm" style="--c:${RPC[2]}">${L.map(card).join('')||'<p class="m svrv0">Aucun suivi remis à demain.</p>'}</div>`;const b=sh.querySelector('.svrm');if(b)b.scrollTop=y}
+ // v4.330 : cases regroupées par partenaire (ordre alphabétique des prénoms, sans partenaire en dernier), une ligne entre chaque groupe
+ const grp=L=>{const m=new Map();L.forEach(i=>{const k=pnames(i);if(!m.has(k))m.set(k,[]);m.get(k).push(i)});return [...m.keys()].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,'fr')).map(k=>m.get(k).map(card).join('')).join('<div class="svsep" role="separator"></div>')};
+ function drawRep(){const o=q('#svRM');if(!o||!o.classList.contains('on'))return;const L=S.items.filter(isRp);const sh=q('#svRS'),y=(sh.querySelector('.svrm')||{}).scrollTop||0;sh.innerHTML=hd('Remis à demain'+(L.length?' · '+L.length:''),'','close')+`<div class="svrm" style="--c:${RPC[2]}">${grp(L)||'<p class="m svrv0">Aucun suivi remis à demain.</p>'}</div>`;const b=sh.querySelector('.svrm');if(b)b.scrollTop=y}
  function openRep(){if(S.arch)return;repBox().classList.add('on');drawRep()}
  function closeRep(){const o=q('#svRM');if(o)o.classList.remove('on')}
  function draw(){
@@ -4100,7 +4111,7 @@ function navBadges(){
   const h=S.host;if(!h||!h.isConnected)return;
   bar();
   const note=S.arch?'<p class="m svnote">Archives</p>':'';
-  const col=key=>{const [k,l,c]=stl(key),L=S.items.filter(i=>k==='REPORTE'?isRp(i):(i.etat===k&&!isRp(i)));return `<div class="svcol" data-st="${k}" style="--c:${c}"><div class="svh">${l} <small>${L.length}</small></div><div class="svls">${L.map(card).join('')}</div></div>`};
+  const col=key=>{const [k,l,c]=stl(key),L=S.items.filter(i=>k==='REPORTE'?isRp(i):(i.etat===k&&!isRp(i)));return `<div class="svcol" data-st="${k}" style="--c:${c}"><div class="svh">${l} <small>${L.length}</small></div><div class="svls">${grp(L)}</div></div>`};
   const keep=[...h.querySelectorAll('.svls')].map(x=>[x.parentNode.dataset.st,x.scrollTop]);
   const body=S.arch?`<div class="svl">${S.items.map(card).join('')||'<div class="empty">Aucune archive</div>'}</div>`
    :`<div class="svg svg3"><div class="svstack">${col('A_FAIRE')}</div>${col('EN_COURS')}<div class="svstack">${col('BLOQUE')}${col('TERMINE')}</div></div>`;
@@ -4185,6 +4196,7 @@ function navBadges(){
   else if(a==='del'&&i){if(await ask('Supprimer ?','« '+nom(i)+' » sera définitivement supprimé.','Supprimer')){await retirer(i,'del','suivi_delete')}}
   else if(a==='archive'&&i){if(await ask('Archiver ?','« '+nom(i)+' » sera archivé.','Archiver')){await retirer(i,'arch','suivi_archive')}}
   else if(a&&a[0]==='f'&&a[1]==='_')formAct(a,t);
+  else if(a==='pt_users'){closeM();if(typeof openUsersPage==='function')openUsersPage()}
   else if(a==='mo_save'){const m=q('#svMo').value.split('\n').map(x=>x.trim()).filter(Boolean);await api('suivi_motifs_set',{motifs:m});S.motifs=m;toast('Motifs enregistrés');closeM()}
   }catch(x){toast(x.message||'Erreur')}
  }
@@ -4221,7 +4233,7 @@ function navBadges(){
   <dt>Route(s)</dt><dd class="ed"><div>${F.routes.map((b,n)=>`<span class="svch r">${e(b)}<i data-a="f_rdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svRi" list="svRl" placeholder="Route, puis Entrée" autocomplete="off"><datalist id="svRl">${routesList().map(r=>`<option value="${e(r)}">`).join('')}</datalist></dd>`:''}
   <dt>Détails</dt><dd class="ed"><textarea id="svDt" rows="4">${e(F.details)}</textarea></dd>
   <dt>Priorité</dt><dd class="ed">${vs('f_prio',[['1','Normal'],['3','Urgent']],String(F.prio))}</dd>
-  <dt>Destinataires</dt><dd class="ed">${S.partners.map(p=>`<label class="chk"><input type="checkbox" data-dest="${e(p.email)}"${F.dest.includes(p.email)?' checked':''}>${e(p.prenom||p.email)}</label>`).join('')||'<span class="m">Aucun utilisateur partenaire</span>'}</dd></dl>
+  <dt>Destinataires</dt><dd class="ed">${S.partners.map(p=>`<label class="chk"><input type="checkbox" data-dest="${e(p.email)}"${F.dest.includes(p.email)?' checked':''}>${e(pname(p.email))}</label>`).join('')||'<span class="m">Aucun utilisateur partenaire</span>'}</dd></dl>
   ${F.id?'':`<div id="xBlocks"><div class="xh">Pièces jointes</div><div class="pgrid">${F.files.map((f,n)=>`<div class="ph" title="${e(f.name)}"><span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.name)}</span><button class="x" data-a="f_fdel" data-i="${n}" aria-label="Retirer" title="Retirer">${IC.close}</button></div>`).join('')}<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFq" multiple hidden></label></div></div>`}`;wbSv()}
  function wbSv(){const F=S.F,o=q('#svS');if(!F||!o||F.type!=='demande')return;const nc=q('#svNc');if(nc)nc.addEventListener('input',()=>{F.ncAuto='';nc.classList.remove('wbauto')});
   const fill=items=>{const f=q('#svNc');if(!f||S.F!==F)return;const a=items.find(x=>x.module!=='SUIVI'&&x.nom),b=items.find(x=>x.module==='SUIVI'&&x.nom_client),v=String(a?a.nom:b?b.nom_client:'').toUpperCase();if(f.value.trim()&&f.value!==F.ncAuto)return;if(!v&&!F.ncAuto)return;f.value=v;F.nc=v;F.ncAuto=v;f.classList.toggle('wbauto',!!v)};
@@ -4249,9 +4261,14 @@ function navBadges(){
    S.F=null;if(edit){draw();openDetail(tid);FX.on('mod',FX.card(tid))}else{closeM();draw();FX.on('add',FX.card(tid))}
    try{const r=await api('suivi_save',edit?{id:tid,data}:{data}),id=edit?tid:(r&&r.id?r.id:r);for(const f of files){try{await upl(id,f)}catch(x){toast(x.message)}}await reload()}
    catch(x){S.items=av;draw();toast(x.message||'Erreur');S.F=F;mod();draw2()}}}
+ // v4.330 : administration > Partenaires (utilisateurs partenaires ; la case « Partenaire » se coche dans Utilisateurs)
+ function openPartners(){S.F=null;const o=mod();const L=S.partners.slice().sort((a,b)=>pname(a.email).localeCompare(pname(b.email),'fr'));
+  o.innerHTML=hd('Partenaires')+`<dl class="det"><dt>Utilisateurs partenaires</dt><dd class="ed"><div class="svpls">${L.map(p=>`<div class="svpl"><b>${e(pname(p.email))}</b><small>${e(p.email)}</small></div>`).join('')||'<span class="m">Aucun utilisateur partenaire</span>'}</div></dd>
+  <dt>Gérer</dt><dd class="ed"><span class="m">Un partenaire est un utilisateur dont la case « Partenaire » est cochée.</span><div style="margin-top:8px"><button class="s" data-a="pt_users">${IC.users}Ouvrir la gestion des utilisateurs</button></div></dd></dl>`}
  function openMotifs(){S.F=null;const o=mod();o.innerHTML=hd('Motifs proposés',`<button class="ico sm ok ic0" data-a="mo_save" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button>`)+`<dl class="det"><dt>Motifs</dt><dd class="ed"><textarea id="svMo" rows="8" placeholder="Un motif par ligne">${e(S.motifs.join('\n'))}</textarea></dd></dl>`}
  const badge=()=>{try{navBadges()}catch(x){}};
  window.svTodo=()=>{if(!S.loadedArch&&(S.loaded||S.items.length))S.todoN=S.items.filter(i=>!i.archive&&(i.etat==='A_FAIRE'||i.etat==='BLOQUE')).length;return S.todoN||0};
+ window.svPartners=async function(){try{if(!S.loaded)await wait(()=>load());openPartners()}catch(x){toast(x.message)}};
  window.svMotifs=async function(){try{if(!S.loaded)await wait(()=>load());openMotifs()}catch(x){toast(x.message)}};
  window.svPreload=function(){if(!(ME.rights&&ME.rights.SUIVI)||S.loaded||S.pending)return;S.pending=load().then(badge).catch(()=>{}).then(()=>{S.pending=null})};
  window.svInit=function(host){S.host=host;S.arch=false;const ok=()=>S.loaded&&!S.loadedArch;const fail=x=>{if(ok())toast(x.message||'Erreur');else host.innerHTML='<p class="m">'+e(x.message||'Erreur')+'</p>'};
@@ -6695,12 +6712,13 @@ async function renderAdminPage(){
       <tfoot><tr><td>Total</td><td>${ADM ? totA + rmN : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
-    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Suivi Actions : types et récidives', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
+    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svMotifs ? admTile('admMot', IC.tag, 'Motifs Suivi Spark', 'Liste proposée à la création', 224, 122, 45) : ''}${ME.rights.SUIVI && window.svPartners ? admTile('admPart', IC.users, 'Partenaires', 'Utilisateurs partenaires du Suivi Spark', 40, 150, 170) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Suivi Actions : types et récidives', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
   $('#admGrp').onclick = () => openGrp();
   if ($('#admAg')) $('#admAg').onclick = () => openAgences();
   if ($('#admPpl')) $('#admPpl').onclick = async () => { try { if (!ABS.rows || Date.now() - ABS.t > 60000) { ABS.rows = await wait(() => absLoad()); ABS.t = Date.now(); } openAbsMgr(); } catch (e) { toast(e.message); } };
   if ($('#admMot')) $('#admMot').onclick = () => window.svMotifs();
+  if ($('#admPart')) $('#admPart').onclick = () => window.svPartners();
   if ($('#admActT')) $('#admActT').onclick = () => actTypesEdit();
   if ($('#admPr')) $('#admPr').onclick = () => openPrImport();
   $('#admUsr').onclick = () => openUsersPage();
@@ -7089,6 +7107,7 @@ IC.DEBRIEF = ic('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>');
 IC.PR = ic('<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>');
 MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', title: r => r.titre, show: ['titre', 'categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'waybill' ? [f, {k: 'titre', l: 'Titre', t: 'text'}, {k: 'waybill_atr', l: 'Waybill envoi ATR', t: 'scan'}, {k: 'waybill_rt', l: 'Waybill RT', t: 'scan'}] : f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
 IC.PPWK = ic('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>');
+const NAV_HIDE = ['ACTIONS'];
 function navOrder(list) {
   const base = list.filter(m => !PGS[m] && m !== 'ENTREPRISES' && m !== 'RTO'), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && p !== 'CARTE' && p !== 'PR' && ME.rights[p]);
   { const ann = ['CARTE', 'ENTREPRISES', 'PR'].filter(m => ME.rights[m]), oi = pg.indexOf('OUTILS'); pg.splice(oi >= 0 ? oi + 1 : pg.length, 0, ...ann); }   // v4.286 : Entreprises puis Points relais, à la place d'« Annuaire »
@@ -7107,7 +7126,7 @@ function navOrder(list) {
   { const di = base.indexOf('DEBRIEF'); if (di >= 0 && base.indexOf('SUIVI') >= 0) { base.splice(di, 1); base.splice(base.indexOf('SUIVI') + 1, 0, 'DEBRIEF'); } }
   // v272 : « Suivi Actions » juste sous « Suivi Spark » (avant Debrief)
   { const ai = base.indexOf('ACTIONS'); if (ai >= 0) { base.splice(ai, 1); const si = base.indexOf('SUIVI'), di = base.indexOf('DEBRIEF'); base.splice(si >= 0 ? si + 1 : di >= 0 ? di : base.length, 0, 'ACTIONS'); } }
-  return base;
+  return base.filter(m => !NAV_HIDE.includes(m));   // v4.330 : lien « Suivi Actions » caché pour l'instant (retirer 'ACTIONS' de NAV_HIDE pour le remettre)
 }
 IC.PIN = ic('<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>');
 const MAPS = {};
@@ -8390,6 +8409,8 @@ const mobSvN = k => (MOB.sv || []).filter(i => !i.archive && i.etat === k).lengt
 function mobSvBubbles() { return [['A_FAIRE', 'o'], ['EN_COURS', 'b'], ['BLOQUE', 'r']].map(x => { const n = mobSvN(x[0]); return n > 0 ? '<i class="msb ' + x[1] + '">' + n + '</i>' : ''; }).join(''); }
 function mobSvName(i) { return i.titre || (i.bordereaux || [])[0] || i.nom_client || 'Suivi'; }
 function mobSvCan(i) { try { return !!svApi.can(i); } catch (e) { return false; } }
+// v4.330 : cases regroupées par partenaire, une ligne entre chaque groupe
+function mobSvGrp(a) { const m = new Map(); a.forEach(i => { const k = svApi.names(i); if (!m.has(k)) m.set(k, []); m.get(k).push(i); }); return [...m.keys()].sort((x, y) => !x ? 1 : !y ? -1 : x.localeCompare(y, 'fr')).map(k => m.get(k).map(mobSvCard).join('')).join('<div class="msvsep"></div>'); }
 function mobSvCard(i) {
   const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], tit = i.titre || i.motif || 'Suivi';
   // v4.326 : titre et routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
@@ -8400,7 +8421,7 @@ function mobSvCard(i) {
 }
 function mobSuivi() {
   const items = (MOB.sv || []).filter(i => !i.archive);
-  const g = MOB_SV.map(x => { const a = items.filter(i => i.etat === x[0]); return a.length ? '<h3 class="mgh" style="color:' + x[3] + '">' + x[1] + '<i>' + a.length + '</i></h3>' + a.map(mobSvCard).join('') : ''; }).join('');
+  const g = MOB_SV.map(x => { const a = items.filter(i => i.etat === x[0]); return a.length ? '<h3 class="mgh" style="color:' + x[3] + '">' + x[1] + '<i>' + a.length + '</i></h3>' + mobSvGrp(a) : ''; }).join('');
   return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2><div class="msbs top">' + mobSvBubbles() + '</div>' + (g || (MOB.sv ? '<p class="mmpty">Aucun suivi.</p>' : skx('cards', 3))) + '</div>';
 }
 function mobSvSheet(id) {
