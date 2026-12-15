@@ -576,6 +576,21 @@ function loadXlsx(){return window.XLSX?Promise.resolve():script('https://cdnjs.c
 function loadPdf(){return (window.jspdf?Promise.resolve():script('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')).then(function(){ return window.jspdf.jsPDF.API.autoTable?null:script('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'); });}
 function dlBlob(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}
 var store={}; try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){store={};}
+/* v4.338 : les décisions de l'écran d'import (confirmé, excusé, à vérifier, commentaire) ne valent que pour une journée.
+   Elles repartent de zéro quand le jour change (date du poste) ou quand on charge les fichiers d'une autre journée (date du rapport).
+   Les « Toujours excusés » (rules) ne sont pas concernés : ils sont enregistrés à part et restent. */
+var LSD=LS+'.jour', dsj={}; try{dsj=JSON.parse(localStorage.getItem(LSD)||'{}')||{};}catch(e){dsj={};}
+function todayIso(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function newDay(rep){
+  var j=todayIso(), cut=false;
+  if(dsj.j!==j){ cut=true; dsj.r=''; }
+  else if(rep&&dsj.r&&dsj.r!==rep){ cut=true; }
+  if(cut&&Object.keys(store).length){ store={}; try{localStorage.setItem(LS,'{}');}catch(e){} }
+  dsj.j=j; if(rep) dsj.r=rep;
+  try{localStorage.setItem(LSD,JSON.stringify(dsj));}catch(e){}
+  return cut;
+}
+newDay('');
 var rules={};
 function saveRules(){ var snap=JSON.parse(JSON.stringify(rules)); enqueue(function(){ return api('dbf_cfg_save',{cle:'regles',valeur:snap}); }, null, 'dbf'); if(mode==='day') saveDay(true); }
 /* statut effectif : décision explicite > règle « toujours excuser » */
@@ -1413,6 +1428,7 @@ function run(){
   var d={NR:[],DB:[],FP:[],DLV:[],PCK:[],HO:[],DEX:[],notes:[],RS:{}};
   files.forEach(function(f){ if(f.kind==='DEBRIEF'){ d.notes=d.notes.concat(f.notes); if(f.rs) Object.keys(f.rs).forEach(function(r){ if(!d.RS[r]) d.RS[r]=f.rs[r]; }); } else if(d[f.kind]) d[f.kind]=d[f.kind].concat(f.rows); });
   result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{hor:horS()}) : null;
+  newDay(meta().date);   /* autre journée : décisions de la veille effacées */
   if(!files.length||!result){view='work';showFiles=true;}
   render();
 }
