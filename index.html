@@ -3078,6 +3078,54 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
 :root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme=light]) #m-actions #m-exc{border-color:#3DCB82!important;color:#4CC27F!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme=light]) #m-actions #m-chk{border-color:#FFA62B!important;color:#FFB750!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:not([data-theme=light]) #m-actions #m-conf{border-color:#FF5A5F!important;color:#FF7B80!important}
+/* ===== v4.326 : cases plus compactes (titre plus petit, marges réduites), partout ; Suivi Spark : titre + routes, client, bordereaux et Spark, auteur de la dernière action + bouton Étape =====
+   Pour revenir en arrière : supprimer ce bloc jusqu'à « fin v4.326 ». */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card{padding-top:5px;padding-bottom:5px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2.hascat{min-height:58px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2{padding-right:52px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .rcat{width:30px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.hascat{padding-left:42px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.hascat:before{width:30px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.hascat:hover:before{width:33px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .r1 .name,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .name,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .dtl{font-size:14px!important;line-height:1.2}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card .refs,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card .refs .rc,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card .refs a.ref,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #main .card .r1 .refs a.ref{font-size:14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .refs{margin:1px 0 0;gap:2px 12px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .r1,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .r2{gap:8px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .cp,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .refs .cp{width:24px;height:24px;margin-left:5px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .cp svg{width:14px;height:14px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .m,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .csub{font-size:13px;margin:1px 0 0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .csub .cpb{font-size:11px;padding:0 8px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .act{padding-top:5px;gap:6px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .act .s,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .act .stp{height:26px;min-height:0}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card.cv2>.act .stp{width:36px;padding:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .tag,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .bub{font-size:12px}
+/* Suivi Spark */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2{padding:5px 8px 5px 36px;gap:8px;align-items:stretch;margin-bottom:6px;min-height:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svr{width:28px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svr span{font-size:11px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbx{display:flex;flex-direction:column;gap:1px;justify-content:center}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt{margin:0;align-items:flex-start}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svt b.svtl{font-size:14px;line-height:1.2;text-transform:none}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svcl{color:var(--mut);font-size:13px;line-height:1.25;word-break:break-word}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd{margin:1px 0 0}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch.sk{font-size:14px;margin:0 10px 0 0;gap:4px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch i{width:20px;height:20px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svbd .svch i svg{width:12px;height:12px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-width:36px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd .stp{width:36px;height:26px;margin:0;padding:0;min-height:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svsd .svrp{margin:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2 .svav{display:inline-flex}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svcol{padding:8px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svcol .svh{margin-bottom:6px}
+/* RoadMap, Todo List */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmi{padding-top:6px;padding-bottom:6px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmi.mv{min-height:0}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmi b{font-size:14px;line-height:1.25}
+/* téléphone */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mc{margin-bottom:8px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb{padding:9px 12px;gap:2px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb b{font-size:18px;line-height:1.2}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mw{font-size:15px;line-height:1.3}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mst{font-size:14px;padding:1px 9px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb .msvt{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:none}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb .msvt b{font-size:18px;line-height:1.2;min-width:0}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb .msvt em{font-style:normal;font-size:14px;color:var(--mut);white-space:nowrap;flex:none}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mse{width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+/* condensé et ultra-condensé : encore un cran en dessous */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card{padding-top:3px;padding-bottom:3px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card .r1 .name,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card .name,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card .dtl,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2 .svt b{font-size:13px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] #main .card .refs,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] #main .card .refs .rc,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] #main .card .refs a.ref,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] #main .card .r1 .refs a.ref{font-size:13px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card .cp{width:22px;height:22px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card .m,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card .csub,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2 .svcl{font-size:12px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card.cv2.hascat{min-height:50px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .card .act{padding-top:3px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2{padding:3px 6px 3px 34px;margin-bottom:4px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2 .svbd .svch,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2 .svbd .svch.sk{font-size:13px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-dense="1"] .svc.sv2 .svbd .svch i{width:18px;height:18px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card{padding-top:2px;padding-bottom:2px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .r1 .name,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .name,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .dtl,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svt b{font-size:12px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card .refs,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card .refs .rc,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card .refs a.ref,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] #main .card .r1 .refs a.ref{font-size:12px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .cp{width:20px;height:20px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .m,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .csub,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svcl{font-size:11px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card.cv2.hascat{min-height:40px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .act{padding-top:2px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .act .s,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .card .act .stp{height:22px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2{padding:2px 5px 2px 32px;margin-bottom:3px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svbd .svch,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svbd .svch.sk{font-size:12px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svbd .svch i{width:16px;height:16px}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-ultra="1"] .svc.sv2 .svsd .stp{width:30px;height:22px}
+/* ===== fin v4.326 ===== */
 </style>
 </head>
 <body>
@@ -3094,7 +3142,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.325</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.326</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3144,6 +3192,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root #app #nav #seg>
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
+<script src="skeleton.js?v=1"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -3350,6 +3399,9 @@ MODS.DOCUMENTS = { label: 'Documents', noSteps: true, name: r => r.titre, show: 
     {k:'_file',l:'Fichier',t:'file'}] };
 const STEP_KIND = {PAYE:'go',EN_ATTENTE:'wait',OUVRIR_SPARK:'go',EN_COURS:'go',ATTENTE_CLIENT:'go',ATTENTE_COMMERCIAL:'go',SCMS_CREE:'go',TERMINE:'ok',A_ARCHIVER:'ok',RTO_FAIT:'ok',INSTRUCTION_APPLIQUEE:'ok',RESOLU:'ok'};
 const $ = s => document.querySelector(s);
+// v4.326 : écrans squelettes (skeleton.js) ; sans ce fichier, l'ancien indicateur de chargement revient
+const SKF = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
+const skx = (f, ...a) => { try { if (window.SK && window.SK[f]) return window.SK[f](...a); } catch (e) {} return SKF; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let token = (() => { try { return localStorage.getItem('wst'); } catch (e) { return null; } })() || sessionStorage.getItem('wtk'), cur = null, rows = [], showArch = false, det = null;
 let ME = null; window.ME = null;
@@ -3496,7 +3548,18 @@ function setSync(){
   $('#syncT').textContent = pending > 0 ? 'Synchronisation' : failed ? 'Erreur de synchro' : 'Synchronisé';
   { const b = sdot(); b.classList.toggle('sy', pending > 0); b.classList.toggle('er', !!failed && pending === 0); let rl = false; try { rl = reloading; } catch (e) {} if (!rl) b.title = pending > 0 ? 'Synchronisation en cours…' : failed ? 'Erreur de synchro : clique pour voir' : 'Synchronisé · Recharger les données'; }
 }
-function syncUi(){}
+// v4.326 : une case (ou une fiche) modifiée, en attente du serveur, se couvre d'un squelette puis retrouve son contenu avec la coche verte
+function skPending(){ const by = new Set(); try { Object.keys(cache).forEach(k => { const a = cache[k]; if (Array.isArray(a)) a.forEach(r => { if (r && (r._sync || r._tmp === true || String(r.id).startsWith('tmp_'))) by.add(String(r.id)); }); }); (rows || []).forEach(r => { if (r && (r._sync || r._tmp === true)) by.add(String(r.id)); }); } catch (e) {} return by; }
+function skMarks(){
+  try {
+    if (!window.SK || !SK.on) return;
+    const by = skPending();
+    document.querySelectorAll('#main .card[data-id]').forEach(c => SK.mark(c, by.has(c.dataset.id)));
+    const d = $('#sDet'); if (d) SK.mark(d, !!(det && det.r && (det.r._sync || det.r._tmp === true)), 'det');
+  } catch (e) {}
+}
+function syncUi(r){ skMarks(); }
+(function () { let q = 0; const go = () => { const m = document.getElementById('main'); if (!m) return; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; skMarks(); }); }).observe(m, {childList: true, subtree: true}); }; if (document.getElementById('main')) go(); else document.addEventListener('DOMContentLoaded', go); })();
 function syncOn(r){ r._n = (r._n || 0) + 1; r._sync = true; hintRec = r.id; queueMicrotask(() => { hintRec = null; }); syncUi(r); }
 function syncOff(r){ r._n = Math.max(0, (r._n || 1) - 1); r._sync = r._n > 0; syncUi(r); }
 function relinkDet(){ if (det && det.r) det.r = rows.find(x => x.id === det.r.id) || det.r; if (bandR) bandR = rows.find(x => x.id === bandR.id) || bandR; }
@@ -3850,6 +3913,7 @@ function navBadges(){
     ['etoile', 'Favori', '<path d="M12 3l2.800 5.700 6.200.9-4.500 4.400 1.100 6.200-5.600-2.900-5.600 2.900 1.100-6.200L3 9.600l6.200-.9z"/>']
   ];
   const rmIc = k => { const x = RMI.find(i => i[0] === k); return x ? ic(x[2]) : ''; };
+  window.rmIcons = {list: RMI, svg: rmIc, raw: i => ic(i[2])};   // v4.326 : la Todo List utilise la même liste d'icônes
   const uses = () => (ME.prefs && ME.prefs.rmIcons) || {};
   const save = (a, n) => setDisplay(n ? {roadmap: a, rmIcons: n} : {roadmap: a});
   let ed = null, ask = null;
@@ -3966,12 +4030,16 @@ function navBadges(){
  function card(i){
   // v4.310 : titre (client, routes à droite), bordereaux, sous-titre (titre libre, sinon motif), bouton Étape à droite ; la bande ne montre que le délai
   const k=stl(i.etat)[2],x=run(i),dv=!hasSk(i)?null:done(i)?i.d_res:x.v,dl=dv==null?'':fm(dv).replace(' min',' mn'),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
-  const tit=i.nom_client||i.titre||i.motif||(i.bordereaux||[])[0]||'Suivi',sub=[i.titre,i.motif].filter(v=>v&&v!==tit)[0]||'';
+  // v4.326 : titre, routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
+  const tit=i.titre||i.motif||'Suivi',cli=i.nom_client&&i.nom_client!==tit?i.nom_client:'',la=lastBy(i),av=la?`<span class="svav" title="${e('Dernière action ('+la.l+') : '+uName(la.w)+' · '+fd(new Date(la.t).toISOString()))}">${upic(la.w,24)}</span>`:'';
   const bd=(i.bordereaux||[]).map(b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('');
   // v4.318 : Terminé et Remis à demain : deux lignes (titre, bordereaux) et les boutons seulement
   const mn=done(i)||isRp(i),rp=i.reporte&&!done(i)&&canStep(i)?'<div class="svrp"><button type="button" class="s" data-rep="1">Reprendre</button></div>':'';
   const btn=canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:'';
-  return `<div class="svc sv2${mn?' svmin':''} ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b${i.nom_client?'':' class="svtl"'}>${e(tit)}</b>${rt?`<span>${rt}</span>`:''}</div>${bd||(i.spark||[]).length?`<div class="svbd">${bd}${(i.spark||[]).map(b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('')}</div>`:''}${sub&&!mn?`<div class="svsub">${e(sub)}</div>`:''}</div>${rp}${btn}</div>`}
+  return `<div class="svc sv2${mn?' svmin':''} ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b class="svtl">${e(tit)}</b>${rt?`<span>${rt}</span>`:''}</div>${cli&&!mn?`<div class="svcl">${e(cli)}</div>`:''}${bd||(i.spark||[]).length?`<div class="svbd">${bd}${(i.spark||[]).map(b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('')}</div>`:''}</div>${av||rp||btn?`<div class="svsd">${av}${rp}${btn}</div>`:''}</div>`}
+ // v4.326 : qui a fait la dernière action (modification, étape, prise en charge, report, commentaire…)
+ const LAST=[['modifie_le','modifie_par','Modification'],['etat_le','etat_par','Étape'],['prise_le','prise_par','Prise en charge'],['reporte_le','reporte_par','Remis à demain'],['compteur_le','compteur_par','Compteur'],['archive_le','archive_par','Archivage'],['valide_le','valide_par','Validation'],['cree_le','cree_par','Création']];
+ function lastBy(i){let b=null;const add=(t,w,l)=>{const n=Date.parse(t);if(!n||!w||String(w).toLowerCase()==='auto'||!String(w).includes('@'))return;if(!b||n>Date.parse(b.t))b={t:t,w:String(w),l:l}};LAST.forEach(a=>add(i[a[0]],i[a[1]],a[2]));((S.pre[i.id]||{}).cm||[]).forEach(c=>add(c.le,c.par,'Commentaire'));return b}
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -4022,12 +4090,12 @@ function navBadges(){
  function closeM(){const o=q('#svM');if(o)o.classList.remove('on');if(q('#band .stp[data-sv]'))closeSteps();S.cur=null;S.F=null;S.cmOpen=false;S.cmD=''}
  const hd=(t,x,close)=>`<div class="sh"><div class="tt"><h3>${e(t)}</h3></div>${x||''}<button class="ico sm" data-a="${close||'close'}" title="Fermer" aria-label="Fermer">${IC.close}</button></div>`;
  const row=(l,v)=>`<dt>${l}</dt><dd>${v}</dd>`;
- async function openDetail(id){S.cur=id;S.F=null;S.cmOpen=false;S.cmD='';const c=S.pre[id];S.fl=c?c.fl:[];S.cm=c?c.cm:[];mod();drawD();fetchD(id,true)}
- async function fetchD(id,paint){if(S.inf[id]&&!paint)return;S.inf[id]=1;try{const [fl,cm]=await Promise.all([api('suivi_files',{id}),api('suivi_comments',{id})]);S.pre[id]={fl:fl||[],cm:cm||[]};if(paint&&S.cur===id&&!S.F){S.fl=fl||[];S.cm=cm||[];const x=q('#svCt');if(x)S.cmD=x.value;drawD()}}catch(x){if(paint&&S.cur===id)toast(x.message)}finally{delete S.inf[id]}}
+ async function openDetail(id){S.cur=id;S.F=null;S.cmOpen=false;S.cmD='';const c=S.pre[id];S.fl=c?c.fl:[];S.cm=c?c.cm:[];mod();fetchD(id,true);drawD()}   // v4.326 : fetchD d'abord, pour que la fiche s'ouvre avec un squelette pour les pièces jointes et les commentaires
+ async function fetchD(id,paint){if(S.inf[id]&&!paint)return;S.inf[id]=1;try{const [fl,cm]=await Promise.all([api('suivi_files',{id}),api('suivi_comments',{id})]);S.pre[id]={fl:fl||[],cm:cm||[]};if(paint&&S.cur===id&&!S.F){S.fl=fl||[];S.cm=cm||[];const x=q('#svCt');if(x)S.cmD=x.value;drawD()}}catch(x){delete S.inf[id];if(paint&&S.cur===id){toast(x.message);drawD()}}finally{delete S.inf[id]}}
  async function refD(){if(!S.cur)return;try{const [fl,cm]=await Promise.all([api('suivi_files',{id:S.cur}),api('suivi_comments',{id:S.cur})]);S.fl=fl||[];S.cm=cm||[];S.pre[S.cur]={fl:S.fl,cm:S.cm}}catch(x){}drawD()}
  function drawD(){
   const i=S.items.find(x=>x.id===S.cur);const o=q('#svS');if(o)o.classList.remove('wbx');if(!o)return;if(!i){closeM();return}
-  const w=!i.archive,x=run(i),sk=hasSk(i);
+  const w=!i.archive,x=run(i),sk=hasSk(i),ld=!!(S.inf[S.cur]&&!S.pre[S.cur]);   // v4.326 : ld = pièces jointes et commentaires encore en route
   const acts=(w&&done(i)&&(adm()||own(i))?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
   const stat=`<div class="dstat"><div class="dl">${w&&!done(i)&&!i.reporte&&canStep(i)&&!isP()?'<button type="button" class="s" data-a="report">Remettre à demain</button>':''}${i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:''}</div><div class="dr"><span class="tag ${done(i)?'ok':i.etat==='A_FAIRE'?'':'go'}">${stl(i.etat)[1]}</span>${canStep(i)?`<button class="s go stp" data-a="steps" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`;
   const al=alc(i),pb=al?'svpb '+al:'';
@@ -4040,12 +4108,12 @@ function navBadges(){
    +(i.prise_le?row('Prise en charge',fd(i.prise_le)+(sk?' · '+fm(i.d_prise):'')):done(i)?'':rowp('Prise en charge',sk?'<span class="svrv">en attente depuis '+fm(live(i,i.d_prise))+raz+'</span>':'en attente',sk))
    +(done(i)&&i.resolu_le?row('Réponse',fd(i.resolu_le)+(sk?' · '+fm(i.d_res):'')):i.prise_le&&!done(i)?rowp('Réponse',sk?'<span class="svrv">en cours depuis '+fm(live(i,i.d_res))+raz+'</span>':'en cours',sk):'')
    +(dest?row('Destinataires',e(dest)):'');
-  const ph=S.fl.map((f,n)=>{const isI=/^image\//.test(f.mime||'');const th=f.thumb?(String(f.thumb).startsWith('data:')?f.thumb:'data:image/jpeg;base64,'+f.thumb):'';return `<div class="ph" data-a="fopen" data-i="${n}" title="${e(f.nom)}">${isI&&th?`<img alt="${e(f.nom)}" src="${th}">`:`<span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.nom)}</span>`}${w?`<button class="x" data-a="fdel" data-i="${n}" aria-label="Supprimer" title="Supprimer">${IC.close}</button>`:''}</div>`}).join('');
+  const ph=ld?skx('photos',3):S.fl.map((f,n)=>{const isI=/^image\//.test(f.mime||'');const th=f.thumb?(String(f.thumb).startsWith('data:')?f.thumb:'data:image/jpeg;base64,'+f.thumb):'';return `<div class="ph" data-a="fopen" data-i="${n}" title="${e(f.nom)}">${isI&&th?`<img alt="${e(f.nom)}" src="${th}">`:`<span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.nom)}</span>`}${w?`<button class="x" data-a="fdel" data-i="${n}" aria-label="Supprimer" title="Supprimer">${IC.close}</button>`:''}</div>`}).join('');
   const add=w?`<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFu" multiple hidden></label>`:'';
-  const cml=S.cm.length?S.cm.map((c,n)=>`<div class="cmr"><div class="cmw"><b>${e(pname(c.par))}</b><small>${fd(c.le)}</small></div><i class="cmv"></i><div class="cmx">${e(c.texte)}</div>${(adm()||String(c.par).toLowerCase()===me())?`<button class="ico sm warn" data-a="cmdel" data-i="${n}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>`:''}</div>`).join(''):'<div class="m">Aucun commentaire.</div>';
+  const cml=ld?skx('comments',2):S.cm.length?S.cm.map((c,n)=>`<div class="cmr"><div class="cmw"><b>${e(pname(c.par))}</b><small>${fd(c.le)}</small></div><i class="cmv"></i><div class="cmx">${e(c.texte)}</div>${(adm()||String(c.par).toLowerCase()===me())?`<button class="ico sm warn" data-a="cmdel" data-i="${n}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>`:''}</div>`).join(''):'<div class="m">Aucun commentaire.</div>';
   o.innerHTML=hd(nom(i),acts)+`<div class="scg"><div class="scl"><div>${stat}</div><dl class="det">${dl}</dl></div><div class="scr">
   <div class="cmb"><div class="cmbh"><span>Commentaires${S.cm.length?' · '+S.cm.length:''}</span>${w&&!S.cmOpen?`<button class="ico sm" data-a="cmnew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>`:''}</div>${w&&S.cmOpen?`<div class="cmi cmn"><textarea id="svCt" rows="4" maxlength="1000" placeholder="Écris ton commentaire…">${e(S.cmD)}</textarea><div class="cma"><button class="s" data-a="cmcancel">Annuler</button><button class="p" data-a="cmadd">Enregistrer</button></div></div>`:''}<div class="cml">${cml}</div></div>
-  <div id="xBlocks"><div class="xh">Pièces jointes${S.fl.length?' · '+S.fl.length:''}</div><div class="pgrid">${ph}${add}</div></div></div></div>`;o.classList.add('svw')}
+  <div id="xBlocks"><div class="xh">Pièces jointes${S.fl.length?' · '+S.fl.length:''}</div><div class="pgrid">${ph}${ld?'':add}</div></div></div></div>`;o.classList.add('svw')}
  async function fget(f){return api('suivi_file_get',{id:f.id})}
  async function onM(ev){
   const c=ev.target.closest('[data-cp]');if(c){cp(c.dataset.cp);return}
@@ -4108,7 +4176,7 @@ function navBadges(){
   ${F.id?'':`<div id="xBlocks"><div class="xh">Pièces jointes</div><div class="pgrid">${F.files.map((f,n)=>`<div class="ph" title="${e(f.name)}"><span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.name)}</span><button class="x" data-a="f_fdel" data-i="${n}" aria-label="Retirer" title="Retirer">${IC.close}</button></div>`).join('')}<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFq" multiple hidden></label></div></div>`}`;wbSv()}
  function wbSv(){const F=S.F,o=q('#svS');if(!F||!o||F.type!=='demande')return;const nc=q('#svNc');if(nc)nc.addEventListener('input',()=>{F.ncAuto='';nc.classList.remove('wbauto')});
   const fill=items=>{const f=q('#svNc');if(!f||S.F!==F)return;const a=items.find(x=>x.module!=='SUIVI'&&x.nom),b=items.find(x=>x.module==='SUIVI'&&x.nom_client),v=String(a?a.nom:b?b.nom_client:'').toUpperCase();if(f.value.trim()&&f.value!==F.ncAuto)return;if(!v&&!F.ncAuto)return;f.value=v;F.nc=v;F.ncAuto=v;f.classList.toggle('wbauto',!!v)};
-  const run=window.wbMulti(o,()=>{const b=q('#svBi');return F.bordereaux.concat(b?b.value.split(/[\s,;]+/):[])},fill);const b=q('#svBi');if(b&&run)b.addEventListener('input',run)}
+  const run=window.wbMulti(o,()=>{const b=q('#svBi');return F.bordereaux.concat(b?b.value.split(/[\s,;]+/):[])},fill,()=>F.id);const b=q('#svBi');if(b&&run)b.addEventListener('input',run)}
  window.svClose=()=>closeM();
  window.svNew=async function(){if(!S.loaded)await(S.pending||load());if(!S.loaded)await load();openForm(null)};
  async function formAct(a,t){const F=S.F;if(!F)return;syncF();const v=t.dataset.v,n=+t.dataset.i;
@@ -4138,12 +4206,38 @@ function navBadges(){
  window.svMotifs=async function(){try{if(!S.loaded)await wait(()=>load());openMotifs()}catch(x){toast(x.message)}};
  window.svPreload=function(){if(!(ME.rights&&ME.rights.SUIVI)||S.loaded||S.pending)return;S.pending=load().then(badge).catch(()=>{}).then(()=>{S.pending=null})};
  window.svInit=function(host){S.host=host;S.arch=false;const ok=()=>S.loaded&&!S.loadedArch;const fail=x=>{if(ok())toast(x.message||'Erreur');else host.innerHTML='<p class="m">'+e(x.message||'Erreur')+'</p>'};
-  if(ok())draw();else host.innerHTML='<p class="m">Chargement…</p>';
+  if(ok())draw();else host.innerHTML=skx('board',3,2);
   if(S.pending)return S.pending.then(()=>ok()?draw():load().then(draw)).catch(fail);
   return load().then(draw).catch(fail)};
  window.svHome=function(){$('#main').innerHTML='<div class="pg absb" data-m="SUIVI"><div class="abh"><h3>Suivi Spark</h3><div class="abr" id="svAbr"></div></div><div class="pgbody" id="svHost"></div></div>';window.svInit(q('#svHost'))};
- window.svApi={open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep};
- window.svGo=async function(id){if(isP())renderHome();else openMod('SUIVI');for(let k=0;k<30;k++){await new Promise(r=>setTimeout(r,200));if(S.items.some(x=>x.id===id)){openDetail(id);return}}toast('Élément introuvable (archivé ?)')};
+ window.svApi={last:lastBy,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep};
+ window.svGo=async function(id,arch){if(isP())renderHome();else openMod('SUIVI');const sl=ms=>new Promise(r=>setTimeout(r,ms));
+  // v4.326 : fiche archivée (trouvée par la recherche) : on attend les actifs, puis on passe en « Archives »
+  if(arch){for(let k=0;k<40&&!(S.host&&S.host.isConnected&&S.loaded&&!S.loadedArch);k++)await sl(200);S.arch=true;try{await load();draw()}catch(x){toast(x.message);return}}
+  for(let k=0;k<30;k++){await sl(200);if(S.items.some(x=>x.id===id)){openDetail(id);return}}toast('Élément introuvable (archivé ?)')};
+ // v4.326 : recherche globale (actifs + archives), gardée 60 s ; n'utilise pas S pour ne pas toucher à l'écran Suivi
+ const SS={a:[],r:[],t:0,p:null};
+ window.svSearch={
+  load(){
+   if(!ME||!ME.rights||!ME.rights.SUIVI)return Promise.resolve(false);
+   if(SS.p)return SS.p;if(Date.now()-SS.t<60000)return Promise.resolve(false);
+   const f=ar=>api('suivi_list',{archives:ar}).then(r=>(r&&r.items)||[],()=>null);
+   SS.p=Promise.all([f(false),f(true)]).then(([a,r])=>{SS.p=null;if(a)SS.a=a;if(r)SS.r=r;SS.t=(a||r)?Date.now():0;return !!(a||r)});
+   return SS.p},
+  hits(qq){
+   if(!ME||!ME.rights||!ME.rights.SUIVI||!qq)return [];
+   const out=[],seen=new Set(),has=t=>String(t==null?'':t).toLowerCase().includes(qq);
+   const add=(i,ar)=>{
+    if(!i||seen.has(i.id))return;
+    const cm=((S.pre[i.id]||{}).cm||[]),tit=i.nom_client||i.titre||i.motif||(i.bordereaux||[])[0]||'Suivi',bd=(i.bordereaux||[]).join(' ');
+    const F=[['Titre',i.titre],['Client',i.nom_client],['Bordereau',bd],['Spark',(i.spark||[]).join(' ')],['Motif',i.motif],['Route',(i.routes||[]).join(' ')],['Détails',i.details]].concat(cm.map(c=>['Commentaire',c.texte]));
+    const hit=F.find(f=>has(f[1]));if(!hit)return;seen.add(i.id);
+    // l'extrait n'apparaît que si le mot est dans un texte que le titre et le sous-titre n'affichent pas déjà
+    const sn=F.find(f=>(f[0]==='Détails'||f[0]==='Commentaire'||f[0]==='Motif'||f[0]==='Spark')&&has(f[1])&&!has(tit));
+    out.push({kind:'row',module:'SUIVI',id:i.id,title:String(tit).toUpperCase(),sub:[(i.bordereaux||[])[0],ar?'':stl(i.etat)[1]].filter(Boolean).join(' · '),archive:!!ar,snip:sn?{l:sn[0],t:String(sn[1])}:null})};
+   const A=SS.a.length?SS.a:S.arch?[]:S.items;
+   A.forEach(i=>add(i,false));SS.r.forEach(i=>add(i,true));if(S.arch)S.items.forEach(i=>add(i,true));
+   return out}};
 })();
 async function warm(now){
   // Rien d'urgent : on laisse d'abord s'afficher les listes (profil et identifiants chargés un peu plus tard ; l'admin à l'ouverture)
@@ -4235,7 +4329,7 @@ function tdCol(col){
   cur = col.m; rows = cache[key()] || [];
   const l = tdList(col);
   let h = '';
-  if (l === null) h = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
+  if (l === null) h = skx('stack', 3);
   else if (!l.act.length && !l.done.length) h = '<div class="empty">Rien ici.</div>';
   else if (col.part === 'al') h = [[0, 'Retards', 'r'], [1, 'À faire', 'o']].map(([k, t, c]) => { const x = l.act.filter(r => tdRank(col.m, r) === k); return x.length ? `<div class="tdsub ${c}">${t} · ${x.length}</div>` + x.map(card).join('') : ''; }).join('');
   else h = l.act.map(card).join('') + (l.done.length ? `<div class="tddn"><div class="tddh">Terminés · ${l.done.length}</div>${l.done.map(card).join('')}</div>` : '');
@@ -4287,7 +4381,7 @@ async function renderTodo(want){
   tdDraw();
   const need = f && !cache[tdKey(f)];
   const all = todoRefresh();
-  if (need) { try { await wait(() => tdFetch(f, tdView)); } catch (e) { toast(e.message); } rows = cache[key()] || []; tdDraw(); }
+  if (need) { try { await tdFetch(f, tdView); } catch (e) { toast(e.message); } rows = cache[key()] || []; tdDraw(); }
   else if (f) rows = cache[key()] || [];
   return need ? undefined : void all;
 }
@@ -4468,7 +4562,9 @@ function wbWatch(r, sheet){
   const inp = sheet.querySelector('#f_waybill'), dl = sheet.querySelector('dl.det'); if (!inp || !dl) return;
   const box = wbSplit(sheet, dl), m = cur, auto = {};
   let last = null, timer = 0;
-  const self = items => items.filter(x => !(r && x.module === m && String(x.id) === String(r.id)));
+  // v4.326 : le dossier lui-même n'apparaît jamais, même ouvert depuis l'accueil, une alerte ou la recherche (où « cur » n'est pas son module)
+  const rm = r ? (r.module || WB_MODS.find(k => [].concat(cache[k] || [], cache[k + '_a'] || []).includes(r)) || '') : '';
+  const self = items => items.filter(x => !(r && String(x.id) === String(r.id) && (!rm || !x.module || x.module === rm)));
   const field = id => sheet.querySelector('#' + id);
   // On ne remplace jamais ce que l'utilisateur a saisi lui-même : seulement un champ vide ou prérempli
   const free = id => { const f = field(id); return f && (!f.value.trim() || f.value === auto[id]) ? f : null; };
@@ -4496,7 +4592,7 @@ function wbWatch(r, sheet){
   run();
 }
 // Suivi Spark : plusieurs bordereaux, pas de champ à préremplir
-window.wbMulti = function(sheet, getList, onItems){
+window.wbMulti = function(sheet, getList, onItems, selfId){
   const dl = sheet.querySelector('dl.det'); if (!dl) return;
   const box = wbSplit(sheet, dl);
   let last = null, timer = 0;
@@ -4508,7 +4604,8 @@ window.wbMulti = function(sheet, getList, onItems){
       try {
         const res = await Promise.all(ws.map(wbFetch)); if (!box.isConnected || last !== sig) return;
         const seen = new Set(), all = [];
-        res.forEach(l => l.forEach(x => { if (!seen.has(x.module + x.id)) { seen.add(x.module + x.id); all.push(x); } }));
+        const me0 = selfId ? String(selfId() || '') : '';
+        res.forEach(l => l.forEach(x => { if (me0 && String(x.id) === me0) return; if (!seen.has(x.module + x.id)) { seen.add(x.module + x.id); all.push(x); } }));
         wbShow(box, all, 'ok'); if (onItems) onItems(all);
       } catch (e) { if (box.isConnected) wbShow(box, [], 'err'); }
     }, 350);
@@ -4847,8 +4944,11 @@ async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if 
   if (PGS[m]) return renderPg(m);
   if ((m === 'SECURITY' || m === 'CCTV') && lsrOk()) return renderLsrPage(m);
   if (cache[key()]) { rows = cache[key()]; renderList(); refresh(); return; }
-  try { rows = await wait(() => api('list', {module: m, archives: showArch})); cache[key()] = rows; }
-  catch (e) { return toast(e.message); }
+  // v4.326 : la page est là tout de suite, avec des cases « squelette » à la place des dossiers qui arrivent
+  const k0 = key(), lab0 = (MODS[m] && MODS[m].label) || m;
+  $('#main').innerHTML = skx('page', lab0, m, 6);
+  try { const r0 = await api('list', {module: m, archives: showArch}); cache[k0] = r0; if (cur !== m || key() !== k0) return; rows = r0; }
+  catch (e) { if (cur === m) { $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + esc(lab0) + '</h3></div><p class="m">Impossible de charger cette page. <button class="s" id="skRetry">Réessayer</button></p></div>'; $('#skRetry').onclick = () => openMod(m); } return toast(e.message); }
   renderList();
 }
 async function refresh(quiet){
@@ -4991,7 +5091,10 @@ function localHits(q){
   }));
   const prH = [];
   if (ME.rights.PR && cache.PR) cache.PR.forEach(function (r) { if (prNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.route].join(' ')).includes(prNorm(q))) prH.push({kind:'row', module:'PR', id:r.id, title:String(r.nom || r.code_pr).toUpperCase(), sub:[r.code_pr, r.code_relais].filter(Boolean).join(' · '), archive:false}); });
-  return out.slice(0, 15 - Math.min(prH.length, 5)).concat(prH.slice(0, 5));
+  // v4.326 : Suivi Spark (actifs et archives) et, pour l'administrateur, les Actions : tout le monde, sauf la Todo List personnelle de chacun
+  let svH = []; try { svH = window.svSearch ? window.svSearch.hits(q) : []; } catch (e) {}
+  if (actOk() && ACT.items.length) ACT.items.forEach(a => { if ([a.probleme, a.action, a.cloture, a.partenaire, (a.routes || []).join(' '), (a.bordereaux || []).join(' '), actType(a.type_id)].join(' ').toLowerCase().includes(q)) svH.push({kind:'row', module:'ACTIONS', id:a.id, title:String(actType(a.type_id) || 'Sans type').toUpperCase(), sub:[(a.bordereaux || [])[0], (ACT_ST[a.statut] || ACT_ST.OUVERTE)[0]].filter(Boolean).join(' · '), archive:false, snip:[['Problème', a.probleme], ['Action', a.action], ['Clôture', a.cloture]].map(f => ({l:f[0], t:String(f[1] || '')})).find(f => f.t.toLowerCase().includes(q)) || null}); });
+  return out.slice(0, 15 - Math.min(prH.length, 5) - Math.min(svH.length, 5)).concat(svH.slice(0, 5), prH.slice(0, 5));
 }
 // Utilisateurs dans la recherche : nom, téléphone et prochaine absence (selon ce que chacun a le droit de voir)
 const ANU = {l: [], t: 0};
@@ -5059,19 +5162,26 @@ function pickUser(it){
   const done = () => toast('Numéro copié : ' + it.tel);
   try { navigator.clipboard.writeText(it.tel).then(done, () => toast(it.tel)); } catch (e) { toast(it.tel); }
 }
-function openSearch(){ SXRO = {}; SXROP = {}; anuLoad(); livLoad(); if (ME.rights.PR) prLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
+let sBusy = false;
+function svSearchLoad(){
+  const done = () => { if (!$('#mSearch').classList.contains('on') || sQ.length < 2) return; const have = new Set(sItems.map(x => x.module + x.id)), add = localHits(sQ).filter(x => (x.module === 'SUIVI' || x.module === 'ACTIONS') && !have.has(x.module + x.id)); if (add.length) drawSug(sItems.filter(x => x.kind !== 'user' && x.kind !== 'driver').concat(add), sBusy); };
+  try { if (window.svSearch) window.svSearch.load().then(ok => { if (ok) done(); }, () => {}); } catch (e) {}
+  try { if (actOk()) actLoad().then(done, () => {}); } catch (e) {}
+}
+function openSearch(){ SXRO = {}; SXROP = {}; anuLoad(); livLoad(); svSearchLoad(); if (ME.rights.PR) prLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
 function closeSearch(){ $('#mSearch').classList.remove('on'); }
 function initSearch(){
   const q = $('#sq'), box = $('#sug');
   q.oninput = () => {
     clearTimeout(sTimer); const v = q.value.trim().toLowerCase(); sQ = v;
-    if (v.length < 2) { drawSug([], false, true); return; }
+    if (v.length < 2) { sBusy = false; drawSug([], false, true); return; }
     drawSug(localHits(v), true);
     const n = ++sSeq;
+    sBusy = true;
     sTimer = setTimeout(async () => {
-      try { const srv = await api('search', {q: v}); if (n !== sSeq) return;
+      try { const srv = await api('search', {q: v}); if (n !== sSeq) return; sBusy = false;
         const seen = new Set(srv.map(x => x.module + x.id)); drawSug(srv.concat(localHits(v).filter(x => !seen.has(x.module + x.id)))); }
-      catch (e) { if (n === sSeq) drawSug(localHits(v)); }
+      catch (e) { if (n === sSeq) { sBusy = false; drawSug(localHits(v)); } }
     }, 260);
   };
   q.onkeydown = e => {
@@ -5194,12 +5304,14 @@ function lockRow(x, i){
 }
 function drawSug0(items, loading, hint){
   sItems = items; sHl = -1; const box = $('#sug');
-  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'user' ? userRow(x, i) : x.kind === 'driver' ? drvRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${(MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? '<div class="none"><span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span></div>' : '')
-    : `<div class="none">${hint ? 'Écris au moins 2 lettres : nom, bordereau, PID, remarque…' : loading ? '<span class="srl" role="status" aria-label="Recherche en cours"><i></i><i></i><i></i></span>' : 'Aucun résultat'}</div>`;
+  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'user' ? userRow(x, i) : x.kind === 'driver' ? drvRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${x.module === 'SUIVI' ? 'Suivi Spark' : x.module === 'ACTIONS' ? 'Action' : (MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? skx('sug', 2) : '')
+    : `<div class="none">${hint ? 'Écris au moins 2 lettres : nom, bordereau, PID, remarque…' : loading ? skx('sug', 3) : 'Aucun résultat'}</div>`;
 }
 async function pickSug(it){
   if (!it || it.kind === 'locked') return; if (it.kind === 'user') return pickUser(it); if (it.kind === 'driver') return pickDrv(it); closeSearch();
   if (it.module === 'PR') return openPr(it.id);
+  if (it.module === 'SUIVI') return window.svGo ? window.svGo(it.id, it.archive === true) : undefined;
+  if (it.module === 'ACTIONS') { if (actOk()) { ACT.open = it.id; PGT.ACTIONS = 'list'; openMod('ACTIONS'); } return; }
   if (it.ro) return it.module === 'CCTV' ? openCctvRO(it) : openScmsRO(it);
   if (it.kind === 'hist' && !it.alive) return openGhost(it);
   showArch = it.archive === true; await openMod(it.module);
@@ -5408,13 +5520,13 @@ function histHtml(h, m){
 }
 function openHist(r){
   $('#hTitle').textContent = (MODS[cur].noSteps ? String(MODS[cur].name(r) || '') : (String(MODS[cur].name(r) || '').toUpperCase() || (MODS[cur].title ? MODS[cur].title(r) : '') || r.waybill || r.pid || MODS[cur].label));
-  $('#histBox').innerHTML = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>'; $('#mHist').classList.add('on'); loadHist(r, false, true);
+  $('#histBox').innerHTML = skx('rows', 5, 'Chargement de l’historique'); $('#mHist').classList.add('on'); loadHist(r, false, true);
 }
 function closeHist(){ $('#mHist').classList.remove('on'); }
 function drawHist(r, m = cur){
   const box = $('#histBox'); if (!box || !det || !det.r || String(det.r.id) !== String(r.id)) return;
   const h = H[r.id];
-  if (h === undefined) { box.innerHTML = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>'; return; }
+  if (h === undefined) { box.innerHTML = skx('rows', 4, 'Chargement de l’historique'); return; }
   if (h === null) { box.innerHTML = '<div class="m">Historique indisponible.</div>'; return; }
   box.innerHTML = histHtml(h, m);
 }
@@ -5604,6 +5716,7 @@ function renderDet(){
     if (e.target.closest('#dUn')) return doArchive(r, false);
   };
 }
+{ const _rd = renderDet; renderDet = function () { const x = _rd.apply(this, arguments); try { skMarks(); } catch (e) {} return x; }; }   // v4.326 : le voile d'attente est reposé après chaque redessin de la fiche
 
 async function delRec(r){
   const m = cur, direct = ME.rights[m] === 'admin' || String(r.cree_par).toLowerCase() === ME.email;
@@ -5670,7 +5783,7 @@ function photosBlock(r){
     : `<div class="ph ${f._sync ? 'sync' : ''}" ${r ? `data-pid="${f.id}"` : `data-sidx="${i}"`}><img alt="Photo" src="data:${f.mime || 'image/jpeg'};base64,${f.b64}">${r && w && !f._sync && (cur === 'SECURITY' || cur === 'CCTV') ? `<button class="st ${f.id === main ? 'on' : ''}" data-pmain="${f.id}" aria-label="Photo principale" title="${f.id === main ? 'Photo principale (affichée sur la carte)' : 'Définir comme photo principale'}">${IC.star}</button>` : ''}${w && !f._sync ? `<button class="x" data-pdel="${r ? f.id : i}" aria-label="Supprimer la photo" title="Supprimer">${IC.close}</button>` : ''}</div>`).join('');
   const add = w ? `<label class="ph add" title="Ajouter des photos">${IC.camera}Ajouter<input type="file" id="phIn" accept="image/*" multiple hidden></label>` : '';
   const n = list ? list.length : 0;
-  return `<div class="xh">Photos${n ? ` <small>${n}</small>` : ''}</div>` + (list === undefined ? '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>' : (items || add) ? `<div class="pgrid">${items}${add}</div>` : '<div class="m">Aucune photo.</div>');
+  return `<div class="xh">Photos${n ? ` <small>${n}</small>` : ''}</div>` + (list === undefined ? skx('photos', 3) : (items || add) ? `<div class="pgrid">${items}${add}</div>` : '<div class="m">Aucune photo.</div>');
 }
 function contactBox(r){
   const w = canWrite() && !showArch;
@@ -5697,7 +5810,7 @@ function cmtBlock(r){
   const l = CMT[r.id], w = canWrite() && !showArch, op = !!(det && det.cmOpen);
   return `<div class="cmb"><div class="cmbh"><span>Commentaires${l && l.length ? ' · ' + l.length : ''}</span>${w && !op ? `<button class="ico sm" id="cmNew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>` : ''}</div>
     ${w && op ? `<div class="cmi cmn"><textarea id="cmIn" rows="4" maxlength="1000" placeholder="Écris ici ce que tu fais sur ce colis…">${esc((det && det.cmtDraft) || '')}</textarea><div class="cma"><button class="s" id="cmCancel">Annuler</button><button class="p" id="cmAdd">Enregistrer</button></div></div>` : ''}
-    <div class="cml">${l === undefined ? '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>' : l.length ? l.map(c => `<div class="cmr ${c._sync ? 'sync' : ''}"><div class="cmw"><b>${esc(who(c.par))}</b><small>${fdate(c.le, true)}</small></div><i class="cmv"></i><div class="cmx">${esc(c.texte)}</div>${ME.rights[cur] === 'admin' && !c._sync && !String(c.id).startsWith('tmp_') ? `<button class="ico sm warn" data-cdel="${esc(c.id)}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>` : ''}</div>`).join('') : '<div class="m">Aucun commentaire.</div>'}</div></div>`;
+    <div class="cml">${l === undefined ? skx('comments', 2) : l.length ? l.map(c => `<div class="cmr ${c._sync ? 'sync' : ''}"><div class="cmw"><b>${esc(who(c.par))}</b><small>${fdate(c.le, true)}</small></div><i class="cmv"></i><div class="cmx">${esc(c.texte)}</div>${ME.rights[cur] === 'admin' && !c._sync && !String(c.id).startsWith('tmp_') ? `<button class="ico sm warn" data-cdel="${esc(c.id)}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>` : ''}</div>`).join('') : '<div class="m">Aucun commentaire.</div>'}</div></div>`;
 }
 async function delComment(r, cid){
   const before = CMT[r.id] || [], c = before.find(x => x.id === cid); if (!c) return;
@@ -5922,8 +6035,11 @@ function liveRefresh(){
     refresh(true).catch(() => {});
   } catch (e) {}
 }
+// v4.326 : notifications coupées « pour l'instant » pour ces pages (cloche, bulles, pop-ups, notifications du PC). Pour les remettre : vider la liste.
+const NOTIF_OFF = ['SUIVI', 'PPWK', 'AWB', 'DOM', 'SPARK'];
+const notifOff = n => NOTIF_OFF.includes(String(n && n.module || '').toUpperCase()) && !(n.type === 'rappel' && n.module !== 'SUIVI');   // un rappel créé à la main reste affiché
 async function pollNotifs(){ pollLast = Date.now();
-  try { const r = await api('notifs_list'); r.items = r.items.filter(n => n.categorie !== 'todo'); r.unread = r.items.filter(n => n.lu !== 'oui').length; NOT = r; drawBadges(); showToasts(); showMsgToasts(); if (drawerOpen) renderDrawer(); checkPC(); if ($('#mMsg').classList.contains('on')) { loadThreads(); if (MSG.view === 'thread') loadThread(); } if (cur === '_home') renderHome(); } catch (e) {}
+  try { const r = await api('notifs_list'); r.items = r.items.filter(n => n.categorie !== 'todo' && !notifOff(n)); r.unread = r.items.filter(n => n.lu !== 'oui').length; NOT = r; drawBadges(); showToasts(); showMsgToasts(); if (drawerOpen) renderDrawer(); checkPC(); if ($('#mMsg').classList.contains('on')) { loadThreads(); if (MSG.view === 'thread') loadThread(); } if (cur === '_home') renderHome(); } catch (e) {}
 }
 function setBadge(btn, n, cls){ const sel = '.badge' + (cls ? '.' + cls : ':not(.tdb)'); let b = btn.querySelector(sel); if (!n) { if (b) b.remove(); return; } if (!b) { b = document.createElement('span'); b.className = 'badge' + (cls ? ' ' + cls : ''); btn.appendChild(b); } b.textContent = n > 99 ? '99+' : n; }
 function drawBadges(){ setBadge($('#bBell'), NOT.unread); setBadge($('#bMsg'), NOT.msgs || 0); todoBadges(); }
@@ -6068,7 +6184,7 @@ const mmDT = iso => { const d = new Date(iso); return isNaN(d) ? '' : mmP(d.getD
 const mmOn = () => $('#mMsg').classList.contains('on');
 const mmCur = () => mmKey(MSG.w || '', MSG.conv);
 const mmList = () => (MSG.cache && MSG.cache[mmCur()]) || [];
-const mmSpin = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
+const mmSpin = skx('msgs', 5);
 const mmMsgs = list => !MSG.cache ? (MSG.err ? '<div class="m">Impossible de charger les messages.</div>' : mmSpin) : list.length ? list.map(msgBody).join('') : '<div class="m">Aucun message.</div>';
 function mmGroup(rows){
   const by = {};
@@ -7817,7 +7933,7 @@ function mobList(kind) {
 function mobModList() {
   const m = MOB.lm, q = mobNorm(MOB.q), L = (cache[m] || []).filter(r => r.archive !== true && (!q || mobNorm([r.waybill, mobName(m, r), r.demande, r.motif_cb].join(' ')).includes(q)));
   const rows = L.slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le))).slice(0, 80);
-  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody">' + (m === 'SECURITY' && mobScmsAdm() ? '<button class="mgo" data-a="scmsnew">Nouveau SCMS</button>' : '') + '<div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
+  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody">' + (m === 'SECURITY' && mobScmsAdm() ? '<button class="mgo" data-a="scmsnew">Nouveau SCMS</button>' : '') + '<div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? skx('cards', 4) : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
 }
 async function mobOpenMod(m) {
   MOB.lm = m; MOB.q = ''; MOB.back = 'home'; MOB.loading = !cache[m]; mobGo('mod');
@@ -8153,20 +8269,20 @@ function mobGen() {
 }
 function mobSearchBox(ph) { return '<div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="' + ph + '" autocomplete="off"></div>'; }
 function mobLibRows() { const q = mobNorm(MOB.q); return (cache.LIBRARY || []).filter(r => !q || mobNorm([r.titre, r.texte, r.mots_cles].join(' ')).includes(q)).map(r => '<button class="mli" data-a="libopen" data-id="' + esc(r.id) + '"><b>' + esc(r.titre) + '</b><span>' + esc(String(r.texte || '').slice(0, 110)) + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>'; }
-function mobLibList() { return mobHead('Bibliothèque', true) + '<div class="mbody">' + mobSearchBox('Rechercher…') + '<div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : mobLibRows()) + '</div></div>'; }
+function mobLibList() { return mobHead('Bibliothèque', true) + '<div class="mbody">' + mobSearchBox('Rechercher…') + '<div id="mobRes">' + (MOB.loading ? skx('cards', 4) : mobLibRows()) + '</div></div>'; }
 function mobEntRows() {
   const q = mobNorm(MOB.q); const L = cache.ENTREPRISES || []; if (q.length < 2) return '<p class="mmpty">Tape au moins 2 lettres (nom, adresse ou compte).</p>';
   const out = []; for (const r of L) { if (mobNorm([r.nom, r.adresse, r.comptes].join(' ')).includes(q)) { out.push(r); if (out.length >= 40) break; } }
   return out.map(r => '<button class="mli" data-a="entopen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.adresse || '') + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>';
 }
-function mobEntList() { return mobHead('Entreprises', true) + '<div class="mbody">' + mobSearchBox('Nom, adresse ou compte…') + '<div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : mobEntRows()) + '</div></div>'; }
+function mobEntList() { return mobHead('Entreprises', true) + '<div class="mbody">' + mobSearchBox('Nom, adresse ou compte…') + '<div id="mobRes">' + (MOB.loading ? skx('cards', 4) : mobEntRows()) + '</div></div>'; }
 function mobPrRows() {
   const w = mobNorm(MOB.q).split(/\s+/).filter(Boolean), rt = MOB.route || ''; const L = (cache.PR || []).filter(r => (!rt || String(r.route || '') === rt) && (() => { const h = mobNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.instructions, r.route].join(' ')); return w.every(x => h.includes(x)); })()).slice(0, 60);
   return L.map(r => '<button class="mli' + (r.absent_le ? ' mabs' : '') + '" data-a="propen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.code_pr) + ' · ' + esc(r.code_relais) + (r.route ? ' · ' + esc(r.route) : '') + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>';
 }
 function mobPrList() {
   const routes = [...new Set((cache.PR || []).map(r => String(r.route || '')).filter(Boolean))].sort();
-  return mobHead('Points relais', true) + '<div class="mbody">' + mobSearchBox('Nom, code, adresse…') + (routes.length ? '<div class="mchips"><button data-a="proute" data-k="" class="' + (!MOB.route ? 'mon' : '') + '">Toutes</button>' + routes.map(x => '<button data-a="proute" data-k="' + esc(x) + '" class="' + (MOB.route === x ? 'mon' : '') + '">' + esc(x) + '</button>').join('') + '</div>' : '') + '<div id="mobRes">' + (MOB.loading ? '<p class="mmpty">Chargement…</p>' : mobPrRows()) + '</div></div>';
+  return mobHead('Points relais', true) + '<div class="mbody">' + mobSearchBox('Nom, code, adresse…') + (routes.length ? '<div class="mchips"><button data-a="proute" data-k="" class="' + (!MOB.route ? 'mon' : '') + '">Toutes</button>' + routes.map(x => '<button data-a="proute" data-k="' + esc(x) + '" class="' + (MOB.route === x ? 'mon' : '') + '">' + esc(x) + '</button>').join('') + '</div>' : '') + '<div id="mobRes">' + (MOB.loading ? skx('cards', 4) : mobPrRows()) + '</div></div>';
 }
 function mobCarte() { return mobHead('Carte', true) + '<div class="mbody mmapw"><div id="mobMap" class="mmap"></div></div>'; }
 async function mobOpenSpecial(k) {
@@ -8226,13 +8342,17 @@ function mobSvBubbles() { return [['A_FAIRE', 'o'], ['EN_COURS', 'b'], ['BLOQUE'
 function mobSvName(i) { return i.titre || (i.bordereaux || [])[0] || i.nom_client || 'Suivi'; }
 function mobSvCan(i) { try { return !!svApi.can(i); } catch (e) { return false; } }
 function mobSvCard(i) {
-  const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], bs = (i.bordereaux || []).slice(0, 3).join(' · ');
-  return '<div class="mc" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><b>' + esc(mobSvName(i)) + '</b><span class="mw">' + esc(bs || i.nom_client || '') + (i.motif ? ' · ' + esc(i.motif) : '') + '</span><span class="mst" style="background:color-mix(in srgb,' + st[3] + ' 16%,transparent);color:' + st[3] + '">' + st[2] + ((i.priorite || 1) >= 2 ? ' · Urgent' : '') + '</span></button>' + (mobSvCan(i) ? '<button class="mse" data-a="svstep" data-id="' + esc(i.id) + '" aria-label="Étape">' + mi('step', 36) + '</button>' : '') + '</div>';
+  const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], tit = i.titre || i.motif || 'Suivi';
+  // v4.326 : titre et routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
+  const refs = (i.bordereaux || []).slice(0, 3).concat((i.spark || []).slice(0, 2)).filter(Boolean).join(' · '), cli = i.nom_client && i.nom_client !== tit ? i.nom_client : '', rt = (i.routes || []).join(' · ');
+  let la = null; try { la = svApi.last ? svApi.last(i) : null; } catch (e) {}
+  const av = la ? '<span class="svav" title="' + esc('Dernière action (' + la.l + ') : ' + uName(la.w)) + '">' + upic(la.w, 28) + '</span>' : '';
+  return '<div class="mc" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + (rt ? '<em>' + esc(rt) + '</em>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + '<span class="mst" style="background:color-mix(in srgb,' + st[3] + ' 16%,transparent);color:' + st[3] + '">' + st[2] + ((i.priorite || 1) >= 2 ? ' · Urgent' : '') + '</span></button>' + (mobSvCan(i) ? '<button class="mse" data-a="svstep" data-id="' + esc(i.id) + '" aria-label="Étape">' + av + mi('step', 34) + '</button>' : av ? '<span class="mse ro">' + av + '</span>' : '') + '</div>';
 }
 function mobSuivi() {
   const items = (MOB.sv || []).filter(i => !i.archive);
   const g = MOB_SV.map(x => { const a = items.filter(i => i.etat === x[0]); return a.length ? '<h3 class="mgh" style="color:' + x[3] + '">' + x[1] + '<i>' + a.length + '</i></h3>' + a.map(mobSvCard).join('') : ''; }).join('');
-  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2><div class="msbs top">' + mobSvBubbles() + '</div>' + (g || '<p class="mmpty">' + (MOB.sv ? 'Aucun suivi.' : 'Chargement…') + '</p>') + '</div>';
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2><div class="msbs top">' + mobSvBubbles() + '</div>' + (g || (MOB.sv ? '<p class="mmpty">Aucun suivi.</p>' : skx('cards', 3))) + '</div>';
 }
 function mobSvSheet(id) {
   const i = (MOB.sv || []).find(x => String(x.id) === String(id)); if (!i) return; const can = mobSvCan(i);
@@ -8473,8 +8593,8 @@ let dbfLib = null;
 function dbfOpen(box) {
   if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
-  box.innerHTML = '<p class="mpb">Chargement…</p>';
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=248'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  box.innerHTML = skx('rows', 4);
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=249'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -8542,7 +8662,7 @@ function prDrawList() {
 }
 function prInit() {
   const b = $('#prBox'); if (!b) return;
-  b.innerHTML = '<div class="prtb"><input id="prQ" type="search" placeholder="Rechercher (code, nom, adresse, route…)" autocomplete="off" value="' + esc(PRS.q) + '"><span class="prn2" id="prN"></span><button class="s" id="prPr">Imprimer</button>' + (prAdm() ? '<button class="s" id="prAdd">Ajouter</button>' : '') + '</div><div class="prchs" id="prChips"></div><div class="prl" id="prList"><div class="none">Chargement…</div></div>';
+  b.innerHTML = '<div class="prtb"><input id="prQ" type="search" placeholder="Rechercher (code, nom, adresse, route…)" autocomplete="off" value="' + esc(PRS.q) + '"><span class="prn2" id="prN"></span><button class="s" id="prPr">Imprimer</button>' + (prAdm() ? '<button class="s" id="prAdd">Ajouter</button>' : '') + '</div><div class="prchs" id="prChips"></div><div class="prl" id="prList">' + skx('rows', 6, 'Chargement des points relais') + '</div>';
   if (cache.PR) { prDrawChips(); prDrawList(); }
   prLoad(true).then(function () { prDrawChips(); prDrawList(); });
   $('#prQ').oninput = function () { PRS.q = this.value; prDrawList(); };
@@ -8851,7 +8971,7 @@ function exportEntXlsx(){
 }
 function entDraw(){
   if (cur !== 'ENTREPRISES' || !$('#etab')) return;
-  if (!cache.ENTREPRISES) { $('#etab').innerHTML = '<div class="m ld" style="padding:18px"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>'; return; }
+  if (!cache.ENTREPRISES) { $('#etab').innerHTML = skx('rows', 8, 'Chargement des entreprises'); return; }
   entPuBanner();
   const q = entNorm(ENT.q).trim().split(/\s+/).filter(Boolean);
   const list = entRows().filter(r => { if (ENT.pu && (!entP(r).length || (ENT.nr && !entP(r).some(p => !puRoute(r, p))))) return false; const h = entHay(r); return q.every(w => h.includes(w)); }).sort((a, b) => String(a.nom).localeCompare(String(b.nom), 'fr', {sensitivity: 'base'}));
@@ -10336,7 +10456,7 @@ async function actMount(box, openId) {
   if (!actOk()) { box.innerHTML = '<p class="mpb">Réservé à l’administrateur.</p>'; return; }
   box.innerHTML = '<div class="acw"><div class="acbar"><input type="search" id="acQ" placeholder="Rechercher…" title="Problème, action, route, bordereau, partenaire…" value="' + esc(ACT.f.q) + '">' +
     '<div class="seg2" id="acSt">' + [['all', 'Toutes'], ['open', 'En cours'], ['CLOTUREE', 'Clôturées']].map(x => '<button data-v="' + x[0] + '" class="' + (ACT.f.st === x[0] ? 'on' : '') + '"' + (x[0] === 'open' ? ' title="Ouvertes et en surveillance"' : '') + '>' + x[1] + '</button>').join('') + '</div>' +
-    '<div class="acps" id="acP" role="group" aria-label="Partenaires"></div><button class="s" id="acNew">' + IC.plus + 'Nouvelle action</button></div><div class="acrf" id="acRf" hidden></div><div id="acList" class="acl"><p class="mpb">Chargement…</p></div></div>';
+    '<div class="acps" id="acP" role="group" aria-label="Partenaires"></div><button class="s" id="acNew">' + IC.plus + 'Nouvelle action</button></div><div class="acrf" id="acRf" hidden></div><div id="acList" class="acl">' + skx('cards', 3) + '</div></div>';
   if (!['all', 'open', 'CLOTUREE'].includes(ACT.f.st)) ACT.f.st = 'open'; if (!Array.isArray(ACT.f.ps)) ACT.f.ps = [];
   const figs = () => { (ACT.rol || []).forEach(o => o.disconnect()); ACT.rol = []; box.querySelectorAll('#acList .ackfig').forEach(f => { const a = ACT.items.find(x => x.id === f.dataset.aid), k = a && (a.kpis || [])[+f.dataset.ki]; if (!k) return; const o = new ResizeObserver(() => actChart(f, k)); o.observe(f); ACT.rol.push(o); }); };
   const draw = () => {
@@ -10566,7 +10686,7 @@ function renderActions() {
 }
 function actRecGo(g) { ACT.f.rec = { k: g.k, v: g.v, lab: g.lab + ' (' + (g.k === 't' ? 'même problème' : g.k === 'pt' ? 'même partenaire et même problème' : 'même route') + ')' }; ACT.f.q = ''; if (PGT.ACTIONS === 'rec' || cur !== 'ACTIONS') { PGT.ACTIONS = 'list'; if (cur !== 'ACTIONS') openMod('ACTIONS'); else renderActions(); } else if (ACT.redraw) { const q = document.getElementById('acQ'); if (q) q.value = ''; ACT.redraw(); } window.scrollTo(0, 0); }
 async function actRecView(box) {
-  box.innerHTML = '<p class="mpb">Chargement…</p>';
+  box.innerHTML = skx('rows', 4);
   try { await actLoad(true); } catch (e) { box.innerHTML = '<p class="mpb">' + esc(e.message) + '</p>'; return; }
   const c = actCfg(), L = ACT.items.filter(actInP);
   const grp = (k, keyf, labf) => { const m = {}; L.forEach(a => keyf(a).forEach(v => { (m[v] = m[v] || []).push(a); })); return Object.keys(m).map(v => { const xs = m[v].slice().sort((x, y) => String(y.cree_le).localeCompare(String(x.cree_le))); return { k: k, v: v, lab: labf(v, xs[0]), n: xs.length, open: xs.filter(x => x.statut !== 'CLOTUREE').length, last: xs[0].cree_le, all: ACT.items.filter(actRecM(k, v)).length }; }).filter(g => g.n >= 2).sort((x, y) => y.n - x.n || String(y.last).localeCompare(String(x.last))); };
@@ -10635,6 +10755,6 @@ async function actRecView(box) {
   sched();
 })();
 </script>
-<script src="todolist.js?v=2"></script>
+<script src="todolist.js?v=3"></script>
 </body>
 </html>

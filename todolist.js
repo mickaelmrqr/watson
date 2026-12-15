@@ -19,7 +19,8 @@
     l: (Array.isArray(x.l) ? x.l : []).filter(y => y && y.u).map(y => ({u: String(y.u), n: String(y.n || '')})),
     r: ['days', 'week', 'once'].includes(x.r) ? x.r : 'days',
     j: (Array.isArray(x.j) ? x.j : []).map(Number).filter(n => n >= 1 && n <= 7),
-    d: String(x.d || ''), s: x.s === 'doing' || x.s === 'done' ? x.s : '', sd: String(x.sd || '')
+    d: String(x.d || ''), s: x.s === 'doing' || x.s === 'done' ? x.s : '', sd: String(x.sd || ''),
+    ic: /^[a-z0-9]{1,20}$/.test(String(x.ic || '')) ? String(x.ic) : ''   // v4.326 : icône (même liste que la RoadMap)
   }))});
   // Une tâche répétée repart « À faire » chaque jour ; une ponctuelle garde son étape jusqu'au bout
   const state = (it, day) => it.r === 'once' ? (it.s || 'todo') : (it.sd === day && it.s ? it.s : 'todo');
@@ -72,7 +73,7 @@
   const keepSession = m => { if (m && m.session) { token = m.session; try { localStorage.setItem('wst', token); } catch (e) {} } };
   const remember = () => { try { const c = LC.get('me'); if (c) LC.put('me', '', Object.assign({}, c.d, {prefs: ME.prefs})); } catch (e) {} };
   // Ce que le serveur doit avoir gardé (l'ordre, les étapes et le contenu de chaque todo)
-  const empreinte = d => JSON.stringify(purge(d).items.map(x => [x.id, x.s, x.sd, x.r, x.j, x.d, x.t.trim(), x.x.trim(), x.l.length]));
+  const empreinte = d => JSON.stringify(purge(d).items.map(x => [x.id, x.s, x.sd, x.r, x.j, x.d, x.t.trim(), x.x.trim(), x.l.length, x.ic]));
   async function flush() {
     let essais = 0;
     try {
@@ -122,8 +123,13 @@
   window.tdlBadges = () => {
     if (!ME) return;
     const b = document.querySelector('#seg .mod[data-m="' + PAGE + '"]'); if (!b) return;
-    let w = b.querySelector('.mtn'); if (!w) { w = document.createElement('span'); w.className = 'mtn'; b.appendChild(w); }
-    const c = counts(), h = (c.todo ? '<i class="o" title="À faire">' + nb(c.todo) + '</i>' : '') + (c.doing ? '<i class="b" title="En cours">' + nb(c.doing) + '</i>' : '');
+    const old = b.querySelector(':scope > .mtn'); if (old) old.remove();
+    const mi = b.querySelector('.mi'); if (!mi) return;
+    // v4.326 : comme le reste du menu, les nombres sont sur l'icône (en cours en bleu, à faire en orange)
+    const c = counts(), h = (c.doing ? '<i class="b" title="En cours">' + nb(c.doing) + '</i>' : '') + (c.todo ? '<i class="o" title="À faire">' + nb(c.todo) + '</i>' : '');
+    let w = mi.querySelector(':scope > .tdbub');
+    if (!h) { if (w) w.remove(); return; }
+    if (!w) { w = document.createElement('span'); w.className = 'tdbub'; mi.appendChild(w); }
     if (w.innerHTML !== h) w.innerHTML = h;
   };
   window.tdlMobB = () => { const c = counts(); return (c.todo ? '<i class="msb o">' + nb(c.todo) + '</i>' : '') + (c.doing ? '<i class="msb b">' + nb(c.doing) + '</i>' : ''); };
@@ -131,7 +137,8 @@
   // ---------------------------------------------------------- Affichage
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
   const links = (it, cls) => it.l.length ? '<span class="' + cls + '">' + it.l.map(y => '<a href="' + esc(y.u) + '" target="_blank" rel="noopener noreferrer" draggable="false">' + IC.open + '<em>' + esc(y.n || host(y.u)) + '</em></a>').join('') + '</span>' : '';
-  const card = it => '<div class="rmi mv tdli" tabindex="0" draggable="true" data-id="' + esc(it.id) + '"><b>' + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + links(it, 'tdll') + '<small class="tdlr">' + recLabel(it) + '</small>' +
+  const rmI = k => { try { return k && window.rmIcons ? window.rmIcons.svg(k) : ''; } catch (e) { return ''; } };
+  const card = it => '<div class="rmi mv tdli" tabindex="0" draggable="true" data-id="' + esc(it.id) + '"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + links(it, 'tdll') + '<small class="tdlr">' + recLabel(it) + '</small>' +
     '<span class="rmo"><button type="button" data-p="top" title="Mettre en haut de la liste" aria-label="Mettre en haut de la liste">▲</button><button type="button" data-p="bot" title="Mettre en bas de la liste" aria-label="Mettre en bas de la liste">▼</button></span></div>';
   MOB_IC.mytodo = '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8.5 13 2.5 2.5 4.5-5"/>';
   const EMPTY = {todo: 'Rien à faire', doing: 'Rien en cours', done: 'Rien de terminé'};
@@ -188,21 +195,26 @@
   }
 
   // ---------------------------------------------------------- Fenêtres : liste, fiche, formulaire
-  const V = {mode: '', id: '', back: '', f: null, dirty: false};
+  const V = {mode: '', id: '', back: '', f: null, dirty: false, pick: false};
   const modal = document.createElement('div'); modal.className = 'modal'; modal.id = 'mTdl'; modal.innerHTML = '<div class="sheet" id="sTdl"></div>'; document.body.appendChild(modal);
   const sheet = modal.firstChild;
   function open(mode, id) { V.mode = mode; V.id = id || ''; V.back = ''; modalDraw(); modal.classList.add('on'); }
-  function close() { V.mode = ''; V.f = null; V.dirty = false; modal.classList.remove('on'); }
-  function back() { if (V.mode === 'form' && V.back) { V.mode = V.back; V.f = null; V.dirty = false; return modalDraw(); } close(); }
+  function close() { V.mode = ''; V.f = null; V.dirty = false; V.pick = false; modal.classList.remove('on'); }
+  function back() { if (V.mode === 'form' && V.back) { V.mode = V.back; V.f = null; V.dirty = false; V.pick = false; return modalDraw(); } close(); }
   function edit(id, from) {
     const it = id && data().items.find(x => x.id === id);
     V.f = it ? Object.assign({}, it, {l: it.l.map(y => Object.assign({}, y)), j: it.j.slice(), place: ''})
-      : {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: '', x: '', l: [], r: 'days', j: [], d: today(), place: 'bot', nouveau: true};
+      : {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: '', x: '', ic: '', l: [], r: 'days', j: [], d: today(), place: 'bot', nouveau: true};
     if (!V.f.d) V.f.d = today();
     if (!V.f.l.length) V.f.l = [{u: '', n: ''}];
-    V.back = from; V.mode = 'form'; V.dirty = false; modalDraw(); modal.classList.add('on');
+    V.back = from; V.mode = 'form'; V.dirty = false; V.pick = false; modalDraw(); modal.classList.add('on');
     if (!it && !(typeof MOB !== 'undefined' && MOB.on)) $('#tdlT').focus();
   }
+  const icPick = f => {
+    const R = window.rmIcons; if (!R) return '';
+    return '<div class="tdlic"><button type="button" class="s" data-t="icopen" aria-expanded="' + !!V.pick + '">' + (rmI(f.ic) || '') + (f.ic ? 'Changer l’icône' : 'Choisir une icône') + '</button>' + (f.ic ? '<button type="button" class="s" data-t="icno">Sans icône</button>' : '') + '</div>' +
+      (V.pick ? '<div class="rmig tdlig">' + R.list.map(i => '<button type="button" class="rmic' + (f.ic === i[0] ? ' on' : '') + '" data-t="icset" data-v="' + i[0] + '" title="' + esc(i[1]) + '" aria-label="' + esc(i[1]) + '">' + R.raw(i) + '<small>' + esc(i[1]) + '</small></button>').join('') + '</div>' : '');
+  };
   const head = (title, sub) => '<div class="sh"><div class="tt"><h3>' + title + '</h3>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div><button type="button" class="ico sm" data-t="x" title="Fermer" aria-label="Fermer">' + IC.close + '</button></div>';
   const seg = (name, opts, val) => '<div class="tdls" data-g="' + name + '">' + opts.map(o => '<button type="button" data-t="seg" data-v="' + o[0] + '" class="' + (String(val) === String(o[0]) ? 'on' : '') + '" aria-pressed="' + (String(val) === String(o[0])) + '">' + o[1] + '</button>').join('') + '</div>';
   function modalDraw() {
@@ -210,12 +222,12 @@
     if (V.mode === 'list') {
       const sc = sheet.scrollTop;
       sheet.innerHTML = head('Mes todo', 'Visibles par toi seul') + '<div class="tdlm"><button type="button" class="s" data-t="new">+ Nouveau todo</button>' +
-        (d.items.filter(x => !expired(x, day)).map(it => '<div class="tdlrow" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="edit"><b>' + esc(it.t) + '</b><small>' + recLabel(it) + (it.l.length ? ' · ' + it.l.length + ' lien' + (it.l.length > 1 ? 's' : '') : '') + '</small></button><button type="button" class="ico sm" data-t="edit" title="Modifier" aria-label="Modifier">' + IC.pencil + '</button><button type="button" class="ico sm tdld" data-t="del" title="Supprimer" aria-label="Supprimer">' + IC.trash + '</button></div>').join('') || '<p class="tdlv">Aucun todo enregistré.</p>') + '</div>';
+        (d.items.filter(x => !expired(x, day)).map(it => '<div class="tdlrow" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="edit"><b>' + rmI(it.ic) + esc(it.t) + '</b><small>' + recLabel(it) + (it.l.length ? ' · ' + it.l.length + ' lien' + (it.l.length > 1 ? 's' : '') : '') + '</small></button><button type="button" class="ico sm" data-t="edit" title="Modifier" aria-label="Modifier">' + IC.pencil + '</button><button type="button" class="ico sm tdld" data-t="del" title="Supprimer" aria-label="Supprimer">' + IC.trash + '</button></div>').join('') || '<p class="tdlv">Aucun todo enregistré.</p>') + '</div>';
       sheet.scrollTop = sc;
     } else if (V.mode === 'view') {
       const it = d.items.find(x => x.id === V.id); if (!it || expired(it, day)) return close();
       const vis = visible(it, new Date());
-      sheet.innerHTML = head(esc(it.t), recLabel(it)) + '<div class="tdlm">' + (it.x ? '<p class="tdlfull">' + esc(it.x) + '</p>' : '') + links(it, 'tdll col') +
+      sheet.innerHTML = head(rmI(it.ic) + esc(it.t), recLabel(it)) + '<div class="tdlm">' + (it.x ? '<p class="tdlfull">' + esc(it.x) + '</p>' : '') + links(it, 'tdll col') +
         (vis ? '<label>Étape</label>' + seg('st', COLS, state(it, day)) : '<p class="tdlv">Pas prévu aujourd’hui.</p>') +
         '<label>Priorité</label><div class="tdls"><button type="button" data-t="top">▲ Haut de liste</button><button type="button" data-t="bot">▼ Bas de liste</button></div>' +
         '<div class="tdlf"><button type="button" class="s" data-t="edit">Modifier</button></div></div>';
@@ -224,6 +236,7 @@
       sheet.innerHTML = head(f.nouveau ? 'Nouveau todo' : 'Modifier le todo', 'Visible par toi seul') + '<div class="tdlm">' +
         '<label for="tdlT">Titre</label><input id="tdlT" maxlength="120" autocomplete="off" value="' + esc(f.t) + '">' +
         '<label for="tdlX">Texte</label><textarea id="tdlX" rows="4" maxlength="1500">' + esc(f.x) + '</textarea>' +
+        '<label>Icône</label>' + icPick(f) +
         '<label>Liens</label>' + f.l.map((y, i) => '<div class="tdllk" data-i="' + i + '"><input class="tdlu" inputmode="url" autocomplete="off" maxlength="400" placeholder="Adresse (https://…)" aria-label="Adresse du lien" value="' + esc(y.u) + '"><input class="tdln" autocomplete="off" maxlength="60" placeholder="Nom" aria-label="Nom du lien" value="' + esc(y.n) + '"><button type="button" class="ico sm" data-t="lkdel" title="Retirer ce lien" aria-label="Retirer ce lien">' + IC.close + '</button></div>').join('') +
         (f.l.length < MAXL ? '<button type="button" class="s tdladd" data-t="lkadd">+ Ajouter un lien</button>' : '') +
         '<label>Répétition</label>' + seg('r', [['days', 'Jours travaillés'], ['week', 'Certains jours'], ['once', 'Une seule fois']], f.r) +
@@ -252,7 +265,7 @@
     if (f.r === 'week' && !f.j.length) return toast('Choisis au moins un jour');
     const l = [];
     for (const y of f.l) { const u = cleanUrl(y.u); if (u === null) return toast('Lien non valide : ' + y.u.slice(0, 40)); if (u) l.push({u, n: y.n.trim()}); }
-    const item = {id: f.id, t, x: f.x.trim(), l, r: f.r, j: f.r === 'week' ? f.j.slice().sort() : [], d: f.r === 'once' ? (f.d || today()) : ''};
+    const item = {id: f.id, t, x: f.x.trim(), ic: f.ic || '', l, r: f.r, j: f.r === 'week' ? f.j.slice().sort() : [], d: f.r === 'once' ? (f.d || today()) : ''};
     const op = {k: 'save', id: f.id, item, place: f.place};
     if (JSON.stringify(purge(apply(data(), op))).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte ou supprime des todo');
     const from = V.back, quand = visible(item, new Date());
@@ -280,6 +293,9 @@
     read(); V.dirty = true;
     if (t === 'seg') V.f[b.parentElement.dataset.g] = b.dataset.v;
     else if (t === 'day') { const n = +b.dataset.v, i = V.f.j.indexOf(n); if (i >= 0) V.f.j.splice(i, 1); else V.f.j.push(n); }
+    else if (t === 'icopen') V.pick = !V.pick;
+    else if (t === 'icset') { V.f.ic = b.dataset.v; V.pick = false; }
+    else if (t === 'icno') { V.f.ic = ''; V.pick = false; }
     else if (t === 'lkadd') V.f.l.push({u: '', n: ''});
     else if (t === 'lkdel') { V.f.l.splice(+b.closest('.tdllk').dataset.i, 1); if (!V.f.l.length) V.f.l = [{u: '', n: ''}]; }
     const sc = sheet.scrollTop; modalDraw(); sheet.scrollTop = sc;
@@ -301,7 +317,7 @@
     const NEXT = {todo: [['doing', 'Commencer'], ['done', 'Terminer']], doing: [['todo', 'À faire'], ['done', 'Terminer']], done: [['todo', 'À faire'], ['doing', 'En cours']]};
     return mobHead('', false) + '<div class="mbody tdlmob"><div class="mptr"><h2 class="mpt">Todo List</h2><button type="button" class="mall mdk" data-t="man">Gérer</button></div>' +
       '<div class="tdltabs">' + COLS.map(([k, l]) => '<button type="button" data-t="tab" data-v="' + k + '" data-st="' + k + '" class="' + (mtab === k ? 'on' : '') + '">' + l + ' <b>' + by(k).length + '</b></button>').join('') + '</div>' +
-      (by(mtab).map(it => '<div class="tdlc" data-st="' + mtab + '" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="see"><b>' + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + '<small>' + recLabel(it) + '</small></button>' + links(it, 'tdll') +
+      (by(mtab).map(it => '<div class="tdlc" data-st="' + mtab + '" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="see"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + '<small>' + recLabel(it) + '</small></button>' + links(it, 'tdll') +
         '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button></div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') +
       '<button type="button" class="tdlplus" data-t="new">+ Nouveau todo</button></div>';
   };
@@ -334,13 +350,14 @@
   const st = document.createElement('style');
   st.textContent = `
 .mod[data-m="MYTODO"]{--mc:14,165,233!important}
-.mtn{margin-left:auto;display:inline-flex;gap:5px;align-items:center;pointer-events:none}
-.mtn i{font-style:normal;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;color:#fff;font:700 12px/20px var(--body);text-align:center}
-.mtn i.o{background:#f08a00}.mtn i.b{background:#2F6FDE}
+html body #app #nav .mod .mi .tdbub{position:absolute;top:calc(50% - 15px);left:calc(50% - 19px);width:38px;z-index:2;display:flex;justify-content:flex-end;gap:3px;pointer-events:none}
+html body #app #nav .mod .mi .tdbub i{font-style:normal;min-width:16px;height:16px;padding:0 4px;border-radius:8px;color:#fff;font:700 12px/16px var(--body);text-align:center;box-shadow:0 0 0 2px var(--panel);box-sizing:border-box;white-space:nowrap}
+html body #app #nav .mod .mi .tdbub i.o{background:#ff8a1f}html body #app #nav .mod .mi .tdbub i.b{background:#2F6FDE}
+.tdlic{display:flex;flex-wrap:wrap;gap:8px}.tdlic .s{display:inline-flex;align-items:center;gap:8px}.tdlic .s svg{width:20px;height:20px}
+.tdlig{margin-top:6px}
+.tdlo b svg,#mTdl .tt h3 svg,#mob .tdlc .tdlo b svg{width:18px;height:18px;vertical-align:-3px;margin-right:7px}
 #mob .mnav [data-v=mytodo] .mnb{left:-14px!important;right:-14px;top:-9px!important;transform:none!important;flex-direction:row!important;justify-content:flex-end;padding:0;pointer-events:none}
 #mob .mnav [data-v=mytodo] .mnb .msb.o:not(:only-child){margin-right:auto}
-html:not([data-navpos="l"]) #seg .mod[data-m="MYTODO"]{position:relative}
-html:not([data-navpos="l"]) #seg .mod[data-m="MYTODO"] .mtn{position:absolute;top:-4px;right:-2px;gap:2px}
 .pg[data-m="MYTODO"] .abh h3 small{font:500 var(--fs) var(--body);color:var(--mut);margin-left:8px;display:inline-block}
 .pg[data-m="MYTODO"] .abh h3 small::first-letter{text-transform:uppercase}
 .rmg.tdlg{grid-template-columns:repeat(3,minmax(0,1fr))}

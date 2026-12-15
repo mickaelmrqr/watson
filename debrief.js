@@ -1655,7 +1655,7 @@ function render(){
   var dates=savedDates();
   if(tab===null&&IDX!==null) tab=dates.length?'brief':'anom';
   if(!anDate||dates.indexOf(anDate)<0) anDate=dates[dates.length-1]||'';
-  if(IDX===null){ $('#dbfTools').innerHTML=''; $('#dbfBar').innerHTML=''; $('#dbfMain').innerHTML=idxBusy?'':'<div class="banner bad">Données non chargées. <button type="button" class="s" id="retry">Réessayer</button></div>'; return; }
+  if(IDX===null){ $('#dbfTools').innerHTML=''; $('#dbfBar').innerHTML=''; $('#dbfMain').innerHTML=idxBusy?(window.SK?SK.cards(4):''):'<div class="banner bad">Données non chargées. <button type="button" class="s" id="retry">Réessayer</button></div>'; return; }
   $('#dbfTools').innerHTML=toolsHTML();
   $('#dbfBar').innerHTML=tab==='anom'&&result&&view==='work'&&!loading?barHTML():'';
   var main=$('#dbfMain');
@@ -1990,8 +1990,8 @@ function build(){
 }
 function useIdx(x){ IDX=x.rows||[]; SET=(x.cfg&&x.cfg.seuils)||{}; rules=(x.cfg&&x.cfg.regles)||{}; if(x.cfg&&x.cfg.livreurs) setLiv(x.cfg.livreurs); }
 function loadIndex(){
-  if(idxBusy) return; idxBusy=true; render(); busy(true);
-  api('dbf_index').then(function(x){ useIdx(x); idxBusy=false; busy(false); render(); },function(e){ idxBusy=false; busy(false); render(); toast(e.message||'Chargement impossible'); });
+  if(idxBusy) return; idxBusy=true; render();   /* v4.326 : écran squelette à la place du voile d'attente */
+  api('dbf_index').then(function(x){ useIdx(x); idxBusy=false; render(); },function(e){ idxBusy=false; render(); toast(e.message||'Chargement impossible'); });
 }
 function mount(box){
   if(!host) build();
