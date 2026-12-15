@@ -151,6 +151,7 @@ const CD = (() => {
     if (!raw) return 'Signataire vide';
     const c = clean(raw);
     if (/^(RECEPTIONIST CONCIERGE|CONCIERGE RECEPTIONIST)$/.test(c)) return null; // mention standard du terminal : pas une signature non conforme
+    if (/RECEPTION/.test(c)) return null; // v4.339 : toute mention « réception » (majuscules et accents ignorés) n'est pas une signature non conforme
     if (!/[A-Za-zÀ-ſ]/.test(raw)) return 'Valeur sans nom (« ' + raw + ' »)';
     if (/^SAFE PLACE/.test(c)) return null; // dépôt en lieu sûr : pas une anomalie
     if (GENERIC.test(c)) return 'Valeur générique';
@@ -631,7 +632,7 @@ var dico=function(n,s){return '<span class="dbic'+(s?' '+s:'')+'"><svg viewBox="
 var KINDS={NR:'NR',DB:'DB',FP:'FP',PCK:'PU Completed',DLV:'DEL Completed',HO:'DEL Handed Over',DEX:'DEL Exceptions',DEBRIEF:'Rapport de Debrief',MP:'MP (ignoré)',UNK:'À préciser'};
 var SECTIONS=[
  {type:'DB',ic:'dup',title:'Faux DB',desc:'Aucune ligne du même client (nom et adresse) dans les NR, FP ou PU Completed.',cols:['route','customer','address','why','cmt','st']},
- {type:'SIGN',ic:'pen',title:'Signature NC',desc:'Colonne Remark des Completed : prénom seul, entreprise, fonction, « Contact », « ... ».',cols:['route','customer','bord','sig','why','cmt','st']},
+ {type:'SIGN',ic:'pen',title:'Signature NC',desc:'Colonne Remark des Completed : prénom seul, entreprise, fonction, « Contact », « ... ». Les mentions contenant « réception » sont ignorées.',cols:['route','customer','bord','sig','why','cmt','st']},
  {type:'AUTH',ic:'mail',title:'Dépôt BAL',desc:'Livraisons dont la mention est « AS AUTHORISED BY CONSIGNEE » ou « AS AUTHORISED BY SHIPPER ».',cols:['route','customer','phone','bord','cmt','st']},
  {type:'TW',ic:'clock',title:'Hors TW',desc:'',cols:['route','customer','address','cp','tw','cmt','st']},
  {type:'GEO',ic:'pin',title:'Géoloc à vérifier',desc:'',cols:['route','customer','address','cp','cmt','st']},
@@ -1518,7 +1519,7 @@ function stats(d){
 function toRow(route,d){ var p=d.p||{}, x=CD.totSum(d.t); return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:x?x.vol:'',nh:x?x.nh:'',ca:x?x.ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p,t:d.t})}; }
 function parseData(r){ var d={}; try{d=JSON.parse(r.data||'{}')||{};}catch(e){} d.a=(d.a||[]).filter(keepOld);d.l=d.l||[];d.n=d.n||[];d.s=d.s||{}; return d; }
 /* journées enregistrées : types retirés ignorés ; pause courte recalculée avec le seuil actuel (moins de 29 min par défaut) */
-function keepOld(a){ if(!a||OLD_TYPES[a.type]) return false; if(a.type==='HOR'&&a.xkey&&a.xkey!=='PMIN') return false; if(a.type==='HOR'&&a.xkey==='PMIN'&&typeof a.pause==='number'&&a.pause>=horS().pauseMin) return false; return true; }
+function keepOld(a){ if(!a||OLD_TYPES[a.type]) return false; if(a.type==='SIGN'&&/RECEPTION/.test(CD.clean(a.signataire||''))) return false; if(a.type==='HOR'&&a.xkey&&a.xkey!=='PMIN') return false; if(a.type==='HOR'&&a.xkey==='PMIN'&&typeof a.pause==='number'&&a.pause>=horS().pauseMin) return false; return true; }
 var fdate=function(d){return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';};
 var jour=function(d){return d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';};
 var savedDates=function(){return IDX?[...new Set(IDX.map(function(r){return r.date;}))].sort():[];};
