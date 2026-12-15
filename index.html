@@ -3247,7 +3247,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.335</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.336</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4116,7 +4116,8 @@ function navBadges(){
  async function load(){const ar=S.arch,r=await api('suivi_list',{archives:ar});const same=!!(r&&r._same&&S.loaded&&S.loadedArch===ar);S.loaded=true;S.loadedArch=ar;S.items=(r.items||[]).slice().sort((a,b)=>String(a.cree_le).localeCompare(String(b.cree_le)));S.motifs=r.motifs||[];S.partners=(r.partners||[]).map(p=>typeof p==='string'?{email:p,prenom:p.split('@')[0]}:p);S.libres=Array.isArray(r.libres)?r.libres:[];S.heures=r.heures||[8,19];S.rel=r.relances||null;S.at=Date.now();S.ouvre=r.ouvre!==false;S.items.forEach(i=>{const c=S.pre[i.id];if((i.nf||i.nc)&&(!c||c.fl.length!==(i.nf||0)||c.cm.length!==(i.nc||0)))fetchD(i.id,false)});return same}
  const canStep=i=>!i.archive&&(canW()||own(i)||isP());
  const done=i=>i.etat==='TERMINE';
- const nom=i=>i.titre||(i.bordereaux||[])[0]||i.nom_client||'Suivi';
+ const alt=i=>(i.spark||[])[0]||(i.routes||[])[0]||String(i.details||'').trim().split('\n')[0].slice(0,50);   // v4.336 : nom de secours quand il n'y a ni titre, ni client, ni bordereau
+ const nom=i=>i.titre||(i.bordereaux||[])[0]||i.nom_client||alt(i)||'Suivi';
  function chips(i){let h='';(i.bordereaux||[]).forEach(b=>{h+=`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`});(i.routes||[]).forEach(r=>{h+=`<span class="svch r">${e(r)}</span>`});return h}
  // minutes ouvrées écoulées, prolongées depuis le dernier chargement
  function live(i,v){if(v==null||i.reporte||done(i)||!S.ouvre)return v;const n=new Date(),h=n.getHours();if(h<S.heures[0]||h>=S.heures[1])return v;return v+Math.max(0,Math.floor((Date.now()-(S.at||Date.now()))/60000))}
@@ -4138,7 +4139,7 @@ function navBadges(){
   // v4.310 : titre (client, routes à droite), bordereaux, sous-titre (titre libre, sinon motif), bouton Étape à droite ; la bande ne montre que le délai
   const pn=pnames(i),k=stl(i.etat)[2],x=run(i),dv=!hasSk(i)?null:done(i)?i.d_res:x.v,dl=dv==null?'':fm(dv).replace(' min',' mn'),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
   // v4.326 : titre, routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
-  const tit=i.titre||i.nom_client||(i.bordereaux||[])[0]||(i.spark||[])[0]||'Suivi',cli=i.nom_client&&i.nom_client!==tit?i.nom_client:'',la=lastBy(i),av=la?`<span class="svav" title="${e('Dernière action ('+la.l+') : '+uName(la.w)+' · '+fd(new Date(la.t).toISOString()))}">${upic(la.w,24)}</span>`:'';
+  const tit=i.titre||i.nom_client||(i.bordereaux||[])[0]||alt(i)||'Suivi',cli=i.nom_client&&i.nom_client!==tit?i.nom_client:'',la=lastBy(i),av=la?`<span class="svav" title="${e('Dernière action ('+la.l+') : '+uName(la.w)+' · '+fd(new Date(la.t).toISOString()))}">${upic(la.w,24)}</span>`:'';
   const bd=(i.bordereaux||[]).map(b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('');
   // v4.318 : Terminé et Remis à demain : deux lignes (titre, bordereaux) et les boutons seulement
   const mn=done(i)||isRp(i),rp=i.reporte&&!done(i)&&canStep(i)?'<div class="svrp"><button type="button" class="s" data-rep="1">Reprendre</button></div>':'';
@@ -4309,7 +4310,8 @@ function navBadges(){
   else if(a==='f_save'){
    // v4.335 : plus de type, de motif ni de priorité : toujours une demande, priorité normale (sans « priorite », le serveur met « urgent »)
    const titre=F.titre.trim();
-   if(!titre&&!F.nc.trim()&&!F.bordereaux.length&&!F.spark.length){toast('Renseigne au moins un titre, un client, un bordereau ou une référence Spark');return}
+   // v4.336 : un seul champ est exigé, n'importe lequel
+   if(!titre&&!F.nc.trim()&&!F.bordereaux.length&&!F.spark.length&&!F.routes.length&&!F.details.trim()&&!F.dest.length&&!(F.lib||[]).length&&!F.files.length){toast('Renseigne au moins un champ');return}
    const data={type:'demande',titre,nom_client:F.nc.trim().toUpperCase(),bordereaux:F.bordereaux,spark:F.spark,routes:F.routes,details:F.details,priorite:1,destinataires:F.dest,libres:F.lib||[]};
    // la case et la fenêtre changent tout de suite, l'enregistrement suit
    const now=new Date().toISOString(),av=S.items.slice(),files=F.files.slice(),edit=!!F.id,tid=F.id||'tmp_'+Date.now();
@@ -4351,7 +4353,7 @@ function navBadges(){
    const out=[],seen=new Set(),has=t=>String(t==null?'':t).toLowerCase().includes(qq);
    const add=(i,ar)=>{
     if(!i||seen.has(i.id))return;
-    const cm=((S.pre[i.id]||{}).cm||[]),tit=i.nom_client||i.titre||(i.bordereaux||[])[0]||'Suivi',bd=(i.bordereaux||[]).join(' ');
+    const cm=((S.pre[i.id]||{}).cm||[]),tit=i.nom_client||i.titre||(i.bordereaux||[])[0]||alt(i)||'Suivi',bd=(i.bordereaux||[]).join(' ');
     const F=[['Titre',i.titre],['Client',i.nom_client],['Bordereau',bd],['Spark',(i.spark||[]).join(' ')],['Route',(i.routes||[]).join(' ')],['Détails',i.details]].concat(cm.map(c=>['Commentaire',c.texte]));
     const hit=F.find(f=>has(f[1]));if(!hit)return;seen.add(i.id);
     // l'extrait n'apparaît que si le mot est dans un texte que le titre et le sous-titre n'affichent pas déjà
@@ -8464,12 +8466,12 @@ async function mobSuiviLoad() {
 }
 const mobSvN = k => (MOB.sv || []).filter(i => !i.archive && i.etat === k).length;
 function mobSvBubbles() { return [['A_FAIRE', 'o'], ['EN_COURS', 'b'], ['BLOQUE', 'r']].map(x => { const n = mobSvN(x[0]); return n > 0 ? '<i class="msb ' + x[1] + '">' + n + '</i>' : ''; }).join(''); }
-function mobSvName(i) { return i.titre || (i.bordereaux || [])[0] || i.nom_client || 'Suivi'; }
+function mobSvName(i) { return i.titre || (i.bordereaux || [])[0] || i.nom_client || (i.spark || [])[0] || (i.routes || [])[0] || String(i.details || '').trim().split('\n')[0].slice(0, 50) || 'Suivi'; }
 function mobSvCan(i) { try { return !!svApi.can(i); } catch (e) { return false; } }
 // v4.330 : cases regroupées par partenaire, une ligne entre chaque groupe
 function mobSvGrp(a) { const m = new Map(); a.forEach(i => { const k = svApi.names(i); if (!m.has(k)) m.set(k, []); m.get(k).push(i); }); return [...m.keys()].sort((x, y) => !x ? 1 : !y ? -1 : x.localeCompare(y, 'fr')).map(k => m.get(k).map(mobSvCard).join('')).join('<div class="msvsep"></div>'); }
 function mobSvCard(i) {
-  const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], tit = i.titre || i.nom_client || (i.bordereaux || [])[0] || (i.spark || [])[0] || 'Suivi';
+  const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], tit = mobSvName(i);
   // v4.326 : titre et routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
   const refs = (i.bordereaux || []).slice(0, 3).concat((i.spark || []).slice(0, 2)).filter(Boolean).join(' · '), cli = i.nom_client && i.nom_client !== tit ? i.nom_client : '', rt = (i.routes || []).join(' · ');
   let la = null, pn = ''; try { la = svApi.last ? svApi.last(i) : null; } catch (e) {} try { pn = svApi.names ? svApi.names(i) : ''; } catch (e) {}
