@@ -139,7 +139,7 @@
   const links = (it, cls) => it.l.length ? '<span class="' + cls + '">' + it.l.map(y => '<a href="' + esc(y.u) + '" target="_blank" rel="noopener noreferrer" draggable="false">' + IC.open + '<em>' + esc(y.n || host(y.u)) + '</em></a>').join('') + '</span>' : '';
   const rmI = k => { try { return k && window.rmIcons ? window.rmIcons.svg(k) : ''; } catch (e) { return ''; } };
   const card = it => '<div class="rmi mv tdli" tabindex="0" draggable="true" data-id="' + esc(it.id) + '"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + links(it, 'tdll') + '<small class="tdlr">' + recLabel(it) + '</small>' +
-    '<span class="rmo"><button type="button" data-p="top" title="Mettre en haut de la liste" aria-label="Mettre en haut de la liste">▲</button><button type="button" data-p="bot" title="Mettre en bas de la liste" aria-label="Mettre en bas de la liste">▼</button></span></div>';
+    '<span class="rmo"><button type="button" data-e="1" title="Modifier ce todo" aria-label="Modifier ce todo">' + IC.pencil + '</button><button type="button" data-p="top" title="Mettre en haut de la liste" aria-label="Mettre en haut de la liste">▲</button><button type="button" data-p="bot" title="Mettre en bas de la liste" aria-label="Mettre en bas de la liste">▼</button></span></div>';
   MOB_IC.mytodo = '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8.5 13 2.5 2.5 4.5-5"/>';
   const EMPTY = {todo: 'Rien à faire', doing: 'Rien en cours', done: 'Rien de terminé'};
   const dayTitle = () => new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
@@ -153,6 +153,7 @@
       if (e.target.closest('a')) return;
       const c = e.target.closest('.tdli'); if (!c) return;
       const p = e.target.closest('[data-p]'); if (p) return commit({k: p.dataset.p, id: c.dataset.id});
+      if (e.target.closest('[data-e]')) return edit(c.dataset.id, '');   // v4.329 : crayon = modifier directement
       open('view', c.dataset.id);
     });
     h.addEventListener('keydown', e => { if (e.target.classList.contains('tdli') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open('view', e.target.dataset.id); } });
@@ -318,7 +319,7 @@
     return mobHead('', false) + '<div class="mbody tdlmob"><div class="mptr"><h2 class="mpt">Todo List</h2><button type="button" class="mall mdk" data-t="man">Gérer</button></div>' +
       '<div class="tdltabs">' + COLS.map(([k, l]) => '<button type="button" data-t="tab" data-v="' + k + '" data-st="' + k + '" class="' + (mtab === k ? 'on' : '') + '">' + l + ' <b>' + by(k).length + '</b></button>').join('') + '</div>' +
       (by(mtab).map(it => '<div class="tdlc" data-st="' + mtab + '" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="see"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + '<small>' + recLabel(it) + '</small></button>' + links(it, 'tdll') +
-        '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button></div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') +
+        '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="edit" aria-label="Modifier ce todo" title="Modifier">' + IC.pencil + '</button><button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button></div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') +
       '<button type="button" class="tdlplus" data-t="new">+ Nouveau todo</button></div>';
   };
   document.addEventListener('click', e => {
@@ -328,6 +329,7 @@
     else if (t === 'man') open('list');
     else if (t === 'new') edit(null, '');
     else if (t === 'see') open('view', id);
+    else if (t === 'edit') edit(id, '');
     else if (t === 'go') commit({k: 'state', id, s: b.dataset.v, day: today()});
     else if (t === 'top' || t === 'bot') commit({k: t, id});
   });
@@ -364,7 +366,7 @@ html body #app #nav .mod .mi .tdbub i.o{background:#ff8a1f}html body #app #nav .
 .tdlg .rmc[data-st=doing]{--rc:47,111,222}
 .tdlg .tdli{cursor:grab}.tdlg .tdli.drg{opacity:.45}
 .tdli>b{display:block;overflow-wrap:anywhere}
-.tdlg .rmi.mv.tdli{padding-right:68px!important}.tdlg .tdli .rmo{flex-direction:row;bottom:auto}
+.tdlg .rmi.mv.tdli{padding-right:100px!important}.tdlg .tdli .rmo button svg{width:15px;height:15px;vertical-align:middle}.tdlg .tdli .rmo{flex-direction:row;bottom:auto}
 .tdlx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px;font-size:var(--fs);opacity:.85}
 .tdll{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.tdll.col{flex-direction:column;align-items:flex-start}
 .tdll a{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--bg);font-size:var(--fs)}
@@ -407,7 +409,7 @@ html:root:root:root:root #mob .tdltabs button.on[data-st=done]{background:#14a67
 #mob .tdlc .tdll a{font-size:16px;padding:6px 11px}
 .tdlb{display:flex;gap:6px;margin-top:10px}
 html:root:root:root:root #mob .tdlb button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line)!important;background:rgba(128,138,158,.14)!important;color:var(--ink)!important;font:600 16px var(--body)}
-html:root:root:root:root #mob .tdlb button.ar{flex:0 0 46px}
+html:root:root:root:root #mob .tdlb button.ar{flex:0 0 46px}html:root:root:root:root #mob .tdlb button.ar svg{width:20px;height:20px;vertical-align:middle}
 html:root:root:root:root #mob .tdlplus{width:100%;min-height:52px;border-radius:14px;border:1px dashed var(--line)!important;background:none!important;color:var(--ink)!important;font:600 18px var(--body);margin-top:4px}
 `;
   document.head.appendChild(st);
