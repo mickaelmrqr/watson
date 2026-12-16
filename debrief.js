@@ -481,7 +481,7 @@ const CD = (() => {
 
 const DBF = (() => {
 'use strict';
-const CSS = "/* Debrief > Analyse : même habillage que le reste de Watson (variables, .s .p .card .grid .tag .modal .sheet .seg2 viennent de l'application) */\n.dbfhost{display:block;--dbo:255,138,31}\n.dbf-off{background:#fff;color:#1a1a1a;text-align:left}\n.dbf-off table{background:#fff!important;border-radius:0!important;overflow:visible!important;width:auto}\n.dbf-off tr:hover td{background:transparent!important}\n.dbf .mu{color:var(--mut);font-size:var(--fs);font-weight:400}\n.dbf .dbf-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}\n.dbf .dbf-tools .seg2,.dbf .dbf-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf select,.dbf .seuils input{width:auto}\n.dbf .dbf-r label{margin:0}\n.dbf .dbf-r select{padding:9px 12px}\n.dbf .stk{position:sticky;top:0;z-index:6}\n.dbf .cubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:2px 0 12px;background:var(--panel)}\n.dbf .cube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px 9px 18px;color:var(--ink);font:inherit;cursor:pointer;transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s}\n.dbf .cube:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rail)}\n.dbf .cube:hover{transform:translateY(-3px);border-color:var(--bd2);background:var(--hov);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .cube .l{font-size:var(--fs);color:var(--mut);line-height:1.25}\n.dbf .cube .n{font:700 var(--fs-t) var(--disp);color:var(--hi)}\n.dbf .cube.ok{--rail:var(--green)}.dbf .cube.wn{--rail:rgb(var(--dbo))}.dbf .cube.ko{--rail:var(--red)}.dbf .cube.dbnt{--rail:var(--blue)}\n.dbf .zone{margin:0 0 20px;scroll-margin-top:90px}\n.dbf .zh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}\n.dbf .zh h2{display:flex;align-items:center;gap:9px;margin:0;font:700 var(--fs-t)/1.2 var(--disp);color:var(--hi)}\n.dbf .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf .dbic{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:rgba(var(--dbo),.16);color:rgb(var(--dbo))}\n.dbf svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.dbf .dbic svg{width:19px;height:19px}\n.dbf .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}\n.dbf .empty{padding:18px 0}\n.dbf .banner{border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;background:var(--panel);padding:10px 14px;margin:0 0 10px;font-size:var(--fs)}\n.dbf .banner.bad{border-left-color:var(--red)}.dbf .banner.ok{border-left-color:var(--green)}.dbf .banner.wn,.dbf .partial{border-left-color:rgb(var(--dbo))}\n.dbf .partial{border:1px solid var(--line);border-left:6px solid rgb(var(--dbo));border-radius:10px;padding:8px 14px;margin:0 0 10px;font-size:var(--fs);color:var(--mut)}\n.dbf .drop{border:1.5px dashed var(--bd3);border-radius:14px;background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;transition:border-color .18s,background .18s}\n.dbf .drop p{margin:0}.dbf .drop.over{border-color:var(--blue);background:var(--hov)}\n.dbf .ftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}\n.dbf .ftiles .card{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;cursor:default;--rail:var(--line)}\n.dbf .ftiles .card.on{--rail:var(--green)}\n.dbf .ftiles .dbok{width:24px;height:24px;color:var(--green);stroke-width:3}\n.dbf .filelist{list-style:none;padding:0;margin:12px 0 0}\n.dbf .filelist li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}\n.dbf .filelist .fn{flex:1;min-width:180px}\n.dbf .card{--rail:rgb(var(--dbo));gap:3px}\n.dbf .card.s-conf{--rail:var(--red)}.dbf .card.s-chk{--rail:#e8b30c}.dbf .card.green{--rail:var(--green)}.dbf .card.red{--rail:var(--red)}.dbf .card.blue{--rail:var(--blue)}\n.dbf .card.excused{--rail:var(--line);opacity:.62}.dbf .card.excused:hover{opacity:.9}\n.dbf .card.still{cursor:default}.dbf .card.still:hover{transform:none}\n.dbf .card .name{white-space:normal;overflow-wrap:anywhere}\n.dbf .card .rcat span,.card.dbfc .rcat span{color:#fff;opacity:.95}\n.dbf .card.excused .rcat span{color:var(--ink)}\n.dbf .card .r2{flex-wrap:wrap;gap:6px;margin-top:6px}\n.dbf .card .m{margin:0}\n.dbf .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}\n.dbf .tag,.dbfm .tag{display:inline-flex;align-items:center;gap:5px}\n.dbf .tag.wn,.dbfm .tag.wn{background:rgba(255,150,60,.2);color:#ffb27a}\nhtml[data-theme=light] .dbf .tag.wn,html[data-theme=light] .dbfm .tag.wn{color:#B45309}\n.dbf .nbtn{cursor:pointer}.dbf .nbtn.g{color:var(--green);border-color:var(--green)}\n.dbf .nbtn svg{width:15px;height:15px}\n.dbf .usernote{align-self:flex-start;max-width:100%;border-radius:10px;padding:4px 11px;background:rgba(var(--dbo),.14);border:1px solid rgba(var(--dbo),.38);font-size:var(--fs);overflow-wrap:anywhere}\n.dbf .mono{font-variant-numeric:tabular-nums}\n.dbf a.hl,.dbfm a.hl{color:#9cc3ff;font-weight:700;text-decoration:none}.dbf a.hl:hover,.dbfm a.hl:hover{text-decoration:underline}\nhtml[data-theme=light] .dbf a.hl,html[data-theme=light] .dbfm a.hl{color:#1D5FC4}\n.dbf .rn{border-top:1px solid var(--hair);padding:7px 0}.dbf .rn:first-of-type{border-top:0}\n.dbf .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}\n.dbf .tw table{background:var(--panel)}\n.dbf td,.dbf th{padding:9px 12px;font-size:var(--fs);vertical-align:top}\n.dbf th{color:var(--mut)}\n.dbf .rh{font:700 var(--fs-b) var(--disp);color:var(--hi);margin:16px 0 8px}\n.dbf .rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}\n.dbf .rtiles .card{cursor:default;gap:6px}.dbf .rtiles .card.on{--rail:var(--blue);border-color:var(--blue)}\n.dbf .rsec{display:flex;align-items:center;gap:9px;margin:20px 0 6px;font:700 var(--fs-b) var(--disp)}\n.dbf .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}\n.dbf .kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 20px;transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}\n.dbf .kpi:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:rgb(var(--dbo))}\n.dbf .kpi:hover{transform:translateY(-3px);border-color:var(--bd2);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .kpi b{font:700 26px/1.15 var(--disp);color:var(--hi)}.dbf .kpi.off{opacity:.65}.dbf .kpi.off:before{background:var(--line)}\n.dbf .kl{font-size:var(--fs);color:var(--mut);font-weight:700}\n.dbf .kd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}\n.dbf .dbdl{font-weight:700;white-space:nowrap;font-size:13px}.dbf .dbdl.ko{color:var(--red)}.dbf .dbdl.ok{color:var(--green)}.dbf .dbdl.dbnt{color:var(--mut)}\n.dbf .actl{margin:0;padding:0;list-style:none}.dbf .actl li{padding:8px 0;border-top:1px solid var(--hair)}.dbf .actl li:first-child{border-top:0}\n.dbf .lk{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(var(--dbo));text-underline-offset:3px}\n.dbf .chart{display:block;width:100%;max-width:820px;height:auto}\n.dbf .chart text{fill:var(--mut);stroke:none;font-size:12px}.dbf .chart text.v{fill:var(--hi);font-weight:700}\n.dbf .chart .gl{stroke:var(--line);stroke-width:1}.dbf .chart .ln{fill:none;stroke:rgb(var(--dbo));stroke-width:2.5}.dbf .chart .pt{fill:rgb(var(--dbo));stroke:none}\n.dbf .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}\n.dbf tr.pick{cursor:pointer}.dbf tr.sel td{background:rgba(58,140,255,.16)}\n.dbf .score{display:inline-block;min-width:36px;text-align:center;font-weight:700;border-radius:8px;padding:1px 7px;background:rgba(62,207,142,.18);color:var(--green)}\n.dbf .score.s2{background:rgba(255,150,60,.2);color:#ff9f43}.dbf .score.s3{background:rgba(255,80,80,.2);color:var(--red)}\n.dbf .seuils{display:grid;gap:8px;max-width:680px}.dbf .seuils label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0;color:var(--ink)}.dbf .seuils input{width:96px;flex:none}\n.dbf .expl{margin:0 0 8px;padding-left:18px}\n.dbfm .sheet.xw .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}\n.dbfm .det{grid-template-columns:130px 1fr}\n.dbfm textarea{min-height:84px;resize:vertical}\n.dbfm .nbox{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}.dbfm .nbox.g{border-color:var(--green)}\n.dbfm .mu{color:var(--mut);font-size:var(--fs)}\n.dbfm .tw{overflow:auto;border:1px solid var(--line);border-radius:10px}.dbfm td,.dbfm th{padding:7px 10px;font-size:var(--fs)}\n.dbfm .cma{flex-wrap:wrap;margin-top:16px}\n.dbfm .sheet .cma .s.dg,.dbfm .sheet .cma .s.dr,.dbfm .sheet .cma .s.do{border:0!important;color:#fff!important}\n.dbfm .sheet .cma .s.dg{background:#1c8f4e!important}.dbfm .sheet .cma .s.dg:hover{background:#167a41!important}\n.dbfm .sheet .cma .s.dr{background:#c4141d!important}.dbfm .sheet .cma .s.dr:hover{background:#a80f17!important}\n.dbfm .sheet .cma .s.do{background:#c97700!important}.dbfm .sheet .cma .s.do:hover{background:#aa6400!important}\n.dbfm .rrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}\n.dbfm .chkl{display:flex;gap:9px;align-items:flex-start;margin:8px 0 0;color:var(--ink)}.dbfm .chkl input{width:20px;height:20px;padding:0;flex:none}\n.dbfm .banner{border:1px solid var(--line);border-left:6px solid rgb(255,138,31);border-radius:10px;padding:9px 13px;margin-top:10px;font-size:var(--fs)}\n.dbfm .status{margin-top:8px;font-size:var(--fs);color:var(--mut)}\n@media (max-width:980px){.dbf .split{grid-template-columns:minmax(0,1fr)}}\n@media (max-width:700px){.dbfm .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr)}.dbf .cubes{grid-template-columns:repeat(3,minmax(0,1fr))}.dbf .cube{flex-direction:column;align-items:flex-start;gap:0;padding:7px 8px 7px 13px}.dbf .stk{position:static}}\n.dbf .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}\n.dbf .rfilt{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 12px}.dbf .rfilt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}\n.dbf .card .qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dbf .card .qa .s{flex:1 1 auto;border:0!important;color:#fff!important;min-height:34px}\n.dbf .card .qa .s.dg{background:#1c8f4e!important}.dbf .card .qa .s.dg:hover{background:#167a41!important}.dbf .card .qa .s.dr{background:#c4141d!important}.dbf .card .qa .s.dr:hover{background:#a80f17!important}\n.dbf .card .qa .s.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px currentColor!important}\n\n/* v4.285 : routes plus grandes */\n.dbfhost .card .rcat{width:40px}.dbfhost .card .rcat span{font-size:14px;width:2.4em}.dbfhost .card.hascat{padding-left:54px}.dbfhost .card.hascat:before{width:40px}.dbfhost .card.hascat:hover:before{width:43px}html[data-dense=\"1\"] .dbfhost .card.hascat{padding-left:50px}html[data-ultra=\"1\"] .dbfhost .card.hascat{padding-left:46px}\n\n/* v4.299 : barre du haut regroupée (onglets + journée, puis barre d'actions) */\n.dbf .dbf-act{flex:1 1 100%;width:100%;box-sizing:border-box}\n.dbf .dbf-day{display:flex;align-items:center;gap:8px}\n.dbf .dbf-day label{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--mut);font-size:var(--fs)}\n.dbf .dbf-day select{padding:8px 12px;min-width:200px}\n.dbf .bi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}\n.dbf .dbf-act{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;margin:0 0 12px}\n.dbf .dbf-left{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-width:0}.dbf .dbf-info{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 180px}\n.dbf .dbf-info>span:last-child{min-width:0}\n.dbf .dbf-info b{display:block;font-size:var(--fs);color:var(--hi);font-weight:700}\n.dbf .dbf-info small{display:block;color:var(--mut);font-size:calc(var(--fs) - 1px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.dbf .dbf-info .dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none;box-shadow:0 0 0 4px rgba(127,127,127,.16)}\n.dbf .dbf-info .dot.ok{background:var(--green);box-shadow:0 0 0 4px rgba(47,179,107,.18)}\n.dbf .dbf-info .dot.wn{background:rgb(var(--dbo));box-shadow:0 0 0 4px rgba(var(--dbo),.22)}\n.dbf .dbf-view{display:inline-flex;gap:4px;justify-self:center}\n.dbf .dbf-view button,.dbf .dbf-btns>button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}\n.dbf .dbf-btns{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}\n.dbf .dbf-btns>button[aria-pressed=\"true\"]{border-color:var(--blue)}\n.dbf .dbf-more{position:relative}\n.dbf .dbf-more .dbf-mb{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;min-width:40px}\n.dbf .dbf-more .dbf-mb .bi{width:18px;height:18px}\n.dbf .dbf-more .dbf-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:250px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:6px}\n.dbf .dbf-more.on .dbf-menu{display:block;animation:dbfMn .14s ease}\n#dbfHead button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}#dbfHead .bi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#dbfHead button[aria-pressed=\"true\"]{border-color:var(--blue)}\n.dbfm#overlay .dbfm .cma .dbfm .mgrid.go{animation:dbfGo .22s ease}@keyframes dbfGo{from{opacity:0;transform:translateX(14px)}}\n@keyframes dbfMn{from{opacity:0;transform:translateY(-4px)}}\n.dbf .dbf-menu button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--ink);font:inherit;font-size:var(--fs);text-align:left;cursor:pointer}\n.dbf .dbf-menu button:hover{background:var(--hov)}\n.dbf .dbf-menu button.dg{color:var(--red)}\n@media (max-width:1080px){.dbf .dbf-act{grid-template-columns:1fr auto}.dbf .dbf-btns{grid-column:1/-1;justify-content:flex-start}}\n@media (max-width:640px){.dbf .dbf-act{grid-template-columns:1fr}.dbf .dbf-view{justify-self:start}}\n/* v4.299 : fenêtre d'une anomalie plus large */\n.dbfm#overlay .sheet{max-width:1180px;width:96vw}\n.dbfm#overlay .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr) 360px;gap:22px}\n.dbfm#overlay .det{grid-template-columns:180px 1fr}\n.dbfm#overlay .tw{max-height:380px!important}\n.dbfm#overlay textarea{min-height:90px}\n@media (max-width:760px){.dbfm#overlay .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr)}.dbfm#overlay .det{grid-template-columns:120px 1fr}}\n\n.dbfm .sheet.geo{max-width:1040px;width:96vw}\n.dbfm .groute{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden}\n.dbfm .ghead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:100%;padding:11px 14px;background:var(--panel);border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}\n.dbfm .ghead:hover{background:var(--hov)}\n.dbfm .ghead b{min-width:72px;color:var(--hi)}\n.dbfm .gtags{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}\n.dbfm .gbody{padding:10px 14px 14px;border-top:1px solid var(--line)}\n.dbfm .gsub{margin:12px 0 6px}\n.dbfm tr[data-gid]{cursor:pointer}\n.dbfm tr[data-gid]:hover td{background:var(--hov)}\n.dbfm #g-body .banner{margin:8px 0 0}\n.dbfm #g-body .banner.wn{border-left-color:rgb(255,138,31)}\n";
+const CSS = "/* Debrief > Analyse : même habillage que le reste de Watson (variables, .s .p .card .grid .tag .modal .sheet .seg2 viennent de l'application) */\n.dbfhost{display:block;--dbo:255,138,31}\n.dbf-off{background:#fff;color:#1a1a1a;text-align:left}\n.dbf-off table{background:#fff!important;border-radius:0!important;overflow:visible!important;width:auto}\n.dbf-off tr:hover td{background:transparent!important}\n.dbf .mu{color:var(--mut);font-size:var(--fs);font-weight:400}\n.dbf .dbf-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}\n.dbf .dbf-tools .seg2,.dbf .dbf-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf select,.dbf .seuils input{width:auto}\n.dbf .dbf-r label{margin:0}\n.dbf .dbf-r select{padding:9px 12px}\n.dbf .stk{position:sticky;top:0;z-index:6}\n.dbf .cubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:2px 0 12px;background:var(--panel)}\n.dbf .cube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px 9px 18px;color:var(--ink);font:inherit;cursor:pointer;transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s}\n.dbf .cube:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rail)}\n.dbf .cube:hover{transform:translateY(-3px);border-color:var(--bd2);background:var(--hov);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .cube .l{font-size:var(--fs);color:var(--mut);line-height:1.25}\n.dbf .cube .n{font:700 var(--fs-t) var(--disp);color:var(--hi)}\n.dbf .cube.ok{--rail:var(--green)}.dbf .cube.wn{--rail:rgb(var(--dbo))}.dbf .cube.ko{--rail:var(--red)}.dbf .cube.dbnt{--rail:var(--blue)}\n.dbf .zone{margin:0 0 20px;scroll-margin-top:90px}\n.dbf .zh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}\n.dbf .zh h2{display:flex;align-items:center;gap:9px;margin:0;font:700 var(--fs-t)/1.2 var(--disp);color:var(--hi)}\n.dbf .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.dbf .dbic{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:rgba(var(--dbo),.16);color:rgb(var(--dbo))}\n.dbf svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.dbf .dbic svg{width:19px;height:19px}\n.dbf .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}\n.dbf .empty{padding:18px 0}\n.dbf .banner{border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;background:var(--panel);padding:10px 14px;margin:0 0 10px;font-size:var(--fs)}\n.dbf .banner.bad{border-left-color:var(--red)}.dbf .banner.ok{border-left-color:var(--green)}.dbf .banner.wn,.dbf .partial{border-left-color:rgb(var(--dbo))}\n.dbf .partial{border:1px solid var(--line);border-left:6px solid rgb(var(--dbo));border-radius:10px;padding:8px 14px;margin:0 0 10px;font-size:var(--fs);color:var(--mut)}\n.dbf .drop{border:1.5px dashed var(--bd3);border-radius:14px;background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;transition:border-color .18s,background .18s}\n.dbf .drop p{margin:0}.dbf .drop.over{border-color:var(--blue);background:var(--hov)}\n.dbf .ftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}\n.dbf .ftiles .card{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;cursor:default;--rail:var(--line)}\n.dbf .ftiles .card.on{--rail:var(--green)}\n.dbf .ftiles .dbok{width:24px;height:24px;color:var(--green);stroke-width:3}\n.dbf .filelist{list-style:none;padding:0;margin:12px 0 0}\n.dbf .filelist li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}\n.dbf .filelist .fn{flex:1;min-width:180px}\n.dbf .card{--rail:rgb(var(--dbo));gap:3px}\n.dbf .card.s-conf{--rail:var(--red)}.dbf .card.s-chk{--rail:#e8b30c}.dbf .card.green{--rail:var(--green)}.dbf .card.red{--rail:var(--red)}.dbf .card.blue{--rail:var(--blue)}\n.dbf .card.excused{--rail:var(--line);opacity:.62}.dbf .card.excused:hover{opacity:.9}\n.dbf .card.still{cursor:default}.dbf .card.still:hover{transform:none}\n.dbf .card .name{white-space:normal;overflow-wrap:anywhere}\n.dbf .card .rcat span,.card.dbfc .rcat span{color:#fff;opacity:.95}\n.dbf .card.excused .rcat span{color:var(--ink)}\n.dbf .card .r2{flex-wrap:wrap;gap:6px;margin-top:6px}\n.dbf .card .m{margin:0}\n.dbf .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}\n.dbf .tag,.dbfm .tag{display:inline-flex;align-items:center;gap:5px}\n.dbf .tag.wn,.dbfm .tag.wn{background:rgba(255,150,60,.2);color:#ffb27a}\nhtml[data-theme=light] .dbf .tag.wn,html[data-theme=light] .dbfm .tag.wn{color:#B45309}\n.dbf .nbtn{cursor:pointer}.dbf .nbtn.g{color:var(--green);border-color:var(--green)}\n.dbf .nbtn svg{width:15px;height:15px}\n.dbf .usernote{align-self:flex-start;max-width:100%;border-radius:10px;padding:4px 11px;background:rgba(var(--dbo),.14);border:1px solid rgba(var(--dbo),.38);font-size:var(--fs);overflow-wrap:anywhere}\n.dbf .mono{font-variant-numeric:tabular-nums}\n.dbf a.hl,.dbfm a.hl{color:#9cc3ff;font-weight:700;text-decoration:none}.dbf a.hl:hover,.dbfm a.hl:hover{text-decoration:underline}\nhtml[data-theme=light] .dbf a.hl,html[data-theme=light] .dbfm a.hl{color:#1D5FC4}\n.dbf .rn{border-top:1px solid var(--hair);padding:7px 0}.dbf .rn:first-of-type{border-top:0}\n.dbf .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}\n.dbf .tw table{background:var(--panel)}\n.dbf td,.dbf th{padding:9px 12px;font-size:var(--fs);vertical-align:top}\n.dbf th{color:var(--mut)}\n.dbf .rh{font:700 var(--fs-b) var(--disp);color:var(--hi);margin:16px 0 8px}\n.dbf .rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}\n.dbf .rtiles .card{cursor:default;gap:6px}.dbf .rtiles .card.on{--rail:var(--blue);border-color:var(--blue)}\n.dbf .rsec{display:flex;align-items:center;gap:9px;margin:20px 0 6px;font:700 var(--fs-b) var(--disp)}\n.dbf .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}\n.dbf .kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 20px;transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}\n.dbf .kpi:before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:rgb(var(--dbo))}\n.dbf .kpi:hover{transform:translateY(-3px);border-color:var(--bd2);box-shadow:0 10px 26px rgba(0,0,0,.28)}\n.dbf .kpi b{font:700 26px/1.15 var(--disp);color:var(--hi)}.dbf .kpi.off{opacity:.65}.dbf .kpi.off:before{background:var(--line)}\n.dbf .kl{font-size:var(--fs);color:var(--mut);font-weight:700}\n.dbf .kd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}\n.dbf .dbdl{font-weight:700;white-space:nowrap;font-size:13px}.dbf .dbdl.ko{color:var(--red)}.dbf .dbdl.ok{color:var(--green)}.dbf .dbdl.dbnt{color:var(--mut)}\n.dbf .actl{margin:0;padding:0;list-style:none}.dbf .actl li{padding:8px 0;border-top:1px solid var(--hair)}.dbf .actl li:first-child{border-top:0}\n.dbf .lk{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(var(--dbo));text-underline-offset:3px}\n.dbf .chart{display:block;width:100%;max-width:820px;height:auto}\n.dbf .chart text{fill:var(--mut);stroke:none;font-size:12px}.dbf .chart text.v{fill:var(--hi);font-weight:700}\n.dbf .chart .gl{stroke:var(--line);stroke-width:1}.dbf .chart .ln{fill:none;stroke:rgb(var(--dbo));stroke-width:2.5}.dbf .chart .pt{fill:rgb(var(--dbo));stroke:none}\n.dbf .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}\n.dbf tr.pick{cursor:pointer}.dbf tr.sel td{background:rgba(58,140,255,.16)}\n.dbf .score{display:inline-block;min-width:36px;text-align:center;font-weight:700;border-radius:8px;padding:1px 7px;background:rgba(62,207,142,.18);color:var(--green)}\n.dbf .score.s2{background:rgba(255,150,60,.2);color:#ff9f43}.dbf .score.s3{background:rgba(255,80,80,.2);color:var(--red)}\n.dbf .seuils{display:grid;gap:8px;max-width:680px}.dbf .seuils label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0;color:var(--ink)}.dbf .seuils input{width:96px;flex:none}\n.dbf .expl{margin:0 0 8px;padding-left:18px}\n.dbfm .sheet.xw .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}\n.dbfm .det{grid-template-columns:130px 1fr}\n.dbfm textarea{min-height:84px;resize:vertical}\n.dbfm .nbox{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;background:var(--bg)}.dbfm .nbox.g{border-color:var(--green)}\n.dbfm .mu{color:var(--mut);font-size:var(--fs)}\n.dbfm .tw{overflow:auto;border:1px solid var(--line);border-radius:10px}.dbfm td,.dbfm th{padding:7px 10px;font-size:var(--fs)}\n.dbfm .cma{flex-wrap:wrap;margin-top:16px}\n.dbfm .sheet .cma .s.dg,.dbfm .sheet .cma .s.dr,.dbfm .sheet .cma .s.do{border:0!important;color:#fff!important}\n.dbfm .sheet .cma .s.dg{background:#1c8f4e!important}.dbfm .sheet .cma .s.dg:hover{background:#167a41!important}\n.dbfm .sheet .cma .s.dr{background:#c4141d!important}.dbfm .sheet .cma .s.dr:hover{background:#a80f17!important}\n.dbfm .sheet .cma .s.do{background:#c97700!important}.dbfm .sheet .cma .s.do:hover{background:#aa6400!important}\n.dbfm .rrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}\n.dbfm .chkl{display:flex;gap:9px;align-items:flex-start;margin:8px 0 0;color:var(--ink)}.dbfm .chkl input{width:20px;height:20px;padding:0;flex:none}\n.dbfm .banner{border:1px solid var(--line);border-left:6px solid rgb(255,138,31);border-radius:10px;padding:9px 13px;margin-top:10px;font-size:var(--fs)}\n.dbfm .status{margin-top:8px;font-size:var(--fs);color:var(--mut)}\n@media (max-width:980px){.dbf .split{grid-template-columns:minmax(0,1fr)}}\n@media (max-width:700px){.dbfm .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr)}.dbf .cubes{grid-template-columns:repeat(3,minmax(0,1fr))}.dbf .cube{flex-direction:column;align-items:flex-start;gap:0;padding:7px 8px 7px 13px}.dbf .stk{position:static}}\n.dbf .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}\n.dbf .rfilt{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 12px}.dbf .rfilt label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}\n.dbf .card .qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dbf .card .qa .s{flex:1 1 auto;border:0!important;color:#fff!important;min-height:34px}\n.dbf .card .qa .s.dg{background:#1c8f4e!important}.dbf .card .qa .s.dg:hover{background:#167a41!important}.dbf .card .qa .s.dr{background:#c4141d!important}.dbf .card .qa .s.dr:hover{background:#a80f17!important}\n.dbf .card .qa .s.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px currentColor!important}\n\n/* v4.285 : routes plus grandes */\n.dbfhost .card .rcat{width:40px}.dbfhost .card .rcat span{font-size:14px;width:2.4em}.dbfhost .card.hascat{padding-left:54px}.dbfhost .card.hascat:before{width:40px}.dbfhost .card.hascat:hover:before{width:43px}html[data-dense=\"1\"] .dbfhost .card.hascat{padding-left:50px}html[data-ultra=\"1\"] .dbfhost .card.hascat{padding-left:46px}\n\n/* v4.299 : barre du haut regroupée (onglets + journée, puis barre d'actions) */\n.dbf .dbf-act{flex:1 1 100%;width:100%;box-sizing:border-box}\n.dbf .dbf-day{display:flex;align-items:center;gap:8px}\n.dbf .dbf-day label{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--mut);font-size:var(--fs)}\n.dbf .dbf-day select{padding:8px 12px;min-width:200px}\n.dbf .bi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}\n.dbf .dbf-act{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;margin:0 0 12px}\n.dbf .dbf-left{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-width:0}.dbf .dbf-info{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 180px}\n.dbf .dbf-info>span:last-child{min-width:0}\n.dbf .dbf-info b{display:block;font-size:var(--fs);color:var(--hi);font-weight:700}\n.dbf .dbf-info small{display:block;color:var(--mut);font-size:calc(var(--fs) - 1px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.dbf .dbf-info .dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none;box-shadow:0 0 0 4px rgba(127,127,127,.16)}\n.dbf .dbf-info .dot.ok{background:var(--green);box-shadow:0 0 0 4px rgba(47,179,107,.18)}\n.dbf .dbf-info .dot.wn{background:rgb(var(--dbo));box-shadow:0 0 0 4px rgba(var(--dbo),.22)}\n.dbf .dbf-view{display:inline-flex;gap:4px;justify-self:center}\n.dbf .dbf-view button,.dbf .dbf-btns>button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}\n.dbf .dbf-btns{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}\n.dbf .dbf-btns>button[aria-pressed=\"true\"]{border-color:var(--blue)}\n.dbf .dbf-more{position:relative}\n.dbf .dbf-more .dbf-mb{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;min-width:40px}\n.dbf .dbf-more .dbf-mb .bi{width:18px;height:18px}\n.dbf .dbf-more .dbf-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:250px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:6px}\n.dbf .dbf-more.on .dbf-menu{display:block;animation:dbfMn .14s ease}\n#dbfHead button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}#dbfHead .bi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#dbfHead button[aria-pressed=\"true\"]{border-color:var(--blue)}\n.dbfm#overlay .dbfm .cma .dbfm .mgrid.go{animation:dbfGo .22s ease}@keyframes dbfGo{from{opacity:0;transform:translateX(14px)}}\n@keyframes dbfMn{from{opacity:0;transform:translateY(-4px)}}\n.dbf .dbf-menu button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--ink);font:inherit;font-size:var(--fs);text-align:left;cursor:pointer}\n.dbf .dbf-menu button:hover{background:var(--hov)}\n.dbf .dbf-menu button.dg{color:var(--red)}\n@media (max-width:1080px){.dbf .dbf-act{grid-template-columns:1fr auto}.dbf .dbf-btns{grid-column:1/-1;justify-content:flex-start}}\n@media (max-width:640px){.dbf .dbf-act{grid-template-columns:1fr}.dbf .dbf-view{justify-self:start}}\n/* v4.299 : fenêtre d'une anomalie plus large */\n.dbfm#overlay .sheet{max-width:1180px;width:96vw}\n.dbfm#overlay .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr) 360px;gap:22px}\n.dbfm#overlay .det{grid-template-columns:180px 1fr}\n.dbfm#overlay .tw{max-height:380px!important}\n.dbfm#overlay textarea{min-height:90px}\n@media (max-width:760px){.dbfm#overlay .sheet.xw .mgrid{grid-template-columns:minmax(0,1fr)}.dbfm#overlay .det{grid-template-columns:120px 1fr}}\n\n.dbfm .sheet.geo{max-width:1040px;width:96vw}\n.dbfm .groute{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden}\n.dbfm .ghead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:100%;padding:11px 14px;background:var(--panel);border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}\n.dbfm .ghead:hover{background:var(--hov)}\n.dbfm .ghead b{min-width:72px;color:var(--hi)}\n.dbfm .gtags{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}\n.dbfm .gbody{padding:10px 14px 14px;border-top:1px solid var(--line)}\n.dbfm .gsub{margin:12px 0 6px}\n.dbfm .glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start;margin-top:8px}\n.dbfm .glist .groute{margin-top:0;min-width:0}\n.dbfm .glist .groute.on{grid-column:1/-1}\n.dbfm .glist .groute.got{border-left:4px solid var(--green)}\n.dbfm .glist .ghead{flex-wrap:nowrap;justify-content:space-between;gap:6px;padding:11px 10px}\n.dbfm .glist .ghead b{min-width:0;white-space:nowrap}\n.dbfm .gn{font-weight:800;font-size:16px}\n.dbfm tr[data-gid]{cursor:pointer}\n.dbfm tr[data-gid]:hover td{background:var(--hov)}\n.dbfm #g-body .banner{margin:8px 0 0}\n.dbfm #g-body .banner.wn{border-left-color:rgb(255,138,31)}\n";
 var LS='watson.dbf.decisions'+(window.ME&&ME.agence&&ME.agence!=='ag0001'?'.'+ME.agence:'');
 var TG={ko:'u',ok:'ok',wn:'wn',nt:'',cp:'go'}, lastA=null, host=null, root=null, lhost=null, layer=null, mode='import', dayDate='', daySt={}, stash=null;
 var LIV=null, IDX=null, SET={}, idxBusy=false, tab='anom', headEl=null, saveT=null;
@@ -526,6 +526,7 @@ var DIC={
  rte:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
  note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ fnh:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="16.6" r=".7"/>',
  pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  odd:'<path d="M4 12h11"/><path d="M11 7l5 5-5 5"/><path d="M20 5v14"/>',
@@ -552,7 +553,8 @@ var SECTIONS=[
  {type:'AUTH',ic:'mail',title:'Dépôt BAL',desc:'Livraisons dont la mention est « AS AUTHORISED BY CONSIGNEE » ou « AS AUTHORISED BY SHIPPER ».',cols:['route','customer','phone','bord','cmt','st']},
  {type:'TW',ic:'clock',title:'Hors TW',desc:'',cols:['route','customer','address','cp','tw','cmt','st']},
  {type:'GEO',ic:'pin',title:'Géoloc KO',desc:'',cols:['route','customer','address','cp','cmt','st']},
- {type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
+ {type:'FNH',ic:'fnh',title:'Faux NH',desc:'NH à plus de 750 m de l\'adresse, suivi d\'un dépôt en relais (HN) dans les 15 minutes, d\'après les fichiers Map View.',cols:['route','customer','address','bord','nhhn','gap','cmt','st']},
+{type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA…) de l\'export DEL Exceptions.',cols:['route','customer','address','cp','bord','why','cmt','st']},
  {type:'HOR',ic:'clock',title:'Pauses',desc:'Onglet Route Status du Rapport de Debrief : moins de 29 min de pause pour au moins 6 h de présence.',cols:['route','why','det','cmt','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
@@ -568,7 +570,9 @@ var CV={
  address:['Adresse',function(a){return a.address;}],
  bord:['Bordereau (HWB)',function(a){return a.bordereau||(a.hwbs||[]).join(', ');}],
  sig:['Signataire',function(a){return a.signataire||'';}],
- cp:['Checkpoint',function(a){return a.checkpoint;}],
+ cp:['Checkpoint',function(a){return a.checkpoint+(estFaux(a)?' · Faux NH':'');}],
+ nhhn:['NH → HN',function(a){return a.nhTime?a.nhTime+' → '+a.time+' ('+(a.delta?a.delta+' min':'même minute')+')':'';}],
+ gap:['Écart NH',function(a){return a.ecart!=null?geoTxt(a.ecart):'';}],
  tw:['Écart TW',function(a){return a.twDiff||'';}],
  phone:['Téléphone',function(a){return a.phone||'';}],
  rem:['Mention',function(a){return a.signataire||'';}],
@@ -579,8 +583,8 @@ var CV={
  status:['Statut',function(a){var s=dec(a).status;return s==='confirmed'?'Confirmée':(s==='check'?'À vérifier':'À statuer');}],
  cmt:['Commentaire',function(a){return dec(a).comment||'';}]
 };
-var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','bord','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],HOR:['route','partner','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
-var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],PRAU:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],HOR:['route','why','det','cmt'],ROUTEA:['route','lines','cmt']};
+var XCOLS={FNH:['route','partner','customer','address','bord','nhhn','gap','status','cmt'],DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','bord','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],HOR:['route','partner','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
+var MCOLS={FNH:['route','customer','address','bord','nhhn','gap','cmt'],DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],PRAU:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],HOR:['route','why','det','cmt'],ROUTEA:['route','lines','cmt']};
 
 var loading=false, files=[], result=null, showExc={}, uid=0, view='work', errs=[], showFiles=true;
 function persist(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
@@ -701,10 +705,16 @@ function checks(){
   list.push(has('HO')?{s:'ok',d:''}:{s:'nt',d:'DEL Handed Over absent.'});
   list.push(has('DEX')?{s:'ok',d:''}:{s:'nt',d:'DEL Exceptions absent.'});
   list.push(files.some(function(f){return f.kind==='DEBRIEF'&&(mode==='day'||(f.rs&&Object.keys(f.rs).length));})?{s:'ok',d:''}:{s:'nt',d:'Rapport de Debrief absent.'});
+  list.push(fnhVu()?{s:'ok',d:''}:{s:'nt',d:'Fichiers Map View absents.'});
   return list;
 }
-function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3,PRAU:4,DEX:5,HOR:6}[type]].s!=='nt';}
+function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3,PRAU:4,DEX:5,HOR:6,FNH:7}[type]].s!=='nt';}
 function partialMsg(type){
+  if(type==='FNH'){
+    if(!fnhVu()) return '';
+    var hn=Object.keys(hnRoutes()), manque=hn.filter(function(r){return !geoMv(r);}).length;
+    return manque?'<div class="partial">Contrôle partiel — Map View manquant pour '+manque+' route'+(manque>1?'s':'')+' sur '+hn.length+' avec des dépôts en relais.</div>':'';
+  }
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
 }
@@ -727,7 +737,9 @@ function cell(col,a,o){
     case 'bord': return '<td class="bord">'+(o.hwb!=null?hwbLink(o.hwb):hwbLinks(a.bordereau))+'</td>';
     case 'why': return '<td class="why">'+esc(a.comment)+(a.count>1&&!o.flat&&(a.type==='SIGN'||a.type==='AUTH')?' <span class="mu">('+a.count+' colis)</span>':'')+'</td>';
     case 'lines': return '<td>'+a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis</td>';
-    case 'cp': return '<td><span class="tag go">'+esc(a.checkpoint)+'</span></td>';
+    case 'cp': return '<td><span class="tag go">'+esc(a.checkpoint)+'</span>'+(estFaux(a)?' <span class="tag u">Faux NH</span>':'')+'</td>';
+    case 'nhhn': return '<td class="mono">'+esc(CV.nhhn[1](a))+'</td>';
+    case 'gap': return '<td class="mono">'+esc(CV.gap[1](a))+'</td>';
     case 'phone': return '<td class="mono">'+esc(a.phone||'—')+'</td>';
     case 'tw': return '<td class="mono">'+esc(a.twDiff||'')+'</td>';
     case 'sig': return '<td class="sig">'+esc(a.signataire)+'</td>';
@@ -752,14 +764,15 @@ function rowHTML(a){
   var h='<div class="card hascat'+stCls(d)+(dirtyIds[a.id]?' sync':'')+'" data-id="'+esc(a.id)+'" tabindex="0">'+rcat(a.routeLabel)+
     '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
   var rl=/^PR(SD|AU|MD)$/.test(a.type), dx=a.type==='DEX';
-  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||rl||dx) h+='<div class="m">'+esc(a.address)+'</div>';
+  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='FNH'||rl||dx) h+='<div class="m">'+esc(a.address)+'</div>';
+  if(a.type==='FNH') h+='<div class="m">NH à <b>'+esc(a.nhTime)+'</b>, dépôt en relais à <b>'+esc(a.time)+'</b></div>';
   if(a.type==='HOR') h+='<div class="m">'+esc(a.detail)+'</div>';
   if(rl) h+='<div class="m">'+esc(a.comment)+'</div>';
   if(dx){ h+='<div class="m">'+esc(a.remark||'Sans motif')+'</div>'; if(a.dem) h+='<div class="m">Demande du client : <b>'+esc(a.dem)+'</b></div>'; if(a.hc) h+='<div class="m">Hors créneau : <b>'+esc(a.hc)+'</b></div>'; if(a.autoExc) h+='<div class="m mu">Excusé d\'office : '+esc(a.autoExc)+'</div>'; }
   if(a.type==='SIGN') h+='<div class="m">Signataire : <b>'+esc(a.signataire)+'</b></div>';
   if(a.type==='AUTH') h+='<div class="m">'+esc(a.phone||'—')+'</div>';
   if((a.type==='AUTH'||a.type==='SIGN'||rl||dx)&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
-  if(a.type==='GEO'&&a.hwbs&&a.hwbs.length) h+='<div class="m mono">'+hwbLinks(a.hwbs)+'</div>';
+  if((a.type==='GEO'||a.type==='FNH')&&a.hwbs&&a.hwbs.length) h+='<div class="m mono">'+hwbLinks(a.hwbs)+'</div>';
   if(a.type==='ROUTEA') h+='<div class="m">'+a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis</div>';
   if(d.comment) h+='<div class="usernote">'+esc(d.comment)+'</div>';
   var foot='';
@@ -769,6 +782,8 @@ function rowHTML(a){
   if(rl&&a.relais) foot+='<span class="tag go" title="Point relais du dépôt">'+esc(a.relais)+(a.time?' · '+esc(a.time):'')+'</span>';
   if(rl&&a.pro) foot+='<span class="tag wn" title="Colonne Proactive = Yes dans l\'export">Proactif</span>';
   if(a.type==='GEO') foot+=String(a.checkpoint).split(' / ').map(function(c){return '<span class="tag go">'+esc(c)+'</span>';}).join('');
+  if(estFaux(a)) foot+='<span class="tag u" title="NH loin de l\'adresse puis dépôt en relais dans les 15 minutes">Faux NH</span>';
+  if(a.type==='FNH') foot+='<span class="tag u" title="Écart entre la géoloc prévue et la réelle du NH">'+geoTxt(a.ecart)+'</span><span class="tag go" title="Temps entre le NH et le dépôt en relais">'+(a.delta?a.delta+' min':'même minute')+'</span>'+(a.relais?'<span class="tag go" title="Point relais du dépôt">'+esc(a.relais)+'</span>':'');
   var gg=a.type==='GEO'&&(a.geo||d.geo);
   if(gg){ if(gg.r==='na'){ if(d.comment!=='Pas de géoloc') foot+='<span class="tag wn">Pas de géoloc</span>'; } else if(!d.comment||d.comment!=='Écart '+geoTxt(gg.m)) foot+='<span class="tag '+(gg.r==='ko'?'u':'ok')+'" title="Écart entre la géoloc prévue et la réelle">'+geoTxt(gg.m)+'</span>'; }
   if(pp) foot+='<span class="tag" title="'+(pp.kind==='L'?'Livreur DHL':'Sous-traitant')+'">'+esc(pp.name)+'</span>';
@@ -787,6 +802,7 @@ function barHTML(){
   var h='<div class="cubes">';
   SECTIONS.forEach(function(s){
     var c=counts(s.type), n=c.todo+c.conf+c.chk, cls=n===0?'ok':(n<=5?'wn':'ko');
+    if(s.type==='FNH'&&!fnhVu()){ n='—'; cls='dbnt'; }
     h+='<button type="button" class="cube '+cls+'" data-go="'+s.type+'" aria-label="'+esc(s.title)+' : '+n+'"><span class="l">'+esc(s.title)+'</span><span class="n">'+n+'</span></button>';
   });
   return h+'<button type="button" class="cube dbnt" data-go="NOTES" aria-label="Route Notes : '+noteRoutes()+' routes"><span class="l">Route Notes</span><span class="n">'+noteRoutes()+'</span></button></div>';
@@ -813,7 +829,7 @@ function sectionHTML(s){
   var h='<section class="zone" id="sec-'+s.type+'"><div class="zh"><div><h2>'+dico(s.ic)+'<span class="u">'+esc(s.title)+'</span> <span class="tag">'+(c.todo+c.conf+c.chk)+'</span></h2>'+(s.type==='TW'?twSeg():'')+'</div>'+(c.exc?'<button class="s" type="button" data-toggle="'+s.type+'">'+(se?'Masquer':'Afficher')+' les '+c.exc+' excusée'+(c.exc>1?'s':'')+'</button>':'')+'</div>'+partialMsg(s.type);
   if(list.length){
     h+=cardsHTML(list);
-  } else h+='<div class="empty">'+(all.length?'Toutes les anomalies de cette liste ont été excusées.':(checkRan(s.type)?'Aucune anomalie détectée.':'Contrôle non fait (fichier manquant).'))+'</div>';
+  } else h+='<div class="empty">'+(all.length?'Toutes les anomalies de cette liste ont été excusées.':(checkRan(s.type)?'Aucune anomalie détectée.':(s.type==='FNH'?'Contrôle non fait : envoie les fichiers Map View avec le bouton Géoloc KO.':'Contrôle non fait (fichier manquant).')))+'</div>';
   return h+'</section>';
 }
 function workView(){
@@ -923,7 +939,6 @@ function repContent(key){
     var cols=MCOLS[s.type].filter(function(k){return k!=='route';});
     if(s.type!=='ROUTEA'&&s.type!=='AUTH'&&s.type!=='HOR'&&cols.indexOf('bord')<0) cols.splice(cols.indexOf('cmt')<0?cols.length:cols.indexOf('cmt'),0,'bord');
     h+='<h2 class="rsec">'+dico(s.ic)+'<span class="u">'+esc(s.title+(s.type==='TW'?' — tolérance '+twLabel():''))+'</span> <span class="tag">('+list.length+')</span></h2>';
-    if(s.type==='GEO') h+=fauxLiv(list).map(function(t){return '<p class="rfaux">'+esc(t)+'</p>';}).join('');
     byRoute(list,function(a){return a.routeLabel;}).forEach(function(rg){
       var l=rg[1], cc=cols.filter(function(k){return k!=='cmt'||l.some(function(a){return dec(a).comment;});});
       var withSt=l.some(function(a){var x=dec(a).status;return x==='confirmed'||x==='check';});
@@ -982,7 +997,8 @@ function openModal(id){
   if(a.type==='TW'){ rows.push(['Écart TW',a.twDiff]); rows.push(['Checkpoint',a.checkpoint]); }
   if(a.type==='DEX'){ rows.push(['Checkpoint',a.checkpoint+(a.time?' à '+a.time:'')]); rows.push(['Motif',a.remark||'—']); rows.push(['Demande du client',a.ins||'Aucune']); if(a.tw||a.twDiff) rows.push(['Créneau du client',(a.tw||'—')+(a.twDiff?' (écart '+a.twDiff+')':'')]); if(a.autoExc) rows.push(['Excusé d\'office',a.autoExc]); }
   if(/^PR(SD|AU|MD)$/.test(a.type)){ rows.push(['Déposé au relais',(a.relais||'—')+(a.time?' à '+a.time:'')]); rows.push(['Demande du client',a.ins||'Aucune']); if(a.pro) rows.push(['Proactive','Oui']); }
-  if(a.type==='GEO'){ rows.push(['Lignes',a.cpsText]); var gg=a.geo||d.geo; if(gg) rows.push(['Écart géoloc',gg.r==='na'?'Pas de géoloc':geoTxt(gg.m)]); }
+  if(a.type==='FNH'){ rows.push(['NH',a.nhTime+' · à '+geoTxt(a.ecart)+' de l\'adresse']); rows.push(['Dépôt en relais (HN)',(a.relais?a.relais+' ':'')+'à '+a.time+(a.delta?' ('+a.delta+' min après)':' (même minute)')]); }
+  if(a.type==='GEO'){ rows.push(['Lignes',a.cpsText+(estFaux(a)?' · Faux NH':'')]); var gg=a.geo||d.geo; if(gg) rows.push(['Écart géoloc',gg.r==='na'?'Pas de géoloc':geoTxt(gg.m)]); }
   if(a.type==='HOR'){ rows.push(['Constat',a.detail||'—']); rows.push(['Horaires du jour',a.tl||'—']); }
   rows.push(['Anomalie',a.comment+(a.type==='ROUTEA'?' ('+a.stops+' arrêt'+(a.stops>1?'s':'')+', '+a.parcels+' colis)':'')]);
   $('#m-dl').innerHTML=rows.map(function(r){var v=r[0]==='Bordereau'?hwbLinks(a.hwbs):(r[0]==='Anomalie'?'<span class="tag u">'+esc(r[1])+'</span>':esc(r[1])); return '<dt>'+esc(r[0])+'</dt><dd>'+v+'</dd>';}).join('');
@@ -1062,10 +1078,10 @@ function stamp(){var d=new Date(), p=function(n){return (n<10?'0':'')+n;}; var m
 function buildXlsx(){
   var wb=XLSX.utils.book_new(), m=meta();
   var syn=[['Rapport Check Debrief'],[(m.fac?m.fac+' · ':'')+'journée du '+dateLabel()],[],['Type d\'anomalie','Retenues','Confirmées','À vérifier','À statuer','Excusées']];
-  SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]); if(s.type==='GEO') fauxLiv(listOf(s)).forEach(function(t){syn.push(['   '+t]);});});
+  SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
-  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc KO',PRAU:'Autre relais',DEX:'Échecs de livraison',HOR:'Pauses',ROUTEA:'Route en A'};
+  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc KO',FNH:'Faux NH',PRAU:'Autre relais',DEX:'Échecs de livraison',HOR:'Pauses',ROUTEA:'Route en A'};
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){
     var cols=XCOLS[s.type], rows=[cols.map(function(k){return CV[k][0];})];
     listOf(s).forEach(function(a){rows.push(cols.map(function(k){return CV[k][1](a);}));});
@@ -1124,7 +1140,6 @@ function repMailHTML(key,cp,only){
     var cols=MCOLS[s.type].filter(function(k){return k!=='route';});
     if(s.type!=='ROUTEA'&&s.type!=='AUTH'&&s.type!=='HOR'&&cols.indexOf('bord')<0) cols.splice(cols.indexOf('cmt')<0?cols.length:cols.indexOf('cmt'),0,'bord');
     if(only==null) h+=sec(s.title+(s.type==='TW'?' — tolérance '+twLabel():''),list.length);
-    if(only==null&&s.type==='GEO') h+=fauxLiv(list).map(function(t){return '<p style="margin:4px 0;'+F+'font-size:13px;font-weight:bold;color:#c4141d">'+esc(t)+'</p>';}).join('');
     byRoute(list,function(a){return a.routeLabel;}).forEach(function(rg){
       var l=rg[1], cc=cols.filter(function(k){return k!=='cmt'||l.some(function(a){return dec(a).comment;});});
       var withSt=l.some(function(a){var x=dec(a).status;return x==='confirmed'||x==='check';});
@@ -1173,7 +1188,7 @@ function copyReport(btn,key){
   }catch(e){ fallback(); }
 }
 /* ---------- rapport PDF : mise en page native (jsPDF + autoTable), une catégorie par page ---------- */
-var PDFC={DB:[212,5,17],SIGN:[123,63,228],AUTH:[47,111,222],TW:[224,122,0],GEO:[14,154,167],PRAU:[182,95,207],DEX:[91,100,117],HOR:[46,139,87],ROUTEA:[61,68,81],NOTES:[31,41,55]};
+var PDFC={DB:[212,5,17],SIGN:[123,63,228],AUTH:[47,111,222],TW:[224,122,0],GEO:[14,154,167],FNH:[190,30,90],PRAU:[182,95,207],DEX:[91,100,117],HOR:[46,139,87],ROUTEA:[61,68,81],NOTES:[31,41,55]};
 /* texte compatible avec les polices standard du PDF (pas d'emoji ni de caractères hors Latin-1) */
 function pdfT(v){
   return String(v==null?'':v).replace(/[‘’‛′]/g,"'").replace(/[“”„″]/g,'"').replace(/[–—−]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/←/g,'<-')
@@ -1209,16 +1224,12 @@ function pdfBuild(jsPDF,M,IC,secPages){
   });
   y+=92;
   font('bold',13); ink(INK); doc.text(pdfT('Synthèse par catégorie'),L,y); y+=8;
-  var catRows=[], catSec=[];   /* les lignes « pénalité » n'ont ni pictogramme ni lien */
-  M.secs.forEach(function(s){
-    catRows.push(['',pdfT(s.title),String(s.n),String(s.routes.length),secPages&&secPages[s.type]?'p. '+secPages[s.type]:'']); catSec.push(s);
-    (s.faux||[]).forEach(function(t){ catRows.push(['',{content:pdfT(t).replace(/EUR/g,'€'),colSpan:4,styles:{textColor:[196,20,29],fontStyle:'bold',fontSize:9}}]); catSec.push(null); });
-  });
+  var catRows=M.secs.map(function(s){return ['',pdfT(s.title),String(s.n),String(s.routes.length),secPages&&secPages[s.type]?'p. '+secPages[s.type]:''];});
   doc.autoTable({startY:y,margin:{left:L,right:L},theme:'grid',head:[['','Catégorie','Total','Routes','Page']].map(function(r){return r.map(pdfT);}),body:catRows,
     styles:{font:'helvetica',fontSize:9.5,cellPadding:{top:6,bottom:6,left:7,right:7},lineColor:LINE,lineWidth:0.5,textColor:INK,valign:'middle'},
     headStyles:{fillColor:[31,41,55],textColor:255,fontStyle:'bold',fontSize:8.5},alternateRowStyles:{fillColor:SOFT},
     columnStyles:{0:{cellWidth:30},1:{fontStyle:'bold'},2:{halign:'center',cellWidth:64,fontStyle:'bold'},3:{halign:'center',cellWidth:64},4:{halign:'center',cellWidth:50,textColor:[47,111,222]}},
-    didDrawCell:function(d){ if(d.section!=='body') return; var s=catSec[d.row.index]; if(!s) return;
+    didDrawCell:function(d){ if(d.section!=='body') return; var s=M.secs[d.row.index];
       if(d.column.index===0){ var c=PDFC[s.type]||INK, sz=16, x=d.cell.x+(d.cell.width-sz)/2, yy=d.cell.y+(d.cell.height-sz)/2; fill(c); doc.roundedRect(x,yy,sz,sz,3,3,'F'); icon(s.type,x+2.5,yy+2.5,sz-5); }
       if(secPages&&secPages[s.type]) doc.link(d.cell.x,d.cell.y,d.cell.width,d.cell.height,{pageNumber:secPages[s.type]});
     }});
@@ -1274,7 +1285,7 @@ function pdfBuild(jsPDF,M,IC,secPages){
       font('normal',9.5); ink(MUT); doc.text(pdfT('('+rg.rows.length+')'+(rg.partner?'  -  '+rg.partner:'')),L+16+rw,y+1.5);
       y+=9;
       var keys=rg.keys, cs={};
-      keys.forEach(function(k,i){ var w={bord:78,cp:62,tw:46,phone:78,when:92,by:92,sig:80,lines:118}[k]; cs[i]={}; if(w) cs[i].cellWidth=w; if(k==='customer'){cs[i].fontStyle='bold';cs[i].minCellWidth=84;} if(k==='address') cs[i].minCellWidth=100; if(k==='cmt'||k==='why'||k==='det'||k==='note') cs[i].minCellWidth=80; if(k==='tw') cs[i].halign='center'; if(k==='bord') cs[i].textColor=[11,87,208]; if(k==='cmt') cs[i].textColor=[60,64,72]; });
+      keys.forEach(function(k,i){ var w={bord:78,cp:62,tw:46,phone:78,when:92,by:92,sig:80,lines:118,nhhn:94,gap:50}[k]; cs[i]={}; if(w) cs[i].cellWidth=w; if(k==='customer'){cs[i].fontStyle='bold';cs[i].minCellWidth=84;} if(k==='address') cs[i].minCellWidth=100; if(k==='cmt'||k==='why'||k==='det'||k==='note') cs[i].minCellWidth=80; if(k==='tw') cs[i].halign='center'; if(k==='bord') cs[i].textColor=[11,87,208]; if(k==='cmt') cs[i].textColor=[60,64,72]; });
       doc.autoTable({startY:y,margin:{left:L,right:L,top:64,bottom:44},theme:'grid',rowPageBreak:'avoid',
         head:[rg.head.map(pdfT)],body:rg.rows.map(function(r){return r.map(pdfT);}),
         styles:{font:'helvetica',fontSize:8.6,cellPadding:{top:4.5,bottom:4.5,left:6,right:6},lineColor:LINE,lineWidth:0.5,textColor:INK,valign:'middle',overflow:'linebreak'},
@@ -1313,7 +1324,6 @@ function repModel(key){
     var cols=MCOLS[s.type].filter(function(k){return k!=='route';});
     if(s.type!=='ROUTEA'&&s.type!=='AUTH'&&s.type!=='HOR'&&cols.indexOf('bord')<0) cols.splice(cols.indexOf('cmt')<0?cols.length:cols.indexOf('cmt'),0,'bord');
     var sec={type:s.type,title:s.title,desc:DESC[s.type]||s.desc,n:list.length,routes:[]};
-    if(s.type==='GEO') sec.faux=fauxLiv(list);
     list.forEach(function(a){ add(a.routeLabel,s.title); });
     byRoute(list,function(a){return a.routeLabel;}).forEach(function(rg){
       var l=rg[1], keys=cols.filter(function(k){return k!=='cmt'||l.some(function(a){return dec(a).comment;});});
@@ -1423,7 +1433,7 @@ function livHTML(){
   if(!L.colis) h+='<p class="mu livn">Envois lus dans le Rapport de Debrief. Pour le nombre de colis, réimporte les fichiers du jour et enregistre.</p>';
   return h;
 }
-var LIVCSS='.dbf .livr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}.dbf .lv{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px}.dbf .lv.tot{border-color:var(--green);border-width:2px}.dbf .lvl{font-size:var(--fs);color:var(--mut);line-height:1.25}.dbf .lvn{font:700 var(--fs-t) var(--disp);color:var(--hi)}.dbf .lvs{font-size:.82em;color:var(--mut)}.dbf .livn{margin:-4px 0 12px}.dbf .rfaux{margin:2px 0 6px;font-weight:700;color:var(--red)}@media (max-width:700px){.dbf .livr{grid-template-columns:repeat(2,minmax(0,1fr))}.dbf .lv.tot{grid-column:1/-1}}';
+var LIVCSS='.dbf .livr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}.dbf .lv{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px}.dbf .lv.tot{border-color:var(--green);border-width:2px}.dbf .lvl{font-size:var(--fs);color:var(--mut);line-height:1.25}.dbf .lvn{font:700 var(--fs-t) var(--disp);color:var(--hi)}.dbf .lvs{font-size:.82em;color:var(--mut)}.dbf .livn{margin:-4px 0 12px}@media (max-width:700px){.dbf .livr{grid-template-columns:repeat(2,minmax(0,1fr))}.dbf .lv.tot{grid-column:1/-1}}';
 /* tout ce que contiennent les fichiers chargés, rangé par route */
 function collect(complet){
   var by={}, src=srcNow(), fac=meta().fac, parts=partnerMap();
@@ -1455,7 +1465,7 @@ function collect(complet){
 function sameAnomaly(x,y){
   if(x.type!==y.type) return false;
   if(keyOf(x)===keyOf(y)) return true;
-  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX')) return false;
+  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX'&&x.type!=='FNH')) return false;
   if((x.signataire||'')!==(y.signataire||'')) return false;
   var k={}; x.members.forEach(function(m){k[mKey(m)]=1;}); return y.members.some(function(m){return k[mKey(m)];});
 }
@@ -1595,7 +1605,7 @@ async function openDay(date){
     if(!src.DEBRIEF&&!notes.length&&!Object.keys(partners).length) files[files.length-1].kind='META';
     result={anomalies:an,notes:notes,stats:{},dbDetail:[]}; showFiles=false;
     var ajout=0;
-    Object.keys(daySt).forEach(function(r){ if(!daySt[r].mv) return; geoLivAdd(daySt[r].mv,r,r).forEach(function(x){ geoLivSet(x); dirty[r]=1; dirtyIds[x.a.id]=1; ajout++; }); });
+    Object.keys(daySt).forEach(function(r){ if(!daySt[r].mv) return; geoLivAdd(daySt[r].mv,r,r).forEach(function(x){ geoLivSet(x); dirty[r]=1; dirtyIds[x.a.id]=1; ajout++; }); fnhAdd(daySt[r].mv,r,r).forEach(function(a){ dirty[r]=1; dirtyIds[a.id]=1; ajout++; }); });
     if(geoReseuil()) ajout++;
     if(ajout) flushDay();
   }catch(e){ toast(e.message||'Chargement impossible'); }
@@ -1668,9 +1678,61 @@ function parseMapView(aoa,name){
   var txt=function(v){return v.replace(/&apos;|&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ');};
   var rows=aoa.slice(1).map(function(r){
     var p=geoPt(col(r,'SD Geocode')), q=geoPt(col(r,'Chkpt Geocode'));
-    return {time:col(r,'Time'),cp:col(r,'Chkpt').toUpperCase(),ref:col(r,'BkgRef'),hwb:col(r,'HWB'),customer:txt(col(r,'Customer Name')),address:txt(col(r,'Address')),d:p&&q?geoDist(p,q):null};
+    return {time:col(r,'Time'),cp:col(r,'Chkpt').toUpperCase(),ref:col(r,'BkgRef'),hwb:col(r,'HWB'),sv:col(r,'SVP ID'),customer:txt(col(r,'Customer Name')),address:txt(col(r,'Address')),d:p&&q?geoDist(p,q):null};
   }).filter(function(r){return r.cp&&r.cp!=='DEPAR'&&r.cp!=='ARRVD';});
   return {route:m[1].toUpperCase(),date:m[2]+'/'+m[3]+'/'+m[4],rows:rows};
+}
+/* Faux NH : NH dont la géoloc est à plus du seuil, puis dépôt en relais (HN) du même bordereau dans les 15 minutes.
+   Seul le Map View garde les deux : l'export DEL Exceptions perd le NH dès que le HN est saisi. */
+var FNH_MIN=15;
+function mvSec(t){ var s=String(t==null?'':t).trim(), m=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/); if(m) return (+m[1])*3600+(+m[2])*60+(+(m[3]||0)); var n=Number(s); return s&&n>=0&&n<1?Math.round(n*86400):null; }
+function mvHm(sec){ var p=function(n){return (n<10?'0':'')+n;}; return p(Math.floor(sec/3600))+':'+p(Math.floor(sec/60)%60); }
+function geoFaux(rows){
+  var nh={}, out=[], vu={};
+  rows.forEach(function(r){ var t=mvSec(r.time); if(r.cp==='NH'&&r.hwb&&t!==null&&r.d!=null&&r.d>GEO_SEUIL) (nh[r.hwb]=nh[r.hwb]||[]).push({r:r,t:t}); });
+  rows.forEach(function(r){
+    var t=mvSec(r.time); if(r.cp!=='HN'||!r.hwb||t===null||vu[r.hwb]) return;
+    var x=(nh[r.hwb]||[]).filter(function(x){return t>=x.t&&t-x.t<=FNH_MIN*60;}).sort(function(a,b){return b.t-a.t;})[0];
+    if(!x) return; vu[r.hwb]=1;
+    out.push({n:x.r.customer,ad:x.r.address,h:r.hwb,nh:mvHm(x.t),hn:mvHm(t),dm:Math.floor((t-x.t)/60),m:Math.round(x.r.d),sv:r.sv||''});
+  });
+  return out;
+}
+/* crée les dossiers Faux NH manquants d'après un fichier reçu (ou enregistré avec la journée) */
+function fnhAdd(rec,route,r0){
+  var neufs=[];
+  (rec.fnh||[]).forEach(function(y){
+    var k=C(y.n)+'|'+C(y.ad);
+    var a=result.anomalies.filter(function(a){return a.type==='FNH'&&geoSame(geoRoute(a),route)&&C(a.customer)+'|'+C(a.address)===k;})[0];
+    if(!a){
+      a={id:'FNH|'+(++uid),type:'FNH',xkey:'fnh',route:route,routeLabel:CD.routeBase(route),customer:y.n,address:y.ad,names:[y.n],merged:1,bordereau:'',hwbs:[],ref:'',members:[{customer:y.n,address:y.ad,hwb:'',ref:''}],
+        nhTime:y.nh,time:y.hn,delta:y.dm,ecart:y.m,relais:y.sv,comment:''};
+      if(r0) a.r0=r0;
+      result.anomalies.push(a); neufs.push(a);
+    }
+    if(y.h&&a.hwbs.indexOf(y.h)<0) a.hwbs.push(y.h);
+    a.count=a.hwbs.length||1; if(y.m>a.ecart) a.ecart=y.m;
+  });
+  return neufs;
+}
+/* mention « Faux NH » sur le Géoloc KO correspondant, tant que le Faux NH n'est pas excusé */
+function estFaux(a){
+  if(a.type!=='GEO'||a.xkey!=='liv'||!result) return false;
+  var k=C(a.customer)+'|'+C(a.address);
+  return result.anomalies.some(function(x){return x.type==='FNH'&&geoSame(geoRoute(x),geoRoute(a))&&C(x.customer)+'|'+C(x.address)===k&&dec(x).status!=='excused';});
+}
+/* contrôle possible seulement avec des Map View ; partiel tant qu'il en manque pour des routes avec dépôts en relais */
+function hnRoutes(){
+  var o={};
+  if(mode==='day') Object.keys(daySt).forEach(function(r){ var c=daySt[r].c; if(c&&c.hn) o[r.toUpperCase()]=c.hn; });
+  else { var lv=livRoutes(); Object.keys(lv.r).forEach(function(r){ if(lv.r[r].hn) o[r.toUpperCase()]=lv.r[r].hn; }); }
+  return o;
+}
+function fnhVu(){
+  if(!result) return false;
+  if(result.anomalies.some(function(a){return a.type==='FNH';})) return true;
+  if(mode==='day') return Object.keys(daySt).some(function(r){return daySt[r].mv&&daySt[r].mv.fnh;});
+  var day=geoJour(); return Object.keys(mvMem).some(function(k){return !day||mvMem[k].date===day;});
 }
 var geoRoute=function(a){return String(a.r0||a.route||'').trim().toUpperCase();};
 var geoSame=function(x,y){return x===y||x===y.replace(/-[A-Z0-9]$/,'')||y===x.replace(/-[A-Z0-9]$/,'');};
@@ -1779,53 +1841,32 @@ function geoReseuil(){
   if(sortent.length) result.anomalies=result.anomalies.filter(function(a){return sortent.indexOf(a)<0;});
   return change;
 }
-/* faux NH / faux CA : absent ou fermé déclaré loin de l'adresse (hors excusés) */
-var PENALITE=75;
-function fauxLiv(list){
-  var n={NH:0,CA:0};
-  list.forEach(function(a){
-    if(a.type!=='GEO'||a.xkey!=='liv') return;
-    var d=dec(a), g=a.geo||d.geo;
-    if(d.status==='excused'||(d.status!=='confirmed'&&!(g&&g.r==='ko'))) return;
-    (a.members||[]).forEach(function(m){ if(m.cp in n) n[m.cp]++; });
-  });
-  return ['NH','CA'].filter(function(k){return n[k];}).map(function(k){return 'Faux '+k+' - Potentielle pénalité : '+n[k]+' x '+PENALITE+' € = '+(n[k]*PENALITE).toLocaleString('fr-FR')+' €';});
-}
 var geoLivSet=function(x){ geoSet(x.a,x.max==null?'na':'ko',x.max); };
 /* nouvel import : l'analyse est recalculée, les NH / CA des fichiers déjà reçus sont remis */
 function geoLivImport(){
   var day=meta().date;
-  Object.keys(mvMem).forEach(function(k){ var v=mvMem[k]; if(day&&v.date!==day) return; geoLivAdd(v,v.route).forEach(function(x){ if(!store[keyOf(x.a)]) geoLivSet(x); }); });
+  Object.keys(mvMem).forEach(function(k){ var v=mvMem[k]; if(day&&v.date!==day) return; geoLivAdd(v,v.route).forEach(function(x){ if(!store[keyOf(x.a)]) geoLivSet(x); }); fnhAdd(v,v.route); });
 }
 function geoReceive(got,bad){
-  var day=geoJour(), msg=(bad||[]).map(function(t){return {k:'bad',t:t};});
+  var day=geoJour(), msg=(bad||[]).map(function(t){return {k:'bad',t:t};}), lus=0, faux=0;
   got.forEach(function(x){
     var mv=x.mv;
     if(!result){ msg.push({k:'bad',t:x.name+' : charge d\'abord les fichiers du jour, ou choisis une journée enregistrée.'}); return; }
     if(day&&mv.date!==day){ msg.push({k:'bad',t:mv.route+' : fichier du '+mv.date+', la journée affichée est du '+day+'. Ignoré.'}); return; }
-    var rec={f:x.name,route:mv.route,date:mv.date,g:geoGaps(mv.rows),liv:geoLiv(mv.rows)}, r0='';
+    var rec={f:x.name,route:mv.route,date:mv.date,g:geoGaps(mv.rows),liv:geoLiv(mv.rows),fnh:geoFaux(mv.rows)}, r0='';
     if(mode==='day'){
       r0=Object.keys(daySt).filter(function(r){return geoSame(r.toUpperCase(),mv.route);})[0];
       if(!r0){ r0=mv.route; daySt[r0]={a:[],n:[],l:[],s:{},ok:false,fac:meta().fac,p:null}; }
     }
     geoLivAdd(rec,r0||mv.route,r0).forEach(function(n){ if(n.a.r0){ dirty[n.a.r0]=1; dirtyIds[n.a.id]=1; } });
-    var res=geoApply(mv), liv=geoDossiers().filter(function(a){return a.xkey==='liv'&&geoSame(geoRoute(a),mv.route);}).length;
+    fnhAdd(rec,r0||mv.route,r0).forEach(function(a){ if(a.r0){ dirty[a.r0]=1; dirtyIds[a.id]=1; } });
+    geoApply(mv);
     mvMem[mv.date+'|'+mv.route]=rec;
     if(mode==='day') Object.keys(daySt).forEach(function(r){ if(geoSame(r.toUpperCase(),mv.route)){ daySt[r].mv=rec; dirty[r]=1; } });
-    var t=mv.route+' : ';
-    if(!res.n) t+='aucun dossier Géoloc KO, aucun NH / CA à plus de '+GEO_SEUIL+' m';
-    else{
-      var p=[];
-      if(res.ko) p.push(res.ko+' à plus de '+GEO_SEUIL+' m');
-      if(res.ok) p.push(res.ok+' à '+GEO_SEUIL+' m ou moins');
-      if(res.na) p.push(res.na+' sans géoloc');
-      if(res.abs) p.push(res.abs+' introuvable'+(res.abs>1?'s':'')+' dans le fichier');
-      if(res.kept) p.push(res.kept+' décision'+(res.kept>1?'s':'')+' à la main gardée'+(res.kept>1?'s':''));
-      t+=res.n+' dossier'+(res.n>1?'s':'')+(liv?' dont '+liv+' NH / CA':'')+' · '+p.join(' · ');
-    }
-    msg.push({k:res.abs?'wn':'ok',t:t});
+    lus++; faux+=result.anomalies.filter(function(a){return a.type==='FNH'&&geoSame(geoRoute(a),mv.route);}).length;
   });
   if(mode==='day') flushDay(); else persist();
+  if(lus) msg.unshift({k:'ok',t:lus+' fichier'+(lus>1?'s lus':' lu')+(faux?' · '+faux+' Faux NH':'')});
   geoMsg=msg; render(); if(result){ geoRender(); $('#overlayGeo').classList.add('on'); }
   else if(msg.length) toast(msg[0].t);
 }
@@ -1838,7 +1879,7 @@ function geoRead(list){
 function geoList(){ return geoDossiers().filter(function(a){return !dec(a).status;}); }
 function geoOpen(){
   if(!result){ toast('Charge d\'abord les fichiers du jour, ou choisis une journée enregistrée.'); return; }
-  geoMsg=[]; geoRender(); $('#overlayGeo').classList.add('on');
+  geoMsg=[]; geoVu={}; geoRender(); $('#overlayGeo').classList.add('on');
 }
 function geoEcart(a){
   var g=a.geo||dec(a).geo; if(!g) return '<span class="mu">—</span>';
@@ -1853,25 +1894,24 @@ function geoRender(){
   var nh={};
   result.anomalies.forEach(function(a){ if(a.type==='DEX'&&GEO_LIV.test(a.checkpoint)){ var r=geoRoute(a); nh[r]=(nh[r]||0)+1; } });
   Object.keys(nh).forEach(function(r){ if(!Object.keys(by).some(function(k){return geoSame(k,r);})) by[r]=[]; });
-  var routes=Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||(nh[y]||0)-(nh[x]||0)||x.localeCompare(y,undefined,{numeric:true});});   /* les routes les plus chargées en premier */
-  var avec=routes.filter(function(r){return by[r].length||nh[r];}), recus=avec.filter(geoMv).length;
+  var hn=hnRoutes(), hnDe=function(r){return Object.keys(hn).filter(function(k){return geoSame(k,r);}).reduce(function(t,k){return t+hn[k];},0);};
+  Object.keys(hn).forEach(function(r){ if(!Object.keys(by).some(function(k){return geoSame(k,r);})) by[r]=[]; });
+  var routes=Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||x.localeCompare(y,undefined,{numeric:true});});   /* les routes les plus chargées en premier */
+  var avec=routes.filter(function(r){return by[r].length||nh[r]||hnDe(r);}), recus=avec.filter(geoMv).length;
   var tot=avec.reduce(function(t,r){return t+by[r].length;},0), reste=geoList().length;
   var h='<div class="drop" id="g-drop"><p><strong>Glisse les fichiers Map View ici</strong> (un par route), ou choisis-les.</p><div class="tb"><button class="p" type="button" id="g-pick">Choisir les fichiers</button></div><input type="file" id="g-file" accept=".xlsx,.xlsm" multiple hidden></div>';
   h+=geoMsg.map(function(m){return '<div class="banner '+m.k+'">'+esc(m.t)+'</div>';}).join('');
   h+='<div class="status">'+avec.length+' route'+(avec.length>1?'s':'')+' concernée'+(avec.length>1?'s':'')+' · '+tot+' dossier'+(tot>1?'s':'')+' · '+recus+' fichier'+(recus>1?'s':'')+' sur '+avec.length+' · '+reste+' à traiter</div>';
-  if(!routes.length) h+='<p class="mu">Aucun Géoloc KO sur cette journée.</p>';
-  h+=routes.map(function(r){
+  /* à 0 dossier : affichée seulement tant que son Map View reste à envoyer */
+  var vues=routes.filter(function(r){return by[r].length||(!geoMv(r)&&(nh[r]||hnDe(r)));});
+  if(!vues.length) h+='<p class="mu">Aucun Géoloc KO sur cette journée.</p>';
+  h+='<div class="glist">'+vues.map(function(r){
     var l=by[r].slice().sort(function(x,y){return String(x.customer).localeCompare(String(y.customer));}), mv=geoMv(r);
-    var c={confirmed:0,excused:0,check:0,todo:0,na:0};
-    l.forEach(function(a){ var d=dec(a), g=a.geo||d.geo; c[d.status||'todo']++; if(g&&g.r==='na') c.na++; });
-    var tg=function(n,cls,un,pl){return n?'<span class="tag '+cls+'">'+n+' '+(n>1?pl:un)+'</span>':'';};
-    var out='<div class="groute'+(geoVu[r]?' on':'')+'"><button type="button" class="ghead" data-gr="'+esc(r)+'" aria-expanded="'+!!geoVu[r]+'"><b>'+esc(r)+'</b><span class="mu">'+l.length+' dossier'+(l.length>1?'s':'')+'</span><span class="gtags">'+
-      tg(c.confirmed,'u','confirmé','confirmés')+tg(c.excused,'ok','excusé','excusés')+tg(c.na,'wn','sans géoloc','sans géoloc')+tg(c.check,'wn','à vérifier','à vérifier')+tg(c.todo,'','à traiter','à traiter')+(!mv&&nh[r]?'<span class="tag">'+nh[r]+' NH / CA à contrôler</span>':'')+
-      '<span class="tag '+(mv?'go':'')+'">'+(mv?'Fichier reçu':'Fichier à envoyer')+'</span></span></button>';
+    var out='<div class="groute'+(geoVu[r]?' on':'')+(mv?' got':'')+'"><button type="button" class="ghead" data-gr="'+esc(r)+'" aria-expanded="'+!!geoVu[r]+'"><b>'+esc(r)+'</b><span class="gn">'+l.length+'</span></button>';
     if(geoVu[r]){
       out+='<div class="gbody">';
       if(l.length) out+='<div class="tw"><table class="simple"><thead><tr><th>Nom du client</th><th>Checkpoint</th><th>Bordereau / Bkg Ref</th><th>Écart</th><th>Statut</th></tr></thead><tbody>'+l.map(function(a){
-        return '<tr data-gid="'+esc(a.id)+'" tabindex="0"><td>'+esc(custLabel(a))+'</td><td>'+esc(a.cpsText||a.checkpoint)+'</td><td class="bord">'+(a.hwbs&&a.hwbs.length?hwbLinks(a.hwbs):(a.ref?'Bkg '+esc(a.ref):(a.xkey==='liv'?'<span class="mu">renvoie le Map View</span>':'—')))+'</td><td>'+geoEcart(a)+'</td><td>'+(GEOST[dec(a).status]||'À traiter')+'</td></tr>';}).join('')+'</tbody></table></div>';
+        return '<tr data-gid="'+esc(a.id)+'" tabindex="0"><td>'+esc(custLabel(a))+'</td><td>'+esc(a.cpsText||a.checkpoint)+(estFaux(a)?' <span class="tag u">Faux NH</span>':'')+'</td><td class="bord">'+(a.hwbs&&a.hwbs.length?hwbLinks(a.hwbs):(a.ref?'Bkg '+esc(a.ref):(a.xkey==='liv'?'<span class="mu">renvoie le Map View</span>':'—')))+'</td><td>'+geoEcart(a)+'</td><td>'+(GEOST[dec(a).status]||'À traiter')+'</td></tr>';}).join('')+'</tbody></table></div>';
       if(mv){
         var gap=mv.g.filter(function(g){return g.m>GEO_SEUIL;});
         out+='<div class="mu gsub">Écarts de plus de '+GEO_SEUIL+' m dans le fichier, tous checkpoints ('+gap.length+')</div>';
@@ -1881,7 +1921,7 @@ function geoRender(){
       out+='</div>';
     }
     return out+'</div>';
-  }).join('');
+  }).join('')+'</div>';
   $('#g-sub').textContent=(day?day+' · ':'')+'géoloc prévue comparée à la réelle, seuil '+GEO_SEUIL+' m';
   $('#g-body').innerHTML=h;
 }
