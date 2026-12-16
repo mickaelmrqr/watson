@@ -176,10 +176,15 @@ const CD = (() => {
   const routeSuffix = r => { const m = String(r || '').trim().match(/-([AB])$/i); return m ? m[1].toUpperCase() : ''; };
 
   /* ---- Lecture de tableaux ---- */
+  // Depuis le 16/12, des exports DHL portent les noms techniques des colonnes (DataFields.…) : on les ramène aux noms habituels.
+  const COLS = { 'DataFields.routeId': 'Route ID', 'DataFields.hwb': 'HWB', 'DataFields.bookingRef': 'Bkg Ref', 'DataFields.accountNumber': 'Acc No', 'DataFields.type': 'Type', 'DataFields.event': 'Event',
+    'DataFields.customer': 'Customer', 'DataFields.shipper': 'Shipper', 'DataFields.address': 'Address', 'DataFields.phone': 'Phone', 'DataFields.remark': 'Remark', 'DataFields.instruction': 'Instruction',
+    'DataFields.checkpointTime': 'Chkpt Time', 'DataFields.twDifference': 'TW Diff', 'DataFields.twType': 'TW Type', 'TimeWindow.tw': 'TW', 'TimeWindow.product': 'Product' };
   function toObjects(aoa) {
-    let h = aoa.findIndex(r => r && r.some(c => String(c || '').trim() === 'Route ID'));
+    const nom = c => { const t = String(c == null ? '' : c).trim(); return COLS[t] || t; };
+    let h = aoa.findIndex(r => r && r.some(c => nom(c) === 'Route ID'));
     if (h < 0) return { header: [], rows: [] };
-    const header = aoa[h].map(c => String(c == null ? '' : c).trim());
+    const header = aoa[h].map(nom);
     const rows = [];
     for (let i = h + 1; i < aoa.length; i++) {
       const r = aoa[i]; if (!r || r.every(c => c == null || c === '')) continue;
@@ -655,7 +660,10 @@ function readFile0(f){
     if(wb.SheetNames.indexOf('Route Notes')>=0){ var a=aoaOf('Route Notes'); var pt={}; if(wb.SheetNames.indexOf('Route Status')>=0) pt=CD.parsePartners(aoaOf('Route Status')); var rs=wb.SheetNames.indexOf('Route Status')>=0?CD.parseRouteStatus(aoaOf('Route Status')):{}, tot=CD.parseTotals(function(n){return wb.SheetNames.indexOf(n)>=0?aoaOf(n):null;}); return {id:++uid,name:f.name,kind:'DEBRIEF',notes:CD.parseNotes(a),partners:pt,rs:rs,tot:tot,meta:CD.parseMeta(a,f.name)}; }
     var sn=wb.SheetNames[0], a0=aoaOf(sn);
     if(isMapView(a0)) return {id:++uid,name:f.name,kind:'MV',mv:parseMapView(a0,f.name)};
-    var rows=CD.toObjects(a0).rows, kind=classify(sn,f.name,rows);
+    var tb=CD.toObjects(a0), rows=tb.rows, kind=classify(sn,f.name,rows);
+    /* export DHL dont les colonnes ne sont plus reconnues : le dire, au lieu d'afficher 0 anomalie */
+    if(/^(NR|DB|FP|DLV|PCK|HO|DEX)$/.test(kind)&&!tb.header.some(function(k){return k==='Shipper'||k==='Customer'||k==='Address';})&&a0.filter(function(r){return r.some(function(c){return c!=='';});}).length>1)
+      throw new Error('colonnes non reconnues, aucune ligne lue. DHL a sans doute changé la présentation de cet export.');
     if(kind==='UNK'){ var lb=CD.parseLivreurs(wb.SheetNames,aoaOf); if(lb) return {id:++uid,name:f.name,kind:'LB',lb:lb}; }
     return {id:++uid,name:f.name,kind:kind,rows:rows,meta:CD.parseMeta([],f.name)};
   });
