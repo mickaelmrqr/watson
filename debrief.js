@@ -1350,6 +1350,7 @@ function run(){
   files.forEach(function(f){ if(f.kind==='DEBRIEF'){ d.notes=d.notes.concat(f.notes); if(f.rs) Object.keys(f.rs).forEach(function(r){ if(!d.RS[r]) d.RS[r]=f.rs[r]; }); } else if(d[f.kind]) d[f.kind]=d[f.kind].concat(f.rows); });
   result=files.some(function(f){return f.kind!=='UNK'&&f.kind!=='MP';}) ? CD.analyse(d,{hor:horS()}) : null;
   newDay(meta().date);   /* autre journée : décisions de la veille effacées */
+  if(result) geoLivImport();
   if(!files.length||!result){view='work';showFiles=true;}
   render();
 }
@@ -1361,6 +1362,57 @@ var lineKey=function(l){return [l.f,l.ref,C(l.c),C(l.ad)].join('|');};
 var noteKey=function(n){return [n.route,n.when,n.by,n.note].join('|');};
 var mKey=function(m){return [m.ref||'',m.hwb||'',C(m.customer),C(m.address),m.cp||''].join('|');};
 function srcNow(){var s={}; files.forEach(function(f){ if(f.kind!=='UNK'&&f.kind!=='MP') s[f.kind]=1; }); return s;}
+/* colis par route : DEL Completed (c, livrés) et DEL Handed Over (hn, en point relais) */
+function livRoutes(){
+  var out={}, has={}, vus={};
+  files.forEach(function(f){
+    if((f.kind!=='DLV'&&f.kind!=='HO')||!f.rows||!f.rows.length) return;
+    has[f.kind]=1; var ici=[];
+    f.rows.forEach(function(r){
+      var rt=String(r['Route ID']||'').trim(); if(!rt) return;
+      var h=String(r['HWB']==null?'':r['HWB']).trim(), sig=[f.kind,rt,h,r['Chkpt Time'],r['Pcs'],r['Customer'],r['Address'],r['Remark']].join('|');
+      if(vus[sig]) return; ici.push(sig);   /* même fichier chargé deux fois : compté une fois */
+      var o=out[rt]||(out[rt]={}), p=parseInt(r['Pcs'],10)||1;
+      if(f.kind==='HO'){ o.hn=(o.hn||0)+p; return; }
+      o.c=(o.c||0)+p;
+    });
+    ici.forEach(function(s){vus[s]=1;});
+  });
+  return {r:out,has:has};
+}
+function livData(){
+  var par={}, tot={n:0,hn:0}, colis=true, noms=false;
+  var add=function(p,n,hn){
+    var k=!p?'?':(p.kind==='L'?'DHL':(p.name||'?')); if(k!=='?') noms=true;
+    var o=par[k]||(par[k]={name:k==='?'?'Non identifié':k,n:0,hn:0}); o.n+=n; o.hn+=hn; tot.n+=n; tot.hn+=hn;
+  };
+  if(mode==='day'){
+    var routes=Object.keys(daySt);
+    colis=routes.some(function(r){return daySt[r].c&&daySt[r].c.c!=null;});
+    routes.forEach(function(r){
+      var d=daySt[r], c=d.c||{}, t=CD.totSum(d.t);
+      add(d.p, colis?(c.c||0):(t?t.liv:0), c.hn!=null?c.hn:(t?t.ho:0));
+    });
+  }else{
+    var lv=livRoutes(); if(!lv.has.DLV) return null;
+    var pm=partnerMap();
+    Object.keys(lv.r).forEach(function(r){ var x=lv.r[r]; add(pm[r],x.c||0,x.hn||0); });
+  }
+  var l=Object.keys(par).map(function(k){return par[k];}).filter(function(o){return o.n||o.hn;}).sort(function(a,b){return b.n-a.n||a.name.localeCompare(b.name);});
+  return {tot:tot,par:noms?l:[],colis:colis,noms:noms};
+}
+function livHTML(){
+  var L=livData(); if(!L||!L.tot.n) return '';
+  var nb=function(v){return v.toLocaleString('fr-FR');};
+  var tile=function(cls,titre,n,sous){return '<div class="lv'+cls+'"><span class="lvl">'+esc(titre)+'</span><span class="lvn">'+nb(n)+'</span>'+(sous?'<span class="lvs">'+sous+'</span>':'')+'</div>';};
+  var relais=function(v){return v?'+ '+nb(v)+' en point relais':'';};
+  var h='<div class="livr">'+tile(' tot',L.colis?'Colis livrés':'Envois livrés',L.tot.n,relais(L.tot.hn));
+  h+=L.par.map(function(p){return tile('',p.name,p.n,relais(p.hn));}).join('')+'</div>';
+  if(!L.noms) h+='<p class="mu livn">Charge le Rapport de Debrief pour le détail par sous-traitant.</p>';
+  if(!L.colis) h+='<p class="mu livn">Envois lus dans le Rapport de Debrief. Pour le nombre de colis, réimporte les fichiers du jour et enregistre.</p>';
+  return h;
+}
+var LIVCSS='.dbf .livr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}.dbf .lv{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px}.dbf .lv.tot{border-color:var(--green);border-width:2px}.dbf .lvl{font-size:var(--fs);color:var(--mut);line-height:1.25}.dbf .lvn{font:700 var(--fs-t) var(--disp);color:var(--hi)}.dbf .lvs{font-size:.82em;color:var(--mut)}.dbf .livn{margin:-4px 0 12px}@media (max-width:700px){.dbf .livr{grid-template-columns:repeat(2,minmax(0,1fr))}.dbf .lv.tot{grid-column:1/-1}}';
 /* tout ce que contiennent les fichiers chargés, rangé par route */
 function collect(complet){
   var by={}, src=srcNow(), fac=meta().fac, parts=partnerMap();
@@ -1382,6 +1434,8 @@ function collect(complet){
     var r=route0(a); if(!r) return; var o=JSON.parse(JSON.stringify(a)); delete o.id; var d=dec(a); o.d={}; if(d.status){o.d.status=d.status;} if(d.auto) o.d.auto=true; if(d.comment) o.d.comment=d.comment; if(d.geo&&!o.geo) o.geo=d.geo; get(r).a.push(o);
   });
   result.notes.forEach(function(n){ var r=String(n.route||'').trim(); if(r) get(r).n.push(n); });
+  var lv=livRoutes();
+  if(lv.has.DLV||lv.has.HO){ Object.keys(lv.r).forEach(function(r){get(r);}); Object.keys(by).forEach(function(r){ var x=lv.r[r]||{}, c={}; if(lv.has.DLV){c.c=x.c||0;} if(lv.has.HO) c.hn=x.hn||0; by[r].c=c; }); }
   Object.keys(by).forEach(function(r){ var m=geoMv(r.toUpperCase()); if(m) by[r].mv=m; });
   Object.keys(by).forEach(function(r){ var seen={}; by[r].l=by[r].l.filter(function(l){var k=lineKey(l); if(seen[k]) return false; seen[k]=1; return true;}); });
   return by;
@@ -1398,7 +1452,7 @@ function union(a,b,key){var seen={}, out=[]; (a||[]).concat(b||[]).forEach(funct
 function merge(old,neu){
   var o=JSON.parse(JSON.stringify(old));
   o.s=Object.assign({},o.s,neu.s); o.ok=o.ok||neu.ok; o.fac=o.fac||neu.fac; o.p=(o.p&&o.p.name)?o.p:neu.p;
-  o.l=union(o.l,neu.l,lineKey); o.n=union(o.n,neu.n,noteKey); o.t=neu.t||o.t; if(neu.mv) o.mv=neu.mv;
+  o.l=union(o.l,neu.l,lineKey); o.n=union(o.n,neu.n,noteKey); o.t=neu.t||o.t; if(neu.mv) o.mv=neu.mv; if(neu.c) o.c=Object.assign({},o.c,neu.c);
   neu.a.forEach(function(a){
     var e=o.a.filter(function(x){return sameAnomaly(x,a);})[0];
     if(!e){o.a.push(a);return;}
@@ -1438,7 +1492,7 @@ function stats(d){
   if(d.t) st.t=CD.totSum(d.t);
   return st;
 }
-function toRow(route,d){ var p=d.p||{}, x=CD.totSum(d.t); return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:x?x.vol:'',nh:x?x.nh:'',ca:x?x.ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p,t:d.t,mv:d.mv})}; }
+function toRow(route,d){ var p=d.p||{}, x=CD.totSum(d.t); return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:x?x.vol:'',nh:x?x.nh:'',ca:x?x.ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p,t:d.t,mv:d.mv,c:d.c})}; }
 function parseData(r){ var d={}; try{d=JSON.parse(r.data||'{}')||{};}catch(e){} d.a=(d.a||[]).filter(keepOld); d.a.forEach(newLabel);d.l=d.l||[];d.n=d.n||[];d.s=d.s||{}; return d; }
 /* journées enregistrées : types retirés ignorés ; pause courte recalculée avec le seuil actuel (moins de 29 min par défaut) */
 /* journées enregistrées avant le changement de libellé */
@@ -1529,6 +1583,9 @@ async function openDay(date){
     files.push({id:++uid,kind:'DEBRIEF',name:'Rapport',notes:notes,partners:partners,meta:m});
     if(!src.DEBRIEF&&!notes.length&&!Object.keys(partners).length) files[files.length-1].kind='META';
     result={anomalies:an,notes:notes,stats:{},dbDetail:[]}; showFiles=false;
+    var ajout=0;
+    Object.keys(daySt).forEach(function(r){ if(!daySt[r].mv) return; geoLivAdd(daySt[r].mv,r,r).forEach(function(x){ geoLivSet(x); dirty[r]=1; dirtyIds[x.a.id]=1; ajout++; }); });
+    if(ajout) flushDay();
   }catch(e){ toast(e.message||'Chargement impossible'); }
   patiente(false); render();
 }
@@ -1599,7 +1656,7 @@ function parseMapView(aoa,name){
   var txt=function(v){return v.replace(/&apos;|&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ');};
   var rows=aoa.slice(1).map(function(r){
     var p=geoPt(col(r,'SD Geocode')), q=geoPt(col(r,'Chkpt Geocode'));
-    return {time:col(r,'Time'),cp:col(r,'Chkpt').toUpperCase(),ref:col(r,'BkgRef'),customer:txt(col(r,'Customer Name')),address:txt(col(r,'Address')),d:p&&q?geoDist(p,q):null};
+    return {time:col(r,'Time'),cp:col(r,'Chkpt').toUpperCase(),ref:col(r,'BkgRef'),hwb:col(r,'HWB'),customer:txt(col(r,'Customer Name')),address:txt(col(r,'Address')),d:p&&q?geoDist(p,q):null};
   }).filter(function(r){return r.cp&&r.cp!=='DEPAR'&&r.cp!=='ARRVD';});
   return {route:m[1].toUpperCase(),date:m[2]+'/'+m[3]+'/'+m[4],rows:rows};
 }
@@ -1643,7 +1700,7 @@ function geoApply(mv){
       var cps=m.cp?[m.cp]:String(a.checkpoint).split(' / ');
       var rows=mv.rows.filter(function(r){
         if(cps.indexOf(r.cp)<0) return false;
-        return m.ref&&r.ref?geoRef(r.ref)===geoRef(m.ref):C(r.customer)===C(m.customer);
+        return m.ref&&r.ref?geoRef(r.ref)===geoRef(m.ref):C(r.customer)===C(m.customer)&&(a.xkey!=='liv'||C(r.address)===C(m.address));
       });
       if(!rows.length){abs=true;return;}
       var ds=rows.map(function(r){return r.d;}).filter(function(v){return v!=null;});
@@ -1668,17 +1725,57 @@ function geoGaps(rows){
   });
   return out.slice(0,60);
 }
+/* NH et CA dont la géoloc est à plus de 500 m (ou absente) : des dossiers Géoloc KO distincts de ceux des ramasses NR / FP */
+var GEO_LIV=/^(NH|CA)$/;
+function geoLiv(rows){
+  return rows.filter(function(r){return GEO_LIV.test(r.cp)&&(r.d==null||r.d>GEO_SEUIL);}).map(function(r){return {c:r.cp,n:r.customer,ad:r.address,h:r.hwb,m:r.d==null?null:Math.round(r.d)};});
+}
+/* crée les dossiers manquants d'après un fichier reçu (ou enregistré avec la journée) ; renvoie les nouveaux, avec leur plus grand écart */
+function geoLivAdd(rec,route,r0){
+  var list=rec.liv||(rec.g||[]).filter(function(g){return GEO_LIV.test(g.c);}).map(function(g){return {c:g.c,n:g.n,ad:g.ad,h:'',m:g.m};});
+  var by={}, neufs=[];
+  list.forEach(function(x){ var k=C(x.n)+'|'+C(x.ad); (by[k]=by[k]||[]).push(x); });
+  Object.keys(by).forEach(function(k){
+    var l=by[k], x=l[0], max=null;
+    var a=result.anomalies.filter(function(a){return a.type==='GEO'&&a.xkey==='liv'&&geoSame(geoRoute(a),route)&&C(a.customer)+'|'+C(a.address)===k;})[0], neuf=!a;
+    if(neuf){
+      a={id:'GEO|L'+(++uid),type:'GEO',xkey:'liv',route:route,routeLabel:CD.routeBase(route),customer:x.n,address:x.ad,names:[x.n],merged:1,bordereau:'',hwbs:[],ref:'',members:[],cpc:{},comment:'Géoloc KO'};
+      if(r0) a.r0=r0;
+      result.anomalies.push(a);
+    }
+    l.forEach(function(y){
+      if(!a.members.some(function(m){return m.cp===y.c;})){ a.members.push({customer:a.customer,address:a.address,hwb:'',ref:'',cp:y.c}); a.cpc[y.c]=1; }
+      if(y.h&&a.hwbs.indexOf(y.h)<0) a.hwbs.push(y.h);
+      if(y.m!=null&&(max==null||y.m>max)) max=y.m;
+    });
+    a.count=a.members.length; a.checkpoint=Object.keys(a.cpc).join(' / '); a.cpsText=a.checkpoint;
+    if(neuf) neufs.push({a:a,max:max});
+  });
+  return neufs;
+}
+var geoLivSet=function(x){ geoSet(x.a,x.max==null?'na':'ko',x.max); };
+/* nouvel import : l'analyse est recalculée, les NH / CA des fichiers déjà reçus sont remis */
+function geoLivImport(){
+  var day=meta().date;
+  Object.keys(mvMem).forEach(function(k){ var v=mvMem[k]; if(day&&v.date!==day) return; geoLivAdd(v,v.route).forEach(function(x){ if(!store[keyOf(x.a)]) geoLivSet(x); }); });
+}
 function geoReceive(got,bad){
   var day=geoJour(), msg=(bad||[]).map(function(t){return {k:'bad',t:t};});
   got.forEach(function(x){
     var mv=x.mv;
     if(!result){ msg.push({k:'bad',t:x.name+' : charge d\'abord les fichiers du jour, ou choisis une journée enregistrée.'}); return; }
     if(day&&mv.date!==day){ msg.push({k:'bad',t:mv.route+' : fichier du '+mv.date+', la journée affichée est du '+day+'. Ignoré.'}); return; }
-    var res=geoApply(mv), rec={f:x.name,route:mv.route,date:mv.date,g:geoGaps(mv.rows)};
+    var rec={f:x.name,route:mv.route,date:mv.date,g:geoGaps(mv.rows),liv:geoLiv(mv.rows)}, r0='';
+    if(mode==='day'){
+      r0=Object.keys(daySt).filter(function(r){return geoSame(r.toUpperCase(),mv.route);})[0];
+      if(!r0){ r0=mv.route; daySt[r0]={a:[],n:[],l:[],s:{},ok:false,fac:meta().fac,p:null}; }
+    }
+    geoLivAdd(rec,r0||mv.route,r0).forEach(function(n){ if(n.a.r0){ dirty[n.a.r0]=1; dirtyIds[n.a.id]=1; } });
+    var res=geoApply(mv), liv=geoDossiers().filter(function(a){return a.xkey==='liv'&&geoSame(geoRoute(a),mv.route);}).length;
     mvMem[mv.date+'|'+mv.route]=rec;
     if(mode==='day') Object.keys(daySt).forEach(function(r){ if(geoSame(r.toUpperCase(),mv.route)){ daySt[r].mv=rec; dirty[r]=1; } });
     var t=mv.route+' : ';
-    if(!res.n) t+='aucun dossier Géoloc KO sur cette route';
+    if(!res.n) t+='aucun dossier Géoloc KO, aucun NH / CA à plus de 500 m';
     else{
       var p=[];
       if(res.ko) p.push(res.ko+' à plus de 500 m');
@@ -1686,9 +1783,9 @@ function geoReceive(got,bad){
       if(res.na) p.push(res.na+' sans géoloc');
       if(res.abs) p.push(res.abs+' introuvable'+(res.abs>1?'s':'')+' dans le fichier');
       if(res.kept) p.push(res.kept+' décision'+(res.kept>1?'s':'')+' à la main gardée'+(res.kept>1?'s':''));
-      t+=res.n+' dossier'+(res.n>1?'s':'')+' · '+p.join(' · ');
+      t+=res.n+' dossier'+(res.n>1?'s':'')+(liv?' dont '+liv+' NH / CA':'')+' · '+p.join(' · ');
     }
-    msg.push({k:res.abs||!res.n?'wn':'ok',t:t});
+    msg.push({k:res.abs?'wn':'ok',t:t});
   });
   if(mode==='day') flushDay(); else persist();
   geoMsg=msg; render(); if(result){ geoRender(); $('#overlayGeo').classList.add('on'); }
@@ -1715,8 +1812,11 @@ function geoRender(){
   var by={}, day=geoJour();
   geoDossiers().forEach(function(a){var r=geoRoute(a); (by[r]=by[r]||[]).push(a);});
   Object.keys(mvMem).forEach(function(k){var v=mvMem[k]; if((!day||v.date===day)&&!Object.keys(by).some(function(r){return geoSame(r,v.route);})) by[v.route]=[];});
-  var routes=Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||x.localeCompare(y,undefined,{numeric:true});});   /* les routes les plus chargées en premier */
-  var avec=routes.filter(function(r){return by[r].length;}), recus=avec.filter(geoMv).length;
+  var nh={};
+  result.anomalies.forEach(function(a){ if(a.type==='DEX'&&GEO_LIV.test(a.checkpoint)){ var r=geoRoute(a); nh[r]=(nh[r]||0)+1; } });
+  Object.keys(nh).forEach(function(r){ if(!Object.keys(by).some(function(k){return geoSame(k,r);})) by[r]=[]; });
+  var routes=Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||(nh[y]||0)-(nh[x]||0)||x.localeCompare(y,undefined,{numeric:true});});   /* les routes les plus chargées en premier */
+  var avec=routes.filter(function(r){return by[r].length||nh[r];}), recus=avec.filter(geoMv).length;
   var tot=avec.reduce(function(t,r){return t+by[r].length;},0), reste=geoList().length;
   var h='<div class="drop" id="g-drop"><p><strong>Glisse les fichiers Map View ici</strong> (un par route), ou choisis-les.</p><div class="tb"><button class="p" type="button" id="g-pick">Choisir les fichiers</button></div><input type="file" id="g-file" accept=".xlsx,.xlsm" multiple hidden></div>';
   h+=geoMsg.map(function(m){return '<div class="banner '+m.k+'">'+esc(m.t)+'</div>';}).join('');
@@ -1728,7 +1828,7 @@ function geoRender(){
     l.forEach(function(a){ var d=dec(a), g=a.geo||d.geo; c[d.status||'todo']++; if(g&&g.r==='na') c.na++; });
     var tg=function(n,cls,un,pl){return n?'<span class="tag '+cls+'">'+n+' '+(n>1?pl:un)+'</span>':'';};
     var out='<div class="groute'+(geoVu[r]?' on':'')+'"><button type="button" class="ghead" data-gr="'+esc(r)+'" aria-expanded="'+!!geoVu[r]+'"><b>'+esc(r)+'</b><span class="mu">'+l.length+' dossier'+(l.length>1?'s':'')+'</span><span class="gtags">'+
-      tg(c.confirmed,'u','confirmé','confirmés')+tg(c.excused,'ok','excusé','excusés')+tg(c.na,'wn','sans géoloc','sans géoloc')+tg(c.check,'wn','à vérifier','à vérifier')+tg(c.todo,'','à traiter','à traiter')+
+      tg(c.confirmed,'u','confirmé','confirmés')+tg(c.excused,'ok','excusé','excusés')+tg(c.na,'wn','sans géoloc','sans géoloc')+tg(c.check,'wn','à vérifier','à vérifier')+tg(c.todo,'','à traiter','à traiter')+(!mv&&nh[r]?'<span class="tag">'+nh[r]+' NH / CA à contrôler</span>':'')+
       '<span class="tag '+(mv?'go':'')+'">'+(mv?'Fichier reçu':'Fichier à envoyer')+'</span></span></button>';
     if(geoVu[r]){
       out+='<div class="gbody">';
@@ -1769,8 +1869,9 @@ var cap1=function(t){t=String(t||''); return t.charAt(0).toUpperCase()+t.slice(1
 function render(){
   if(!root) return;
   if(headEl) headEl.innerHTML=headHTML();
-  if(IDX===null){ $('#dbfTools').innerHTML=''; $('#dbfBar').innerHTML=''; $('#dbfMain').innerHTML=idxBusy?(window.SK?SK.cards(4):''):'<div class="banner bad">Données non chargées. <button type="button" class="s" id="retry">Réessayer</button></div>'; return; }
+  if(IDX===null){ $('#dbfTools').innerHTML=''; $('#dbfLiv').innerHTML=''; $('#dbfBar').innerHTML=''; $('#dbfMain').innerHTML=idxBusy?(window.SK?SK.cards(4):''):'<div class="banner bad">Données non chargées. <button type="button" class="s" id="retry">Réessayer</button></div>'; return; }
   $('#dbfTools').innerHTML=tab==='anom'?actHTML():'';
+  $('#dbfLiv').innerHTML=tab==='anom'&&result&&view==='work'&&!loading?livHTML():'';
   $('#dbfBar').innerHTML=tab==='anom'&&result&&view==='work'&&!loading?barHTML():'';
   $('#dbfMain').innerHTML=tab==='set'?setView():(view==='report'&&result?reportView():workView());
   var og=layer&&$('#overlayGeo'); if(og&&og.classList.contains('on')){ if(result) geoRender(); else og.classList.remove('on'); }
@@ -1842,9 +1943,9 @@ function saveLivreurs(x){
 function closeAll(){ if(layer) ['#overlay','#overlayNote','#overlayRules','#overlaySave','#overlayGeo'].forEach(function(s){$(s).classList.remove('on');}); cur=null; }
 function fen(id,titre,corps,cls,sub){ return '<div class="modal dbfm" id="'+id+'"><div class="sheet '+(cls||'')+'" role="dialog" aria-modal="true"><div class="sh"><div class="tt"><h3'+titre+'</h3>'+(sub||'')+'</div><button class="ico sm" type="button" data-x title="Fermer" aria-label="Fermer">'+IC.close+'</button></div>'+corps+'</div></div>'; }
 function build(){
-  var st=document.createElement('style'); st.id='dbfCss'; st.textContent=CSS; document.head.appendChild(st);
+  var st=document.createElement('style'); st.id='dbfCss'; st.textContent=CSS+LIVCSS; document.head.appendChild(st);
   host=document.createElement('div'); host.className='dbfhost dbf';
-  host.innerHTML='<div id="dbfTools" class="dbf-tools"></div><div class="stk"><div id="dbfBar"></div></div><div id="dbfMain"></div>'; root=host;
+  host.innerHTML='<div id="dbfTools" class="dbf-tools"></div><div id="dbfLiv"></div><div class="stk"><div id="dbfBar"></div></div><div id="dbfMain"></div>'; root=host;
   lhost=document.createElement('div'); lhost.id='dbfLayer';
   lhost.innerHTML=
     fen('overlayGeo','>Géoloc KO','<div id="g-body" style="margin-top:10px"></div>','wide geo','<div class="sub" id="g-sub"></div>')+
