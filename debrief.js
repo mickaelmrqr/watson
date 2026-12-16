@@ -290,7 +290,6 @@ const CD = (() => {
     const norm = (rows, cp) => (rows || []).filter(r => String(r['Shipper'] || r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Shipper'] || r['Customer'] || ''), address: dec(r['Address'] || ''),
       hwb: r['HWB'] || idOf(r['Instruction'], r['Remark']).hwb || idOf(r['Instruction'], r['Remark']).jd || '', ref: r['Bkg Ref'] || '', acc: String(r['Acc No'] == null ? '' : r['Acc No']).trim(), cp: cp || r['Event'] || r['Chkpt'] || '', remark: r['Remark'], phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), tw: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim(), ins: String(r['Instruction'] == null ? '' : r['Instruction']).trim(),
       time: String(r['Chkpt Time'] || r['Event Time'] || '').trim() }));
-    const tstr = v => typeof v === 'number' && v >= 0 && v < 1 ? hhmm(Math.round(v * 1440)) : String(v == null ? '' : v).trim();
     const NR = norm(data.NR, 'NR'), FP = norm(data.FP, 'FP'), DB = norm(data.DB, 'DB');
     const DLV = norm(data.DLV, 'OK'), PCK = norm(data.PCK, 'OK');
 
@@ -318,7 +317,7 @@ const CD = (() => {
     // 6. Remises en point relais (export DEL Handed Over) : autre relais que celui demandé par le client
     const HO = (data.HO || []).filter(r => String(r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Customer'] || ''), address: dec(r['Address'] || ''),
       hwb: String(r['HWB'] == null ? '' : r['HWB']).trim(), remark: String(r['Remark'] == null ? '' : r['Remark']).trim(), ins: dec(String(r['Instruction'] == null ? '' : r['Instruction']).trim()),
-      phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), time: tstr(r['Chkpt Time']), pro: /^(y|yes|oui|true|1)$/i.test(String(r['Proactive'] == null ? '' : r['Proactive']).trim()) }));
+      phone: String(r['Phone'] == null ? '' : r['Phone']).trim(), time: String(r['Chkpt Time'] == null ? '' : r['Chkpt Time']).trim(), pro: /^(y|yes|oui|true|1)$/i.test(String(r['Proactive'] == null ? '' : r['Proactive']).trim()) }));
     const sxbN = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     for (const r of HO) {
       const m = r.remark.match(/SERVICE\s+POINT\s+([A-Za-z0-9-]+)/i), rel = m ? m[1].toUpperCase() : '';
@@ -338,7 +337,7 @@ const CD = (() => {
 
     // 7. Échecs de livraison (export DEL Exceptions) : une carte par échec, mentions et excuses d'office
     const DEX = (data.DEX || []).filter(r => String(r['Customer'] || r['Address'] || '').trim()).map(r => ({ route: r['Route ID'], customer: dec(r['Customer'] || ''), address: dec(r['Address'] || ''),
-      hwb: String(r['HWB'] == null ? '' : r['HWB']).trim(), cp: String(r['Chkpt'] == null ? '' : r['Chkpt']).trim().toUpperCase(), time: tstr(r['Chkpt Time']),
+      hwb: String(r['HWB'] == null ? '' : r['HWB']).trim(), cp: String(r['Chkpt'] == null ? '' : r['Chkpt']).trim().toUpperCase(), time: String(r['Chkpt Time'] == null ? '' : r['Chkpt Time']).trim(),
       remark: dec(String(r['Remark'] == null ? '' : r['Remark']).trim()), ins: dec(String(r['Instruction'] == null ? '' : r['Instruction']).trim()), phone: String(r['Phone'] == null ? '' : r['Phone']).trim(),
       tw: String(r['TW'] == null ? '' : r['TW']).trim(), twd: String(r['TW Diff'] == null ? '' : r['TW Diff']).trim() }));
     const livres = new Set(DLV.map(r => String(r.hwb || '').trim()).filter(Boolean));
@@ -362,19 +361,6 @@ const CD = (() => {
         members: [{ customer: r.customer, address: r.address, hwb: r.hwb, ref: '' }], checkpoint: r.cp, count: 1, time: r.time, remark: r.remark, ins: r.ins, tw: r.tw, twDiff: r.twd,
         dem, hc, aj, autoExc: exc, xkey: r.cp,
         comment: (CPL[r.cp] || r.cp || '?') + ' · ' + (r.remark || 'sans motif') + (dem ? ' · Demande non suivie : ' + dem : '') + (hc ? ' · Hors créneau (' + hc + ')' : '') + (aj ? ' · À justifier' : '') });
-    }
-
-    // 8. Faux NH avant PR : NH (export DEL Exceptions) sur le même bordereau, 0 à 10 min avant le dépôt en relais HN (export DEL Handed Over)
-    const nhBy = {};
-    DEX.forEach(r => { const t = hmin(r.time); if (r.cp !== 'NH' || !r.hwb || t === null) return; (nhBy[r.hwb] = nhBy[r.hwb] || []).push({ r, t }); });
-    for (const r of HO) {
-      const t = hmin(r.time); if (t === null || !r.hwb) continue;
-      const nh = (nhBy[r.hwb] || []).filter(x => t - x.t >= 0 && t - x.t <= 10).sort((a, b) => b.t - a.t)[0]; if (!nh) continue;
-      const m = r.remark.match(/SERVICE\s+POINT\s+([A-Za-z0-9-]+)/i), rel = m ? m[1].toUpperCase() : '', delta = t - nh.t;
-      add('FNH', { route: r.route, customer: r.customer, address: r.address, bordereau: r.hwb, hwbs: [r.hwb], ref: '', phone: r.phone,
-        members: [{ customer: r.customer, address: r.address, hwb: r.hwb, ref: '' }], checkpoint: 'NH → HN', count: 1, relais: rel, ins: r.ins, pro: r.pro,
-        time: hhmm(t), nhTime: hhmm(nh.t), delta, nhRemark: nh.r.remark, nhRoute: nh.r.route === r.route ? '' : nh.r.route, xkey: hhmm(nh.t) + '-' + hhmm(t),
-        comment: 'NH à ' + hhmm(nh.t) + ', puis dépôt ' + (rel ? 'au ' + rel : 'en relais') + ' à ' + hhmm(t) + ' (' + (delta ? delta + ' min après' : 'la même minute') + ')' + (r.pro ? ' · Proactif' : '') });
     }
 
     // 9. Pauses (onglet Route Status) : moins de H.pauseMin min de pause pour au moins 6 h de présence
@@ -437,14 +423,14 @@ const CD = (() => {
         g.members = (g.members || []).concat(a.members || []);
         if (a.near && a.near.length) g.near = (g.near || []).concat(a.near).slice(0, 10);
         for (const h of a.hwbs || []) if (!g.hwbs.includes(h)) g.hwbs.push(h);
-        if (type === 'SIGN' || type === 'AUTH' || /^PR(SD|AU|MD)$/.test(type) || type === 'DEX' || type === 'FNH') g.bordereau = g.hwbs.join(', ');
+        if (type === 'SIGN' || type === 'AUTH' || /^PR(SD|AU|MD)$/.test(type) || type === 'DEX') g.bordereau = g.hwbs.join(', ');
         if (a.cpc) for (const c of Object.keys(a.cpc)) g.cpc[c] = (g.cpc[c] || 0) + a.cpc[c];
       }
       for (let i = anomalies.length - 1; i >= 0; i--) if (absorbed.has(anomalies[i].id)) anomalies.splice(i, 1);
       out.forEach(a => { delete a._pa; delete a._n; });
     };
     mergeType('DB', {}); mergeType('SIGN', { sig: true }); mergeType('AUTH', { sig: true }); mergeType('GEO', { sameName: true });
-    mergeType('PRAU', { sameName: true, cmt: true }); mergeType('DEX', { sameName: true, cmt: true }); mergeType('FNH', { sameName: true, cmt: true });
+    mergeType('PRAU', { sameName: true, cmt: true }); mergeType('DEX', { sameName: true, cmt: true });
     anomalies.filter(a => a.type === 'GEO').forEach(a => { a.checkpoint = Object.keys(a.cpc).join(' / '); a.cpsText = Object.keys(a.cpc).map(c => c + (a.cpc[c] > 1 ? ' ×' + a.cpc[c] : '')).join(' · '); });
     anomalies.forEach(a => { a.routeLabel = a.routes ? [...new Set(a.routes.map(routeBase))].join(', ') : routeBase(a.route); });
     const notes = (data.notes || []).map(n => Object.assign({}, n, { routeLabel: routeBase(n.route) }));
@@ -528,7 +514,6 @@ function dec(a){
 
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 var DIC={
- fnh:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="16.6" r=".7"/>',
  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
  up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
  dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
@@ -563,7 +548,6 @@ var SECTIONS=[
  {type:'TW',ic:'clock',title:'Hors TW',desc:'',cols:['route','customer','address','cp','tw','cmt','st']},
  {type:'GEO',ic:'pin',title:'Géoloc KO',desc:'',cols:['route','customer','address','cp','cmt','st']},
  {type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
- {type:'FNH',ic:'fnh',title:'Faux NH avant PR',desc:'Dépôts en point relais (HN) précédés d\'un NH sur le même bordereau dans les 10 minutes.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA…) de l\'export DEL Exceptions.',cols:['route','customer','address','cp','bord','why','cmt','st']},
  {type:'HOR',ic:'clock',title:'Pauses',desc:'Onglet Route Status du Rapport de Debrief : moins de 29 min de pause pour au moins 6 h de présence.',cols:['route','why','det','cmt','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
@@ -590,8 +574,8 @@ var CV={
  status:['Statut',function(a){var s=dec(a).status;return s==='confirmed'?'Confirmée':(s==='check'?'À vérifier':'À statuer');}],
  cmt:['Commentaire',function(a){return dec(a).comment||'';}]
 };
-var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],FNH:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],HOR:['route','partner','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
-var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],PRAU:['route','customer','address','bord','why','cmt'],FNH:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],HOR:['route','why','det','cmt'],ROUTEA:['route','lines','cmt']};
+var XCOLS={DB:['route','partner','customer','address','why','status','cmt'],SIGN:['route','partner','customer','bord','sig','why','status','cmt'],AUTH:['route','partner','customer','phone','bord','status','cmt'],TW:['route','partner','customer','address','cp','tw','status','cmt'],GEO:['route','partner','customer','address','cp','status','cmt'],PRAU:['route','partner','customer','address','bord','why','status','cmt'],DEX:['route','partner','customer','address','cp','bord','why','status','cmt'],HOR:['route','partner','why','det','status','cmt'],ROUTEA:['route','partner','why','lines','status','cmt']};
+var MCOLS={DB:['route','customer','address','cmt'],SIGN:['route','customer','bord','sig','why','cmt'],AUTH:['route','customer','phone','bord','cmt'],TW:['route','customer','address','cp','tw','cmt'],GEO:['route','customer','address','cp','cmt'],PRAU:['route','customer','address','bord','why','cmt'],DEX:['route','customer','address','cp','bord','why','cmt'],HOR:['route','why','det','cmt'],ROUTEA:['route','lines','cmt']};
 
 var loading=false, files=[], result=null, showExc={}, uid=0, view='work', errs=[], showFiles=true;
 function persist(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
@@ -707,10 +691,9 @@ function checks(){
   list.push(has('HO')?{s:'ok',d:''}:{s:'nt',d:'DEL Handed Over absent.'});
   list.push(has('DEX')?{s:'ok',d:''}:{s:'nt',d:'DEL Exceptions absent.'});
   list.push(files.some(function(f){return f.kind==='DEBRIEF'&&(mode==='day'||(f.rs&&Object.keys(f.rs).length));})?{s:'ok',d:''}:{s:'nt',d:'Rapport de Debrief absent.'});
-  list.push((has('FNH')||(mode!=='day'&&has('HO')&&has('DEX')))?{s:'ok',d:''}:{s:'nt',d:'DEL Handed Over et DEL Exceptions nécessaires.'});
   return list;
 }
-function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3,PRAU:4,DEX:5,HOR:6,FNH:7}[type]].s!=='nt';}
+function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3,PRAU:4,DEX:5,HOR:6}[type]].s!=='nt';}
 function partialMsg(type){
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
@@ -758,24 +741,22 @@ function rowHTML(a){
   var d=dec(a), pp=partnerOf(a), s=sectionOf(a.type);
   var h='<div class="card hascat'+stCls(d)+(dirtyIds[a.id]?' sync':'')+'" data-id="'+esc(a.id)+'" tabindex="0">'+rcat(a.routeLabel)+
     '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
-  var rl=/^PR(SD|AU|MD)$/.test(a.type), dx=a.type==='DEX', fn=a.type==='FNH';
-  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||rl||dx||fn) h+='<div class="m">'+esc(a.address)+'</div>';
+  var rl=/^PR(SD|AU|MD)$/.test(a.type), dx=a.type==='DEX';
+  if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||rl||dx) h+='<div class="m">'+esc(a.address)+'</div>';
   if(a.type==='HOR') h+='<div class="m">'+esc(a.detail)+'</div>';
   if(rl) h+='<div class="m">'+esc(a.comment)+'</div>';
-  if(fn) h+='<div class="m">NH à <b>'+esc(a.nhTime)+'</b>, dépôt en relais à <b>'+esc(a.time)+'</b></div>';
   if(dx){ h+='<div class="m">'+esc(a.remark||'Sans motif')+'</div>'; if(a.dem) h+='<div class="m">Demande du client : <b>'+esc(a.dem)+'</b></div>'; if(a.hc) h+='<div class="m">Hors créneau : <b>'+esc(a.hc)+'</b></div>'; if(a.autoExc) h+='<div class="m mu">Excusé d\'office : '+esc(a.autoExc)+'</div>'; }
   if(a.type==='SIGN') h+='<div class="m">Signataire : <b>'+esc(a.signataire)+'</b></div>';
   if(a.type==='AUTH') h+='<div class="m">'+esc(a.phone||'—')+'</div>';
-  if((a.type==='AUTH'||a.type==='SIGN'||rl||dx||fn)&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
+  if((a.type==='AUTH'||a.type==='SIGN'||rl||dx)&&a.bordereau) h+='<div class="m mono">'+hwbLinks(a.bordereau)+'</div>';
   if(a.type==='ROUTEA') h+='<div class="m">'+a.stops+' arrêt'+(a.stops>1?'s':'')+' · '+a.parcels+' colis</div>';
   if(d.comment) h+='<div class="usernote">'+esc(d.comment)+'</div>';
   var foot='';
   if(a.type==='TW') foot+='<span class="tag u">'+esc(a.twDiff)+'</span><span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+'</span>';
   if(a.type==='DB'&&a.near) foot+=a.near.length?'<span class="tag wn" title="Lignes NR, FP ou PU Completed qui ressemblent : clique pour les voir">'+a.near.length+' ligne'+(a.near.length>1?'s':'')+' proche'+(a.near.length>1?'s':'')+'</span>':'<span class="tag ok" title="Aucune ligne ne ressemble">Aucune proche</span>';
   if(dx){ foot+='<span class="tag go" title="Checkpoint">'+esc(a.checkpoint)+(a.time?' · '+esc(a.time):'')+'</span>'; if(a.dem) foot+='<span class="tag u">Demande non suivie</span>'; if(a.hc) foot+='<span class="tag u">Hors créneau</span>'; if(a.aj) foot+='<span class="tag wn">À justifier</span>'; }
-  if(fn) foot+='<span class="tag u" title="Écart entre le NH et le dépôt">'+(a.delta?a.delta+' min':'même minute')+'</span>';
-  if((rl||fn)&&a.relais) foot+='<span class="tag go" title="Point relais du dépôt">'+esc(a.relais)+(a.time?' · '+esc(a.time):'')+'</span>';
-  if((rl||fn)&&a.pro) foot+='<span class="tag wn" title="Colonne Proactive = Yes dans l\'export">Proactif</span>';
+  if(rl&&a.relais) foot+='<span class="tag go" title="Point relais du dépôt">'+esc(a.relais)+(a.time?' · '+esc(a.time):'')+'</span>';
+  if(rl&&a.pro) foot+='<span class="tag wn" title="Colonne Proactive = Yes dans l\'export">Proactif</span>';
   if(a.type==='GEO') foot+=String(a.checkpoint).split(' / ').map(function(c){return '<span class="tag go">'+esc(c)+'</span>';}).join('');
   if(pp) foot+='<span class="tag" title="'+(pp.kind==='L'?'Livreur DHL':'Sous-traitant')+'">'+esc(pp.name)+'</span>';
   var nl=String(a.routeLabel).split(', ').filter(function(l){return notesOfLabel(l).length;});
@@ -986,7 +967,6 @@ function openModal(id){
   if(a.signataire!=null&&a.type!=='AUTH') rows.push(['Signataire',a.signataire]);
   if(a.type==='TW'){ rows.push(['Écart TW',a.twDiff]); rows.push(['Checkpoint',a.checkpoint]); }
   if(a.type==='DEX'){ rows.push(['Checkpoint',a.checkpoint+(a.time?' à '+a.time:'')]); rows.push(['Motif',a.remark||'—']); rows.push(['Demande du client',a.ins||'Aucune']); if(a.tw||a.twDiff) rows.push(['Créneau du client',(a.tw||'—')+(a.twDiff?' (écart '+a.twDiff+')':'')]); if(a.autoExc) rows.push(['Excusé d\'office',a.autoExc]); }
-  if(a.type==='FNH'){ rows.push(['NH',a.nhTime+(a.nhRoute?' · route '+a.nhRoute:'')+(a.nhRemark?' · '+a.nhRemark:'')]); rows.push(['Dépôt en relais (HN)',(a.relais||'—')+' à '+a.time+(a.delta?' ('+a.delta+' min après)':' (même minute)')]); rows.push(['Demande du client',a.ins||'Aucune']); if(a.pro) rows.push(['Proactive','Oui']); }
   if(/^PR(SD|AU|MD)$/.test(a.type)){ rows.push(['Déposé au relais',(a.relais||'—')+(a.time?' à '+a.time:'')]); rows.push(['Demande du client',a.ins||'Aucune']); if(a.pro) rows.push(['Proactive','Oui']); }
   if(a.type==='GEO') rows.push(['Lignes',a.cpsText]);
   if(a.type==='HOR'){ rows.push(['Constat',a.detail||'—']); rows.push(['Horaires du jour',a.tl||'—']); }
@@ -1072,7 +1052,7 @@ function buildXlsx(){
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
-  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc KO',PRAU:'Autre relais',FNH:'Faux NH avant PR',DEX:'Échecs de livraison',HOR:'Pauses',ROUTEA:'Route en A'};
+  var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc KO',PRAU:'Autre relais',DEX:'Échecs de livraison',HOR:'Pauses',ROUTEA:'Route en A'};
   SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){
     var cols=XCOLS[s.type], rows=[cols.map(function(k){return CV[k][0];})];
     listOf(s).forEach(function(a){rows.push(cols.map(function(k){return CV[k][1](a);}));});
@@ -1179,7 +1159,7 @@ function copyReport(btn,key){
   }catch(e){ fallback(); }
 }
 /* ---------- rapport PDF : mise en page native (jsPDF + autoTable), une catégorie par page ---------- */
-var PDFC={DB:[212,5,17],SIGN:[123,63,228],AUTH:[47,111,222],TW:[224,122,0],GEO:[14,154,167],PRAU:[182,95,207],FNH:[190,30,90],DEX:[91,100,117],HOR:[46,139,87],ROUTEA:[61,68,81],NOTES:[31,41,55]};
+var PDFC={DB:[212,5,17],SIGN:[123,63,228],AUTH:[47,111,222],TW:[224,122,0],GEO:[14,154,167],PRAU:[182,95,207],DEX:[91,100,117],HOR:[46,139,87],ROUTEA:[61,68,81],NOTES:[31,41,55]};
 /* texte compatible avec les polices standard du PDF (pas d'emoji ni de caractères hors Latin-1) */
 function pdfT(v){
   return String(v==null?'':v).replace(/[‘’‛′]/g,"'").replace(/[“”„″]/g,'"').replace(/[–—−]/g,'-').replace(/…/g,'...').replace(/→/g,'->').replace(/←/g,'<-')
@@ -1369,7 +1349,7 @@ var C=function(s){return CD.clean(s);};
 var lineKey=function(l){return [l.f,l.ref,C(l.c),C(l.ad)].join('|');};
 var noteKey=function(n){return [n.route,n.when,n.by,n.note].join('|');};
 var mKey=function(m){return [m.ref||'',m.hwb||'',C(m.customer),C(m.address),m.cp||''].join('|');};
-function srcNow(){var s={}; files.forEach(function(f){ if(f.kind!=='UNK'&&f.kind!=='MP') s[f.kind]=1; }); if(s.HO&&s.DEX) s.FNH=1; return s;}
+function srcNow(){var s={}; files.forEach(function(f){ if(f.kind!=='UNK'&&f.kind!=='MP') s[f.kind]=1; }); return s;}
 /* tout ce que contiennent les fichiers chargés, rangé par route */
 function collect(complet){
   var by={}, src=srcNow(), fac=meta().fac, parts=partnerMap();
@@ -1398,7 +1378,7 @@ function collect(complet){
 function sameAnomaly(x,y){
   if(x.type!==y.type) return false;
   if(keyOf(x)===keyOf(y)) return true;
-  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX'&&x.type!=='FNH')) return false;
+  if(!x.members||!y.members||(x.type!=='GEO'&&x.type!=='DB'&&x.type!=='SIGN'&&x.type!=='AUTH'&&!/^PR(SD|AU|MD)$/.test(x.type)&&x.type!=='DEX')) return false;
   if((x.signataire||'')!==(y.signataire||'')) return false;
   var k={}; x.members.forEach(function(m){k[mKey(m)]=1;}); return y.members.some(function(m){return k[mKey(m)];});
 }
@@ -1412,7 +1392,7 @@ function merge(old,neu){
     if(!e){o.a.push(a);return;}
     if(a.near){e.near=union(e.near,a.near,function(n){return [n.src,C(n.customer),C(n.address)].join('|');}).slice(0,10);}
     if(a.members){e.members=union(e.members,a.members,mKey); if(e.type==='GEO'){e.cpc={}; e.members.forEach(function(m){e.cpc[m.cp]=(e.cpc[m.cp]||0)+1;}); e.checkpoint=Object.keys(e.cpc).join(' / '); e.cpsText=Object.keys(e.cpc).map(function(c){return c+(e.cpc[c]>1?' ×'+e.cpc[c]:'');}).join(' · '); e.count=e.members.length;}}
-    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'||/^PR(SD|AU|MD)$/.test(e.type)||e.type==='DEX'||e.type==='FNH'){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
+    if(a.hwbs){e.hwbs=union(e.hwbs,a.hwbs,String); if(e.type==='SIGN'||e.type==='AUTH'||/^PR(SD|AU|MD)$/.test(e.type)||e.type==='DEX'){e.bordereau=e.hwbs.join(', '); e.count=Math.max(e.count||1,a.count||1,e.hwbs.length);}}
     if(a.items){e.items=union(e.items,a.items,function(i){return [i.cp,i.hwb,C(i.customer),C(i.address)].join('|');}); e.parcels=e.count=e.items.length; e.stops=new Set(e.items.map(function(i){return i.customer+'|'+i.address;})).size;}
     e.d=e.d||{};
     if(a.d&&a.d.status&&!a.d.auto){e.d.status=a.d.status;delete e.d.auto;}
@@ -1582,29 +1562,27 @@ function headBox(box){
   if(!ab){ tabs.classList.add('svtabs'); ab=document.createElement('div'); ab.className='abr'; ab.id='dbfHead'; tabs.appendChild(ab); ab.addEventListener('click',onHead); }
   headEl=ab;
 }
-var TOURS={GEO:{id:'dbfGeo',ic:'pin',nom:'Géoloc KO',btn:'Géoloc KO'},FNH:{id:'dbfFnh',ic:'fnh',nom:'Faux NH avant PR',btn:'Faux NH'}};
 function headHTML(){
-  return Object.keys(TOURS).map(function(t){ var o=TOURS[t], n=tourList(t).length;
-    return '<button type="button" class="'+(n?'p':'s')+'" id="'+o.id+'" title="Passer les '+o.nom+' à traiter un par un, route par route">'+bi(o.ic)+o.btn+(result?' ('+n+')':'')+'</button>'; }).join('')+
+  var n=geoList().length;
+  return '<button type="button" class="'+(n?'p':'s')+'" id="dbfGeo" title="Passer les Géoloc KO à traiter un par un, route par route">'+bi('pin')+'Géoloc KO'+(result?' ('+n+')':'')+'</button>'+
     '<button type="button" class="s" id="dbfSet" aria-pressed="'+(tab==='set')+'">'+bi('gear')+'Réglages</button>';
 }
 function onHead(e){
   if(e.target.closest('#dbfSet')){ tab=tab==='set'?'anom':'set'; menuOn=false; render(); }
-  else Object.keys(TOURS).forEach(function(t){ if(e.target.closest('#'+TOURS[t].id)) tourStart(t); });
+  else if(e.target.closest('#dbfGeo')) tourStart();
 }
-/* ---------- Géoloc KO et Faux NH un par un, route par route (seuls les dossiers à traiter) ---------- */
+/* ---------- Géoloc KO un par un, route par route (seuls les dossiers à traiter) ---------- */
 var tour=null;
-function tourList(type){
+function geoList(){
   if(!result) return [];
-  var k=function(a){return String(type==='FNH'?a.nhTime:a.customer);};
-  return anoms().filter(function(a){return a.type===type&&!dec(a).status;}).sort(function(x,y){
-    return x.routeLabel.localeCompare(y.routeLabel,undefined,{numeric:true})||k(x).localeCompare(k(y));});
+  return anoms().filter(function(a){return a.type==='GEO'&&!dec(a).status;}).sort(function(x,y){
+    return x.routeLabel.localeCompare(y.routeLabel,undefined,{numeric:true})||String(x.customer).localeCompare(String(y.customer));});
 }
-function tourStart(type){
+function tourStart(){
   if(!result){ toast('Charge d\'abord les fichiers du jour, ou choisis une journée enregistrée.'); return; }
-  var l=tourList(type);
-  if(!l.length){ toast(checkRan(type)?'Aucun '+TOURS[type].nom+' à traiter.':'Contrôle non fait : il manque un fichier pour les '+TOURS[type].nom+'.'); return; }
-  tour={type:type,ids:l.map(function(a){return a.id;}),i:0}; tourShow();
+  var l=geoList();
+  if(!l.length){ toast('Aucun Géoloc KO à traiter.'); return; }
+  tour={ids:l.map(function(a){return a.id;}),i:0}; tourShow();
 }
 function tourShow(){
   openModal(tour.ids[tour.i]);
@@ -1629,9 +1607,9 @@ function tourNext(){
   tourEnd();
 }
 function tourEnd(){
-  var t=tour.type, nom=TOURS[t].nom, reste=tourList(t).length;
+  var reste=geoList().length;
   tour=null; cur=null; $('#overlay').classList.remove('on'); render();
-  toast(reste?'Fin de la liste : '+reste+' '+nom+' encore à traiter.':'Tous les '+nom+' sont traités.');
+  toast(reste?'Fin de la liste : '+reste+' Géoloc KO encore à traiter.':'Tous les Géoloc KO sont traités.');
 }
 function dayHTML(){
   var dates=savedDates().slice().reverse();
