@@ -1707,7 +1707,7 @@ function geoRender(){
   var by={}, day=geoJour();
   geoDossiers().forEach(function(a){var r=geoRoute(a); (by[r]=by[r]||[]).push(a);});
   Object.keys(mvMem).forEach(function(k){var v=mvMem[k]; if((!day||v.date===day)&&!Object.keys(by).some(function(r){return geoSame(r,v.route);})) by[v.route]=[];});
-  var routes=Object.keys(by).sort(function(x,y){return x.localeCompare(y,undefined,{numeric:true});});
+  var routes=Object.keys(by).sort(function(x,y){return by[y].length-by[x].length||x.localeCompare(y,undefined,{numeric:true});});   /* les routes les plus chargées en premier */
   var avec=routes.filter(function(r){return by[r].length;}), recus=avec.filter(geoMv).length;
   var tot=avec.reduce(function(t,r){return t+by[r].length;},0), reste=geoList().length;
   var h='<div class="drop" id="g-drop"><p><strong>Glisse les fichiers Map View ici</strong> (un par route), ou choisis-les.</p><div class="tb"><button class="p" type="button" id="g-pick">Choisir les fichiers</button></div><input type="file" id="g-file" accept=".xlsx,.xlsm" multiple hidden></div>';
