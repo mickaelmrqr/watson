@@ -3351,7 +3351,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.352</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.353</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3929,6 +3929,7 @@ function bootApp(m, snap){
   applyDisplay(); setSync(); (() => { let b = null; try { b = JSON.parse(sessionStorage.getItem('wback') || 'null'); sessionStorage.removeItem('wback'); } catch (e) {} if (b && b.m && (b.m === '_home' || b.m === 'MYTODO' || ME.rights[b.m] || PGS[b.m])) { showArch = !!b.a; openMod(b.m); } else openMod('_home'); })();
   if (snap) drawTiles();
   preload(mods, snap); if (window.svPreload) window.svPreload(); startPoll(); warm(); preloadPages();
+  setTimeout(() => { try { livLoad(); } catch (e) {} }, 1500);
 }
 // réponse du serveur à « me » après un lancement sur la copie locale : on n'applique que si quelque chose a changé
 function meFresh(m, m0){
@@ -4533,7 +4534,7 @@ function navBadges(){
    return SS.p},
   hits(qq){
    if(!ME||!ME.rights||!ME.rights.SUIVI||!qq)return [];
-   const out=[],seen=new Set(),has=t=>String(t==null?'':t).toLowerCase().includes(qq);
+   const out=[],seen=new Set(),fq=wFold(qq),has=t=>wFold(t).includes(fq);
    const add=(i,ar)=>{
     if(!i||seen.has(i.id))return;
     const cm=((S.pre[i.id]||{}).cm||[]),tit=i.nom_client||i.titre||(i.bordereaux||[])[0]||alt(i)||'Suivi',bd=(i.bordereaux||[]).join(' ');
@@ -5392,17 +5393,28 @@ IC.cmplus = ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 
 IC.bulb = ic('<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/>');
 const IC_HIST = ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
 let sTimer = 0, sSeq = 0, sItems = [], sHl = -1, sQ = '';
+// v4.353 : recherche sans tenir compte des majuscules ni des accents (« epicerie » trouve « Épicerie », « sxva » trouve « SXVA »)
+function wFold(s) { return String(s == null ? '' : s).toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'"); }
+// positions du mot cherché dans le texte d'origine (pour le surligner)
+function wRanges(t, q) {
+  const f = wFold(q), out = []; if (!f) return out;
+  let s = ''; const at = [];
+  for (let i = 0; i < t.length; i++) { const c = wFold(t[i]); for (let k = 0; k < c.length; k++) at.push(i); s += c; }
+  let p = 0, j;
+  while ((j = s.indexOf(f, p)) >= 0) { let end = at[j + f.length - 1] + 1; while (end < t.length && /[\u0300-\u036f]/.test(t[end])) end++; out.push([at[j], end]); p = j + f.length; }
+  return out;
+}
 function localHits(q){
-  const out = [];
+  const out = [], fq = wFold(q);
   Object.keys(MODS).forEach(m => (cache[m] || []).forEach(r => {
-    const hay = [m === 'ENTREPRISES' ? r.nom + ' ' + r.adresse : '', r.waybill, r.waybill_atr, r.waybill_rt, r.pid, r.nom_client, r.nom_dest, r.titre, r.motif_libre, (r.fichiers || []).map(f => f.nom).join(' '), r.remarque, r.location, r.commentaire, r.mots_cles, r.texte ? htmlText(r.texte) : '', CMMODS.includes(m) ? (CMT[r.id] || []).map(c => c.texte).join(' ') : ''].join(' ').toLowerCase();
-    if (hay.includes(q)) out.push({kind:'row', module:m, id:r.id, title:String((m === 'ENTREPRISES' && r.nom) || r.nom_client || r.nom_dest || r.titre || r.waybill || r.pid || MODS[m].label).toUpperCase(), sub:[r.waybill, r.pid].filter(Boolean).join(' · '), archive:false});
+    const hay = [m === 'ENTREPRISES' ? r.nom + ' ' + r.adresse : '', r.waybill, r.waybill_atr, r.waybill_rt, r.pid, r.nom_client, r.nom_dest, r.titre, r.motif_libre, (r.fichiers || []).map(f => f.nom).join(' '), r.remarque, r.location, r.commentaire, r.mots_cles, r.texte ? htmlText(r.texte) : '', CMMODS.includes(m) ? (CMT[r.id] || []).map(c => c.texte).join(' ') : ''].join(' ');
+    if (wFold(hay).includes(fq)) out.push({kind:'row', module:m, id:r.id, title:String((m === 'ENTREPRISES' && r.nom) || r.nom_client || r.nom_dest || r.titre || r.waybill || r.pid || MODS[m].label).toUpperCase(), sub:[r.waybill, r.pid].filter(Boolean).join(' · '), archive:false});
   }));
   const prH = [];
   if (ME.rights.PR && cache.PR) cache.PR.forEach(function (r) { if (prNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.route].join(' ')).includes(prNorm(q))) prH.push({kind:'row', module:'PR', id:r.id, title:String(r.nom || r.code_pr).toUpperCase(), sub:[r.code_pr, r.code_relais].filter(Boolean).join(' · '), archive:false}); });
   // v4.326 : Suivi Spark (actifs et archives) et, pour l'administrateur, les Actions : tout le monde, sauf la Todo List personnelle de chacun
   let svH = []; try { svH = window.svSearch ? window.svSearch.hits(q) : []; } catch (e) {}
-  if (actOk() && ACT.items.length) ACT.items.forEach(a => { if ([a.probleme, a.action, a.cloture, a.partenaire, (a.routes || []).join(' '), (a.bordereaux || []).join(' '), actType(a.type_id)].join(' ').toLowerCase().includes(q)) svH.push({kind:'row', module:'ACTIONS', id:a.id, title:String(actType(a.type_id) || 'Sans type').toUpperCase(), sub:[(a.bordereaux || [])[0], (ACT_ST[a.statut] || ACT_ST.OUVERTE)[0]].filter(Boolean).join(' · '), archive:false, snip:[['Problème', a.probleme], ['Action', a.action], ['Clôture', a.cloture]].map(f => ({l:f[0], t:String(f[1] || '')})).find(f => f.t.toLowerCase().includes(q)) || null}); });
+  if (actOk() && ACT.items.length) ACT.items.forEach(a => { if (wFold([a.probleme, a.action, a.cloture, a.partenaire, (a.routes || []).join(' '), (a.bordereaux || []).join(' '), actType(a.type_id)].join(' ')).includes(fq)) svH.push({kind:'row', module:'ACTIONS', id:a.id, title:String(actType(a.type_id) || 'Sans type').toUpperCase(), sub:[(a.bordereaux || [])[0], (ACT_ST[a.statut] || ACT_ST.OUVERTE)[0]].filter(Boolean).join(' · '), archive:false, snip:[['Problème', a.probleme], ['Action', a.action], ['Clôture', a.cloture]].map(f => ({l:f[0], t:String(f[1] || '')})).find(f => wFold(f.t).includes(fq)) || null}); });
   return out.slice(0, 15 - Math.min(prH.length, 5) - Math.min(svH.length, 5)).concat(svH.slice(0, 5), prH.slice(0, 5));
 }
 // Utilisateurs dans la recherche : nom, téléphone et prochaine absence (selon ce que chacun a le droit de voir)
@@ -5431,20 +5443,22 @@ function nextAbs(email){
 }
 function userHits(q){
   if (!q || q.length < 2) return [];
-  const flat = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), f = flat(q), num = q.replace(/\D/g, ''), isNum = num.length >= 3 && /^[\d\s.+()-]+$/.test(q);
+  const flat = wFold, f = wFold(q), num = q.replace(/\D/g, ''), isNum = num.length >= 3 && /^[\d\s.+()-]+$/.test(q);
   return ANU.l.filter(u => flat(u.prenom + ' ' + u.nom).includes(f) || flat(u.nom + ' ' + u.prenom).includes(f) || (isNum && String(u.tel).replace(/\D/g, '').includes(num)))
     .slice(0, 6).map(u => ({kind: 'user', module: 'USER', id: u.email, title: ((u.prenom + ' ' + u.nom).trim() || u.email), tel: u.tel, photo: u.photo, part: u.part}));
 }
 // Livreurs par route (fichier LB envoyé dans Debrief > Analyse) : une route tapée donne d'abord son livreur
 const LIVR = {v: null, t: 0};
 async function livLoad(){
-  if (!ME || ME.rights.PARTENAIRE || Date.now() - LIVR.t < 300000) return;
+  if (!ME || ME.rights.PARTENAIRE) return;
+  if (!LIVR.v) { const c = LC.get('livreurs'); if (c && c.d && c.d.routes) LIVR.v = c.d; }
+  if (Date.now() - LIVR.t < 300000) return;
   LIVR.t = Date.now();
-  try { const v = await api('livreurs'); if (v && v.routes) { LIVR.v = v; if ($('#mSearch').classList.contains('on') && sQ.length >= 2) drawSug(sItems); } } catch (e) {}
+  try { const v = await api('livreurs'); if (v && v.routes) { LIVR.v = v; LC.put('livreurs', '', v); if ($('#mSearch').classList.contains('on') && sQ.length >= 2) drawSug(sItems); } } catch (e) { LIVR.t = 0; }
 }
 function livHits(q){
   const v = LIVR.v; if (!v || !v.routes || !q || q.length < 2) return [];
-  const flat = t => String(t || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), Q = flat(q).replace(/\s+/g, ' ').trim(), R = Q.replace(/[\s-]+/g, '');
+  const flat = t => wFold(t).toUpperCase(), Q = flat(q).replace(/\s+/g, ' ').trim(), R = Q.replace(/[\s-]+/g, '');
   const keys = Object.keys(v.routes).sort(), out = [], by = {};
   const mr = Q.replace(/\s+/g, '').match(/^([A-Z]{2}[A-Z0-9]{2})(?:-?[A-Z0-9])?$/);
   const rk = mr && v.routes[mr[1]] ? [mr[1]] : (/^[A-Z]{2}[A-Z0-9]?$/.test(R) && R.length >= 3 ? keys.filter(k => k.startsWith(R)) : []);
@@ -5506,17 +5520,17 @@ function initSearch(){
 const SNIP_F = [['remarque','Remarque'],['motif_libre','Motif'],['commentaire','Commentaire'],['location','Location'],['ctc_details','Contact'],['ctc_commercial','Commercial'],['texte','Texte'],['mots_cles','Mots-clés']];
 function localSnip(x, q){
   const r = (cache[x.module] || []).find(y => y.id === x.id); if (!r) return null;
-  for (const [k, l] of SNIP_F) { const t = k === 'texte' ? htmlText(r.texte || '') : String(r[k] || ''); if (t.toLowerCase().includes(q)) return {l, t}; }
-  if (CMMODS.includes(x.module)) { const c = (CMT[x.id] || []).find(c => String(c.texte).toLowerCase().includes(q)); if (c) return {l:'Commentaire', t:String(c.texte)}; }
-  const f = (r.fichiers || []).find(f => String(f.nom).toLowerCase().includes(q)); return f ? {l:'Fichier', t:String(f.nom)} : null;
+  for (const [k, l] of SNIP_F) { const t = k === 'texte' ? htmlText(r.texte || '') : String(r[k] || ''); if (wFold(t).includes(wFold(q))) return {l, t}; }
+  if (CMMODS.includes(x.module)) { const c = (CMT[x.id] || []).find(c => wFold(c.texte).includes(wFold(q))); if (c) return {l:'Commentaire', t:String(c.texte)}; }
+  const f = (r.fichiers || []).find(f => wFold(f.nom).includes(wFold(q))); return f ? {l:'Fichier', t:String(f.nom)} : null;
 }
 function snipHtml(sn, q){
   if (!sn || !sn.t || !q) return '';
-  const t = String(sn.t).replace(/\s+/g, ' ').trim(), low = t.toLowerCase(), i = low.indexOf(q); if (i < 0) return '';
-  const a = Math.max(0, i - 32), b = Math.min(t.length, i + q.length + 48), seg = t.slice(a, b), sl = seg.toLowerCase();
-  let out = '', p = 0, j;
-  while ((j = sl.indexOf(q, p)) >= 0) { out += esc(seg.slice(p, j)) + '<mark>' + esc(seg.slice(j, j + q.length)) + '</mark>'; p = j + q.length; }
-  out += esc(seg.slice(p));
+  const t = String(sn.t).replace(/\s+/g, ' ').trim(), R = wRanges(t, q); if (!R.length) return '';
+  const a = Math.max(0, R[0][0] - 32), b = Math.min(t.length, R[0][1] + 48);
+  let out = '', p = a;
+  R.forEach(([x, y]) => { if (x < p || y > b) return; out += esc(t.slice(p, x)) + '<mark>' + esc(t.slice(x, y)) + '</mark>'; p = y; });
+  out += esc(t.slice(p, b));
   return `<span class="sn"><em>${esc(sn.l || '')}</em>${a > 0 ? '…' : ''}${out}${b < t.length ? '…' : ''}</span>`;
 }
 const SXI = { ban: ic('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'), ok: ic('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'), tel: ic('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>') };
@@ -7220,8 +7234,8 @@ async function renderUsers(el){
   };
   const ck = (on, attrs, dis) => `<label class="uck"><input type="checkbox" ${attrs}${on ? ' checked' : ''}${dis ? ' disabled' : ''}><span></span></label>`;
   const grid = () => {
-    const me = u => u.email === ME.email, q = uq.trim().toLowerCase();
-    const L = list().filter(u => !q || (full(u) + ' ' + u.email + ' ' + (u.tel || '')).toLowerCase().includes(q));
+    const me = u => u.email === ME.email, q = wFold(uq.trim());
+    const L = list().filter(u => !q || wFold(full(u) + ' ' + u.email + ' ' + (u.tel || '')).includes(q));
     const th = (l, tip, cls) => `<th class="uth${cls ? ' ' + cls : ''}" data-tip="${esc(tip)}" tabindex="0"><span>${l}</span></th>`;
     el.innerHTML = `<div class="uhead"><h3>Gestion des utilisateurs</h3><input id="uQ" type="search" placeholder="Rechercher" aria-label="Rechercher un utilisateur" value="${esc(uq)}" autocomplete="off"><button class="p" id="uAdd">${IC.plus}Ajouter</button></div>
       <div class="utw"><table class="utab"><thead><tr><th class="uth unm">Utilisateur</th>${th('Actif', 'Compte actif : la personne peut se connecter', 'ucb')}${th('Admin', 'Administrateur : Paramètres et Administration', 'ucb')}${th('Part.', 'Partenaire : Suivi Spark et lecture des dossiers partagés', 'ucb')}${th('Dossiers', 'Peut utiliser les pages AWB, HP, DOM et Spark à ouvrir', 'ucb sepr')}${UCOLS.map(c => th(c[1], c[3])).join('')}<th class="uth"><span class="sr">Plus</span></th></tr></thead><tbody>
@@ -8166,7 +8180,7 @@ const mobLs = (k, v) => { try { if (v === undefined) return localStorage.getItem
 function mobFind(m, id) { return (cache[m] || []).find(r => String(r.id) === String(id)); }
 function mobJ(v) { try { const a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function mobMapLink(a) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a); }
-function mobNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function mobNorm(s) { return wFold(s); }
 
 function mobLogo() { const l = document.querySelector('header .logo'); if (!l) return ''; const c = l.cloneNode(true), a = c.querySelector('#agz'); if (a) a.remove(); [...c.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); const w = c.querySelector('.wlg'); return (w ? w.outerHTML : c.innerHTML) + '<span class="mlw">Watson</span>'; }
 function mobAgence() { const a = document.getElementById('agz'); return a ? a.textContent.trim() : ''; }
@@ -8936,7 +8950,7 @@ function dbfOpen(box) {
   if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=261'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=262'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -8957,7 +8971,7 @@ function prBc(code, h, k, u) {
   x += 10;
   return '<svg class="prbs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + x + ' 50" preserveAspectRatio="none" style="height:' + h + ';width:' + (x * k).toFixed(1) + u + '" shape-rendering="crispEdges" fill="#000"><rect width="' + x + '" height="50" fill="#fff"/>' + bars + '</svg>';
 }
-function prNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function prNorm(s) { return wFold(s); }
 function prTile() {
   if (!ME.rights.PR) return '';
   const head = '<div class="hth"><span class="mi">' + IC.PR + '</span><b>PR</b></div>';
@@ -9183,7 +9197,7 @@ const entC = r => entJ(r.comptes), entR = r => entJ(r.routes), entP = r => entJ(
 const JOURS = [['lu', 'Lun'], ['ma', 'Mar'], ['me', 'Mer'], ['je', 'Jeu'], ['ve', 'Ven'], ['sa', 'Sam'], ['di', 'Dim']], JOURS_O = JOURS.slice(0, 5);
 const entJours = s => (Array.isArray(s) ? s : String(s || '').split(',')).map(x => String(x).trim()).filter(x => JOURS.some(j => j[0] === x));
 const jLbl = s => { const a = entJours(s); if (!a.length) return ''; if (a.join() === 'lu,ma,me,je,ve') return 'Lun–Ven'; if (a.length === 7) return 'Tous les jours'; return a.map(x => JOURS.find(j => j[0] === x)[1]).join(', '); };
-const entNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const entNorm = s => wFold(s);
 const rtChips = r => [r.m13 && '13m3', r.m20 && '20m3', r.pu && 'PU', r.del && 'DEL'].filter(Boolean).map(x => `<span class="ech">${x}</span>`).join('');
 const puHor = p => (p.debut || p.fin) ? `${esc(p.debut || '?')}–${esc(p.fin || '?')}` : '';
 function entHay(r){
@@ -9830,12 +9844,12 @@ const htmlText = h => { const d = document.createElement('div'); d.innerHTML = c
 const libAdm = () => ME.rights.LIBRARY === 'admin';
 const libCan = it => canWrite() && (libAdm() || (String(it.cree_par).toLowerCase() === ME.email && it.visibilite === 'prive'));
 function libFiltered(){
-  const q = LIB.q.trim().toLowerCase();
+  const q = wFold(LIB.q.trim());
   return libItems().slice().filter(it => {
     const tg = libTags(it).map(x => x.toLowerCase());
     if (!LIB.tags.every(t => tg.includes(t))) return false;
     if (!q) return true;
-    return [it.titre, htmlText(it.texte), it.mots_cles, libLinks(it).map(l => l.titre + ' ' + l.url).join(' '), (it.fichiers || []).map(f => f.nom).join(' ')].join(' ').toLowerCase().includes(q);
+    return wFold([it.titre, htmlText(it.texte), it.mots_cles, libLinks(it).map(l => l.titre + ' ' + l.url).join(' '), (it.fichiers || []).map(f => f.nom).join(' ')].join(' ')).includes(q);
   }).sort((a, b) => String(b.modifie_le).localeCompare(String(a.modifie_le)));
 }
 let bibPrev = '_home';
@@ -10807,8 +10821,8 @@ async function actMount(box, openId) {
   const figs = () => { (ACT.rol || []).forEach(o => o.disconnect()); ACT.rol = []; box.querySelectorAll('#acList .ackfig').forEach(f => { const a = ACT.items.find(x => x.id === f.dataset.aid), k = a && (a.kpis || [])[+f.dataset.ki]; if (!k) return; const o = new ResizeObserver(() => actChart(f, k)); o.observe(f); ACT.rol.push(o); }); };
   const draw = () => {
     const rf = ACT.f.rec, rm = rf ? actRecM(rf.k, rf.v) : null;
-    const q = ACT.f.q.trim().toLowerCase(), L = ACT.items.filter(a => (rf ? rm(a) && actInP(a) : (ACT.f.st === 'all' || (ACT.f.st === 'open' ? a.statut !== 'CLOTUREE' : a.statut === ACT.f.st)) && (!ACT.f.ps.length || ACT.f.ps.includes(a.partenaire))) &&
-      (!q || [a.probleme, a.action, a.solution, a.cloture, actType(a.type_id), actPName(a.partenaire), (a.routes || []).join(' '), (a.bordereaux || []).join(' ')].join(' ').toLowerCase().includes(q)))
+    const q = wFold(ACT.f.q.trim()), L = ACT.items.filter(a => (rf ? rm(a) && actInP(a) : (ACT.f.st === 'all' || (ACT.f.st === 'open' ? a.statut !== 'CLOTUREE' : a.statut === ACT.f.st)) && (!ACT.f.ps.length || ACT.f.ps.includes(a.partenaire))) &&
+      (!q || wFold([a.probleme, a.action, a.solution, a.cloture, actType(a.type_id), actPName(a.partenaire), (a.routes || []).join(' '), (a.bordereaux || []).join(' ')].join(' ')).includes(q)))
       .sort((a, b) => String(b.modifie_le || b.cree_le).localeCompare(String(a.modifie_le || a.cree_le)));
     const el = box.querySelector('#acList'); if (!el) return;
     const fb = box.querySelector('#acRf'); if (fb) { fb.hidden = !rf; fb.innerHTML = rf ? '<span>Récidive : <b>' + esc(rf.lab) + '</b> · ' + L.length + ' action' + (L.length > 1 ? 's' : '') + ' sur ' + esc(actPer()) + ' (toutes, y compris clôturées)</span><button type="button" class="s" id="acRfX">' + IC.close + 'Retirer le filtre</button>' : ''; }
