@@ -533,6 +533,12 @@ html[data-dense="1"] .lsr{padding:8px 11px}html[data-ultra="1"] .lsr{padding:4px
 #busy .lg{-webkit-mask-image:none!important;mask-image:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cstyle%3E@keyframes sp{to{transform:rotate(360deg)}}@keyframes br{0%25{stroke-dasharray:6 94;stroke-dashoffset:0}50%25{stroke-dasharray:70 30;stroke-dashoffset:-12}100%25{stroke-dasharray:6 94;stroke-dashoffset:-100}}.r{transform-origin:60px 60px;animation:sp 1.6s linear infinite}.r circle{fill:none;stroke:%23ff5a2b;stroke-width:6;stroke-linecap:round;stroke-dasharray:6 94;animation:br 1.6s ease-in-out infinite}.l{fill:none;stroke:%23ff5a2b;stroke-width:13;stroke-linejoin:miter}%3C/style%3E%3Cg class='r'%3E%3Ccircle cx='60' cy='60' r='54' pathLength='100'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat!important;animation:none!important;filter:none!important}
 .srl{display:inline-block!important;width:40px!important;height:40px!important;gap:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cstyle%3E@keyframes sp{to{transform:rotate(360deg)}}@keyframes br{0%25{stroke-dasharray:6 94;stroke-dashoffset:0}50%25{stroke-dasharray:70 30;stroke-dashoffset:-12}100%25{stroke-dasharray:6 94;stroke-dashoffset:-100}}.r{transform-origin:60px 60px;animation:sp 1.6s linear infinite}.r circle{fill:none;stroke:%23ff5a2b;stroke-width:6;stroke-linecap:round;stroke-dasharray:6 94;animation:br 1.6s ease-in-out infinite}.l{fill:none;stroke:%23ff5a2b;stroke-width:13;stroke-linejoin:miter}%3C/style%3E%3Cg class='r'%3E%3Ccircle cx='60' cy='60' r='54' pathLength='100'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}.srl i{display:none!important}
 .sug button:hover,.sug button.hl{background:rgba(58,140,255,.2)}
+.dhlb{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;line-height:1.2;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.dhlb:hover{border-color:rgb(110,200,255);color:rgb(110,200,255)}
+.sug .dhlb{padding:4px 10px;margin-left:10px;font-size:12px;vertical-align:middle;background:var(--panel)}
+.prc .prb{gap:8px;align-items:center}
+#mob .mprl{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}#mob .mprl .mli{flex:1 1 0;min-width:0;margin-bottom:0}
+#mob .mprl .dhlb{flex:none;min-width:64px;border-radius:14px;font-size:15px;background:var(--panel)}
 .sug button.sudrv{cursor:default}.sug button.sudrv:not(.hl):hover{background:transparent}
 .sug .si{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--bg);color:var(--blue);flex:none}
 .sug .st{flex:1;min-width:0}.sug .st b{display:block;font:700 var(--fs) var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3375,7 +3381,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.356</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.357</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -5625,6 +5631,7 @@ function sxDecorate(){
     document.querySelectorAll('#sug button[data-i]').forEach(function (b) {
       var x = sItems[+b.dataset.i], st = b.querySelector('.st');
       if (!x || !st || x.kind === 'user' || x.kind === 'driver') return;
+      if (x.module === 'PR' && !st.querySelector('.dhlb')) { var pr = (cache.PR || []).find(function (r) { return String(r.id) === String(x.id); }), du = pr && dhlUrl(pr.code_pr); if (du) st.querySelector('b').insertAdjacentHTML('beforeend', '<span role="button" tabindex="0" class="dhlb" data-gm="' + du + '" title="Voir sur le locator DHL">DHL ↗</span>'); }
       var wro = x.ro && x.module !== 'CCTV' && !SXRO[String(x.id)];
       var ph = b.querySelector('.sxph'); if (ph && !wro) { ph.remove(); b.classList.remove('hsx'); }
       if (b.querySelector('.sx')) return;
@@ -8658,7 +8665,7 @@ function mobEntRows() {
 function mobEntList() { return mobHead('Entreprises', true) + '<div class="mbody">' + mobSearchBox('Nom, adresse ou compte…') + '<div id="mobRes">' + (MOB.loading ? skx('cards', 4) : mobEntRows()) + '</div></div>'; }
 function mobPrRows() {
   const w = mobNorm(MOB.q).split(/\s+/).filter(Boolean), rt = MOB.route || ''; const L = (cache.PR || []).filter(r => (!rt || String(r.route || '') === rt) && (() => { const h = mobNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.instructions, r.route].join(' ')); return w.every(x => h.includes(x)); })()).slice(0, 60);
-  return L.map(r => '<button class="mli' + (r.absent_le ? ' mabs' : '') + '" data-a="propen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.code_pr) + ' · ' + esc(r.code_relais) + (r.route ? ' · ' + esc(r.route) : '') + '</span></button>').join('') || '<p class="mmpty">Aucun résultat.</p>';
+  return L.map(r => '<div class="mprl"><button class="mli' + (r.absent_le ? ' mabs' : '') + '" data-a="propen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.code_pr) + ' · ' + esc(r.code_relais) + (r.route ? ' · ' + esc(r.route) : '') + '</span></button>' + dhlLink(r.code_pr, 'DHL') + '</div>').join('') || '<p class="mmpty">Aucun résultat.</p>';
 }
 function mobPrList() {
   const routes = [...new Set((cache.PR || []).map(r => String(r.route || '')).filter(Boolean))].sort();
@@ -8867,7 +8874,7 @@ function mobClick(e) {
   else if (a === 'sfin') { MOB.speed = null; mobGo('home'); }
   else if (a === 'libopen') { const r = (cache.LIBRARY || []).find(x => String(x.id) === d.id); if (!r) return; const lk = mobJ(r.liens).filter(x => x && x.url).map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.titre || x.url) + '</a>').join('<br>'); const L = [['Texte', r.texte || '—']]; if (lk) L.push(['Liens', lk, true]); if (r.mots_cles) L.push(['Mots-clés', r.mots_cles]); mobShowGen(r.titre, L, [], 'lib'); }
   else if (a === 'entopen') { const r = (cache.ENTREPRISES || []).find(x => String(x.id) === d.id); if (!r) return; const cp = mobJ(r.comptes).map(x => esc(x.numero) + (x.commentaire ? ' <small>(' + esc(x.commentaire) + ')</small>' : '')).join('<br>'); const rt = mobJ(r.routes).map(x => esc(x.nom) + [x.m13 ? ' M13' : '', x.m20 ? ' M20' : '', x.pu ? ' PU' : '', x.del ? ' DEL' : ''].join('')).join('<br>'); const L = []; if (r.adresse) L.push(['Adresse', r.adresse]); if (cp) L.push(['Comptes', cp, true]); if (rt) L.push(['Routes', rt, true]); if (r.commentaire) L.push(['Commentaire', r.commentaire]); mobShowGen(r.nom, L, r.adresse ? [['Itinéraire', mobMapLink(r.adresse)]] : [], 'ent'); }
-  else if (a === 'propen') { const r = (cache.PR || []).find(x => String(x.id) === d.id); if (!r) return; const L = [['Code PR', r.code_pr], ['Code relais', r.code_relais]]; if (r.route) L.push(['Route', r.route]); if (r.adresse) L.push(['Adresse', r.adresse]); if (r.instructions) L.push(['Instructions', r.instructions]); if (r.absent_le) L.push(['Absent le', fdate(r.absent_le)]); mobShowGen(r.nom, L, r.adresse ? [['Itinéraire', mobMapLink(r.adresse)]] : [], 'pr'); }
+  else if (a === 'propen') { const r = (cache.PR || []).find(x => String(x.id) === d.id); if (!r) return; const L = [['Code PR', r.code_pr], ['Code relais', r.code_relais]]; if (r.route) L.push(['Route', r.route]); if (r.adresse) L.push(['Adresse', r.adresse]); if (r.instructions) L.push(['Instructions', r.instructions]); if (r.absent_le) L.push(['Absent le', fdate(r.absent_le)]); mobShowGen(r.nom, L, [].concat(r.adresse ? [['Itinéraire', mobMapLink(r.adresse)]] : [], dhlUrl(r.code_pr) ? [['Locator DHL', dhlUrl(r.code_pr)]] : []), 'pr'); }
   else if (a === 'proute') { MOB.route = d.k; mobRender(); }
 }
 document.addEventListener('input', e => {
@@ -9031,6 +9038,9 @@ function prRows() {
     return ra.localeCompare(rb) || String(a.code_pr).localeCompare(String(b.code_pr));
   });
 }
+/* v4.357 : point relais sur le locator DHL (code PR sans « - ») */
+function dhlUrl(code){ const c = String(code || '').replace(/[\s-]+/g, '').toUpperCase(); return c ? 'https://locator.dhl.com/results?countryCode=FR&servicePointID=' + encodeURIComponent(c) : ''; }
+function dhlLink(code, txt){ const u = dhlUrl(code); return u ? '<a class="dhlb" href="' + u + '" target="_blank" rel="noopener" title="Voir sur le locator DHL">' + (txt || 'Locator DHL') + ' ↗</a>' : ''; }
 function prCard(r) {
   return '<div class="prc" data-id="' + esc(r.id) + '"><div class="prh"><b class="prn">' + esc(r.nom || '—') + '</b>' + (prRoute(r) ? '<span class="prt">' + esc(prRoute(r)) + '</span>' : '') + '</div>'
     + '<div class="pra adrow"><span>' + esc(r.adresse) + '</span>' + (r.adresse ? mapBtn(r.adresse, '', '', r.nom) : '') + '</div>'
@@ -9038,7 +9048,7 @@ function prCard(r) {
     + (r.instructions ? '<div class="pri">' + esc(r.instructions) + '</div>' : '')
     + '<div class="prk"><span>Code PR <b>' + esc(r.code_pr) + '</b></span>' + (r.code_relais ? '<span>Relais Colis <b>' + esc(r.code_relais) + '</b></span>' : '') + '</div>'
     + '<div class="prbc">' + prBc(r.code_pr, '46px', 1.8, 'px') + '</div>'
-    + (prAdm() ? '<div class="prb"><button class="s" data-pe="' + esc(r.id) + '">Modifier</button></div>' : '') + '</div>';
+    + '<div class="prb">' + dhlLink(r.code_pr) + (prAdm() ? '<button class="s" data-pe="' + esc(r.id) + '">Modifier</button>' : '') + '</div></div>';
 }
 function prDrawChips() {
   const cnt = {};
