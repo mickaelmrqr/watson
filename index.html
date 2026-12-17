@@ -521,7 +521,7 @@ footer .fr{gap:6px}
 .alz .alb .g{color:#6B7A99}html:not([data-theme~="light"]) .alz .alb .g{color:#A9B4CC}.svalz{margin-top:0}
 .svd{font-size:.82em;opacity:.8;margin-top:4px}.svd.on{color:#FF8A1F;opacity:1}.svn{font-size:.82em;opacity:.7;margin-top:4px}
 .svsel .vb:disabled:not(.on){opacity:.4;cursor:not-allowed}
-.svlb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.svlb img{max-width:92vw;max-height:84vh}.svlb a{color:#fff}
+
 
 .lsr{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;gap:0;align-items:stretch}
 html[data-dense="1"] .lsr{padding:8px 11px}html[data-ultra="1"] .lsr{padding:4px 8px}
@@ -732,9 +732,12 @@ html[data-theme=light] .cb.todo{color:#B45309}html[data-theme=light] .cb.done{co
 .dcard .name{font-size:var(--fs-t)}
 .dcard .fn{color:var(--mut);font-size:var(--fs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filein{display:block;width:100%}
-#mPhoto{z-index:95;background:rgba(0,0,0,.82)}
-#mPhoto img{max-width:94vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#mPhoto .ico{position:absolute;top:16px;right:16px;color:#fff}
+#mPhoto{z-index:10000;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 68px) 8px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#mPhoto img{max-width:94vw;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#mPhoto .phbar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;display:flex;gap:10px}
+#mPhoto .phbar button{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;margin:0;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:#23262d;color:#fff;font:600 14px var(--body),sans-serif;cursor:pointer}
+#mPhoto .phbar button:hover{background:#333844}
+#mPhoto .phbar svg{width:20px;height:20px;flex:none}
 #mContact{z-index:60}#mHist{z-index:70}
 .dfls{margin-top:8px;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
 .dfl{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 4px 2px 10px;border-radius:10px;background:var(--raised);border:1px solid var(--line)}
@@ -3371,7 +3374,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.354</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.355</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3411,7 +3414,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <label for="cMoyen">Moyen de contact</label><select id="cMoyen"></select>
   <label for="cCom">Commentaire</label><textarea id="cCom" rows="3" maxlength="500" placeholder="Ex. : message laissé, rappel prévu…"></textarea>
   <div class="foot"><button class="p" id="cOk" style="flex:1">Enregistrer</button><button class="s" id="cNo">Annuler</button></div></div></div>
-<div class="modal" id="mPhoto"><button class="ico sm" id="phX" aria-label="Fermer" title="Fermer"></button><img id="phImg" alt="Photo"></div>
+<div class="modal" id="mPhoto" role="dialog" aria-label="Aperçu de l’image"><div class="phbar"><button type="button" id="phDl" title="Télécharger l’image"></button><button type="button" id="phX" title="Fermer l’aperçu"></button></div><img id="phImg" alt="Photo"></div>
 <div class="modal" id="mHist"><div class="sheet wide"><div class="sh"><div class="tt"><h3 id="hTitle"></h3><div class="sub">Historique</div></div><button class="ico sm" id="hX" aria-label="Fermer" title="Fermer"></button></div><div id="histBox" style="margin-top:6px"></div></div></div>
 <div id="ntoasts"></div>
 <div class="modal" id="mBand"><div class="sheet" id="band"></div></div>
@@ -4450,7 +4453,7 @@ function navBadges(){
   else if(a==='cmnew'){if(i)ajoutCm(i)}
   else if(a==='cmdel'){if(await ask('Supprimer ce commentaire ?','Il sera définitivement supprimé.','Supprimer')){await api('suivi_comment_del',{id:S.cm[n].id,ref_id:S.cur});await reload();await refD()}}
   else if(a==='fdel'){if(await ask('Supprimer la pièce jointe ?','« '+S.fl[n].nom+' » sera définitivement supprimée.','Supprimer')){await api('suivi_file_del',{id:S.fl[n].id,ref_id:S.cur});await reload();await refD()}}
-  else if(a==='fopen'){const f=S.fl[n];const r=await wait(()=>fget(f),true);if(/^image\//.test(r.mime||'')){const l=document.createElement('div');l.className='svlb';l.innerHTML=`<img src="data:${r.mime};base64,${r.b64}"><a download="${e(r.nom)}" href="data:${r.mime};base64,${r.b64}">Télécharger</a>`;l.onclick=ev2=>{if(!ev2.target.closest('a'))l.remove()};document.body.appendChild(l)}else{const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);const url=URL.createObjectURL(new Blob([u],{type:r.mime}));const x=document.createElement('a');x.href=url;x.download=r.nom;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}}
+  else if(a==='fopen'){const f=S.fl[n];const r=await wait(()=>fget(f),true);if(/^image\//.test(r.mime||'')){viewImg(`data:${r.mime};base64,${r.b64}`,r.nom)}else{const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);const url=URL.createObjectURL(new Blob([u],{type:r.mime}));const x=document.createElement('a');x.href=url;x.download=r.nom;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}}
   else if(a==='edit'&&i)openForm(i);
   else if(a==='del'&&i){if(await ask('Supprimer ?','« '+nom(i)+' » sera définitivement supprimé.','Supprimer')){await retirer(i,'del','suivi_delete')}}
   else if(a==='archive'&&i){if(await ask('Archiver ?','« '+titre(i)+' » quitte le tableau et passe dans les archives.','Archiver')){await retirer(i,'arch','suivi_archive')}}
@@ -6242,7 +6245,7 @@ function bindX(){
     const cx = e.target.closest('[data-cdel]'); if (cx) return delComment(r, cx.dataset.cdel);
     const d = e.target.closest('[data-pdel]'); if (d) { e.stopPropagation(); return delPhoto(d.dataset.pdel); }
     const pm = e.target.closest('[data-pmain]'); if (pm) { e.stopPropagation(); return setMain(pm.dataset.pmain); }
-    const im = e.target.closest('.ph:not(.add) img'); if (im) { $('#phImg').src = im.src; return $('#mPhoto').classList.add('on'); }
+    const im = e.target.closest('.ph:not(.add) img'); if (im) return viewImg(im.src, im.alt);
     if (e.target.closest('#bContact')) return openContact(r);
     const dl = e.target.closest('[data-fdl]'); if (dl) return downloadFile(dl.dataset.fdl);
     const fd = e.target.closest('[data-fdel]'); if (fd) return delFile(fd.dataset.fdel);
@@ -6335,9 +6338,25 @@ function openContact(r){
   };
 }
 $('#hX').innerHTML = IC.close; $('#hX').onclick = closeHist; $('#mHist').addEventListener('mousedown', e => { if (e.target.id === 'mHist') closeHist(); });
-$('#cX').innerHTML = IC.close; $('#phX').innerHTML = IC.close;
+$('#cX').innerHTML = IC.close; $('#phDl').innerHTML = IC.download + '<span>Télécharger</span>'; $('#phX').innerHTML = IC.close + '<span>Fermer</span>';
 $('#cX').onclick = $('#cNo').onclick = () => $('#mContact').classList.remove('on');
-$('#mPhoto').onclick = () => $('#mPhoto').classList.remove('on');
+$('#mPhoto').onclick = e => { e.stopPropagation(); if (e.target.closest('#phDl')) return dlImg(); closeImg(); };
+/* v4.355 : un seul aperçu d'image dans l'application */
+function viewImg(src, nom){ const i = $('#phImg'); i.src = src; i.dataset.nom = nom && nom !== 'Photo' ? nom : ''; $('#mPhoto').classList.add('on'); }
+function closeImg(){ $('#mPhoto').classList.remove('on'); }
+async function dlImg(){
+  const i = $('#phImg'), src = i.getAttribute('src'); if (!src) return;
+  try {
+    const b = await (await fetch(src)).blob();
+    const ext = {'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/heic': 'heic', 'image/svg+xml': 'svg', 'image/bmp': 'bmp'}[b.type] || 'jpg';
+    let nom = String(i.dataset.nom || '').replace(/[\\/:*?"<>|]+/g, '-').trim();
+    if (!/\.(jpe?g|png|webp|gif|heic|svg|bmp)$/i.test(nom)) nom = (nom || 'watson-photo-' + new Date().toLocaleString('sv-SE').replace(/\D+/g, '-')) + '.' + ext;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; a.onclick = ev => ev.stopPropagation(); document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  } catch (e) { toast('Téléchargement impossible'); }
+}
+// Échap ferme d'abord l'aperçu, pas la fenêtre qui est derrière
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#mPhoto').classList.contains('on')) { e.preventDefault(); e.stopImmediatePropagation(); closeImg(); } }, true);
 
 // ------------------------------------------------------------ Correction automatique des numéros scannés (v4.337)
 // « JJD… » devient « JD… » (un J en trop) ; « 0034… » devient « 34… » (le « 00 » en trop). Sur chaque numéro d'une saisie (espace, virgule ou point-virgule entre deux).
@@ -8970,7 +8989,7 @@ function dbfOpen(box) {
   if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=262'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=263'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -9955,7 +9974,7 @@ function drawLibView(it){
   };
   el.onclick = e => {
     const d = e.target.closest('[data-dl]'); if (d) return downloadFile(d.dataset.dl, d.dataset.nm);
-    const im = e.target.closest('.ph img'); if (im) { $('#phImg').src = im.src; $('#mPhoto').classList.add('on'); }
+    const im = e.target.closest('.ph img'); if (im) viewImg(im.src, im.alt);
   };
   if (np) libPhotos(it).then(l => { const b = $('#lPh'); if (b && LIB.view === it.id && !LIB.edit) b.innerHTML = l.map(f => `<div class="ph"><img alt="${esc(f.nom)}" src="data:${esc(f.mime || 'image/jpeg')};base64,${f.b64 || ''}"></div>`).join('') || '<span class="m">Photos indisponibles.</span>'; });
 }

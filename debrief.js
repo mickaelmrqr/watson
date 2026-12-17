@@ -1159,7 +1159,7 @@ function prxSave(){
 }
 function prxClick(t){
   var k=t.getAttribute('data-prximg');
-  if(k){ var box=t.parentNode; if(t.querySelector('img')) box.classList.toggle('big'); else prxLoadImg(k,true); return true; }
+  if(k){ var voir=function(){ var o=PRX[k]; if(o&&PRPH[o.photo]) viewImg(PRPH[o.photo],'PR-'+k); }; if(t.querySelector('img')) voir(); else prxLoadImg(k).then(voir); return true; }
   if(t.hasAttribute('data-prxnew')){ PRXF=prxForm('',''); prxDraw(); $('#prx-code').focus(); return true; }
   if(t.hasAttribute('data-prxback')){ PRXF=null; openPrx(); return true; }
   if(t.hasAttribute('data-prxnophoto')){ PRXF.file=null; PRXF.sans=true; $('#prx-file').value=''; prxPreview(); return true; }
