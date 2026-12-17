@@ -3231,6 +3231,74 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .svc.sv2.svmin .svt .svrs{max-width:55%}
 /* ===== fin v4.335 ===== */
 /* ===== fin v4.327-b ===== */
+/* ===== v4.350 : Suivi Spark en trois colonnes (Robert, Jana, Mika).
+   Pour revenir en arrière : reprendre index.html de la v4.349. ===== */
+.svb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+html.fitpg #main .pgbody>.svb{flex:1 1 0;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.svb-col{display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid var(--line);border-radius:14px;padding:8px}
+.svb-col.ov{border-color:#2F6FDE}
+.svb-h{display:flex;align-items:baseline;gap:6px;padding:2px 4px 8px;font-size:17px}
+.svb-h b{font-weight:800}.svb-h i{font-style:normal;color:var(--mut);font-size:13px}.svb-h small{margin-left:auto;color:var(--mut);font-weight:700;font-size:13px}
+.svb-l{display:flex;flex-direction:column;gap:6px;min-height:60px;padding:2px}
+.svb-l>*{flex-shrink:0}
+html.fitpg .svb-l{flex:1 1 0;min-height:0;overflow-y:auto}
+.svb-c{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;box-sizing:border-box;padding:6px 8px 6px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;overflow:hidden}
+.svb-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--sc)}
+.svb-c[draggable=true]{-webkit-user-select:none;user-select:none}
+.svb-c:hover{border-color:var(--bd2);background:var(--hov)}
+.svb-c:focus-visible{outline:2px solid #2F6FDE;outline-offset:1px}
+.svb-c.drg{opacity:.4}
+.svb-c.late,.svb-c.late:hover{border-color:#E5484D;background:color-mix(in srgb,#E5484D 15%,var(--panel));box-shadow:0 0 0 1px #E5484D}
+.svb-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.svb-tx>b{font-size:14.5px;font-weight:700;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;color:var(--hi)}
+.svb-m{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;white-space:nowrap;font-size:12.5px;line-height:18px;color:var(--mut)}
+.svb-m>*{flex:none}
+.svb-rp{box-sizing:border-box;max-width:140px;overflow:hidden;text-overflow:ellipsis;padding:0 7px;border-radius:999px;border:1px solid var(--bd2);font-weight:700;font-size:11.5px;line-height:16px;color:var(--ink)}
+.svb-rp.r-spark{background:color-mix(in srgb,#ffcc00 24%,transparent);border-color:color-mix(in srgb,#ffcc00 70%,transparent)}
+.svb-rt{font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 5px;line-height:16px}
+.svb-bd{display:inline-flex;align-items:center;gap:3px}
+.svb-bd a{color:#8fbaff;font-weight:600;text-decoration:none}html[data-theme=light] .svb-bd a{color:#1F5FC9}
+.svb-bd i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;opacity:.65;cursor:pointer;font-style:normal}.svb-bd i:hover{opacity:1;background:var(--hov2)}.svb-bd i svg{width:12px;height:12px}
+.svb-ic{display:inline-flex;align-items:center;gap:3px}.svb-ic svg{width:13px;height:13px}
+.svb-cn{flex:none;display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;color:var(--ink)}
+.svb-cn svg{width:10px;height:10px}
+.svb-cn.c-o{border-color:#E8830C;color:#E8830C;background:color-mix(in srgb,#E8830C 12%,transparent)}
+.svb-cn.c-r{border-color:#E5484D;background:#E5484D;color:#fff}
+.svb-rep{flex:none}
+.svb-0{margin:10px 8px;color:var(--mut);font-size:13px;text-align:center}
+.svb-ins{height:0;margin-top:-6px;position:relative;z-index:2}
+.svb-ins::before{content:"";position:absolute;left:0;right:0;top:1px;height:4px;border-radius:2px;background:var(--sc)}
+.svb-leg{display:inline-flex;gap:12px;align-items:center;margin-right:10px;font-size:12.5px;color:var(--mut)}
+.svb-leg i{font-style:normal;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.svb-leg i::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+@media(max-width:1150px){.svb-leg{display:none}}
+@media(max-width:860px){.svb{grid-template-columns:1fr}html.fitpg #main .pgbody>.svb{overflow-y:auto;grid-template-rows:none;align-items:start}html.fitpg .svb-l{flex:none;overflow:visible}}
+/* la fiche */
+.svf-seg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+html:root:root:root .svf-seg button{flex:1 1 auto;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px/1.2 var(--body);cursor:pointer}
+html:root:root:root .svf-seg button:hover:not(:disabled){background:var(--hov2)}
+html:root:root:root .svf-st button{border-bottom:3px solid var(--c)}
+html:root:root:root .svf-st button.on,html:root:root:root .svf-st button.on:hover{background:var(--c);border-color:var(--c);color:#fff}
+html:root:root:root .svf-rp button.on,html:root:root:root .svf-rp button.on:hover{background:color-mix(in srgb,#ffcc00 28%,transparent);border-color:#ffcc00}
+html:root:root:root .svf-seg button:disabled{cursor:default}html:root:root:root .svf-seg button:disabled:not(.on){opacity:.45}
+.svf-l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:2px 0 5px}
+.svf-in{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit;font-size:14px}
+#svRx.svf-in{margin:-4px 0 12px}
+dl.det .svf-in{margin-top:3px}
+#svBo.svf-in{display:block;margin-top:6px}
+.svf-cn{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.svf-cnt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.svf-cnt b{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.svf-cnt span{flex:1;min-width:120px;color:var(--mut);font-size:13px}
+.svf-cnt .s{display:inline-flex;align-items:center;gap:6px}.svf-cnt .s svg{width:14px;height:14px}
+.svf-bar{position:relative;height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.svf-bar i{position:absolute;left:0;top:0;bottom:0;background:#6B7A99}.svf-bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
+.svf-cn small{display:block;margin-top:6px;color:var(--mut);font-size:12px}
+.svf-cn.c-o{border-color:#E8830C}.svf-cn.c-o b{color:#E8830C}.svf-cn.c-o .svf-bar i{background:#E8830C}
+.svf-cn.c-r{border-color:#E5484D;background:color-mix(in srgb,#E5484D 12%,transparent)}.svf-cn.c-r b{color:#E5484D}.svf-cn.c-r .svf-bar i{background:#E5484D}
+.svf-rep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb .msvt .msvr{flex-shrink:0}
+/* fin v4.350 */
 </style>
 </head>
 <body>
@@ -3247,7 +3315,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.349</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.350</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4095,8 +4163,13 @@ function navBadges(){
   };
 })();
 (function(){
- const S={items:[],motifs:[],partners:[],libres:[],heures:[8,19],rel:null,arch:false,host:null,cur:null,fl:[],cm:[],F:null,cmOpen:false,cmD:'',pre:{},inf:{}};
- const ST=[['A_FAIRE','À faire','#6B7A99'],['EN_COURS','En cours','#2F6FDE'],['BLOQUE','Bloqué','#E5484D'],['TERMINE','Terminé','#2fb36b']];
+ const S={items:[],motifs:[],partners:[],libres:[],heures:[8,19],cols:[],chef:false,drag:null,arch:false,host:null,cur:null,fl:[],cm:[],F:null,cmOpen:false,cmD:'',pre:{},inf:{}};
+ const ST=[['A_FAIRE','À faire','#6B7A99'],['EN_COURS','En cours','#2F6FDE'],['BLOQUE','Bloqué','#E5484D'],['TERMINE','Réponse reçue','#2fb36b']];
+ // v4.350 : une colonne par personne ; dans la colonne : à faire, en cours, bloqué, réponse reçue, puis la priorité choisie en glissant
+ const ORD={A_FAIRE:0,EN_COURS:1,BLOQUE:2,TERMINE:3},COLS=[{k:'robert',nom:'Robert'},{k:'jana',nom:'Jana'},{k:'mika',nom:'Mika'}];
+ const cols=()=>S.cols.length?S.cols:COLS,colK=i=>i.col||'mika',colDe=k=>cols().find(c=>c.k===k)||COLS[2];
+ const rank=i=>Number(i.rang)||Date.parse(i.cree_le)||0;
+ const tri=(a,b)=>(ORD[a.etat]||0)-(ORD[b.etat]||0)||rank(a)-rank(b)||String(a.cree_le).localeCompare(String(b.cree_le));
  const q=s=>document.querySelector(s);
  const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const adm=()=>{try{return !!isAdmin()}catch(x){return false}};
@@ -4108,43 +4181,43 @@ function navBadges(){
  const pnames=i=>(i.destinataires||[]).map(pfirst).concat(i.libres||[]).filter(Boolean).join(', ');   // v4.331 : + prénoms de partenaires sans compte
  const annP=m=>{try{return (ME.annuaire&&ME.annuaire[String(m||'').toLowerCase()])||''}catch(x){return ''}};   // v4.327 : prénom de l'annuaire quand le partenaire n'en a pas
  const pname=m=>{const p=S.partners.find(x=>String(x.email).toLowerCase()===String(m).toLowerCase());if(p)return p.prenom||annP(m)||p.email;if(String(m).toLowerCase()===me()&&ME.prenom)return ME.prenom;try{return who(m)}catch(x){return String(m).split('@')[0]}};
- const fm=n=>n==null?'—':(n<60?n+' min':Math.floor(n/60)+' h '+String(n%60).padStart(2,'0'));
  const fd=v=>{if(!v)return '—';try{return fdate(v,true)}catch(x){return String(v)}};
  const sh=n=>'https://sherloc.dhl.com/#/hwb/'+encodeURIComponent(n);
  const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Copié : '+t)}catch(x){toast('Copie impossible')}};
  const RPC=['REPORTE','Remis à demain','#8B5CF6'];const stl=k=>k==='REPORTE'?RPC:(ST.find(x=>x[0]===k)||ST[0]);const isRp=i=>!!(i.reporte&&i.etat!=='TERMINE');
- async function load(){const ar=S.arch,r=await api('suivi_list',{archives:ar});const same=!!(r&&r._same&&S.loaded&&S.loadedArch===ar);S.loaded=true;S.loadedArch=ar;S.items=(r.items||[]).slice().sort((a,b)=>String(a.cree_le).localeCompare(String(b.cree_le)));S.motifs=r.motifs||[];S.partners=(r.partners||[]).map(p=>typeof p==='string'?{email:p,prenom:p.split('@')[0]}:p);S.libres=Array.isArray(r.libres)?r.libres:[];S.heures=r.heures||[8,19];S.rel=r.relances||null;S.at=Date.now();S.ouvre=r.ouvre!==false;S.items.forEach(i=>{const c=S.pre[i.id];if((i.nf||i.nc)&&(!c||c.fl.length!==(i.nf||0)||c.cm.length!==(i.nc||0)))fetchD(i.id,false)});return same}
- const canStep=i=>!i.archive&&(canW()||own(i)||isP());
+ async function load(){const ar=S.arch,r=await api('suivi_list',{archives:ar});const same=!!(r&&r._same&&S.loaded&&S.loadedArch===ar);S.loaded=true;S.loadedArch=ar;S.items=(r.items||[]).slice().sort(tri);S.cols=Array.isArray(r.colonnes)?r.colonnes:[];S.chef=!!r.chef;S.motifs=r.motifs||[];S.partners=(r.partners||[]).map(p=>typeof p==='string'?{email:p,prenom:p.split('@')[0]}:p);S.libres=Array.isArray(r.libres)?r.libres:[];S.heures=r.heures||[8,19];S.at=Date.now();S.ouvre=r.ouvre!==false;S.items.forEach(i=>{const c=S.pre[i.id];if((i.nf||i.nc)&&(!c||c.fl.length!==(i.nf||0)||c.cm.length!==(i.nc||0)))fetchD(i.id,false)});return same}
+ const mine=i=>!isP()&&cols().some(c=>c.moi&&c.k===colK(i));
+ const canStep=i=>!i.archive&&(canW()||own(i)||isP()||mine(i));
+ const canMaj=i=>!i.archive&&!isP()&&(canW()||own(i)||mine(i));
+ const canArch=i=>!i.archive&&(adm()||own(i)||mine(i));
  const done=i=>i.etat==='TERMINE';
  const alt=i=>(i.spark||[])[0]||(i.routes||[])[0]||String(i.details||'').trim().split('\n')[0].slice(0,50);   // v4.336 : nom de secours quand il n'y a ni titre, ni client, ni bordereau
  const nom=i=>i.titre||(i.bordereaux||[])[0]||i.nom_client||alt(i)||'Suivi';
- function chips(i){let h='';(i.bordereaux||[]).forEach(b=>{h+=`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`});(i.routes||[]).forEach(r=>{h+=`<span class="svch r">${e(r)}</span>`});return h}
- // minutes ouvrées écoulées, prolongées depuis le dernier chargement
- function live(i,v){if(v==null||i.reporte||done(i)||!S.ouvre)return v;const n=new Date(),h=n.getHours();if(h<S.heures[0]||h>=S.heures[1])return v;return v+Math.max(0,Math.floor((Date.now()-(S.at||Date.now()))/60000))}
- // état du délai qui court : '', g (vert), o (orange), r (rouge)
- // v4.317 : délais, couleurs orange/rouge et rappels seulement avec une référence Spark ; sinon seul le rouge du lendemain reste
- const hasSk=i=>!!(i.spark||[]).length;
- function run(i){
-  if(done(i))return {t:'Terminé'+(hasSk(i)&&i.d_res!=null?' · réponse en '+fm(i.d_res):''),c:'g'};
-  if(!hasSk(i))return {t:'',c:i.reporte?'':i.veille?'r':'',v:null,p:!i.d_prise_fin};
-  const p=!i.d_prise_fin,v=live(i,p?i.d_prise:i.d_res),th=((S.rel&&S.rel.couleurs)||{prise:[15,30],rep:[60,180]})[p?'prise':'rep'];
-  const c=i.reporte?'':i.veille?'r':v==null?'':v<th[0]?'g':v<th[1]?'o':'r';
-  return {t:(p?'Prise en charge':'Réponse')+' · '+fm(v),c:c,v:v,p:p}}
- const alc=i=>{if(S.arch||done(i)||i.reporte)return '';const c=run(i).c;return c==='r'?'al-late':c==='o'?'al-warn':''};
+ const titre=i=>i.titre||i.nom_client||(i.bordereaux||[])[0]||alt(i)||'Suivi';
+ const repL=i=>i.reponse==='SPARK'?'Spark':i.reponse==='MAIL'?'Mail':i.reponse==='AUTRE'?(String(i.reponse_txt||'').trim()||'Autre'):'';
+ // v4.350 : compteur « réponse Spark » : 4 h ouvrées à partir du choix « Spark » (ou de la remise à zéro) ; orange à 2 h écoulées, rouge à 3 h
+ const SPK={total:240,n1:120,n2:180};
+ const dur=n=>n>=60?Math.floor(n/60)+' h '+String(n%60).padStart(2,'0'):n+' min';
+ const enH=()=>{const h=new Date().getHours();return S.ouvre&&h>=S.heures[0]&&h<S.heures[1]};
+ function cnt(i){
+  if(i.reponse!=='SPARK'||done(i)||i.archive||i.d_spk==null)return null;
+  const run=!i.reporte&&enH(),v=i.d_spk+(run?Math.max(0,Math.floor((Date.now()-(i._at||S.at||Date.now()))/60000)):0),r=SPK.total-v;
+  return {v:v,r:r,run:run,c:i.reporte?'n':v>=SPK.n2?'r':v>=SPK.n1?'o':'n',t:r>0?dur(r):'Dépassé'}}
  const repTxt=i=>'Remis à demain par '+e(i.reporte_prenom||pname(i.reporte_par))+(i.reporte_motif?' — « '+e(i.reporte_motif)+' »':'');
- // v257 : délai en pause (hors heures ouvrées, jour non ouvré ou remis à demain)
- const pz=(i,x)=>{if(done(i)||x.v==null)return '';const h=new Date().getHours();return (i.reporte||!S.ouvre||h<S.heures[0]||h>=S.heures[1])?'<i class="svpz" title="Délai en pause">'+IC.pz+'</i>':''};
- const barTxt=(i,x)=>{ const v=!hasSk(i)?null:done(i)?i.d_res:x.v; const d=v==null?'':' · '+fm(v).replace(' min',' mn'); return stl(i.etat)[1]+d; };
- function card(i){
-  // v4.310 : titre (client, routes à droite), bordereaux, sous-titre (titre libre, sinon motif), bouton Étape à droite ; la bande ne montre que le délai
-  const pn=pnames(i),k=stl(i.etat)[2],x=run(i),dv=!hasSk(i)?null:done(i)?i.d_res:x.v,dl=dv==null?'':fm(dv).replace(' min',' mn'),bt=barTxt(i,x),rt=(i.routes||[]).map(r=>`<span class="svch r">${e(r)}</span>`).join('');
-  // v4.326 : titre, routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
-  const tit=i.titre||i.nom_client||(i.bordereaux||[])[0]||alt(i)||'Suivi',cli=i.nom_client&&i.nom_client!==tit?i.nom_client:'',la=lastBy(i),av=la?`<span class="svav" title="${e('Dernière action ('+la.l+') : '+uName(la.w)+' · '+fd(new Date(la.t).toISOString()))}">${upic(la.w,24)}</span>`:'';
-  const bd=(i.bordereaux||[]).map(b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('');
-  // v4.318 : Terminé et Remis à demain : deux lignes (titre, bordereaux) et les boutons seulement
-  const mn=done(i)||isRp(i),rp=i.reporte&&!done(i)&&canStep(i)?'<div class="svrp"><button type="button" class="s" data-rep="1">Reprendre</button></div>':'';
-  const btn=canStep(i)&&!S.arch?`<button type="button" class="s go stp" data-step="1" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:'';
-  return `<div class="svc sv2${mn?' svmin':''} ${alc(i)||(!S.arch&&i.etat==='A_FAIRE'&&!i.reporte?'al-late':'')}${done(i)?' svok':''}" draggable="${S.arch?'false':'true'}" data-id="${e(i.id)}" style="--sc:${k}"><div class="svr" title="${e(bt)}${pz(i,x)?' (en pause)':''}"><span>${e(dl)}${pz(i,x)}</span></div><div class="svbx"><div class="svt"><b class="svtl">${e(tit)}</b>${pn||rt?`<div class="svrs">${pn?`<em class="svpn" title="Partenaire concerné : ${e(pn)}">${e(pn)}</em>`:''}${rt?`<div class="svrr">${rt}</div>`:''}</div>`:''}</div>${cli&&!mn?`<div class="svcl">${e(cli)}</div>`:''}${bd||(i.spark||[]).length?`<div class="svbd">${bd}${(i.spark||[]).map(b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`).join('')}</div>`:''}</div>${av||rp||btn?`<div class="svsd">${av}${rp}${btn}</div>`:''}</div>`}
+ const I_CM=ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>');
+ const I_PJ=ic('<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>');
+ const bdc=b=>`<span class="svb-bd"><a href="${sh(b)}" target="_blank" rel="noopener" draggable="false">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;
+ function card(i,fen){   // fen : dans la fenêtre « Remis à demain » (on y rappelle la colonne)
+  const st=stl(i.etat),c=cnt(i),rl=repL(i),bs=i.bordereaux||[],tit=titre(i),dr=!S.arch&&!fen&&canMaj(i);
+  const meta=(rl?`<span class="svb-rp r-${String(i.reponse).toLowerCase()}" title="Réponse attendue : ${e(rl)}">${e(rl)}</span>`:'')
+   +(i.routes||[]).map(r=>`<span class="svb-rt">${e(r)}</span>`).join('')
+   +bs.slice(0,2).map(bdc).join('')+(bs.length>2?`<span class="svb-x" title="${e(bs.join(' · '))}">+${bs.length-2}</span>`:'')
+   +(fen?`<span class="svb-x">${e(colDe(colK(i)).nom)}</span>`:'')
+   +(i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:'')
+   +(i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:'');
+  const fin=c?`<div class="svb-cn c-${c.c}" title="Réponse Spark : ${c.r>0?dur(c.r)+' restantes':'délai de 4 h dépassé'}${c.run?'':' (en pause)'}"><b>${c.t}</b>${c.run?'':IC.pz}</div>`:'';
+  const rp=i.reporte&&!done(i)&&canStep(i)?'<button type="button" class="s svb-rep" data-rep="1">Reprendre</button>':'';
+  return `<article class="svb-c${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><div class="svb-tx"><b>${e(tit)}</b>${meta?`<div class="svb-m">${meta}</div>`:''}</div>${fin}${rp}</article>`}
  // v4.326 : qui a fait la dernière action (modification, étape, prise en charge, report, commentaire…)
  const LAST=[['modifie_le','modifie_par','Modification'],['etat_le','etat_par','Étape'],['prise_le','prise_par','Prise en charge'],['reporte_le','reporte_par','Remis à demain'],['compteur_le','compteur_par','Compteur'],['archive_le','archive_par','Archivage'],['valide_le','valide_par','Validation'],['cree_le','cree_par','Création']];
  function lastBy(i){let b=null;const add=(t,w,l)=>{const n=Date.parse(t);if(!n||!w||String(w).toLowerCase()==='auto'||!String(w).includes('@'))return;if(!b||n>Date.parse(b.t))b={t:t,w:String(w),l:l}};LAST.forEach(a=>add(i[a[0]],i[a[1]],a[2]));((S.pre[i.id]||{}).cm||[]).forEach(c=>add(c.le,c.par,'Commentaire'));return b}
@@ -4153,59 +4226,72 @@ function navBadges(){
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
   if(!ab)return;
   const nrp=S.items.filter(isRp).length;   // v4.327 : « Remis à demain » devient un bouton (la zone de la colonne 1 disparaît)
-  ab.innerHTML=(!S.arch?`<button class="s" data-a="rep" id="svRepB" title="Suivis remis à demain (on peut y déposer une case)">${IC.clock}Remis à demain${nrp?`<span class="svrn">${nrp}</span>`:''}</button>`:'')+(adm()?`<button class="s" data-a="arch">${S.arch?IC.unarchive+'Voir les actifs':IC.archive+'Voir les archives'}</button>`:'')+(canW()&&!S.arch?`<button class="s" data-a="new">${IC.plus}Nouveau</button>`:'');
+  const leg=!S.arch?'<span class="svb-leg">'+ST.map(([k,l,c])=>`<i style="--c:${c}">${l}</i>`).join('')+'</span>':'';
+  ab.innerHTML=leg+(!S.arch?`<button class="s" data-a="rep" id="svRepB" title="Suivis remis à demain (on peut y déposer une case)">${IC.clock}Remis à demain${nrp?`<span class="svrn">${nrp}</span>`:''}</button>`:'')+(adm()?`<button class="s" data-a="arch">${S.arch?IC.unarchive+'Voir les actifs':IC.archive+'Voir les archives'}</button>`:'')+(canW()&&!S.arch?`<button class="s" data-a="new">${IC.plus}Nouveau</button>`:'');
   ab.onclick=ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k==='new')openForm();else if(k==='rep')openRep();else if(k==='arch'){S.arch=!S.arch;closeRep();reload()}};
   ab.ondragover=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.add('ov')};
   ab.ondragleave=ev=>{const b=ev.target.closest('#svRepB');if(b&&!b.contains(ev.relatedTarget))b.classList.remove('ov')};
   ab.ondrop=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id){if(isP())toast('Un partenaire ne peut pas remettre à demain');else report(id,false)}};
  }
- function boardClick(ev){const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;const sb=ev.target.closest('[data-step]');if(sb){ev.stopPropagation();const i=S.items.find(x=>x.id===sb.closest('.svc').dataset.id);if(i)steps(i);return}const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svc').dataset.id,true);return}const cd=ev.target.closest('.svc');if(cd){closeRep();openDetail(cd.dataset.id)}}
+ function boardClick(ev){const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svb-c').dataset.id,true);return}const cd=ev.target.closest('.svb-c');if(cd){closeRep();openDetail(cd.dataset.id)}}
  // ---- v4.327 : fenêtre « Remis à demain » (mêmes cases que le tableau, mêmes boutons)
  function repBox(){let o=q('#svRM');if(!o){o=document.createElement('div');o.className='modal';o.id='svRM';o.innerHTML='<div class="sheet wide" id="svRS"></div>';document.body.appendChild(o);o.addEventListener('mousedown',ev=>{if(ev.target===o)closeRep()});o.addEventListener('click',ev=>{if(ev.target.closest('[data-a="close"]')){closeRep();return}boardClick(ev)});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&o.classList.contains('on')&&!q('#svM.on')&&!q('#mAsk.on')&&!q('#mBand.on')){ev.stopPropagation();closeRep()}},true)}return o}
- // v4.330 : cases regroupées par partenaire (ordre alphabétique des prénoms, sans partenaire en dernier), une ligne entre chaque groupe
- const grp=L=>{const m=new Map();L.forEach(i=>{const k=pnames(i);if(!m.has(k))m.set(k,[]);m.get(k).push(i)});return [...m.keys()].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,'fr')).map(k=>m.get(k).map(card).join('')).join('<div class="svsep" role="separator"></div>')};
- function drawRep(){const o=q('#svRM');if(!o||!o.classList.contains('on'))return;const L=S.items.filter(isRp);const sh=q('#svRS'),y=(sh.querySelector('.svrm')||{}).scrollTop||0;sh.innerHTML=hd('Remis à demain'+(L.length?' · '+L.length:''),'','close')+`<div class="svrm" style="--c:${RPC[2]}">${grp(L)||'<p class="m svrv0">Aucun suivi remis à demain.</p>'}</div>`;const b=sh.querySelector('.svrm');if(b)b.scrollTop=y}
+ function drawRep(){const o=q('#svRM');if(!o||!o.classList.contains('on'))return;const L=S.items.filter(isRp);const sh=q('#svRS'),y=(sh.querySelector('.svrm')||{}).scrollTop||0;sh.innerHTML=hd('Remis à demain'+(L.length?' · '+L.length:''),'','close')+`<div class="svrm" style="--c:${RPC[2]}">${L.slice().sort(tri).map(i=>card(i,true)).join('')||'<p class="m svrv0">Aucun suivi remis à demain.</p>'}</div>`;const b=sh.querySelector('.svrm');if(b)b.scrollTop=y}
  function openRep(){if(S.arch)return;repBox().classList.add('on');drawRep()}
  function closeRep(){const o=q('#svRM');if(o)o.classList.remove('on')}
  function draw(){
   badge();
   const h=S.host;if(!h||!h.isConnected)return;
   bar();
-  const note=S.arch?'<p class="m svnote">Archives</p>':'';
-  const col=key=>{const [k,l,c]=stl(key),L=S.items.filter(i=>k==='REPORTE'?isRp(i):(i.etat===k&&!isRp(i)));return `<div class="svcol" data-st="${k}" style="--c:${c}"><div class="svh">${l} <small>${L.length}</small></div><div class="svls">${grp(L)}</div></div>`};
-  const keep=[...h.querySelectorAll('.svls')].map(x=>[x.parentNode.dataset.st,x.scrollTop]);
-  const body=S.arch?`<div class="svl">${S.items.map(card).join('')||'<div class="empty">Aucune archive</div>'}</div>`
-   :`<div class="svg svg3"><div class="svstack">${col('A_FAIRE')}</div>${col('EN_COURS')}<div class="svstack">${col('BLOQUE')}${col('TERMINE')}</div></div>`;
-  h.innerHTML=note+body;
-  keep.forEach(([k,y])=>{const x=h.querySelector('.svcol[data-st="'+k+'"] .svls');if(x)x.scrollTop=y});
+  const L=S.arch?S.items.slice().sort((a,b)=>String(b.archive_le).localeCompare(String(a.archive_le))):S.items.filter(i=>!isRp(i)).sort(tri);
+  const keep=[...h.querySelectorAll('.svb-col')].map(x=>[x.dataset.col,x.querySelector('.svb-l').scrollTop]);
+  h.innerHTML=(S.arch?'<p class="m svnote">Archives</p>':'')+`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k);return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h"><b>${e(co.nom)}</b>${co.moi?'<i>(moi)</i>':''}<small>${l.length}</small></div><div class="svb-l">${l.map(i=>card(i)).join('')||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
+  keep.forEach(([k,y])=>{const x=h.querySelector('.svb-col[data-col="'+k+'"] .svb-l');if(x)x.scrollTop=y});
   drawRep();
   if(!h._sv){h._sv=1;
    h.addEventListener('click',boardClick);
-   h.addEventListener('dragstart',ev=>{const c=ev.target.closest('.svc');if(!c||S.arch)return;ev.dataTransfer.setData('text/plain',c.dataset.id);ev.dataTransfer.effectAllowed='move';c.classList.add('drg')});
-   h.addEventListener('dragend',()=>{h.querySelectorAll('.drg,.ov').forEach(x=>x.classList.remove('drg','ov'))});
-   h.addEventListener('dragover',ev=>{const c=ev.target.closest('.svcol');if(!c)return;ev.preventDefault();h.querySelectorAll('.ov').forEach(x=>{if(x!==c)x.classList.remove('ov')});c.classList.add('ov')});
-   h.addEventListener('drop',ev=>{const c=ev.target.closest('.svcol');if(!c)return;ev.preventDefault();c.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id){if(c.dataset.st==='REPORTE'){if(isP())toast('Un partenaire ne peut pas remettre à demain');else report(id,false)}else move(id,c.dataset.st)}});
+   h.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('svb-c'))openDetail(ev.target.dataset.id)});
+   h.addEventListener('dragstart',ev=>{const c=ev.target.closest&&ev.target.closest('.svb-c');if(!c||S.arch)return;S.drag=c.dataset.id;ev.dataTransfer.setData('text/plain',c.dataset.id);ev.dataTransfer.effectAllowed='move';c.classList.add('drg')});
+   h.addEventListener('dragend',()=>{S.drag=null;dragOff(h)});
+   h.addEventListener('dragover',ev=>{const p=vise(ev);dragOff(h,true);if(!p)return;ev.preventDefault();p.col.classList.add('ov');const m=document.createElement('div');m.className='svb-ins';m.style.setProperty('--sc',stl(p.i.etat)[2]);p.list.insertBefore(m,p.before)});
+   h.addEventListener('dragleave',ev=>{if(!h.contains(ev.relatedTarget))dragOff(h,true)});
+   h.addEventListener('drop',ev=>{const p=vise(ev);if(!p){dragOff(h);return}ev.preventDefault();dragOff(h);S.drag=null;poser(p)});
   }
+ }
+ function dragOff(h,garde){h.querySelectorAll('.svb-ins').forEach(x=>x.remove());h.querySelectorAll('.ov').forEach(x=>x.classList.remove('ov'));if(!garde)h.querySelectorAll('.drg').forEach(x=>x.classList.remove('drg'))}
+ // où la case tomberait : toujours parmi les cases de la même étape ; changer de colonne est réservé à « Mika »
+ function vise(ev){
+  const col=ev.target.closest&&ev.target.closest('.svb-col'),i=S.items.find(x=>x.id===S.drag);
+  if(!col||!i||S.arch||!canMaj(i))return null;
+  const k=col.dataset.col;if(k!==colK(i)&&!S.chef)return null;
+  const list=col.querySelector('.svb-l'),all=[...list.querySelectorAll('.svb-c')].filter(x=>x.dataset.id!==i.id),group=all.filter(x=>x.dataset.st===i.etat);
+  let idx=group.findIndex(x=>{const r=x.getBoundingClientRect();return ev.clientY<r.top+r.height/2});if(idx<0)idx=group.length;
+  const before=group[idx]||all.find(x=>ORD[x.dataset.st]>ORD[i.etat])||null;
+  return {i:i,k:k,col:col,list:list,before:before,idx:idx,ids:group.map(x=>x.dataset.id)};
+ }
+ async function poser(p){
+  const i=p.i,ids=p.ids.slice(),change=p.k!==colK(i);ids.splice(p.idx,0,i.id);
+  const avant=S.items.filter(x=>colK(x)===p.k&&x.etat===i.etat&&!isRp(x)).sort(tri).map(x=>x.id);
+  if(!change&&avant.join()===ids.join()){draw();return}
+  const old=ids.map(id=>S.items.find(x=>x.id===id)).filter(Boolean).map(x=>[x,x.rang,x.col]);
+  ids.forEach((id,n)=>{const x=S.items.find(y=>y.id===id);if(x)x.rang=n+1});if(change)i.col=p.k;
+  draw();FX.on('mod',FX.card(i.id));
+  const reels=ids.filter(x=>!String(x).startsWith('tmp_'));
+  try{await api('suivi_ordre',change?{ids:reels,id:i.id,pour:p.k}:{ids:reels})}catch(x){old.forEach(([o,r,c])=>{o.rang=r;o.col=c});draw();toast(x.message)}
+  await reload();
  }
  setInterval(()=>{const h=S.host;if(h&&h.isConnected&&!S.arch&&!S.F&&!document.hidden&&!h.querySelector('.drg'))draw()},60000);
  async function reload(){try{await load();draw()}catch(x){toast(x.message)}}
  setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;load().then(same=>{if(!same)draw()}).catch(()=>{})},20000);
  window.svRefresh=()=>{S.loaded=false;if(S.host&&S.host.isConnected)reload()};
  async function move(id,to){const i=S.items.find(x=>x.id===id);if(!i||i.etat===to)return;if(!canStep(i)){toast('Déplacement impossible');return}
-  const old=Object.assign({},i);i.etat=to;if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
+  const old=Object.assign({},i);i.etat=to;i.rang=Date.now();if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_state',{id,etat:to})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id)refD()}
  function askMotif(){return new Promise(res=>{let m=document.getElementById('svRp');if(m)m.remove();m=document.createElement('div');m.className='modal on';m.id='svRp';m.style.zIndex='80';m.innerHTML='<div class="sheet" style="max-width:420px"><h3>Remettre à demain</h3><p class="m">Indiquez le motif (obligatoire). Le suivi repasse à « À faire ».</p><textarea id="svRpT" rows="3" maxlength="300" placeholder="Motif" style="width:100%;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="s" id="svRpNo">Annuler</button><button type="button" class="s go" id="svRpOk" disabled>Remettre à demain</button></div></div>';document.body.appendChild(m);const t=m.querySelector('#svRpT'),ok=m.querySelector('#svRpOk');const end=v=>{m.remove();res(v)};t.oninput=()=>{ok.disabled=!t.value.trim()};ok.onclick=()=>{const v=t.value.trim();if(v)end(v)};m.querySelector('#svRpNo').onclick=()=>end(null);m.onmousedown=ev=>{if(ev.target===m)end(null)};t.onkeydown=ev=>{if(ev.key==='Escape'){ev.stopPropagation();end(null)}};setTimeout(()=>t.focus(),50)})}
   async function report(id,annuler,motif){const i=S.items.find(x=>x.id===id);if(!i||(!annuler&&isP()))return;if(!annuler&&motif==null){motif=await askMotif();if(!motif)return}const old=Object.assign({},i);i.reporte=!annuler;if(!annuler){i.reporte_prenom=ME.prenom||'';i.reporte_par=me();i.reporte_motif=motif;i.etat='A_FAIRE';i.resolu_le='';i.d_res_fin=false;i.veille=false}else i.reporte_motif='';draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_report',{id,annuler:!!annuler,motif:motif||''})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id&&!S.F)drawD()}
  async function retirer(i,kind,action){closeM();FX.out(kind,FX.card(i.id));const av=S.items;S.items=S.items.filter(x=>x.id!==i.id);draw();try{await api(action,{id:i.id})}catch(x){S.items=av;draw();toast(x.message)}await reload()}
  function closeSteps(){const m=q('#mBand');if(m)m.classList.remove('on')}
- function steps(i){const m=q('#mBand'),b=q('#band'),ci=ST.findIndex(s=>s[0]===i.etat);
-  const wh=(k,n)=>{if(n===ci)return i.etat_le?`<b>${e(pname(i.etat_par))}</b>${fd(i.etat_le)}`:'—';if(k==='A_FAIRE')return `<b>${e(pname(i.cree_par))}</b>${fd(i.cree_le)}`;return '—'};
-  b.innerHTML=`<div class="bt"><b>${e(nom(i))}</b><span>Choisis l'étape</span><button class="ico sm" id="bandX" aria-label="Fermer" title="Fermer">${IC.close}</button></div><div class="flow">${ST.map(([k,l],n)=>`<button class="stp ${n<ci?'done':''} ${n===ci?'cur':''}" data-sv="${k}"><span class="dot">${n<ci?IC.check:n+1}</span>${l}<span class="wh">${wh(k,n)}</span></button>`).join('')}</div>`;
-  q('#bandX').onclick=closeSteps;
-  b.onclick=ev=>{const o=ev.target.closest('.stp');if(!o||o.classList.contains('cur'))return;closeSteps();move(i.id,o.dataset.sv)};
-  m.classList.add('on')}
- document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&q('#band .stp[data-sv]'))setTimeout(closeSteps,0)});
  // ---- fenêtre (mêmes composants que les autres pages)
  function mod(){let o=q('#svM');if(!o){o=document.createElement('div');o.className='modal';o.id='svM';o.innerHTML='<div class="sheet wide" id="svS"></div>';document.body.appendChild(o);o.addEventListener('mousedown',ev=>{if(ev.target===o&&!S.F)closeM()});o.addEventListener('click',onM);o.addEventListener('keydown',onK);o.addEventListener('change',onCh);document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&o.classList.contains('on')&&!q('#mAsk.on')&&!q('#mBand.on')){if(S.F)return;closeM()}})}o.classList.add('on');return q('#svS')}
  function closeM(){const o=q('#svM');if(o)o.classList.remove('on');if(q('#band .stp[data-sv]'))closeSteps();S.cur=null;S.F=null;S.cmOpen=false;S.cmD=''}
@@ -4216,25 +4302,51 @@ function navBadges(){
  async function refD(){if(!S.cur)return;try{const [fl,cm]=await Promise.all([api('suivi_files',{id:S.cur}),api('suivi_comments',{id:S.cur})]);S.fl=fl||[];S.cm=cm||[];S.pre[S.cur]={fl:S.fl,cm:S.cm}}catch(x){}drawD()}
  function drawD(){
   const i=S.items.find(x=>x.id===S.cur);const o=q('#svS');if(o)o.classList.remove('wbx');if(!o)return;if(!i){closeM();return}
-  const w=!i.archive,x=run(i),sk=hasSk(i),ld=!!(S.inf[S.cur]&&!S.pre[S.cur]);   // v4.326 : ld = pièces jointes et commentaires encore en route
-  const acts=(w&&done(i)&&(adm()||own(i))?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
-  const stat=`<div class="dstat"><div class="dl">${w&&!done(i)&&!i.reporte&&canStep(i)&&!isP()?'<button type="button" class="s" data-a="report">Remettre à demain</button>':''}${i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${canStep(i)?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:''}</div><div class="dr"><span class="tag ${done(i)?'ok':i.etat==='A_FAIRE'?'':'go'}">${stl(i.etat)[1]}</span>${canStep(i)?`<button class="s go stp" data-a="steps" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>`:''}</div></div>`;
-  const al=alc(i),pb=al?'svpb '+al:'';
-  const raz=(canStep(i)&&!i.archive&&!done(i)?`<button type="button" class="ico sm svraz" data-a="raz" title="Remettre le compteur à zéro" aria-label="Remettre le compteur à zéro">${IC.raz}</button>`:'')+(i.compteur_le&&!done(i)?`<small class="svrz">remis à zéro le ${fd(i.compteur_le)} par ${e(pname(i.compteur_par))}</small>`:'');   // v4.310
-  const rowp=(l,v,on)=>on?`<dt class="${pb}">${l}</dt><dd class="${pb}">${v}</dd>`:row(l,v);
+  const w=!i.archive,c=cnt(i),st=canStep(i),mj=canMaj(i),ld=!!(S.inf[S.cur]&&!S.pre[S.cur]);   // v4.326 : ld = pièces jointes et commentaires encore en route
+  // ce qui est en cours de saisie survit au nouveau dessin
+  const meme=o.dataset.id===String(i.id),af=meme&&document.activeElement&&o.contains(document.activeElement)?document.activeElement.id:'',vbo=meme&&q('#svBo')?q('#svBo').value:'',vrx=af==='svRx'?q('#svRx').value:null;
+  const acts=(canArch(i)?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(i.archive&&adm()?`<button type="button" class="arcb" data-a="unarch" title="Sortir des archives">${IC.unarchive}Désarchiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
+  const etapes=`<div class="svf-seg svf-st" role="group" aria-label="Étape">${ST.map(([k,l,col])=>`<button type="button" data-a="st" data-v="${k}" class="${i.etat===k?'on':''}" style="--c:${col}" aria-pressed="${i.etat===k}"${st?'':' disabled'}>${l}</button>`).join('')}</div>`;
+  const att=`<div class="svf-l">Réponse attendue</div><div class="svf-seg svf-rp" role="group" aria-label="Réponse attendue">${[['SPARK','Spark'],['MAIL','Mail'],['AUTRE','Autre']].map(([v,l])=>`<button type="button" data-a="rp" data-v="${v}" class="${i.reponse===v?'on':''}" aria-pressed="${i.reponse===v}"${mj?'':' disabled'}>${l}</button>`).join('')}</div>`
+   +(i.reponse==='AUTRE'?`<input id="svRx" class="svf-in" maxlength="80" placeholder="Précisez la réponse attendue, puis Entrée" value="${e(i.reponse_txt||'')}" autocomplete="off"${mj?'':' disabled'}>`:'');
+  const cpt=c?`<div class="svf-cn c-${c.c}"><div class="svf-cnt"><b>${c.t}</b><span>${c.r>0?'restantes sur 4 h':'le délai de 4 h est passé'}${c.run?'':' · en pause'}</span>${st?`<button type="button" class="s" data-a="raz">${IC.raz}Remettre à zéro</button>`:''}</div><div class="svf-bar"><i style="width:${Math.max(0,Math.min(100,c.v/SPK.total*100))}%"></i><u style="left:50%"></u><u style="left:75%"></u></div>${i.compteur_le?`<small>Remis à zéro le ${fd(i.compteur_le)} par ${e(pname(i.compteur_par))}</small>`:''}</div>`:'';
+  const repo=(w&&!done(i)&&!i.reporte&&st&&!isP()?'<button type="button" class="s" data-a="report">Remettre à demain</button>':'')+(i.reporte&&!done(i)?`<span class="svrpt">${repTxt(i)}</span>${st?'<button type="button" class="s" data-a="reprendre">Reprendre</button>':''}`:'');
   const chip=b=>`<span class="svch"><a href="${sh(b)}" target="_blank" rel="noopener">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;
   const skc=b=>`<span class="svch sk">${e(b)}<i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;   // v4.312
   const dest=(i.destinataires||[]).map(pname).concat(i.libres||[]).join(', ');
-  const dl=(i.nom_client?row('Nom du client',e(i.nom_client)):'')+((i.bordereaux||[]).length?row('Bordereau(x)',(i.bordereaux||[]).map(chip).join('')):'')+((i.spark||[]).length?row('Référence(s) Spark',i.spark.map(skc).join('')):'')+((i.routes||[]).length?row('Route(s)',i.routes.map(r=>`<span class="svch r">${e(r)}</span>`).join('')):'')+(i.details?row('Détails','<span style="white-space:pre-wrap">'+e(i.details)+'</span>'):'')+row('Demande',fd(i.cree_le)+' · '+e(pname(i.cree_par)))
-   +(i.prise_le?row('Prise en charge',fd(i.prise_le)+(sk?' · '+fm(i.d_prise):'')):done(i)?'':rowp('Prise en charge',sk?'<span class="svrv">en attente depuis '+fm(live(i,i.d_prise))+raz+'</span>':'en attente',sk))
-   +(done(i)&&i.resolu_le?row('Réponse',fd(i.resolu_le)+(sk?' · '+fm(i.d_res):'')):i.prise_le&&!done(i)?rowp('Réponse',sk?'<span class="svrv">en cours depuis '+fm(live(i,i.d_res))+raz+'</span>':'en cours',sk):'')
-   +(dest?row('Destinataires',e(dest)):'');
+  const colonne=S.chef&&w?`<select id="svCo" class="svf-in" aria-label="Colonne">${cols().map(co=>`<option value="${co.k}"${colK(i)===co.k?' selected':''}>${e(co.nom)}</option>`).join('')}</select>`:e(colDe(colK(i)).nom);
+  const dl=((i.bordereaux||[]).length||mj?row('Bordereau(x)',(i.bordereaux||[]).map(chip).join('')+(mj?'<input id="svBo" class="svf-in" placeholder="Ajouter un bordereau, puis Entrée" autocomplete="off">':'')):'')
+   +((i.routes||[]).length?row('Route(s)',i.routes.map(r=>`<span class="svch r">${e(r)}</span>`).join('')):'')
+   +(i.nom_client?row('Nom du client',e(i.nom_client)):'')
+   +(i.details?row('Détails','<span style="white-space:pre-wrap">'+e(i.details)+'</span>'):'')
+   +((i.spark||[]).length?row('Référence(s) Spark',i.spark.map(skc).join('')):'')
+   +(dest?row('Destinataires',e(dest)):'')
+   +row('Colonne',colonne)
+   +row('Créé',fd(i.cree_le)+' · '+e(pname(i.cree_par)))
+   +(done(i)&&i.resolu_le?row('Réponse reçue',fd(i.resolu_le)):'')
+   +(i.archive&&i.archive_le?row('Archivé',fd(i.archive_le)+(String(i.archive_par||'').includes('@')?' · '+e(pname(i.archive_par)):'')):'');
   const ph=ld?skx('photos',3):S.fl.map((f,n)=>{const isI=/^image\//.test(f.mime||'');const th=f.thumb?(String(f.thumb).startsWith('data:')?f.thumb:'data:image/jpeg;base64,'+f.thumb):'';return `<div class="ph" data-a="fopen" data-i="${n}" title="${e(f.nom)}">${isI&&th?`<img alt="${e(f.nom)}" src="${th}">`:`<span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.nom)}</span>`}${w?`<button class="x" data-a="fdel" data-i="${n}" aria-label="Supprimer" title="Supprimer">${IC.close}</button>`:''}</div>`}).join('');
   const add=w?`<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFu" multiple hidden></label>`:'';
   const cml=ld?skx('comments',2):S.cm.length?S.cm.map((c,n)=>[c,n]).sort((a,b)=>(Date.parse(b[0].le)||0)-(Date.parse(a[0].le)||0)||b[1]-a[1]).map(([c,n])=>`<div class="cmr"><div class="cmw"><b>${e(pname(c.par))}</b><small>${fd(c.le)}</small></div><i class="cmv"></i><div class="cmx">${e(c.texte)}</div>${(adm()||String(c.par).toLowerCase()===me())?`<button class="ico sm warn" data-a="cmdel" data-i="${n}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>`:''}</div>`).join(''):'<div class="m">Aucun commentaire.</div>';
-  o.innerHTML=hd(nom(i),acts)+`<div class="scg"><div class="scl"><div>${stat}</div><dl class="det">${dl}</dl></div><div class="scr">
+  o.innerHTML=hd(titre(i),acts)+`<div class="scg"><div class="scl">${etapes}${att}${cpt}${repo?`<div class="svf-rep">${repo}</div>`:''}<dl class="det">${dl}</dl></div><div class="scr">
   <div class="cmb"><div class="cmbh"><span>Commentaires${S.cm.length?' · '+S.cm.length:''}</span>${w&&!S.cmOpen?`<button class="ico sm" data-a="cmnew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>`:''}</div>${w&&S.cmOpen?`<div class="cmi cmn"><textarea id="svCt" rows="4" maxlength="1000" placeholder="Écris ton commentaire…">${e(S.cmD)}</textarea><div class="cma"><button class="s" data-a="cmcancel">Annuler</button><button class="p" data-a="cmadd">Enregistrer</button></div></div>`:''}<div class="cml">${cml}</div></div>
-  <div id="xBlocks"><div class="xh">Pièces jointes${S.fl.length?' · '+S.fl.length:''}</div><div class="pgrid">${ph}${ld?'':add}</div></div></div></div>`;o.classList.add('svw')}
+  <div id="xBlocks"><div class="xh">Pièces jointes${S.fl.length?' · '+S.fl.length:''}</div><div class="pgrid">${ph}${ld?'':add}</div></div></div></div>`;o.classList.add('svw');o.dataset.id=String(i.id);
+  if(vbo&&q('#svBo'))q('#svBo').value=vbo;if(vrx!=null&&q('#svRx'))q('#svRx').value=vrx;if(af&&q('#'+af))q('#'+af).focus()}
+ const redit=id=>{if(S.cur===id&&!S.F)drawD()};
+ // « Réponse attendue » : Spark lance le compteur
+ async function setRep(i,v){
+  const old=Object.assign({},i);i.reponse=v;if(v!=='AUTRE')i.reponse_txt='';
+  if(v!=='SPARK')i.d_spk=null;else if(!(old.reponse==='SPARK'&&old.spk_le)){i.spk_le=new Date().toISOString();i.d_spk=0;i._at=Date.now()}
+  draw();drawD();if(v==='AUTRE'){const x=q('#svRx');if(x)x.focus()}
+  try{await api('suivi_maj',{id:i.id,reponse:v,reponse_txt:i.reponse_txt||''})}catch(x){Object.assign(i,old);draw();toast(x.message)}
+  await reload();redit(i.id)}
+ async function setTxt(i,v){v=v.trim();if(v===(i.reponse_txt||''))return;const old=i.reponse_txt;i.reponse_txt=v;draw();
+  try{await api('suivi_maj',{id:i.id,reponse:'AUTRE',reponse_txt:v})}catch(x){i.reponse_txt=old;draw();toast(x.message)}await reload()}
+ async function addBord(i){const x=q('#svBo');if(!x)return;const l=[...new Set(x.value.split(/[\s,;]+/).map(v=>v.trim()).filter(v=>v&&!(i.bordereaux||[]).includes(v)))];x.value='';if(!l.length)return;
+  const old=i.bordereaux;i.bordereaux=(i.bordereaux||[]).concat(l);draw();drawD();const n=q('#svBo');if(n)n.focus();
+  try{await api('suivi_maj',{id:i.id,bordereau:l.join(' ')})}catch(x2){i.bordereaux=old;draw();toast(x2.message)}await reload();redit(i.id)}
+ async function setCol(i,k){const old=i.col;i.col=k;draw();
+  try{await api('suivi_ordre',{ids:[],id:i.id,pour:k});toast('Dossier placé chez '+colDe(k).nom)}catch(x){i.col=old;draw();toast(x.message)}await reload();redit(i.id)}
  async function fget(f){return api('suivi_file_get',{id:f.id})}
  async function onM(ev){
   const c=ev.target.closest('[data-cp]');if(c){cp(c.dataset.cp);return}
@@ -4243,8 +4355,9 @@ function navBadges(){
   if(a==='fdel'||a==='cmdel'||a==='f_fdel')ev.stopPropagation();
   try{
   if(a==='close')closeM();
-  else if(a==='steps'&&i)steps(i);
-  else if(a==='raz'&&i){if(!await ask('Remettre le compteur à zéro ?','Le délai de « '+nom(i)+' » repart de 0 pour tout le monde. Les rappels orange et rouge repartent aussi.','Remettre à zéro'))return;const old=Object.assign({},i);i.compteur_le=new Date().toISOString();i.compteur_par=me();if(i.prise_le)i.d_res=0;else i.d_prise=0;S.at=Date.now();draw();drawD();try{await api('suivi_raz',{id:i.id});toast('Compteur remis à zéro')}catch(x){Object.assign(i,old);draw();drawD();toast(x.message)}await reload();if(S.cur===i.id&&!S.F)drawD()}
+  else if(a==='st'&&i)await move(i.id,t.dataset.v);
+  else if(a==='rp'&&i)await setRep(i,i.reponse===t.dataset.v?'':t.dataset.v);
+  else if(a==='raz'&&i){if(!await ask('Remettre le compteur à zéro ?','Le compteur de « '+titre(i)+' » repart à 4 h pour tout le monde.','Remettre à zéro'))return;const old=Object.assign({},i);i.spk_le=i.compteur_le=new Date().toISOString();i.compteur_par=me();i.d_spk=0;i._at=Date.now();draw();drawD();try{await api('suivi_raz',{id:i.id});toast('Compteur remis à zéro')}catch(x){Object.assign(i,old);draw();drawD();toast(x.message)}await reload();redit(i.id)}
   else if(a==='report'&&i){await report(i.id,false)}
   else if(a==='reprendre'&&i){await report(i.id,true)}
   else if(a==='cmnew'){S.cmOpen=true;drawD();const x=q('#svCt');if(x)x.focus()}
@@ -4255,15 +4368,17 @@ function navBadges(){
   else if(a==='fopen'){const f=S.fl[n];const r=await wait(()=>fget(f),true);if(/^image\//.test(r.mime||'')){const l=document.createElement('div');l.className='svlb';l.innerHTML=`<img src="data:${r.mime};base64,${r.b64}"><a download="${e(r.nom)}" href="data:${r.mime};base64,${r.b64}">Télécharger</a>`;l.onclick=ev2=>{if(!ev2.target.closest('a'))l.remove()};document.body.appendChild(l)}else{const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);const url=URL.createObjectURL(new Blob([u],{type:r.mime}));const x=document.createElement('a');x.href=url;x.download=r.nom;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}}
   else if(a==='edit'&&i)openForm(i);
   else if(a==='del'&&i){if(await ask('Supprimer ?','« '+nom(i)+' » sera définitivement supprimé.','Supprimer')){await retirer(i,'del','suivi_delete')}}
-  else if(a==='archive'&&i){if(await ask('Archiver ?','« '+nom(i)+' » sera archivé.','Archiver')){await retirer(i,'arch','suivi_archive')}}
+  else if(a==='archive'&&i){if(await ask('Archiver ?','« '+titre(i)+' » quitte le tableau et passe dans les archives.','Archiver')){await retirer(i,'arch','suivi_archive')}}
+  else if(a==='unarch'&&i){closeM();S.items=S.items.filter(x=>x.id!==i.id);draw();try{await api('suivi_archive',{id:i.id,annuler:true});toast('Dossier sorti des archives')}catch(x){toast(x.message)}S.loaded=false;await reload()}
   else if(a&&a[0]==='f'&&a[1]==='_')formAct(a,t);
   else if(a==='pt_users'){closeM();if(typeof openUsersPage==='function')openUsersPage()}
   else if(a==='pt_save'){const m=q('#svLb').value.split('\n').map(x=>x.trim()).filter(Boolean);const r=await api('suivi_libres_set',{libres:m});S.libres=Array.isArray(r)?r:m;toast('Partenaires enregistrés');closeM();draw()}
   }catch(x){toast(x.message||'Erreur')}
  }
- function onK(ev){if(ev.key!=='Enter')return;const id=ev.target.id;if(id==='svBi'||id==='svRi'||id==='svSi'){ev.preventDefault();syncF();draw2();const n=q('#'+id);if(n)n.focus()}}
+ function onK(ev){if(ev.key!=='Enter')return;const id=ev.target.id;if(id==='svBi'||id==='svRi'){ev.preventDefault();syncF();draw2();const n=q('#'+id);if(n)n.focus()}else if(id==='svBo'){ev.preventDefault();const i=S.items.find(x=>x.id===S.cur);if(i)addBord(i)}else if(id==='svRx'){ev.preventDefault();ev.target.blur()}else if(id==='svFx')ev.preventDefault()}
  async function onCh(ev){const id=ev.target.id;
-  if(id==='svFu'){const fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;try{await wait(async()=>{for(const f of fs)await upl(S.cur,f)},true);toast('Pièce(s) jointe(s) ajoutée(s)');await reload();await refD()}catch(x){toast(x.message)}}
+  if(id==='svRx'||id==='svCo'){const i=S.items.find(x=>x.id===S.cur);if(i)await(id==='svRx'?setTxt(i,ev.target.value):setCol(i,ev.target.value))}
+  else if(id==='svFu'){const fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;try{await wait(async()=>{for(const f of fs)await upl(S.cur,f)},true);toast('Pièce(s) jointe(s) ajoutée(s)');await reload();await refD()}catch(x){toast(x.message)}}
   else if(id==='svFq'){const fs=[...ev.target.files];S.F.files.push(...fs);ev.target.value='';syncF();draw2()}
   else if(id==='svMs'){syncF();draw2()}
   else if(ev.target.dataset&&ev.target.dataset.dest){syncF();const F=S.F,v=ev.target.dataset.dest,k=F.dest.indexOf(v);if(ev.target.checked&&k<0)F.dest.push(v);else if(!ev.target.checked&&k>=0)F.dest.splice(k,1)}
@@ -4276,10 +4391,11 @@ function navBadges(){
   if(b64.length>11e6)throw new Error('Fichier trop volumineux (8 Mo max)');
   await api('suivi_file_add',{id,name:f.name,mime,b64,thumb})}
  function openForm(i){
-  S.F=i?{id:i.id,type:'demande',titre:i.titre||'',nc:i.nom_client||'',details:i.details||'',bordereaux:(i.bordereaux||[]).slice(),spark:(i.spark||[]).slice(),routes:(i.routes||[]).slice(),dest:(i.destinataires||[]).slice(),lib:(i.libres||[]).slice(),files:[]}:{id:null,type:'demande',titre:'',nc:'',details:'',bordereaux:[],spark:[],routes:[],dest:[],lib:[],files:[]};
+  const moi=(cols().find(c=>c.moi)||{}).k||'mika';
+  S.F=i?{id:i.id,type:'demande',titre:i.titre||'',nc:i.nom_client||'',details:i.details||'',bordereaux:(i.bordereaux||[]).slice(),routes:(i.routes||[]).slice(),dest:(i.destinataires||[]).slice(),lib:(i.libres||[]).slice(),files:[],rp:i.reponse||'',rpx:i.reponse_txt||'',pour:colK(i)}:{id:null,type:'demande',titre:'',nc:'',details:'',bordereaux:[],routes:[],dest:[],lib:[],files:[],rp:'',rpx:'',pour:moi};
   mod();draw2()}
- function syncF(){const F=S.F;if(!F||!q('#svT'))return;F.titre=q('#svT').value;F.details=q('#svDt').value;if(q('#svNc'))F.nc=q('#svNc').value;
-  if(F.type==='demande'){const sk=q('#svSi');if(sk){sk.value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!F.spark.includes(x))F.spark.push(x)});sk.value=''}const b=q('#svBi'),r=q('#svRi');if(b){b.value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!F.bordereaux.includes(x))F.bordereaux.push(x)});b.value=''}if(r){const v=r.value.trim();if(v&&!F.routes.includes(v))F.routes.push(v);r.value=''}}}
+ function syncF(){const F=S.F;if(!F||!q('#svT'))return;F.titre=q('#svT').value;F.details=q('#svDt').value;if(q('#svNc'))F.nc=q('#svNc').value;if(q('#svFx'))F.rpx=q('#svFx').value;
+  if(F.type==='demande'){const b=q('#svBi'),r=q('#svRi');if(b){b.value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!F.bordereaux.includes(x))F.bordereaux.push(x)});b.value=''}if(r){const v=r.value.trim();if(v&&!F.routes.includes(v))F.routes.push(v);r.value=''}}}
  function routesList(){const s=new Set();try{(cache.ENTREPRISES||[]).forEach(r=>entR(r).forEach(x=>{const n=String(x.nom||'').trim();if(n)s.add(n)}))}catch(x){}S.items.forEach(i=>(i.routes||[]).forEach(r=>s.add(r)));return [...s].sort()}
  function draw2(){const F=S.F,o=q('#svS');if(!F||!o)return;
   o.classList.remove('wbx','svw');
@@ -4288,8 +4404,9 @@ function navBadges(){
   o.innerHTML=hd(F.id?'Modifier le suivi':'Nouveau suivi',`<button class="ico sm ok ic0" data-a="f_save" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button>`,'f_cancel')+
   `<dl class="det"><dt>Titre</dt><dd class="ed"><input id="svT" value="${e(F.titre)}" autocomplete="off"></dd>
   <dt>Nom du client</dt><dd class="ed"><input id="svNc" class="up${F.ncAuto&&F.nc===F.ncAuto?' wbauto':''}" value="${e(F.nc)}" autocomplete="off" style="text-transform:uppercase"></dd>
+  <dt>Réponse attendue</dt><dd class="ed">${vs('f_rp',[['SPARK','Spark'],['MAIL','Mail'],['AUTRE','Autre']],F.rp)}${F.rp==='AUTRE'?`<input id="svFx" maxlength="80" placeholder="Précisez la réponse attendue" value="${e(F.rpx)}" autocomplete="off">`:''}</dd>
+  ${S.chef?`<dt>Colonne</dt><dd class="ed">${vs('f_col',cols().map(c=>[c.k,c.nom]),F.pour)}</dd>`:''}
   ${d?`<dt>Bordereau(x)</dt><dd class="ed"><div>${F.bordereaux.map((b,n)=>`<span class="svch">${e(b)}<i data-a="f_bdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svBi" placeholder="Numéro, puis Entrée (plusieurs possibles)" autocomplete="off"></dd>
-  <dt>Référence(s) Spark</dt><dd class="ed"><div>${F.spark.map((b,n)=>`<span class="svch">${e(b)}<i data-a="f_sdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svSi" placeholder="Référence, puis Entrée (plusieurs possibles)" autocomplete="off"></dd>
   <dt>Route(s)</dt><dd class="ed"><div>${F.routes.map((b,n)=>`<span class="svch r">${e(b)}<i data-a="f_rdel" data-i="${n}" aria-label="Retirer">${IC.close}</i></span>`).join('')}</div><input id="svRi" list="svRl" placeholder="Route, puis Entrée" autocomplete="off"><datalist id="svRl">${routesList().map(r=>`<option value="${e(r)}">`).join('')}</datalist></dd>`:''}
   <dt>Détails</dt><dd class="ed"><textarea id="svDt" rows="4">${e(F.details)}</textarea></dd>
   <dt>Destinataires</dt><dd class="ed">${(()=>{const L=S.partners.map(p=>`<label class="chk"><input type="checkbox" data-dest="${e(p.email)}"${F.dest.includes(p.email)?' checked':''}>${e(pname(p.email))}</label>`),seen=new Set(S.partners.map(p=>pname(p.email).toLowerCase()));S.libres.concat((F.lib||[]).filter(x=>!S.libres.includes(x))).forEach(n=>{if(seen.has(String(n).toLowerCase()))return;seen.add(String(n).toLowerCase());L.push(`<label class="chk"><input type="checkbox" data-lib="${e(n)}"${(F.lib||[]).includes(n)?' checked':''}>${e(n)}</label>`)});return L.join('')||'<span class="m">Aucun partenaire</span>'})()}</dd></dl>
@@ -4303,7 +4420,8 @@ function navBadges(){
  window.svNew=async function(){if(!S.loaded)await(S.pending||load());if(!S.loaded)await load();openForm(null)};
  async function formAct(a,t){const F=S.F;if(!F)return;syncF();const v=t.dataset.v,n=+t.dataset.i;
   if(a==='f_bdel'){F.bordereaux.splice(n,1);draw2()}
-  else if(a==='f_sdel'){F.spark.splice(n,1);draw2()}
+  else if(a==='f_rp'){F.rp=F.rp===v?'':v;draw2();if(F.rp==='AUTRE'){const x=q('#svFx');if(x)x.focus()}}
+  else if(a==='f_col'){F.pour=v;draw2()}
   else if(a==='f_rdel'){F.routes.splice(n,1);draw2()}
   else if(a==='f_fdel'){F.files.splice(n,1);draw2()}
   else if(a==='f_cancel'){const id=F.id;S.F=null;if(id)openDetail(id);else closeM()}
@@ -4311,12 +4429,13 @@ function navBadges(){
    // v4.335 : plus de type, de motif ni de priorité : toujours une demande, priorité normale (sans « priorite », le serveur met « urgent »)
    const titre=F.titre.trim();
    // v4.336 : un seul champ est exigé, n'importe lequel
-   if(!titre&&!F.nc.trim()&&!F.bordereaux.length&&!F.spark.length&&!F.routes.length&&!F.details.trim()&&!F.dest.length&&!(F.lib||[]).length&&!F.files.length){toast('Renseigne au moins un champ');return}
-   const data={type:'demande',titre,nom_client:F.nc.trim().toUpperCase(),bordereaux:F.bordereaux,spark:F.spark,routes:F.routes,details:F.details,priorite:1,destinataires:F.dest,libres:F.lib||[]};
+   if(!titre&&!F.nc.trim()&&!F.bordereaux.length&&!F.routes.length&&!F.details.trim()&&!F.dest.length&&!(F.lib||[]).length&&!F.files.length){toast('Renseigne au moins un champ');return}
+   const data={type:'demande',titre,nom_client:F.nc.trim().toUpperCase(),bordereaux:F.bordereaux,routes:F.routes,details:F.details,priorite:1,destinataires:F.dest,libres:F.lib||[],reponse:F.rp,reponse_txt:F.rp==='AUTRE'?F.rpx.trim():'',pour:F.pour};
    // la case et la fenêtre changent tout de suite, l'enregistrement suit
    const now=new Date().toISOString(),av=S.items.slice(),files=F.files.slice(),edit=!!F.id,tid=F.id||'tmp_'+Date.now();
-   if(edit){const it=S.items.find(x=>x.id===tid);if(it){const copy=Object.assign({},it,data,{destinataires:data.destinataires,libres:data.libres,modifie_le:now});S.items=S.items.map(x=>x.id===tid?copy:x)}}
-   else S.items=[Object.assign({id:tid,etat:'A_FAIRE',cree_par:me(),cree_le:now,d_prise:0,d_prise_fin:false,d_res:null,nc:0,nf:files.length},data)].concat(S.items);
+   const lance=()=>({spk_le:now,d_spk:0,_at:Date.now()});
+   if(edit){const it=S.items.find(x=>x.id===tid);if(it){const copy=Object.assign({},it,data,{col:S.chef?data.pour:colK(it),modifie_le:now});if(data.reponse!=='SPARK')copy.d_spk=null;else if(!(it.reponse==='SPARK'&&it.spk_le))Object.assign(copy,lance());S.items=S.items.map(x=>x.id===tid?copy:x)}}
+   else S.items=[Object.assign({id:tid,etat:'A_FAIRE',col:data.pour,rang:0,cree_par:me(),cree_le:now,d_prise:0,d_prise_fin:false,d_res:null,nc:0,nf:files.length},data,data.reponse==='SPARK'?lance():{d_spk:null})].concat(S.items);
    S.F=null;if(edit){draw();openDetail(tid);FX.on('mod',FX.card(tid))}else{closeM();draw();FX.on('add',FX.card(tid))}
    try{const r=await api('suivi_save',edit?{id:tid,data}:{data}),id=edit?tid:(r&&r.id?r.id:r);for(const f of files){try{await upl(id,f)}catch(x){toast(x.message)}}await reload()}
    catch(x){S.items=av;draw();toast(x.message||'Erreur');S.F=F;mod();draw2()}}}
@@ -4334,7 +4453,7 @@ function navBadges(){
   if(S.pending)return S.pending.then(()=>ok()?draw():load().then(draw)).catch(fail);
   return load().then(draw).catch(fail)};
  window.svHome=function(){$('#main').innerHTML='<div class="pg absb" data-m="SUIVI"><div class="abh"><h3>Suivi Spark</h3><div class="abr" id="svAbr"></div></div><div class="pgbody" id="svHost"></div></div>';window.svInit(q('#svHost'))};
- window.svApi={last:lastBy,names:pnames,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep};
+ window.svApi={last:lastBy,names:pnames,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep,cols:cols,colK:colK,colNom:i=>colDe(colK(i)).nom,tri:tri,cnt:cnt,rep:repL,titre:titre};
  window.svGo=async function(id,arch){if(isP())renderHome();else openMod('SUIVI');const sl=ms=>new Promise(r=>setTimeout(r,ms));
   // v4.326 : fiche archivée (trouvée par la recherche) : on attend les actifs, puis on passe en « Archives »
   if(arch){for(let k=0;k<40&&!(S.host&&S.host.isConnected&&S.loaded&&!S.loadedArch);k++)await sl(200);S.arch=true;try{await load();draw()}catch(x){toast(x.message);return}}
@@ -4354,7 +4473,7 @@ function navBadges(){
    const add=(i,ar)=>{
     if(!i||seen.has(i.id))return;
     const cm=((S.pre[i.id]||{}).cm||[]),tit=i.nom_client||i.titre||(i.bordereaux||[])[0]||alt(i)||'Suivi',bd=(i.bordereaux||[]).join(' ');
-    const F=[['Titre',i.titre],['Client',i.nom_client],['Bordereau',bd],['Spark',(i.spark||[]).join(' ')],['Route',(i.routes||[]).join(' ')],['Détails',i.details]].concat(cm.map(c=>['Commentaire',c.texte]));
+    const F=[['Titre',i.titre],['Client',i.nom_client],['Bordereau',bd],['Réponse attendue',i.reponse==='AUTRE'?i.reponse_txt:''],['Spark',(i.spark||[]).join(' ')],['Route',(i.routes||[]).join(' ')],['Détails',i.details]].concat(cm.map(c=>['Commentaire',c.texte]));
     const hit=F.find(f=>has(f[1]));if(!hit)return;seen.add(i.id);
     // l'extrait n'apparaît que si le mot est dans un texte que le titre et le sous-titre n'affichent pas déjà
     const sn=F.find(f=>(f[0]==='Détails'||f[0]==='Commentaire'||f[0]==='Motif'||f[0]==='Spark')&&has(f[1])&&!has(tit));
@@ -6173,7 +6292,7 @@ function liveRefresh(){
 }
 // v4.326 : notifications coupées « pour l'instant » pour ces pages (cloche, bulles, pop-ups, notifications du PC). Pour les remettre : vider la liste.
 const NOTIF_OFF = ['SUIVI', 'PPWK', 'AWB', 'DOM', 'SPARK'];
-const notifOff = n => NOTIF_OFF.includes(String(n && n.module || '').toUpperCase()) && !(n.type === 'rappel' && n.module !== 'SUIVI');   // un rappel créé à la main reste affiché
+const notifOff = n => NOTIF_OFF.includes(String(n && n.module || '').toUpperCase()) && !(n.type === 'rappel' && n.module !== 'SUIVI') && n.type !== 'compteur';   // un rappel créé à la main reste affiché
 async function pollNotifs(){ pollLast = Date.now();
   try { const r = await api('notifs_list'); r.items = r.items.filter(n => n.categorie !== 'todo' && !notifOff(n)); r.unread = r.items.filter(n => n.lu !== 'oui').length; NOT = r; drawBadges(); showToasts(); showMsgToasts(); if (drawerOpen) renderDrawer(); checkPC(); if ($('#mMsg').classList.contains('on')) { loadThreads(); if (MSG.view === 'thread') loadThread(); } if (cur === '_home') renderHome(); } catch (e) {}
 }
@@ -6296,7 +6415,7 @@ function checkPC(){
     if (n.lu === 'oui') return;
     let d = {}; try { d = JSON.parse(n.detail || '{}'); } catch (e) {}
     const mine = String(d.creator || '').toLowerCase() === ME.email;
-    if ((p.scms && n.module === 'SECURITY' && n.type === 'nouveau') || (p.mine && mine && n.type !== 'nouveau' && n.categorie !== 'todo') || (n.module === 'SUIVI' && (n.type === 'rappel' || n.type === 'bloque'))) pcNotify(n.titre, n.texte, () => openNotif(n));
+    if ((p.scms && n.module === 'SECURITY' && n.type === 'nouveau') || (p.mine && mine && n.type !== 'nouveau' && n.categorie !== 'todo') || (n.module === 'SUIVI' && (n.type === 'rappel' || n.type === 'bloque' || n.type === 'compteur'))) pcNotify(n.titre, n.texte, () => openNotif(n));
   });
   if (msgsUp && p.msg) pcNotify('Nouveau message', 'Tu as reçu un message sur Watson.', () => openMsg());
 }
@@ -6541,7 +6660,7 @@ $('#rvList').onclick = e => {
 const isAdmin = () => ME.rights.PARAMETRES === 'admin';
 const SECTIONS = [
   {id:'aff', l:'Affichage', ic:'gear'}, {id:'profil', l:'Mon profil', ic:'users'}, {id:'notif', l:'Notifications', ic:'bell'}, {id:'region', l:'Région', ic:'globe'}, {id:'rapports', l:'Rapports automatiques', ic:'chart'},
-  {id:'archi', l:'Archivage et suppression', ic:'archive', adm:1}, {id:'sec', l:'SCMS', ic:'SECURITY', adm:1}, {id:'dom', l:'Délais DOM', ic:'DOM', adm:1}, {id:'suivi', l:'Délais Suivi Spark', ic:'bell', adm:1}, {id:'etal', l:'Alertes d\'étape PPWK', ic:'bell', adm:1}, {id:'trait', l:'Traitement quotidien', ic:'clock', adm:1},
+  {id:'archi', l:'Archivage et suppression', ic:'archive', adm:1}, {id:'sec', l:'SCMS', ic:'SECURITY', adm:1}, {id:'dom', l:'Délais DOM', ic:'DOM', adm:1}, {id:'suivi', l:'Suivi Spark', ic:'bell', adm:1}, {id:'etal', l:'Alertes d\'étape PPWK', ic:'bell', adm:1}, {id:'trait', l:'Traitement quotidien', ic:'clock', adm:1},
   {id:'histo', l:'Historique', ic:'clock', adm:1}];
 const PLAB = {archivage_auto_dom_jours:'DOM — archivage automatique', archivage_auto_awb_jours:'AWB — archivage automatique', archivage_auto_spark_jours:'Spark à ouvrir — archivage automatique',
   suppression_apres_archive_awb_jours:'AWB — suppression après archivage', suppression_apres_archive_spark_jours:'Spark à ouvrir — suppression après archivage', suppression_apres_archive_dom_jours:'DOM — suppression après archivage',
@@ -6928,24 +7047,17 @@ renderEtAlert(el);
 async function renderRelances(el){
   let r; try { r = await wait(() => api('suivi_relances_get')); } catch (e) { return toast(e.message); }
   if (!el.isConnected || setSec !== 'suivi') return;
-  const c = r.config;
-  const TO = [['createur','Créateur'],['partenaires','Partenaire(s) sélectionné(s)'],['admin_undel','Admin Undel'],['undel','Tout le personnel Undel']];
+  const colonnes = r.colonnes || [], personnes = r.personnes || [];
   const hsel = (id, v, a, b) => `<select id="${id}">${Array.from({length: b - a + 1}, (_, i) => a + i).map(h => `<option value="${h}" ${h === v ? 'selected' : ''}>${h} h</option>`).join('')}</select>`;
-  const dest = (k, to) => `<div class="rlt" data-to="${k}">${TO.map(([v, l]) => `<label class="chk"><input type="checkbox" value="${v}" ${to.includes(v) ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
-  const num = (id, v, u, step) => `<input type="number" id="${id}" min="0" step="${step || 1}" value="${v}" style="width:76px"> ${u}`;
-  const coul = (titre, k, u, f) => `<div class="prow"><div><b>${titre}</b><div class="m">Vert avant le premier seuil, orange jusqu'au second, rouge ensuite.</div></div><div class="rlw">orange à ${num('c' + k + 'a', c.couleurs[k][0] / f, u, f > 1 ? 0.5 : 1)} · rouge à ${num('c' + k + 'b', c.couleurs[k][1] / f, u, f > 1 ? 0.5 : 1)}</div></div>`;
-  el.innerHTML = `<h3>Délais Suivi Spark</h3><p class="lead">Réservé à l'administrateur. Délais comptés en heures ouvrées (lundi au vendredi, hors jours fériés). Un délai à 0 est désactivé ; sans destinataire coché, rien n'est envoyé.</p>
-    <div class="prow"><div><b>Heures ouvrées</b><div class="m">Seules ces heures sont décomptées.</div></div><div class="rlw">de ${hsel('rlA', r.heures[0], 0, 23)} à ${hsel('rlB', r.heures[1], 1, 24)}</div></div>
-    <h4 class="rlh">COULEURS DES CASES</h4>${coul('Avant la prise en charge', 'prise', 'min', 1)}${coul('Après la prise en charge (réponse)', 'rep', 'h', 60)}
-    <h4 class="rlh">NOTIFICATIONS</h4><div class="rlr"><b>À chaque changement de couleur</b><div class="m" style="margin-top:4px">À la création : admins Undel. Avant la prise en charge, orange puis rouge : partenaire(s), créateur et admins Undel. Après la prise en charge : orange → partenaire(s) ; rouge → partenaire(s), créateur et admins Undel. Chaque notification arrive aussi sur le téléphone.</div></div><div hidden><h4 class="rlh">NOTIFICATIONS · PRISE EN CHARGE</h4><div class="rlr"><b>Non pris en charge</b><label class="rld">après ${num('rlP', c.prise.min, 'min')}</label>${dest('prise', c.prise.to)}</div>
-    <h4 class="rlh">NOTIFICATIONS · RÉPONSE (après la prise en charge)</h4>${c.rep.map((x, i) => `<div class="rlr"><b>${i ? (i + 1) + 'ème' : '1ère'} notification</b><label class="rld">après ${num('rlR' + i, x.h, 'h', 0.5)}</label>${dest('rep' + i, x.to)}</div>`).join('')}
-    </div>
-    <h4 class="rlh">URGENCE DU LENDEMAIN MATIN</h4><div class="rlr"><b>Toujours pas terminé le jour ouvré suivant</b>${dest('matin', c.matin.to)}</div>
+  el.innerHTML = `<h3>Suivi Spark</h3><p class="lead">Réservé à l'administrateur.</p>
+    <h4 class="rlh">COLONNES</h4>${colonnes.map(c => `<div class="prow"><div><b>${esc(c.nom)}</b><div class="m">Compte qui correspond à cette colonne.</div></div><div class="rlw"><select data-col="${esc(c.k)}">${c.email ? '' : '<option value="">Aucun compte trouvé</option>'}${personnes.map(p => `<option value="${esc(p.email)}"${p.email === c.email ? ' selected' : ''}>${esc(p.nom)}</option>`).join('')}</select></div></div>`).join('')}
+    <h4 class="rlh">COMPTEUR « RÉPONSE SPARK »</h4><div class="rlr"><b>4 heures ouvrées</b><div class="m" style="margin-top:4px">Il démarre quand « Spark » est coché. Après 2 h : notification à la personne de la colonne. Après 3 h (il reste 1 h) : alerte rouge et notification à Robert, Jana et Mika.</div></div>
+    <div class="prow"><div><b>Heures ouvrées</b><div class="m">Lundi au vendredi, hors jours fériés. Seules ces heures sont décomptées.</div></div><div class="rlw" style="display:flex;flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap">de ${hsel('rlA', r.heures[0], 0, 23)} à ${hsel('rlB', r.heures[1], 1, 24)}</div></div>
     <div class="foot"><button class="p" id="rlOk">Enregistrer</button></div>`;
   el.querySelector('#rlOk').onclick = async () => {
-    const v = id => Number(el.querySelector('#' + id).value) || 0, to = k => [...el.querySelectorAll('[data-to="' + k + '"] input:checked')].map(x => x.value);
-    const config = {prise: {min: v('rlP'), to: to('prise')}, rep: [0, 1, 2].map(i => ({h: v('rlR' + i), to: to('rep' + i)})), matin: {to: to('matin')}, couleurs: {prise: [v('cprisea'), v('cpriseb')], rep: [v('crepa') * 60, v('crepb') * 60]}};
-    try { await wait(() => api('suivi_relances_set', {config, debut: v('rlA'), fin: v('rlB')})); toast('Enregistré'); if (window.svRefresh) window.svRefresh(); } catch (e) { toast(e.message); }
+    const v = id => Number(el.querySelector('#' + id).value) || 0, qui = {};
+    el.querySelectorAll('select[data-col]').forEach(x => { if (x.value) qui[x.dataset.col] = x.value; });
+    try { await wait(() => api('suivi_relances_set', {config: r.config, colonnes: qui, debut: v('rlA'), fin: v('rlB')})); toast('Enregistré'); if (window.svRefresh) window.svRefresh(); } catch (e) { toast(e.message); }
   };
 }
 // Photo de profil (petite image), sinon une silhouette
@@ -8468,7 +8580,7 @@ function mobBack() {
 }
 // ---------- Suivi Spark (mobile), fiche, formulaire Spark
 Object.assign(MOB_IC, { suivi: '<path d="M3 12h4l3-8 4 16 3-8h4"/>' });
-const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'x'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'refresh'], ['TERMINE', 'Terminés', 'Terminé', '#2fb36b', 'check']];
+const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'x'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'refresh'], ['TERMINE', 'Réponse reçue', 'Réponse reçue', '#2fb36b', 'check']];
 async function mobSuiviLoad() {
   if (!ME.rights.SUIVI || MOB.svBusy) return; MOB.svBusy = true;
   try { if (window.svApi) { await svApi.load(); MOB.sv = svApi.items().slice(); } else { const r = await api('suivi_list', { archives: false }); MOB.sv = ((r && r.items) || []).slice(); } } catch (e) {}
@@ -8479,19 +8591,20 @@ const mobSvN = k => (MOB.sv || []).filter(i => !i.archive && i.etat === k).lengt
 function mobSvBubbles() { return [['A_FAIRE', 'o'], ['EN_COURS', 'b'], ['BLOQUE', 'r']].map(x => { const n = mobSvN(x[0]); return n > 0 ? '<i class="msb ' + x[1] + '">' + n + '</i>' : ''; }).join(''); }
 function mobSvName(i) { return i.titre || (i.bordereaux || [])[0] || i.nom_client || (i.spark || [])[0] || (i.routes || [])[0] || String(i.details || '').trim().split('\n')[0].slice(0, 50) || 'Suivi'; }
 function mobSvCan(i) { try { return !!svApi.can(i); } catch (e) { return false; } }
-// v4.330 : cases regroupées par partenaire, une ligne entre chaque groupe
-function mobSvGrp(a) { const m = new Map(); a.forEach(i => { const k = svApi.names(i); if (!m.has(k)) m.set(k, []); m.get(k).push(i); }); return [...m.keys()].sort((x, y) => !x ? 1 : !y ? -1 : x.localeCompare(y, 'fr')).map(k => m.get(k).map(mobSvCard).join('')).join('<div class="msvsep"></div>'); }
 function mobSvCard(i) {
   const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], tit = mobSvName(i);
   // v4.326 : titre et routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
-  const refs = (i.bordereaux || []).slice(0, 3).concat((i.spark || []).slice(0, 2)).filter(Boolean).join(' · '), cli = i.nom_client && i.nom_client !== tit ? i.nom_client : '', rt = (i.routes || []).join(' · ');
+  const rl = window.svApi ? svApi.rep(i) : '', c = window.svApi ? svApi.cnt(i) : null;
+  const att = rl ? rl + (c ? ' · ' + (c.r > 0 ? c.t + ' restantes' : 'délai dépassé') : '') : '';
+  const refs = (i.bordereaux || []).slice(0, 3).filter(Boolean).join(' · '), cli = i.nom_client && i.nom_client !== tit ? i.nom_client : '', rt = (i.routes || []).join(' · ');
   let la = null, pn = ''; try { la = svApi.last ? svApi.last(i) : null; } catch (e) {} try { pn = svApi.names ? svApi.names(i) : ''; } catch (e) {}
   const av = la ? '<span class="svav" title="' + esc('Dernière action (' + la.l + ') : ' + uName(la.w)) + '">' + upic(la.w, 28) + '</span>' : '';
-  return '<div class="mc" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + ((pn || rt) ? '<span class="msvr">' + (pn ? '<i class="msvp">' + esc(pn) + '</i>' : '') + (rt ? '<em>' + esc(rt) + '</em>' : '') + '</span>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + '<span class="mst" style="background:color-mix(in srgb,' + st[3] + ' 16%,transparent);color:' + st[3] + '">' + st[2] + ((i.priorite || 1) >= 2 ? ' · Urgent' : '') + '</span></button>' + (mobSvCan(i) ? '<button class="mse" data-a="svstep" data-id="' + esc(i.id) + '" aria-label="Étape">' + av + mi('step', 34) + '</button>' : av ? '<span class="mse ro">' + av + '</span>' : '') + '</div>';
+  return '<div class="mc' + (c && c.c === 'r' ? ' mlate' : c && c.c === 'o' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + ((pn || rt) ? '<span class="msvr">' + (pn ? '<i class="msvp">' + esc(pn) + '</i>' : '') + (rt ? '<em>' + esc(rt) + '</em>' : '') + '</span>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '<span class="mst" style="background:color-mix(in srgb,' + st[3] + ' 16%,transparent);color:' + st[3] + '">' + st[2] + ((i.priorite || 1) >= 2 ? ' · Urgent' : '') + '</span></button>' + (mobSvCan(i) ? '<button class="mse" data-a="svstep" data-id="' + esc(i.id) + '" aria-label="Étape">' + av + mi('step', 34) + '</button>' : av ? '<span class="mse ro">' + av + '</span>' : '') + '</div>';
 }
 function mobSuivi() {
   const items = (MOB.sv || []).filter(i => !i.archive);
-  const g = MOB_SV.map(x => { const a = items.filter(i => i.etat === x[0]); return a.length ? '<h3 class="mgh" style="color:' + x[3] + '">' + x[1] + '<i>' + a.length + '</i></h3>' + mobSvGrp(a) : ''; }).join('');
+  // v4.350 : comme sur ordinateur, une liste par personne (Robert, Jana, Mika), rangée par étape puis priorité
+  const g = items.length && window.svApi ? svApi.cols().map(co => { const a = items.filter(i => svApi.colK(i) === co.k).sort(svApi.tri); return '<h3 class="mgh">' + esc(co.nom) + (co.moi ? ' (moi)' : '') + '<i>' + a.length + '</i></h3>' + a.map(mobSvCard).join(''); }).join('') : '';
   return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2><div class="msbs top">' + mobSvBubbles() + '</div>' + (g || (MOB.sv ? '<p class="mmpty">Aucun suivi.</p>' : skx('cards', 3))) + '</div>';
 }
 function mobSvSheet(id) {
@@ -8500,11 +8613,11 @@ function mobSvSheet(id) {
   const row = (l, v) => v ? '<div class="mdr"><span>' + l + '</span><b>' + v + '</b></div>' : '';
   const bs = (i.bordereaux || []).map(b => '<a href="' + SHERLOC + encodeURIComponent(b) + '" target="_blank" rel="noopener">' + esc(b) + '</a>').join(' · ');
   const states = MOB_SV.slice().sort((a, b) => ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(a[0]) - ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(b[0])).map(x => '<button class="msp' + (i.etat === x[0] ? ' cur' : '') + '" data-a="svset" data-id="' + esc(i.id) + '" data-c="' + x[0] + '"' + (can ? '' : ' disabled') + '><span class="mdot">' + mi(x[4], 30) + '</span><span class="mspl">' + x[2] + '</span><span class="msw"></span></button>').join('');
-  s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobSvName(i)) + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + row('Client', esc(i.nom_client || '')) + row('Bordereaux', bs) + row('Routes', esc((i.routes || []).join(' · '))) + row('Créé', esc(who(i.cree_par)) + ' · ' + esc(fdate(i.cree_le, true))) + '<div style="height:10px"></div>' + states + '</div>';
+  s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobSvName(i)) + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + row('Client', esc(i.nom_client || '')) + row('Bordereaux', bs) + row('Routes', esc((i.routes || []).join(' · '))) + row('Colonne', window.svApi ? esc(svApi.colNom(i)) : '') + row('Réponse', window.svApi ? esc(svApi.rep(i)) : '') + row('Créé', esc(who(i.cree_par)) + ' · ' + esc(fdate(i.cree_le, true))) + '<div style="height:10px"></div>' + states + '</div>';
 }
 async function mobSvSet(id, to) {
   const i = (MOB.sv || []).find(x => String(x.id) === String(id)); mobSheetClose(); if (!i || i.etat === to || !mobSvCan(i)) return;
-  const old = Object.assign({}, i); i.etat = to;
+  const old = Object.assign({}, i); i.etat = to; i.rang = Date.now();
   if (to !== 'A_FAIRE' && !i.d_prise_fin) { i.d_prise_fin = true; i.prise_le = new Date().toISOString(); i.d_res = 0; }
   i.d_res_fin = to === 'TERMINE'; i.resolu_le = to === 'TERMINE' ? new Date().toISOString() : ''; i.reporte = false; if (to === 'TERMINE') i.veille = false;
   MOB.flash = i.id; mobRender(); mobOk((MOB_SV.find(x => x[0] === to) || [])[2] || '');
