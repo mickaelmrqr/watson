@@ -715,11 +715,18 @@ function checks(){
   return list;
 }
 function checkRan(type){return checks()[{DB:0,SIGN:1,AUTH:1,ROUTEA:2,TW:3,GEO:3,PRAU:4,DEX:5,HOR:6,FNH:7}[type]].s!=='nt';}
+/* routes dont le Map View a été lu avant que les paires NH → HN soient gardées : contrôle Faux NH impossible */
+function fnhAnciens(){
+  if(mode!=='day') return [];
+  return Object.keys(daySt).filter(function(r){var d=daySt[r], v=geoMv(r); return v&&!v.fnh&&!(d.c&&!d.c.hn);});
+}
 function partialMsg(type){
   if(type==='FNH'){
-    if(!fnhVu()) return '';
+    var vieux=fnhAnciens().length, txt='';
+    if(vieux) txt='<div class="partial">Contrôle non fait pour '+vieux+' route'+(vieux>1?'s':'')+' : Map View lu par une ancienne version. Renvoie '+(vieux>1?'ces fichiers':'ce fichier')+' avec le bouton Géoloc KO.</div>';
+    if(!fnhVu()) return txt;
     var hn=Object.keys(hnRoutes()), manque=hn.filter(function(r){return !geoMv(r);}).length;
-    return manque?'<div class="partial">Contrôle partiel — Map View manquant pour '+manque+' route'+(manque>1?'s':'')+' sur '+hn.length+' avec des dépôts en relais.</div>':'';
+    return txt+(manque?'<div class="partial">Contrôle partiel — Map View manquant pour '+manque+' route'+(manque>1?'s':'')+' sur '+hn.length+' avec des dépôts en relais.</div>':'');
   }
   if(type!=='DB') return '';
   var c=checks()[0]; return c.s==='wn'?'<div class="partial">Contrôle partiel — '+esc(c.d)+'</div>':'';
@@ -809,7 +816,7 @@ function barHTML(){
   var h='<div class="cubes">';
   SECTIONS.forEach(function(s){
     var c=counts(s.type), n=c.todo+c.conf+c.chk, cls=n===0?'ok':(n<=5?'wn':'ko');
-    if(s.type==='FNH'&&!fnhVu()){ n='—'; cls='dbnt'; }
+    if(s.type==='FNH'&&(!fnhVu()||(n===0&&fnhAnciens().length))){ n='—'; cls='dbnt'; }
     h+='<button type="button" class="cube '+cls+'" data-go="'+s.type+'" aria-label="'+esc(s.title)+' : '+n+'"><span class="l">'+esc(s.title)+'</span><span class="n">'+n+'</span></button>';
   });
   return h+'<button type="button" class="cube dbnt" data-go="NOTES" aria-label="Route Notes : '+noteRoutes()+' routes"><span class="l">Route Notes</span><span class="n">'+noteRoutes()+'</span></button></div>';
@@ -836,7 +843,7 @@ function sectionHTML(s){
   var h='<section class="zone" id="sec-'+s.type+'"><div class="zh"><div><h2>'+dico(s.ic)+'<span class="u">'+esc(s.title)+'</span> <span class="tag">'+(c.todo+c.conf+c.chk)+'</span></h2>'+(s.type==='TW'?twSeg():'')+'</div>'+(c.exc?'<button class="s" type="button" data-toggle="'+s.type+'">'+(se?'Masquer':'Afficher')+' les '+c.exc+' excusée'+(c.exc>1?'s':'')+'</button>':'')+(s.type==='PRAU'?'<button class="s" type="button" data-prxlist>PR jamais signalés'+(Object.keys(PRX).length?' ('+Object.keys(PRX).length+')':'')+'</button>':'')+'</div>'+partialMsg(s.type);
   if(list.length){
     h+=cardsHTML(list);
-  } else h+='<div class="empty">'+(all.length?'Toutes les anomalies de cette liste ont été excusées.':(checkRan(s.type)?'Aucune anomalie détectée.':(s.type==='FNH'?'Contrôle non fait : envoie les fichiers Map View avec le bouton Géoloc KO.':'Contrôle non fait (fichier manquant).')))+'</div>';
+  } else h+='<div class="empty">'+(all.length?'Toutes les anomalies de cette liste ont été excusées.':(s.type==='FNH'&&fnhAnciens().length?'Aucun Faux NH sur les routes contrôlées.':checkRan(s.type)?'Aucune anomalie détectée.':(s.type==='FNH'?'Contrôle non fait : envoie les fichiers Map View avec le bouton Géoloc KO.':'Contrôle non fait (fichier manquant).')))+'</div>';
   return h+'</section>';
 }
 function workView(){
