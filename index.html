@@ -3242,20 +3242,30 @@ html.fitpg #main .pgbody>.svb{flex:1 1 0;min-height:0;align-items:stretch;grid-t
 .svb-l{display:flex;flex-direction:column;gap:6px;min-height:60px;padding:2px}
 .svb-l>*{flex-shrink:0}
 html.fitpg .svb-l{flex:1 1 0;min-height:0;overflow-y:auto}
-.svb-c{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;box-sizing:border-box;padding:6px 8px 6px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;overflow:hidden}
-.svb-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--sc)}
+.svb-c{position:relative;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;padding:7px 8px 7px 34px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;overflow:hidden}
+.svb-bande{position:absolute;left:0;top:0;bottom:0;width:26px;display:flex;align-items:center;justify-content:center;background:var(--sc);color:#fff}
+.svb-bande svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .svb-c[draggable=true]{-webkit-user-select:none;user-select:none}
 .svb-c:hover{border-color:var(--bd2);background:var(--hov)}
 .svb-c:focus-visible{outline:2px solid #2F6FDE;outline-offset:1px}
 .svb-c.drg{opacity:.4}
 .svb-c.late,.svb-c.late:hover{border-color:#E5484D;background:color-mix(in srgb,#E5484D 15%,var(--panel));box-shadow:0 0 0 1px #E5484D}
-.svb-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
-.svb-tx>b{font-size:14.5px;font-weight:700;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;color:var(--hi)}
-.svb-m{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;white-space:nowrap;font-size:12.5px;line-height:18px;color:var(--mut)}
+.svb-r1{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.svb-who{flex:none;box-sizing:border-box;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;color:var(--hi);background:color-mix(in srgb,#8B5CF6 24%,transparent);border:1px solid color-mix(in srgb,#8B5CF6 70%,transparent)}
+.svb-t{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;line-height:18px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;color:var(--hi)}
+.svb-rts{flex:none;display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mut)}
+.svb-r2{display:flex;align-items:flex-end;gap:8px;min-height:26px}
+.svb-m{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;align-self:center;gap:3px 8px;white-space:nowrap;font-size:12.5px;line-height:18px;color:var(--mut)}
 .svb-m>*{flex:none}
+.svb-fin{flex:none;display:flex;align-items:center;gap:6px;margin-left:auto}
+html:root:root:root .svb-next{display:inline-flex;align-items:center;gap:5px;height:26px;margin:0;padding:0 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--nc) 75%,transparent);background:color-mix(in srgb,var(--nc) 14%,transparent);box-shadow:none;color:var(--ink);font:700 12px/1 var(--body);white-space:nowrap;cursor:pointer}
+html:root:root:root .svb-next:hover{background:var(--nc);border-color:var(--nc);color:#fff}
+.svb-next svg{width:13px;height:13px;fill:none;stroke:var(--nc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.svb-next:hover svg{stroke:#fff}
+.svb-next i{font-style:normal;font-size:15px;line-height:1;opacity:.7}
 .svb-rp{box-sizing:border-box;max-width:140px;overflow:hidden;text-overflow:ellipsis;padding:0 7px;border-radius:999px;border:1px solid var(--bd2);font-weight:700;font-size:11.5px;line-height:16px;color:var(--ink)}
 .svb-rp.r-spark{background:color-mix(in srgb,#ffcc00 24%,transparent);border-color:color-mix(in srgb,#ffcc00 70%,transparent)}
-.svb-rt{font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 5px;line-height:16px}
+.svb-rt{font-weight:800;font-size:12px;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 32%,transparent);background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:6px;padding:0 6px;line-height:16px}
 .svb-bd{display:inline-flex;align-items:center;gap:3px}
 .svb-bd a{color:#8fbaff;font-weight:600;text-decoration:none}html[data-theme=light] .svb-bd a{color:#1F5FC9}
 .svb-bd i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;opacity:.65;cursor:pointer;font-style:normal}.svb-bd i:hover{opacity:1;background:var(--hov2)}.svb-bd i svg{width:12px;height:12px}
@@ -3264,14 +3274,16 @@ html.fitpg .svb-l{flex:1 1 0;min-height:0;overflow-y:auto}
 .svb-cn svg{width:10px;height:10px}
 .svb-cn.c-o{border-color:#E8830C;color:#E8830C;background:color-mix(in srgb,#E8830C 12%,transparent)}
 .svb-cn.c-r{border-color:#E5484D;background:#E5484D;color:#fff}
-.svb-rep{flex:none}
 .svb-0{margin:10px 8px;color:var(--mut);font-size:13px;text-align:center}
 .svb-ins{height:0;margin-top:-6px;position:relative;z-index:2}
 .svb-ins::before{content:"";position:absolute;left:0;right:0;top:1px;height:4px;border-radius:2px;background:var(--sc)}
 .svb-leg{display:inline-flex;gap:12px;align-items:center;margin-right:10px;font-size:12.5px;color:var(--mut)}
-.svb-leg i{font-style:normal;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.svb-leg i::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-@media(max-width:1150px){.svb-leg{display:none}}
+.svb-leg{gap:8px}
+.svb-leg i{font-style:normal;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.svb-leg i svg{width:13px;height:13px;fill:none;stroke:var(--c);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.svb-leg u{text-decoration:none;opacity:.6}
+.svb-leg u.sep{width:1px;height:14px;background:var(--mut);opacity:.5;margin:0 4px}
+@media(max-width:1250px){.svb-leg{display:none}}
 @media(max-width:860px){.svb{grid-template-columns:1fr}html.fitpg #main .pgbody>.svb{overflow-y:auto;grid-template-rows:none;align-items:start}html.fitpg .svb-l{flex:none;overflow:visible}}
 /* la fiche */
 .svf-seg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
@@ -3298,6 +3310,26 @@ dl.det .svf-in{margin-top:3px}
 .svf-cn.c-r{border-color:#E5484D;background:color-mix(in srgb,#E5484D 12%,transparent)}.svf-cn.c-r b{color:#E5484D}.svf-cn.c-r .svf-bar i{background:#E5484D}
 .svf-rep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mcb .msvt .msvr{flex-shrink:0}
+.cmload{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0}
+html .cmload .srl{width:30px!important;height:30px!important;flex:none}
+.svb-l>.svb-sep{flex:none;height:2px;margin:3px 4px;border-radius:2px;background:var(--mut);opacity:.55}
+.svb-l>.svb-pousse{flex:1 0 8px}
+.svb-col>.svb-l{flex:1 1 auto}
+/* v4.351 : icônes d'étape (fiche) et case du téléphone */
+.svf-st button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px}
+html:root:root:root .svf-seg.svf-st button.apart{margin-left:10px}
+@media(max-width:700px){html:root:root:root .svf-seg.svf-st button.apart{margin-left:0}}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mc.msv2{display:flex;flex-direction:column;align-items:stretch;gap:0}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mc.msv2 .mcb{width:100%;flex:none;padding-bottom:4px}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .msv2 .msv-r1{display:flex;align-items:center;gap:8px;min-width:0}
+.msv-who{font-style:normal;font-size:12.5px;font-weight:800;line-height:19px;padding:0 10px;border-radius:999px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--hi);background:color-mix(in srgb,#8B5CF6 24%,transparent);border:1px solid color-mix(in srgb,#8B5CF6 70%,transparent)}
+.msv-rt{font-style:normal;font-size:13px;font-weight:800;margin-left:auto;white-space:nowrap;color:var(--ink)}
+.msv-fin{display:flex;align-items:center;gap:8px;padding:2px 10px 10px}
+.msv-st{display:inline-flex;align-items:center;gap:5px;margin-right:auto;font-size:13px;font-weight:800;white-space:nowrap}
+.msv-cn{font-style:normal;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;padding:3px 8px;border-radius:8px;border:1px solid var(--line)}
+.msv-cn.c-o{color:#E8830C;border-color:#E8830C}.msv-cn.c-r{color:#fff;background:#E5484D;border-color:#E5484D}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .msv-next{display:inline-flex;align-items:center;gap:5px;flex:none;width:auto;height:36px;margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--nc);background:color-mix(in srgb,var(--nc) 18%,transparent);color:var(--ink);font:800 13.5px/1 var(--body);white-space:nowrap}
+.msv-next i{font-style:normal;font-size:17px;line-height:1;opacity:.7}
 /* fin v4.350 */
 </style>
 </head>
@@ -3315,7 +3347,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.350</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.351</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4163,9 +4195,13 @@ function navBadges(){
   };
 })();
 (function(){
- const S={items:[],motifs:[],partners:[],libres:[],heures:[8,19],cols:[],chef:false,drag:null,arch:false,host:null,cur:null,fl:[],cm:[],F:null,cmOpen:false,cmD:'',pre:{},inf:{}};
+ const S={items:[],motifs:[],partners:[],libres:[],heures:[8,19],cols:[],chef:false,drag:null,arch:false,host:null,cur:null,fl:[],cm:[],F:null,cmOpen:false,cmD:'',cmp:{},pre:{},inf:{}};
  const ST=[['A_FAIRE','À faire','#6B7A99'],['EN_COURS','En cours','#2F6FDE'],['BLOQUE','Bloqué','#E5484D'],['TERMINE','Réponse reçue','#2fb36b']];
  // v4.350 : une colonne par personne ; dans la colonne : à faire, en cours, bloqué, réponse reçue, puis la priorité choisie en glissant
+ // v4.351 : une icône par étape ; ordre logique À faire → En cours → Réponse reçue (Bloqué à part)
+ const STI={A_FAIRE:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',EN_COURS:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',TERMINE:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',BLOQUE:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>'};
+ const sti=k=>ic(STI[k]||STI.A_FAIRE),FLOW=['A_FAIRE','EN_COURS','TERMINE','BLOQUE'],SUITE={A_FAIRE:'EN_COURS',EN_COURS:'TERMINE',BLOQUE:'EN_COURS'};
+ const qui=i=>(i.destinataires||[]).map(pfirst).concat(i.libres||[]).filter(Boolean);
  const ORD={A_FAIRE:0,EN_COURS:1,BLOQUE:2,TERMINE:3},COLS=[{k:'robert',nom:'Robert'},{k:'jana',nom:'Jana'},{k:'mika',nom:'Mika'}];
  const cols=()=>S.cols.length?S.cols:COLS,colK=i=>i.col||'mika',colDe=k=>cols().find(c=>c.k===k)||COLS[2];
  const rank=i=>Number(i.rang)||Date.parse(i.cree_le)||0;
@@ -4207,17 +4243,25 @@ function navBadges(){
  const I_CM=ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>');
  const I_PJ=ic('<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>');
  const bdc=b=>`<span class="svb-bd"><a href="${sh(b)}" target="_blank" rel="noopener" draggable="false">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;
+ // bouton en bas à droite : étape suivante, puis « Archiver » une fois la réponse reçue
+ function bouton(i){
+  if(i.archive||String(i.id).startsWith('tmp_'))return '';
+  if(i.reporte&&!done(i))return canStep(i)?'<button type="button" class="svb-next" data-rep="1" style="--nc:'+RPC[2]+'" title="Revenir au tableau">'+sti('EN_COURS')+'<span>Reprendre</span></button>':'';
+  if(done(i))return canArch(i)?`<button type="button" class="svb-next" data-arch="1" style="--nc:#8b93a7" title="Archiver ce dossier">${IC.archive}<span>Archiver</span></button>`:'';
+  const n=SUITE[i.etat];if(!n||!canStep(i))return '';const t=stl(n);
+  return `<button type="button" class="svb-next" data-next="${n}" style="--nc:${t[2]}" title="Passer à « ${t[1]} »" aria-label="Passer à l'étape ${t[1]}">${sti(n)}<span>${t[1]}</span><i aria-hidden="true">›</i></button>`}
  function card(i,fen){   // fen : dans la fenêtre « Remis à demain » (on y rappelle la colonne)
-  const st=stl(i.etat),c=cnt(i),rl=repL(i),bs=i.bordereaux||[],tit=titre(i),dr=!S.arch&&!fen&&canMaj(i);
+  const st=stl(i.etat),c=cnt(i),rl=repL(i),bs=i.bordereaux||[],tit=titre(i),dr=!S.arch&&!fen&&canMaj(i),d=qui(i),rts=i.routes||[];
+  const bulle=d.length?`<span class="svb-who" title="Destinataire${d.length>1?'s':''} : ${e(d.join(', '))}">${e(d[0])}${d.length>1?' +'+(d.length-1):''}</span>`:'';
+  const route=rts.length?`<span class="svb-rts" title="${e(rts.join(' · '))}">${rts.slice(0,2).map(r=>`<span class="svb-rt">${e(r)}</span>`).join('')}${rts.length>2?`<span class="svb-x">+${rts.length-2}</span>`:''}</span>`:'';
   const meta=(rl?`<span class="svb-rp r-${String(i.reponse).toLowerCase()}" title="Réponse attendue : ${e(rl)}">${e(rl)}</span>`:'')
-   +(i.routes||[]).map(r=>`<span class="svb-rt">${e(r)}</span>`).join('')
    +bs.slice(0,2).map(bdc).join('')+(bs.length>2?`<span class="svb-x" title="${e(bs.join(' · '))}">+${bs.length-2}</span>`:'')
    +(fen?`<span class="svb-x">${e(colDe(colK(i)).nom)}</span>`:'')
    +(i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:'')
    +(i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:'');
-  const fin=c?`<div class="svb-cn c-${c.c}" title="Réponse Spark : ${c.r>0?dur(c.r)+' restantes':'délai de 4 h dépassé'}${c.run?'':' (en pause)'}"><b>${c.t}</b>${c.run?'':IC.pz}</div>`:'';
-  const rp=i.reporte&&!done(i)&&canStep(i)?'<button type="button" class="s svb-rep" data-rep="1">Reprendre</button>':'';
-  return `<article class="svb-c${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><div class="svb-tx"><b>${e(tit)}</b>${meta?`<div class="svb-m">${meta}</div>`:''}</div>${fin}${rp}</article>`}
+  const cpt=c?`<div class="svb-cn c-${c.c}" title="Réponse Spark : ${c.r>0?dur(c.r)+' restantes':'délai de 4 h dépassé'}${c.run?'':' (en pause)'}"><b>${c.t}</b>${c.run?'':IC.pz}</div>`:'';
+  return `<article class="svb-c${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="svb-bande" title="${e(st[1])}">${sti(i.etat)}</span><div class="svb-r1">${bulle}<b class="svb-t">${e(tit)}</b>${route}</div><div class="svb-r2"><div class="svb-m">${meta}</div><div class="svb-fin">${cpt}${bouton(i)}</div></div></article>`}
+ async function archiver(i){if(await ask('Archiver ?','« '+titre(i)+' » quitte le tableau et passe dans les archives.','Archiver'))await retirer(i,'arch','suivi_archive')}
  // v4.326 : qui a fait la dernière action (modification, étape, prise en charge, report, commentaire…)
  const LAST=[['modifie_le','modifie_par','Modification'],['etat_le','etat_par','Étape'],['prise_le','prise_par','Prise en charge'],['reporte_le','reporte_par','Remis à demain'],['compteur_le','compteur_par','Compteur'],['archive_le','archive_par','Archivage'],['valide_le','valide_par','Validation'],['cree_le','cree_par','Création']];
  function lastBy(i){let b=null;const add=(t,w,l)=>{const n=Date.parse(t);if(!n||!w||String(w).toLowerCase()==='auto'||!String(w).includes('@'))return;if(!b||n>Date.parse(b.t))b={t:t,w:String(w),l:l}};LAST.forEach(a=>add(i[a[0]],i[a[1]],a[2]));((S.pre[i.id]||{}).cm||[]).forEach(c=>add(c.le,c.par,'Commentaire'));return b}
@@ -4226,26 +4270,34 @@ function navBadges(){
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
   if(!ab)return;
   const nrp=S.items.filter(isRp).length;   // v4.327 : « Remis à demain » devient un bouton (la zone de la colonne 1 disparaît)
-  const leg=!S.arch?'<span class="svb-leg">'+ST.map(([k,l,c])=>`<i style="--c:${c}">${l}</i>`).join('')+'</span>':'';
+  const leg=!S.arch?'<span class="svb-leg">'+FLOW.map((k,n)=>{const t=stl(k);return (n===1||n===2?'<u aria-hidden="true">→</u>':n===3?'<u class="sep" aria-hidden="true"></u>':'')+`<i style="--c:${t[2]}">${sti(k)}${t[1]}</i>`}).join('')+'</span>':'';
   ab.innerHTML=leg+(!S.arch?`<button class="s" data-a="rep" id="svRepB" title="Suivis remis à demain (on peut y déposer une case)">${IC.clock}Remis à demain${nrp?`<span class="svrn">${nrp}</span>`:''}</button>`:'')+(adm()?`<button class="s" data-a="arch">${S.arch?IC.unarchive+'Voir les actifs':IC.archive+'Voir les archives'}</button>`:'')+(canW()&&!S.arch?`<button class="s" data-a="new">${IC.plus}Nouveau</button>`:'');
   ab.onclick=ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k==='new')openForm();else if(k==='rep')openRep();else if(k==='arch'){S.arch=!S.arch;closeRep();reload()}};
   ab.ondragover=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.add('ov')};
   ab.ondragleave=ev=>{const b=ev.target.closest('#svRepB');if(b&&!b.contains(ev.relatedTarget))b.classList.remove('ov')};
   ab.ondrop=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id){if(isP())toast('Un partenaire ne peut pas remettre à demain');else report(id,false)}};
  }
- function boardClick(ev){const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svb-c').dataset.id,true);return}const cd=ev.target.closest('.svb-c');if(cd){closeRep();openDetail(cd.dataset.id)}}
+ function boardClick(ev){const c=ev.target.closest('[data-cp]');if(c){ev.stopPropagation();cp(c.dataset.cp);return}if(ev.target.closest('a'))return;
+  const bt=ev.target.closest('[data-next],[data-arch]');if(bt){ev.stopPropagation();if(ev.detail>1||Date.now()-(S.clk||0)<500)return;S.clk=Date.now();   // un double-clic ne doit pas toucher la case qui vient de glisser sous la souris
+   const i=S.items.find(x=>x.id===bt.closest('.svb-c').dataset.id);if(!i)return;closeRep();if(bt.dataset.next)move(i.id,bt.dataset.next);else archiver(i);return}
+  const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svb-c').dataset.id,true);return}const cd=ev.target.closest('.svb-c');if(cd){closeRep();openDetail(cd.dataset.id)}}
  // ---- v4.327 : fenêtre « Remis à demain » (mêmes cases que le tableau, mêmes boutons)
  function repBox(){let o=q('#svRM');if(!o){o=document.createElement('div');o.className='modal';o.id='svRM';o.innerHTML='<div class="sheet wide" id="svRS"></div>';document.body.appendChild(o);o.addEventListener('mousedown',ev=>{if(ev.target===o)closeRep()});o.addEventListener('click',ev=>{if(ev.target.closest('[data-a="close"]')){closeRep();return}boardClick(ev)});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&o.classList.contains('on')&&!q('#svM.on')&&!q('#mAsk.on')&&!q('#mBand.on')){ev.stopPropagation();closeRep()}},true)}return o}
  function drawRep(){const o=q('#svRM');if(!o||!o.classList.contains('on'))return;const L=S.items.filter(isRp);const sh=q('#svRS'),y=(sh.querySelector('.svrm')||{}).scrollTop||0;sh.innerHTML=hd('Remis à demain'+(L.length?' · '+L.length:''),'','close')+`<div class="svrm" style="--c:${RPC[2]}">${L.slice().sort(tri).map(i=>card(i,true)).join('')||'<p class="m svrv0">Aucun suivi remis à demain.</p>'}</div>`;const b=sh.querySelector('.svrm');if(b)b.scrollTop=y}
  function openRep(){if(S.arch)return;repBox().classList.add('on');drawRep()}
  function closeRep(){const o=q('#svRM');if(o)o.classList.remove('on')}
+ // v4.351 : « À faire » en haut, un trait, les autres dossiers ouverts, puis « Réponse reçue » calé en bas
+ function pile(l){
+  if(S.arch)return l.map(i=>card(i)).join('');
+  const af=l.filter(i=>i.etat==='A_FAIRE'),mi_=l.filter(i=>i.etat!=='A_FAIRE'&&i.etat!=='TERMINE'),fin=l.filter(i=>i.etat==='TERMINE');
+  return af.map(i=>card(i)).join('')+(af.length&&mi_.length?'<div class="svb-sep" aria-hidden="true"></div>':'')+mi_.map(i=>card(i)).join('')+(fin.length?'<div class="svb-pousse" aria-hidden="true"></div>'+fin.map(i=>card(i)).join(''):'')}
  function draw(){
   badge();
   const h=S.host;if(!h||!h.isConnected)return;
   bar();
   const L=S.arch?S.items.slice().sort((a,b)=>String(b.archive_le).localeCompare(String(a.archive_le))):S.items.filter(i=>!isRp(i)).sort(tri);
   const keep=[...h.querySelectorAll('.svb-col')].map(x=>[x.dataset.col,x.querySelector('.svb-l').scrollTop]);
-  h.innerHTML=(S.arch?'<p class="m svnote">Archives</p>':'')+`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k);return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h"><b>${e(co.nom)}</b>${co.moi?'<i>(moi)</i>':''}<small>${l.length}</small></div><div class="svb-l">${l.map(i=>card(i)).join('')||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
+  h.innerHTML=(S.arch?'<p class="m svnote">Archives</p>':'')+`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k);return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h"><b>${e(co.nom)}</b>${co.moi?'<i>(moi)</i>':''}<small>${l.length}</small></div><div class="svb-l">${pile(l)||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
   keep.forEach(([k,y])=>{const x=h.querySelector('.svb-col[data-col="'+k+'"] .svb-l');if(x)x.scrollTop=y});
   drawRep();
   if(!h._sv){h._sv=1;
@@ -4266,7 +4318,8 @@ function navBadges(){
   const k=col.dataset.col;if(k!==colK(i)&&!S.chef)return null;
   const list=col.querySelector('.svb-l'),all=[...list.querySelectorAll('.svb-c')].filter(x=>x.dataset.id!==i.id),group=all.filter(x=>x.dataset.st===i.etat);
   let idx=group.findIndex(x=>{const r=x.getBoundingClientRect();return ev.clientY<r.top+r.height/2});if(idx<0)idx=group.length;
-  const before=group[idx]||all.find(x=>ORD[x.dataset.st]>ORD[i.etat])||null;
+  let before=group[idx]||(group.length?group[group.length-1].nextElementSibling:all.find(x=>ORD[x.dataset.st]>ORD[i.etat]))||null;
+  if(!group.length)while(before&&before.previousElementSibling&&before.previousElementSibling.matches('.svb-sep,.svb-pousse'))before=before.previousElementSibling;
   return {i:i,k:k,col:col,list:list,before:before,idx:idx,ids:group.map(x=>x.dataset.id)};
  }
  async function poser(p){
@@ -4299,6 +4352,14 @@ function navBadges(){
  const row=(l,v)=>`<dt>${l}</dt><dd>${v}</dd>`;
  async function openDetail(id){S.cur=id;S.F=null;S.cmOpen=false;S.cmD='';const c=S.pre[id];S.fl=c?c.fl:[];S.cm=c?c.cm:[];mod();fetchD(id,true);drawD()}   // v4.326 : fetchD d'abord, pour que la fiche s'ouvre avec un squelette pour les pièces jointes et les commentaires
  async function fetchD(id,paint){if(S.inf[id]&&!paint)return;S.inf[id]=1;try{const [fl,cm]=await Promise.all([api('suivi_files',{id}),api('suivi_comments',{id})]);S.pre[id]={fl:fl||[],cm:cm||[]};if(paint&&S.cur===id&&!S.F){S.fl=fl||[];S.cm=cm||[];const x=q('#svCt');if(x)S.cmD=x.value;drawD()}}catch(x){delete S.inf[id];if(paint&&S.cur===id){toast(x.message);drawD()}}finally{delete S.inf[id]}}
+ // v4.351 : fenêtre de saisie, puis chargement dans la fiche jusqu'à ce que le commentaire s'affiche
+ async function ajoutCm(i,valeur){const id=i.id,v=await cmModal({sous:titre(i),valeur:valeur});if(!v)return;
+  S.cmp[id]=(S.cmp[id]||0)+1;if(S.cur===id&&!S.F)drawD();let ko=false;
+  try{await api('suivi_comment_add',{id,texte:v});const cm=await api('suivi_comments',{id});S.pre[id]={fl:(S.pre[id]||{}).fl||[],cm:cm||[]};if(S.cur===id)S.cm=cm||[]}
+  catch(x){ko=true;toast(x.message||'Commentaire non enregistré')}
+  S.cmp[id]--;if(S.cur===id&&!S.F)drawD();
+  if(ko){if(S.cur===id)ajoutCm(i,v);return}
+  await reload();if(S.cur===id&&!S.F)drawD()}
  async function refD(){if(!S.cur)return;try{const [fl,cm]=await Promise.all([api('suivi_files',{id:S.cur}),api('suivi_comments',{id:S.cur})]);S.fl=fl||[];S.cm=cm||[];S.pre[S.cur]={fl:S.fl,cm:S.cm}}catch(x){}drawD()}
  function drawD(){
   const i=S.items.find(x=>x.id===S.cur);const o=q('#svS');if(o)o.classList.remove('wbx');if(!o)return;if(!i){closeM();return}
@@ -4306,7 +4367,7 @@ function navBadges(){
   // ce qui est en cours de saisie survit au nouveau dessin
   const meme=o.dataset.id===String(i.id),af=meme&&document.activeElement&&o.contains(document.activeElement)?document.activeElement.id:'',vbo=meme&&q('#svBo')?q('#svBo').value:'',vrx=af==='svRx'?q('#svRx').value:null;
   const acts=(canArch(i)?`<button type="button" class="arcb" data-a="archive" title="Archiver">${IC.archive}Archiver</button>`:'')+(i.archive&&adm()?`<button type="button" class="arcb" data-a="unarch" title="Sortir des archives">${IC.unarchive}Désarchiver</button>`:'')+(w&&(adm()||own(i))?`<button class="ico sm" data-a="edit" title="Modifier" aria-label="Modifier">${IC.pencil}</button>`:'')+(w&&(adm()||(own(i)&&!isP()))?`<button class="ico sm warn dng" data-a="del" title="Supprimer" aria-label="Supprimer">${IC.trash}</button>`:'');
-  const etapes=`<div class="svf-seg svf-st" role="group" aria-label="Étape">${ST.map(([k,l,col])=>`<button type="button" data-a="st" data-v="${k}" class="${i.etat===k?'on':''}" style="--c:${col}" aria-pressed="${i.etat===k}"${st?'':' disabled'}>${l}</button>`).join('')}</div>`;
+  const etapes=`<div class="svf-seg svf-st" role="group" aria-label="Étape">${FLOW.map(k=>{const t=stl(k);return `<button type="button" data-a="st" data-v="${k}" class="${i.etat===k?'on':''}${k==='BLOQUE'?' apart':''}" style="--c:${t[2]}" aria-pressed="${i.etat===k}"${st?'':' disabled'}>${sti(k)}<span>${t[1]}</span></button>`}).join('')}</div>`;
   const att=`<div class="svf-l">Réponse attendue</div><div class="svf-seg svf-rp" role="group" aria-label="Réponse attendue">${[['SPARK','Spark'],['MAIL','Mail'],['AUTRE','Autre']].map(([v,l])=>`<button type="button" data-a="rp" data-v="${v}" class="${i.reponse===v?'on':''}" aria-pressed="${i.reponse===v}"${mj?'':' disabled'}>${l}</button>`).join('')}</div>`
    +(i.reponse==='AUTRE'?`<input id="svRx" class="svf-in" maxlength="80" placeholder="Précisez la réponse attendue, puis Entrée" value="${e(i.reponse_txt||'')}" autocomplete="off"${mj?'':' disabled'}>`:'');
   const cpt=c?`<div class="svf-cn c-${c.c}"><div class="svf-cnt"><b>${c.t}</b><span>${c.r>0?'restantes sur 4 h':'le délai de 4 h est passé'}${c.run?'':' · en pause'}</span>${st?`<button type="button" class="s" data-a="raz">${IC.raz}Remettre à zéro</button>`:''}</div><div class="svf-bar"><i style="width:${Math.max(0,Math.min(100,c.v/SPK.total*100))}%"></i><u style="left:50%"></u><u style="left:75%"></u></div>${i.compteur_le?`<small>Remis à zéro le ${fd(i.compteur_le)} par ${e(pname(i.compteur_par))}</small>`:''}</div>`:'';
@@ -4327,9 +4388,10 @@ function navBadges(){
    +(i.archive&&i.archive_le?row('Archivé',fd(i.archive_le)+(String(i.archive_par||'').includes('@')?' · '+e(pname(i.archive_par)):'')):'');
   const ph=ld?skx('photos',3):S.fl.map((f,n)=>{const isI=/^image\//.test(f.mime||'');const th=f.thumb?(String(f.thumb).startsWith('data:')?f.thumb:'data:image/jpeg;base64,'+f.thumb):'';return `<div class="ph" data-a="fopen" data-i="${n}" title="${e(f.nom)}">${isI&&th?`<img alt="${e(f.nom)}" src="${th}">`:`<span class="m" style="margin:auto;padding:4px;text-align:center;word-break:break-all">${e(f.nom)}</span>`}${w?`<button class="x" data-a="fdel" data-i="${n}" aria-label="Supprimer" title="Supprimer">${IC.close}</button>`:''}</div>`}).join('');
   const add=w?`<label class="ph add" title="Ajouter des pièces jointes">${IC.camera}Ajouter<input type="file" id="svFu" multiple hidden></label>`:'';
-  const cml=ld?skx('comments',2):S.cm.length?S.cm.map((c,n)=>[c,n]).sort((a,b)=>(Date.parse(b[0].le)||0)-(Date.parse(a[0].le)||0)||b[1]-a[1]).map(([c,n])=>`<div class="cmr"><div class="cmw"><b>${e(pname(c.par))}</b><small>${fd(c.le)}</small></div><i class="cmv"></i><div class="cmx">${e(c.texte)}</div>${(adm()||String(c.par).toLowerCase()===me())?`<button class="ico sm warn" data-a="cmdel" data-i="${n}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>`:''}</div>`).join(''):'<div class="m">Aucun commentaire.</div>';
+  const pend=CMWAIT.repeat(S.cmp[S.cur]||0);
+  const cml=ld?skx('comments',2):pend+(S.cm.length?S.cm.map((c,n)=>[c,n]).sort((a,b)=>(Date.parse(b[0].le)||0)-(Date.parse(a[0].le)||0)||b[1]-a[1]).map(([c,n])=>`<div class="cmr"><div class="cmw"><b>${e(pname(c.par))}</b><small>${fd(c.le)}</small></div><i class="cmv"></i><div class="cmx">${e(c.texte)}</div>${(adm()||String(c.par).toLowerCase()===me())?`<button class="ico sm warn" data-a="cmdel" data-i="${n}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>`:''}</div>`).join(''):pend?'':'<div class="m">Aucun commentaire.</div>');
   o.innerHTML=hd(titre(i),acts)+`<div class="scg"><div class="scl">${etapes}${att}${cpt}${repo?`<div class="svf-rep">${repo}</div>`:''}<dl class="det">${dl}</dl></div><div class="scr">
-  <div class="cmb"><div class="cmbh"><span>Commentaires${S.cm.length?' · '+S.cm.length:''}</span>${w&&!S.cmOpen?`<button class="ico sm" data-a="cmnew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>`:''}</div>${w&&S.cmOpen?`<div class="cmi cmn"><textarea id="svCt" rows="4" maxlength="1000" placeholder="Écris ton commentaire…">${e(S.cmD)}</textarea><div class="cma"><button class="s" data-a="cmcancel">Annuler</button><button class="p" data-a="cmadd">Enregistrer</button></div></div>`:''}<div class="cml">${cml}</div></div>
+  <div class="cmb"><div class="cmbh"><span>Commentaires${S.cm.length?' · '+S.cm.length:''}</span>${w?`<button class="ico sm" data-a="cmnew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>`:''}</div><div class="cml">${cml}</div></div>
   <div id="xBlocks"><div class="xh">Pièces jointes${S.fl.length?' · '+S.fl.length:''}</div><div class="pgrid">${ph}${ld?'':add}</div></div></div></div>`;o.classList.add('svw');o.dataset.id=String(i.id);
   if(vbo&&q('#svBo'))q('#svBo').value=vbo;if(vrx!=null&&q('#svRx'))q('#svRx').value=vrx;if(af&&q('#'+af))q('#'+af).focus()}
  const redit=id=>{if(S.cur===id&&!S.F)drawD()};
@@ -4360,9 +4422,7 @@ function navBadges(){
   else if(a==='raz'&&i){if(!await ask('Remettre le compteur à zéro ?','Le compteur de « '+titre(i)+' » repart à 4 h pour tout le monde.','Remettre à zéro'))return;const old=Object.assign({},i);i.spk_le=i.compteur_le=new Date().toISOString();i.compteur_par=me();i.d_spk=0;i._at=Date.now();draw();drawD();try{await api('suivi_raz',{id:i.id});toast('Compteur remis à zéro')}catch(x){Object.assign(i,old);draw();drawD();toast(x.message)}await reload();redit(i.id)}
   else if(a==='report'&&i){await report(i.id,false)}
   else if(a==='reprendre'&&i){await report(i.id,true)}
-  else if(a==='cmnew'){S.cmOpen=true;drawD();const x=q('#svCt');if(x)x.focus()}
-  else if(a==='cmcancel'){S.cmOpen=false;S.cmD='';drawD()}
-  else if(a==='cmadd'){const v=q('#svCt').value.trim();if(!v)return;await wait(()=>api('suivi_comment_add',{id:S.cur,texte:v}),true);S.cmOpen=false;S.cmD='';await reload();await refD()}
+  else if(a==='cmnew'){if(i)ajoutCm(i)}
   else if(a==='cmdel'){if(await ask('Supprimer ce commentaire ?','Il sera définitivement supprimé.','Supprimer')){await api('suivi_comment_del',{id:S.cm[n].id,ref_id:S.cur});await reload();await refD()}}
   else if(a==='fdel'){if(await ask('Supprimer la pièce jointe ?','« '+S.fl[n].nom+' » sera définitivement supprimée.','Supprimer')){await api('suivi_file_del',{id:S.fl[n].id,ref_id:S.cur});await reload();await refD()}}
   else if(a==='fopen'){const f=S.fl[n];const r=await wait(()=>fget(f),true);if(/^image\//.test(r.mime||'')){const l=document.createElement('div');l.className='svlb';l.innerHTML=`<img src="data:${r.mime};base64,${r.b64}"><a download="${e(r.nom)}" href="data:${r.mime};base64,${r.b64}">Télécharger</a>`;l.onclick=ev2=>{if(!ev2.target.closest('a'))l.remove()};document.body.appendChild(l)}else{const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);const url=URL.createObjectURL(new Blob([u],{type:r.mime}));const x=document.createElement('a');x.href=url;x.download=r.nom;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}}
@@ -4453,7 +4513,7 @@ function navBadges(){
   if(S.pending)return S.pending.then(()=>ok()?draw():load().then(draw)).catch(fail);
   return load().then(draw).catch(fail)};
  window.svHome=function(){$('#main').innerHTML='<div class="pg absb" data-m="SUIVI"><div class="abh"><h3>Suivi Spark</h3><div class="abr" id="svAbr"></div></div><div class="pgbody" id="svHost"></div></div>';window.svInit(q('#svHost'))};
- window.svApi={last:lastBy,names:pnames,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep,cols:cols,colK:colK,colNom:i=>colDe(colK(i)).nom,tri:tri,cnt:cnt,rep:repL,titre:titre};
+ window.svApi={last:lastBy,names:pnames,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep,cols:cols,colK:colK,colNom:i=>colDe(colK(i)).nom,tri:tri,cnt:cnt,rep:repL,titre:titre,who:qui,canArch:canArch,archiver:id=>{const i=S.items.find(x=>x.id===id);return i?archiver(i):Promise.resolve()}};
  window.svGo=async function(id,arch){if(isP())renderHome();else openMod('SUIVI');const sl=ms=>new Promise(r=>setTimeout(r,ms));
   // v4.326 : fiche archivée (trouvée par la recherche) : on attend les actifs, puis on passe en « Archives »
   if(arch){for(let k=0;k<40&&!(S.host&&S.host.isConnected&&S.loaded&&!S.loadedArch);k++)await sl(200);S.arch=true;try{await load();draw()}catch(x){toast(x.message);return}}
@@ -5648,6 +5708,26 @@ async function doArchive(r, archive){
   enqueue(() => api(archive ? 'archive' : 'unarchive', {module:m, id:r.id}), () => { cache[k] = before; if (key() === k) { rows = before; drawCards(); } else tdDraw(); });
 }
 // Fenêtre de confirmation
+// v4.351 : la saisie d'un commentaire s'ouvre toujours dans sa propre fenêtre ; renvoie le texte, ou null si on annule
+function cmModal(o){
+  return new Promise(res => {
+    let m = document.getElementById('mCmt'); if (m) m.remove();
+    m = document.createElement('div'); m.className = 'modal'; m.id = 'mCmt'; m.style.zIndex = '970';
+    m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="Nouveau commentaire" style="max-width:480px"><h3>Nouveau commentaire</h3>' + (o.sous ? '<p class="m" style="margin:4px 0 0">' + esc(o.sous) + '</p>' : '') + '<textarea id="mCmtT" rows="5" maxlength="1000" placeholder="' + esc(o.ph || 'Écris ton commentaire…') + '" style="width:100%;box-sizing:border-box;margin-top:12px;resize:vertical">' + esc(o.valeur || '') + '</textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="s" id="mCmtNo">Annuler</button><button type="button" class="p" id="mCmtOk">Enregistrer</button></div></div>';
+    document.body.appendChild(m);
+    const t = m.querySelector('#mCmtT'), ok = m.querySelector('#mCmtOk');
+    const fin = v => { document.removeEventListener('keydown', k, true); m.remove(); res(v); };
+    const envoyer = () => { const v = t.value.trim(); if (v) fin(v); };
+    const k = e => { if (e.key === 'Escape') { e.stopPropagation(); fin(null); } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); envoyer(); } };
+    const maj = () => { ok.disabled = !t.value.trim(); }; maj(); t.oninput = maj;
+    ok.onclick = envoyer; m.querySelector('#mCmtNo').onclick = () => fin(null);
+    m.onmousedown = e => { if (e.target === m && !t.value.trim()) fin(null); };   // un clic à côté ne fait pas perdre un texte commencé
+    document.addEventListener('keydown', k, true);
+    m.classList.add('on'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); setTimeout(() => t.focus(), 60);
+  });
+}
+// ligne affichée dans la fiche tant que le commentaire n'est pas enregistré
+const CMWAIT = '<div class="cmload"><span class="srl" role="status" aria-label="Enregistrement du commentaire"><i></i><i></i><i></i></span><span class="m">Enregistrement du commentaire…</span></div>';
 function ask(title, text, okLabel){
   return new Promise(res => {
     $('#askT').textContent = title; $('#askP').textContent = text; $('#askOk').textContent = okLabel || 'Confirmer';
@@ -6052,10 +6132,9 @@ function fileBox(r){
 }
 const CMMODS = ['AWB', 'PPWK', 'SPARK', 'DOM', 'HP', 'RTO', 'SECURITY', 'CCTV'];
 function cmtBlock(r){
-  const l = CMT[r.id], w = canWrite() && !showArch, op = !!(det && det.cmOpen);
-  return `<div class="cmb"><div class="cmbh"><span>Commentaires${l && l.length ? ' · ' + l.length : ''}</span>${w && !op ? `<button class="ico sm" id="cmNew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>` : ''}</div>
-    ${w && op ? `<div class="cmi cmn"><textarea id="cmIn" rows="4" maxlength="1000" placeholder="Écris ici ce que tu fais sur ce colis…">${esc((det && det.cmtDraft) || '')}</textarea><div class="cma"><button class="s" id="cmCancel">Annuler</button><button class="p" id="cmAdd">Enregistrer</button></div></div>` : ''}
-    <div class="cml">${l === undefined ? skx('comments', 2) : l.length ? l.map(c => `<div class="cmr ${c._sync ? 'sync' : ''}"><div class="cmw"><b>${esc(who(c.par))}</b><small>${fdate(c.le, true)}</small></div><i class="cmv"></i><div class="cmx">${esc(c.texte)}</div>${ME.rights[cur] === 'admin' && !c._sync && !String(c.id).startsWith('tmp_') ? `<button class="ico sm warn" data-cdel="${esc(c.id)}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>` : ''}</div>`).join('') : '<div class="m">Aucun commentaire.</div>'}</div></div>`;
+  const l = CMT[r.id], w = canWrite() && !showArch;
+  return `<div class="cmb"><div class="cmbh"><span>Commentaires${l && l.length ? ' · ' + l.length : ''}</span>${w ? `<button class="ico sm" id="cmNew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>` : ''}</div>
+    <div class="cml">${l === undefined ? skx('comments', 2) : l.length ? l.map(c => c._sync ? CMWAIT : `<div class="cmr"><div class="cmw"><b>${esc(who(c.par))}</b><small>${fdate(c.le, true)}</small></div><i class="cmv"></i><div class="cmx">${esc(c.texte)}</div>${ME.rights[cur] === 'admin' && !c._sync && !String(c.id).startsWith('tmp_') ? `<button class="ico sm warn" data-cdel="${esc(c.id)}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>` : ''}</div>`).join('') : '<div class="m">Aucun commentaire.</div>'}</div></div>`;
 }
 async function delComment(r, cid){
   const before = CMT[r.id] || [], c = before.find(x => x.id === cid); if (!c) return;
@@ -6063,14 +6142,14 @@ async function delComment(r, cid){
   CMT[r.id] = before.filter(x => x !== c); drawX();
   enqueue(async () => { await api('comment_del', {id:cid}); }, () => { CMT[r.id] = before; if (det && det.r === r) drawX(); });
 }
-function addComment(r){
-  const ta = $('#cmIn'); const texte = ta ? ta.value.trim() : ''; if (!texte) return;
-  const m = cur; det.cmtDraft = ''; det.cmOpen = false;
+async function addComment(r, valeur){
+  const m = cur;
+  const texte = await cmModal({sous: r.nom_client || r.nom_dest || r.bordereau || '', ph: 'Écris ici ce que tu fais sur ce colis…', valeur}); if (!texte) return;
   FX.on('mod', FX.card(r.id));
   const tmp = {id:'tmp_' + Date.now(), par:ME.email, le:new Date().toISOString(), texte, _sync:true};
-  (CMT[r.id] = CMT[r.id] || []).unshift(tmp); drawX();
+  (CMT[r.id] = CMT[r.id] || []).unshift(tmp); if (det && det.r === r) drawX();
   enqueue(async () => { const id = await api('comment_add', {module:m, ref_id:r.id, texte}); tmp.id = id; tmp._sync = false; if (det && det.r === r) drawX(); },
-    () => { CMT[r.id] = (CMT[r.id] || []).filter(x => x !== tmp); if (det && det.r === r) drawX(); });
+    () => { CMT[r.id] = (CMT[r.id] || []).filter(x => x !== tmp); if (det && det.r === r) { drawX(); addComment(r, texte); } });
 }
 const ctcPB = r => r && r.contacter_client === 'pas_besoin';   // v4.288 : « Pas besoin » de contacter le client, sans alerte
 const scmsMissing = r => r && r.archive !== true && !r.scms_le && r.etape !== 'SCMS_CREE' && !String(r.id || '').startsWith('tmp_') && kindOfM('SECURITY', r) !== 'ok';
@@ -6120,11 +6199,8 @@ function bindX(){
   const b = $('#xBlocks'); if (!b) return; const r = det && det.r;
   if ($('#xBlocks #dHist')) $('#xBlocks #dHist').onclick = () => openHist(r);
   const cd = $('#cmtD'); if (cd) cd.ontoggle = () => { if (det) det.cmtOpen = cd.open; };
-  const ci = $('#cmIn'); if (ci) ci.oninput = () => { if (det) det.cmtDraft = ci.value; };
   b.onclick = e => {
-    if (e.target.closest('#cmNew')) { det.cmOpen = true; drawX(); const t = $('#cmIn'); if (t) t.focus(); return; }
-    if (e.target.closest('#cmCancel')) { det.cmOpen = false; det.cmtDraft = ''; return drawX(); }
-    if (e.target.closest('#cmAdd')) return addComment(r);
+    if (e.target.closest('#cmNew')) return addComment(r);
     const cx = e.target.closest('[data-cdel]'); if (cx) return delComment(r, cx.dataset.cdel);
     const d = e.target.closest('[data-pdel]'); if (d) { e.stopPropagation(); return delPhoto(d.dataset.pdel); }
     const pm = e.target.closest('[data-pmain]'); if (pm) { e.stopPropagation(); return setMain(pm.dataset.pmain); }
@@ -8031,7 +8107,7 @@ const MOB_IC = {
   qr: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2"/><path d="M21 15v.01"/><path d="M15 21h2"/><path d="M21 19v2"/><path d="M12 3v6"/><path d="M12 13v2"/><path d="M3 12h2"/><path d="M12 21v-4"/><path d="M17 12h4"/>',
   flash: '<path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><path d="M6 6h12"/><path d="M12 12v.01"/>',
   img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
-  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', ban: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>', list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
   bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>', dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   live: '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>', back: '<path d="M15 5l-7 7 7 7"/>',
@@ -8580,7 +8656,7 @@ function mobBack() {
 }
 // ---------- Suivi Spark (mobile), fiche, formulaire Spark
 Object.assign(MOB_IC, { suivi: '<path d="M3 12h4l3-8 4 16 3-8h4"/>' });
-const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'x'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'refresh'], ['TERMINE', 'Réponse reçue', 'Réponse reçue', '#2fb36b', 'check']];
+const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'ban'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'refresh'], ['TERMINE', 'Réponse reçue', 'Réponse reçue', '#2fb36b', 'check']];
 async function mobSuiviLoad() {
   if (!ME.rights.SUIVI || MOB.svBusy) return; MOB.svBusy = true;
   try { if (window.svApi) { await svApi.load(); MOB.sv = svApi.items().slice(); } else { const r = await api('suivi_list', { archives: false }); MOB.sv = ((r && r.items) || []).slice(); } } catch (e) {}
@@ -8592,19 +8668,27 @@ function mobSvBubbles() { return [['A_FAIRE', 'o'], ['EN_COURS', 'b'], ['BLOQUE'
 function mobSvName(i) { return i.titre || (i.bordereaux || [])[0] || i.nom_client || (i.spark || [])[0] || (i.routes || [])[0] || String(i.details || '').trim().split('\n')[0].slice(0, 50) || 'Suivi'; }
 function mobSvCan(i) { try { return !!svApi.can(i); } catch (e) { return false; } }
 function mobSvCard(i) {
-  const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], tit = mobSvName(i);
-  // v4.326 : titre et routes à droite ; dessous le client ; dessous bordereaux et références Spark ; à droite l'auteur de la dernière action puis le bouton Étape
-  const rl = window.svApi ? svApi.rep(i) : '', c = window.svApi ? svApi.cnt(i) : null;
-  const att = rl ? rl + (c ? ' · ' + (c.r > 0 ? c.t + ' restantes' : 'délai dépassé') : '') : '';
+  const st = MOB_SV.find(x => x[0] === i.etat) || MOB_SV[1], tit = mobSvName(i), api_ = window.svApi;
+  // v4.351 : destinataire en bulle en haut à gauche, route en haut à droite ; en bas à droite le délai et le bouton « étape suivante »
+  const rl = api_ ? svApi.rep(i) : '', c = api_ ? svApi.cnt(i) : null, d = api_ ? svApi.who(i) : [];
+  const att = [rl, i.reporte && i.etat !== 'TERMINE' ? 'Remis à demain' : ''].filter(Boolean).join(' · ');
   const refs = (i.bordereaux || []).slice(0, 3).filter(Boolean).join(' · '), cli = i.nom_client && i.nom_client !== tit ? i.nom_client : '', rt = (i.routes || []).join(' · ');
-  let la = null, pn = ''; try { la = svApi.last ? svApi.last(i) : null; } catch (e) {} try { pn = svApi.names ? svApi.names(i) : ''; } catch (e) {}
-  const av = la ? '<span class="svav" title="' + esc('Dernière action (' + la.l + ') : ' + uName(la.w)) + '">' + upic(la.w, 28) + '</span>' : '';
-  return '<div class="mc' + (c && c.c === 'r' ? ' mlate' : c && c.c === 'o' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + ((pn || rt) ? '<span class="msvr">' + (pn ? '<i class="msvp">' + esc(pn) + '</i>' : '') + (rt ? '<em>' + esc(rt) + '</em>' : '') + '</span>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '<span class="mst" style="background:color-mix(in srgb,' + st[3] + ' 16%,transparent);color:' + st[3] + '">' + st[2] + ((i.priorite || 1) >= 2 ? ' · Urgent' : '') + '</span></button>' + (mobSvCan(i) ? '<button class="mse" data-a="svstep" data-id="' + esc(i.id) + '" aria-label="Étape">' + av + mi('step', 34) + '</button>' : av ? '<span class="mse ro">' + av + '</span>' : '') + '</div>';
+  let la = null; try { la = svApi.last ? svApi.last(i) : null; } catch (e) {}
+  const av = la ? '<span class="svav" title="' + esc('Dernière action (' + la.l + ') : ' + uName(la.w)) + '">' + upic(la.w, 24) + '</span>' : '';
+  const nx = { A_FAIRE: 'EN_COURS', EN_COURS: 'TERMINE', BLOQUE: 'EN_COURS' }[i.etat], t = nx && MOB_SV.find(x => x[0] === nx);
+  let act = '';
+  if (!i.archive && !String(i.id).startsWith('tmp_')) {
+    if (i.etat === 'TERMINE') act = api_ && svApi.canArch(i) ? '<button class="msv-next" style="--nc:#8b93a7" data-a="svarch" data-id="' + esc(i.id) + '">' + mi('check', 16) + '<span>Archiver</span></button>' : '';
+    else if (t && mobSvCan(i)) act = '<button class="msv-next" style="--nc:' + t[3] + '" data-a="svset" data-c="' + nx + '" data-id="' + esc(i.id) + '" aria-label="Passer à l\'étape ' + esc(t[2]) + '">' + mi(t[4], 16) + '<span>' + esc(t[2]) + '</span><i>›</i></button>';
+  }
+  const cpt = c ? '<em class="msv-cn c-' + c.c + '">' + esc(c.t) + '</em>' : '';
+  const haut = d.length || rt ? '<span class="msv-r1">' + (d.length ? '<i class="msv-who">' + esc(d[0]) + (d.length > 1 ? ' +' + (d.length - 1) : '') + '</i>' : '') + (rt ? '<em class="msv-rt">' + esc(rt) + '</em>' : '') + '</span>' : '';
+  return '<div class="mc msv2' + (c && c.c === 'r' ? ' mlate' : c && c.c === 'o' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '">' + haut + '<span class="msvt"><b>' + esc(tit) + '</b></span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '</button><div class="msv-fin"><span class="msv-st" style="color:' + st[3] + '">' + mi(st[4], 15) + esc(st[2]) + '</span>' + av + cpt + act + '</div></div>';
 }
 function mobSuivi() {
   const items = (MOB.sv || []).filter(i => !i.archive);
   // v4.350 : comme sur ordinateur, une liste par personne (Robert, Jana, Mika), rangée par étape puis priorité
-  const g = items.length && window.svApi ? svApi.cols().map(co => { const a = items.filter(i => svApi.colK(i) === co.k).sort(svApi.tri); return '<h3 class="mgh">' + esc(co.nom) + (co.moi ? ' (moi)' : '') + '<i>' + a.length + '</i></h3>' + a.map(mobSvCard).join(''); }).join('') : '';
+  const g = items.length && window.svApi ? svApi.cols().map(co => { const a = items.filter(i => svApi.colK(i) === co.k).sort(svApi.tri); return '<h3 class="mgh">' + esc(co.nom) + (co.moi ? ' (moi)' : '') + '<i>' + a.length + '</i></h3>' + a.map((i, n) => (n && a[n - 1].etat === 'A_FAIRE' && i.etat !== 'A_FAIRE' ? '<div class="msvsep" aria-hidden="true"></div>' : '') + mobSvCard(i)).join(''); }).join('') : '';
   return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2><div class="msbs top">' + mobSvBubbles() + '</div>' + (g || (MOB.sv ? '<p class="mmpty">Aucun suivi.</p>' : skx('cards', 3))) + '</div>';
 }
 function mobSvSheet(id) {
@@ -8685,6 +8769,7 @@ function mobClick(e) {
   else if (a === 'rowstep') mobStepSheet(d.m, d.id)
   else if (a === 'svcard') mobSvOpen(d.id)
   else if (a === 'svstep') mobSvSheet(d.id)
+  else if (a === 'svarch') { if (window.svApi) svApi.archiver(d.id).then(() => { MOB.sv = svApi.items().slice(); mobRender(); }); }
   else if (a === 'svset') mobSvSet(d.id, d.c)
   else if (a === 'copy') { try { navigator.clipboard.writeText(d.v); toast('Copié'); } catch (x) { toast(d.v); } }
   else if (a === 'stepsheet') mobStepSheet()
