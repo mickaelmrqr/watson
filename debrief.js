@@ -554,7 +554,7 @@ var SECTIONS=[
  {type:'AUTH',ic:'mail',title:'Dépôt BAL',desc:'Livraisons dont la mention est « AS AUTHORISED BY CONSIGNEE » ou « AS AUTHORISED BY SHIPPER ».',cols:['route','customer','phone','bord','cmt','st']},
  {type:'TW',ic:'clock',title:'Hors TW',desc:'',cols:['route','customer','address','cp','tw','cmt','st']},
  {type:'GEO',ic:'pin',title:'Géoloc KO',desc:'',cols:['route','customer','address','cp','cmt','st']},
- {type:'FNH',ic:'fnh',title:'Faux NH',desc:'NH à plus de 500 m de l\'adresse, suivi d\'un dépôt en relais (HN) dans les 15 minutes, d\'après les fichiers Map View.',cols:['route','customer','address','bord','nhhn','gap','cmt','st']},
+ {type:'FNH',ic:'fnh',title:'Faux NH',desc:'NH à plus de 750 m de l\'adresse, suivi d\'un dépôt en relais (HN) dans les 15 minutes, d\'après les fichiers Map View.',cols:['route','customer','address','bord','nhhn','gap','cmt','st']},
 {type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
  {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA…) de l\'export DEL Exceptions.',cols:['route','customer','address','cp','bord','why','cmt','st']},
  {type:'HOR',ic:'clock',title:'Pauses',desc:'Onglet Route Status du Rapport de Debrief : moins de 29 min de pause pour au moins 6 h de présence.',cols:['route','why','det','cmt','st']},
@@ -1786,7 +1786,7 @@ function parseMapView(aoa,name){
 /* Faux NH : NH à plus de FNH_SEUIL de l'adresse, puis dépôt en relais (HN) du même bordereau dans les 15 minutes.
    Toutes les paires NH → HN sont gardées avec leur distance : un seuil changé plus tard s'applique sans renvoyer les fichiers.
    Seul le Map View garde les deux : l'export DEL Exceptions perd le NH dès que le HN est saisi. */
-var FNH_MIN=15, FNH_SEUIL=500;   /* distance propre aux Faux NH, plus basse que Géoloc KO */
+var FNH_MIN=15, FNH_SEUIL=750;   /* distance propre aux Faux NH */
 function mvSec(t){ var s=String(t==null?'':t).trim(), m=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/); if(m) return (+m[1])*3600+(+m[2])*60+(+(m[3]||0)); var n=Number(s); return s&&n>=0&&n<1?Math.round(n*86400):null; }
 function mvHm(sec){ var p=function(n){return (n<10?'0':'')+n;}; return p(Math.floor(sec/3600))+':'+p(Math.floor(sec/60)%60); }
 function geoFaux(rows){
@@ -1939,6 +1939,13 @@ function geoReseuil(){
     if(d.status&&!d.auto&&d.status!==g.st) return;
     if(a.xkey==='liv') sortent.push(a); else geoSet(a,'ok',g.m);
     change++; if(a.r0){ dirty[a.r0]=1; dirtyIds[a.id]=1; }
+  });
+  /* Faux NH sous le seuil : retirés, sauf décision ou commentaire saisis à la main */
+  result.anomalies.forEach(function(a){
+    if(a.type!=='FNH'||a.ecart==null||a.ecart>FNH_SEUIL) return;
+    var d=dec(a);
+    if((d.status&&!d.auto)||d.comment) return;
+    sortent.push(a); change++; if(a.r0){ dirty[a.r0]=1; dirtyIds[a.id]=1; }
   });
   if(sortent.length) result.anomalies=result.anomalies.filter(function(a){return sortent.indexOf(a)<0;});
   return change;
