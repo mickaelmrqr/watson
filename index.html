@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(t)d.dataset.theme=t;if(y==='sobre')d.dataset.style=y;d.dataset.menu='v';if(z)d.style.zoom=z;try{if(localStorage.getItem('wst')||sessionStorage.getItem('wtk'))d.dataset.sp='1'}catch(e){}var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(t)d.dataset.theme=t;if(y==='sobre')d.dataset.style=y;else if(y==='mono'){d.dataset.style='sobre';d.dataset.sx='mono'}d.dataset.menu='v';if(z)d.style.zoom=z;try{if(localStorage.getItem('wst')||sessionStorage.getItem('wtk'))d.dataset.sp='1'}catch(e){}var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15181F">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;700&family=Sora:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Sora:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <!-- v4.354 : zéro barré (0) pour le distinguer de la lettre O ; à garder après la feuille Google Fonts -->
 <style id="wz0">
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAIkAA4AAAAABAQAAAHNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKgZgP1NUQVReADQRCAp4gQ0BNgIkAwgLBgAEIAWBKgcgGxwDIJ4Dbju8SpIjKHZCOglBjx/P//9+tH3ue6OCqKTJmDTRqlonk0iBECmF0Giwuib+/6zNf5hWHonQxNKRVD3hIcsszZtGzVs1UOWaA8lBpdvyn55z6qY+vk3g1aJc/tINEtDa4lmCLxwGFtZ54oFCukOb7B7FEl0qmLTZVjmj1NuBpMMAEEzaa7+KmDGeRepFYAXPQa/N2TFCfTo3gMutSR6AIFxG8Sucv25SwQscd7z9/H+n/YoEgfyrB9huvYhxDcsaDquX5VoXIfHxYbqOkOVxPZJH2MqoRTsFsmwWTVRm8hn1FZpS2QQCigNhaO22o4+D4wO9ZvgmIDIwBwp0NOzGCqAD2vx8jyy+msk2tUys6o3l9zJpJxdqNbmRksadVP/cq9jn89LM/f7pCKYrDRqQi8deL7sBGYo+kImg0Q7KV/7ExV09DSDoGb1xev/5TPQ3Cdt+wvcOpwzAD83lP8eHr495xagC4f9ZfQlAx3cA4aJqn8vwB2W3thE4GnMHVvqEMsvoybj1ZvmEaXv5jFn4snEn+UbTVu7cZNI5VgkpDXkRVSZldRkxEXkcb2V0JbgkZKSk1fGdDjKNerDwMauSgogiLDDkJAMAAAA=) format('woff2');unicode-range:U+0030}
@@ -3368,6 +3368,71 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .msv-next{display:inline-flex;align-items:center;gap:5px;flex:none;width:auto;height:36px;margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--nc);background:color-mix(in srgb,var(--nc) 18%,transparent);color:var(--ink);font:800 13.5px/1 var(--body);white-space:nowrap}
 .msv-next i{font-style:normal;font-size:17px;line-height:1;opacity:.7}
 /* fin v4.350 */
+/* ===== v4.361 : style Monochrome (essai, réservé à l'administrateur) — html[data-sx=mono], posé sur Sobre ===== */
+html[data-sx=mono][data-style=sobre]{--body:'Public Sans','Inter',system-ui,sans-serif;--disp:'Public Sans','Inter',system-ui,sans-serif;
+--ac:#8FB0E6;--ac-bg:rgba(143,176,230,.13);--s-todo:#8A94A6;--s-prog:#6FA0E6;--s-block:#E0776D;--s-recv:#62B88A;--late:#E0776D;--warn:#D9A24A;
+--bg:#111214;--panel:#111214;--raised:#1A1B1E;--line:#26282C;--ink:#E8E9EB;--mut:#9A9DA4;--hi:#FFFFFF;--hov:#17181B;--hov2:#222428;--bd2:#3A3D43;--bd3:#2E3035;--hair:rgba(255,255,255,.06);--hdr:rgba(17,18,20,.97);--t1:#1A1B1E;--t2:#141518}
+html[data-sx=mono][data-style=sobre][data-theme=light]{--ac:#27508F;--ac-bg:#EEF2F8;--s-todo:#7C8798;--s-prog:#3E6EB4;--s-block:#B4483E;--s-recv:#3F8A63;--late:#A3342B;--warn:#9A6A1C;
+--bg:#FFFFFF;--panel:#FFFFFF;--raised:#F5F5F5;--line:#E6E6E6;--ink:#111111;--mut:#666666;--hi:#000000;--hov:#FAFAFA;--hov2:#EEEEEE;--bd2:#BDBDBD;--bd3:#DADADA;--hair:rgba(0,0,0,.06);--hdr:rgba(255,255,255,.97);--t1:#FFFFFF;--t2:#FAFAFA}
+html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono][data-style=sobre][data-theme=light] footer{--bg:#FFFFFF;--panel:#FFFFFF;--raised:#F5F5F5;--line:#E6E6E6;--ink:#111111;--mut:#666666;--hi:#000000;--hov:#FAFAFA;--hov2:#EEEEEE;--bd2:#BDBDBD;--bd3:#DADADA}
+
+/* --- menu : condensé, actif en bleu pâle --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod{padding:6px 10px 6px 12px!important;border-radius:6px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod b:not(.nbub){font-size:13.5px!important;font-weight:500!important;color:var(--mut)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod:hover b:not(.nbub){color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod .mi,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod .mi svg{color:var(--mut)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod .mi svg{stroke-width:1.8px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod.on{background:var(--ac-bg)!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod.on b:not(.nbub){font-weight:600!important;color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod.on .mi,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod.on .mi svg{color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod.on .mi svg,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav #seg>.mod.on .mi svg *{stroke-width:2px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #app #nav .mod .mi .nbub{background:var(--ac)!important;color:#fff!important;box-shadow:0 0 0 2px var(--panel)!important}
+
+/* --- page : à plat, sans cadre --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg .pgtabs .s,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg .abr .s{height:30px!important;padding:0 11px!important;font-size:13px!important;font-weight:500!important;border-radius:6px!important;border:1px solid var(--bd3)!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg .abr .s:hover{background:var(--hov2)!important;border-color:var(--bd2)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg .abr .s[data-a=new]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg .abr .s[data-a=new]:hover{opacity:.88}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg .abr .s svg{width:14px!important;height:14px!important}
+
+/* --- Suivi Spark --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb{gap:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-col{border:0!important;border-radius:0!important;padding:0 12px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-col+.svb-col{border-left:1px solid var(--line)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-col.ov{background:var(--ac-bg)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-h{padding:2px 2px 8px!important;font-size:14px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-h b{font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-l{gap:4px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c{background:var(--raised)!important;border:1px solid transparent!important;border-radius:6px!important;padding:6px 8px 6px 30px!important;gap:3px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2px;border-radius:2px;background:var(--sc)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c.late::before{background:var(--late)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c:hover{background:var(--hov2)!important;border-color:var(--bd3)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c[data-st=A_FAIRE]{--sc:var(--s-todo)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c[data-st=EN_COURS]{--sc:var(--s-prog)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c[data-st=BLOQUE]{--sc:var(--s-block)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c[data-st=TERMINE]{--sc:var(--s-recv)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-bande{background:transparent!important;color:var(--sc)!important;width:24px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-bande svg{width:14px!important;height:14px!important;stroke-width:2.2!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-t{font-size:13.5px!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-rt{border:0!important;background:var(--hov2)!important;color:var(--ink)!important;border-radius:4px!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-who{background:transparent!important;border:1px solid var(--bd3)!important;color:var(--mut)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-rp,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-rp.r-spark{background:transparent!important;border:1px solid var(--bd3)!important;color:var(--ink)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-bd a{color:var(--ac)!important;font-weight:500!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-cn{background:transparent!important;border:1px solid var(--bd3)!important;color:var(--ink)!important;border-radius:6px!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-cn.c-o{border-color:var(--warn)!important;color:var(--warn)!important;background:transparent!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-cn.c-r{border-color:var(--late)!important;background:var(--late)!important;color:#fff!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c.late,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-c.late:hover{border-color:var(--late)!important;background:color-mix(in srgb,var(--late) 8%,var(--raised))!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-next{--nc:var(--mut)!important;border-radius:6px!important;border:1px solid var(--bd3)!important;background:transparent!important;color:var(--ink)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-next:hover{background:var(--hov2)!important;border-color:var(--bd2)!important;color:var(--hi)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-next:hover svg{stroke:var(--hi)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-l>.svb-sep{height:1px!important;opacity:1!important;background:var(--bd3)!important;margin:5px 2px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-leg i svg{stroke:var(--c)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-leg i:nth-of-type(1){--c:var(--s-todo)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-leg i:nth-of-type(2){--c:var(--s-prog)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-leg i:nth-of-type(3){--c:var(--s-recv)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-leg i:nth-of-type(4){--c:var(--s-block)!important}
+
 </style>
 </head>
 <body>
@@ -3384,7 +3449,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.360</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.361</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3856,8 +3921,10 @@ function applyDisplay(){
   try { t = localStorage.getItem('wtheme') || t || 'dark'; z = Number(localStorage.getItem('wzoom')) || z || 1; z = Math.min(1.4, Math.max(0.7, z)); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
   let sty = 'ardoise'; try { sty = localStorage.getItem('wstyle') || 'ardoise'; } catch (e) {}
-  if (sty !== 'sobre') { if (sty === 'aurore') try { localStorage.setItem('wstyle', 'ardoise'); } catch (e) {} sty = 'ardoise'; }   // v4.306 : style Aurore retiré pour l'instant (son CSS reste en place, inactif)
-  document.documentElement.dataset.style = sty;
+  if (sty === 'mono' && ME && String(ME.email || '').toLowerCase() !== ADMIN_MAIL) sty = 'ardoise';   // v4.361 : style Monochrome en essai, réservé à l'administrateur
+  if (sty !== 'sobre' && sty !== 'mono') { if (sty === 'aurore') try { localStorage.setItem('wstyle', 'ardoise'); } catch (e) {} sty = 'ardoise'; }   // v4.306 : style Aurore retiré pour l'instant (son CSS reste en place, inactif)
+  document.documentElement.dataset.style = sty === 'mono' ? 'sobre' : sty;
+  if (sty === 'mono') document.documentElement.dataset.sx = 'mono'; else delete document.documentElement.dataset.sx;   // Monochrome = Sobre + une couche de réglages (data-sx)
   document.documentElement.style.zoom = z === 1 ? '' : z;
   let dn = '0'; try { dn = localStorage.getItem('wdense'); if (dn === null) dn = P.dense === true ? '1' : '0'; if (dn !== '1' && dn !== '2') dn = '0'; localStorage.setItem('wdense', dn); } catch (e) {}
   document.documentElement.dataset.dense = dn === '0' ? '' : '1';
@@ -3865,7 +3932,7 @@ function applyDisplay(){
   document.documentElement.dataset.envbox = envOn() ? '' : '0';   // v257 : réglage personnel, non par défaut
   let mn = P.menu; try { if (mn === undefined) mn = localStorage.getItem('wmenu') || ''; localStorage.setItem('wmenu', mn || ''); } catch (e) {}
   document.documentElement.dataset.navpos = navPosV(); document.documentElement.dataset.menu = 'v';
-  $('meta[name=theme-color]').content = ({ardoise: t === 'light' ? '#F2F4F8' : '#15181F', sobre: t === 'light' ? '#FFFFFF' : '#0F1012', aurore: t === 'light' ? '#FFCC00' : '#0E0A09'})[sty];
+  $('meta[name=theme-color]').content = ({ardoise: t === 'light' ? '#F2F4F8' : '#15181F', sobre: t === 'light' ? '#FFFFFF' : '#0F1012', mono: t === 'light' ? '#FFFFFF' : '#111214', aurore: t === 'light' ? '#FFCC00' : '#0E0A09'})[sty];
   try { localStorage.setItem('wtheme', t); localStorage.setItem('wzoom', z); } catch (e) {}
 }
 function setLocal(k, v){ try { localStorage.setItem(k, String(v)); } catch (e) {} applyDisplay(); }
@@ -7124,7 +7191,7 @@ async function renderSec(){
   } else if (setSec === 'aff') {
     const th = document.documentElement.dataset.theme || P.theme || 'dark', zp = clampZ(Math.round((Number(localStorage.getItem('wzoom')) || P.zoom || 1) * 100)), dnv = document.documentElement.dataset.ultra === '1' ? '2' : (document.documentElement.dataset.dense === '1' ? '1' : '0');
     el.innerHTML = `<h3>Affichage</h3><p class="lead">Apparence de l'application.</p>
-      <div class="prow wide"><div><b>Style</b><div class="m">Ardoise (le design habituel) ou Sobre (épuré). Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['ardoise','Ardoise'],['sobre','Sobre']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.style || 'ardoise') === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="prow wide"><div><b>Style</b><div class="m">Ardoise (le design habituel) ou Sobre (épuré). Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['ardoise','Ardoise'],['sobre','Sobre']].concat(String((ME && ME.email) || '').toLowerCase() === ADMIN_MAIL ? [['mono','Monochrome']] : []).map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.sx === 'mono' ? 'mono' : (document.documentElement.dataset.style || 'ardoise')) === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="prow"><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div></div>
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
       <div class="prow wide"><div><b>Densité de l'affichage</b><div class="m">Normal, condensé ou ultra condensé : réduit les marges et les espaces pour voir plus de choses à l'écran.</div></div><div class="seg2" id="aDense"><button data-v="0" class="${dnv === '0' ? 'on' : ''}">Normal</button><button data-v="1" class="${dnv === '1' ? 'on' : ''}">Condensé</button><button data-v="2" class="${dnv === '2' ? 'on' : ''}" title="Ultra condensé">Ultra</button></div></div>
