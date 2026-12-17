@@ -539,6 +539,9 @@ html[data-dense="1"] .lsr{padding:8px 11px}html[data-ultra="1"] .lsr{padding:4px
 .prc .prb{gap:8px;align-items:center}
 #mob .mprl{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}#mob .mprl .mli{flex:1 1 0;min-width:0;margin-bottom:0}
 #mob .mprl .dhlb{flex:none;min-width:64px;border-radius:14px;font-size:15px;background:var(--panel)}
+.prelse{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid rgba(232,131,12,.55);background:rgba(232,131,12,.12);border-radius:12px;font-weight:600}
+.prelse button{padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#mob .prelse{margin-bottom:8px;font-size:17px}
 .sug button.sudrv{cursor:default}.sug button.sudrv:not(.hl):hover{background:transparent}
 .sug .si{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--bg);color:var(--blue);flex:none}
 .sug .st{flex:1;min-width:0}.sug .st b{display:block;font:700 var(--fs) var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3381,7 +3384,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.357</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.358</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -8664,8 +8667,9 @@ function mobEntRows() {
 }
 function mobEntList() { return mobHead('Entreprises', true) + '<div class="mbody">' + mobSearchBox('Nom, adresse ou compte…') + '<div id="mobRes">' + (MOB.loading ? skx('cards', 4) : mobEntRows()) + '</div></div>'; }
 function mobPrRows() {
-  const w = mobNorm(MOB.q).split(/\s+/).filter(Boolean), rt = MOB.route || ''; const L = (cache.PR || []).filter(r => (!rt || String(r.route || '') === rt) && (() => { const h = mobNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.instructions, r.route].join(' ')); return w.every(x => h.includes(x)); })()).slice(0, 60);
-  return L.map(r => '<div class="mprl"><button class="mli' + (r.absent_le ? ' mabs' : '') + '" data-a="propen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.code_pr) + ' · ' + esc(r.code_relais) + (r.route ? ' · ' + esc(r.route) : '') + '</span></button>' + dhlLink(r.code_pr, 'DHL') + '</div>').join('') || '<p class="mmpty">Aucun résultat.</p>';
+  const w = mobNorm(MOB.q).split(/\s+/).filter(Boolean), rt = MOB.route || ''; const T = (cache.PR || []).filter(r => (() => { const h = mobNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.instructions, r.route].join(' ')); return w.every(x => h.includes(x)); })()), L = T.filter(r => !rt || String(r.route || '') === rt).slice(0, 60);
+  const hors = rt && w.length ? T.filter(r => String(r.route || '') !== rt) : [];
+  return prElseNote(hors.map(r => String(r.route || '')), 'data-a="proute" data-k=""') + (L.map(r => '<div class="mprl"><button class="mli' + (r.absent_le ? ' mabs' : '') + '" data-a="propen" data-id="' + esc(r.id) + '"><b>' + esc(r.nom) + '</b><span>' + esc(r.code_pr) + ' · ' + esc(r.code_relais) + (r.route ? ' · ' + esc(r.route) : '') + '</span></button>' + dhlLink(r.code_pr, 'DHL') + '</div>').join('') || '<p class="mmpty">' + (hors.length ? 'Aucun résultat dans ' + esc(rt) + '.' : 'Aucun résultat.') + '</p>');
 }
 function mobPrList() {
   const routes = [...new Set((cache.PR || []).map(r => String(r.route || '')).filter(Boolean))].sort();
@@ -9027,10 +9031,18 @@ async function prLoad(force) {
   if (cache.PR && !force) return;
   try { cache.PR = await api('pr_list', {}); } catch (e) { cache.PR = cache.PR || []; toast(e.message || 'Chargement impossible'); }
 }
-function prRows() {
+/* v4.358 : « 2 résultats dans d’autres routes » quand la recherche trouve aussi hors des routes cochées */
+function prElseNote(routes, attr) {
+  const by = {}; routes.forEach(function (k) { by[k || 'Sans route'] = (by[k || 'Sans route'] || 0) + 1; });
+  const ks = Object.keys(by).sort(), n = routes.length; if (!n) return '';
+  return '<div class="prelse" role="status"><span>' + (n > 1 ? n + ' résultats dans ' + (ks.length > 1 ? 'd’autres routes' : 'une autre route') : '1 résultat dans une autre route') + ' : '
+    + ks.map(function (k) { return '<b>' + esc(k) + '</b>' + (ks.length > 1 ? ' (' + by[k] + ')' : ''); }).join(', ') + '</span><button type="button" ' + attr + '>Afficher</button></div>';
+}
+function prRows(others) {
   const w = prNorm(PRS.q).split(/\s+/).filter(Boolean);
   return (cache.PR || []).filter(function (r) {
-    if (PRS.sel.size && !PRS.sel.has(prRoute(r) || '∅')) return false;
+    if (PRS.sel.size && !PRS.sel.has(prRoute(r) || '∅') !== !!others) return false;
+    if (others && (!PRS.sel.size || !w.length)) return false;
     const h = prNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.instructions, r.route].join(' '));
     return w.every(function (x) { return h.includes(x); });
   }).sort(function (a, b) {
@@ -9060,7 +9072,8 @@ function prDrawList() {
   const rs = prRows();
   if (!$('#prList')) return;
   $('#prN').textContent = rs.length + ' / ' + (cache.PR || []).length;
-  $('#prList').innerHTML = rs.length ? rs.map(prCard).join('') : '<div class="none">Aucun point relais</div>';
+  const hors = prRows(true);
+  $('#prList').innerHTML = prElseNote(hors.map(prRoute), 'data-rt=""') + (rs.length ? rs.map(prCard).join('') : '<div class="none">' + (hors.length ? 'Aucun point relais dans les routes sélectionnées' : 'Aucun point relais') + '</div>');
 }
 function prInit() {
   const b = $('#prBox'); if (!b) return;
