@@ -3252,7 +3252,10 @@ html.fitpg .svb-l{flex:1 1 0;min-height:0;overflow-y:auto}
 .svb-c.late,.svb-c.late:hover{border-color:#E5484D;background:color-mix(in srgb,#E5484D 15%,var(--panel));box-shadow:0 0 0 1px #E5484D}
 .svb-r1{display:flex;align-items:flex-start;gap:7px;min-width:0}
 .svb-who{flex:none;box-sizing:border-box;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;color:var(--hi);background:color-mix(in srgb,#8B5CF6 24%,transparent);border:1px solid color-mix(in srgb,#8B5CF6 70%,transparent)}
-.svb-t{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;line-height:18px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;color:var(--hi)}
+.svb-t{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;line-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--hi)}
+.svb-g{flex:1 1 auto;min-width:0;min-height:26px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+.svb-g>.svb-m{flex:none;align-self:stretch}
+.svb-g>.svb-who{max-width:100%}
 .svb-rts{flex:none;display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mut)}
 .svb-r2{display:flex;align-items:flex-end;gap:8px;min-height:26px}
 .svb-m{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;align-self:center;gap:3px 8px;white-space:nowrap;font-size:12.5px;line-height:18px;color:var(--mut)}
@@ -3323,7 +3326,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .mc.msv2 .mcb{width:100%;flex:none;padding-bottom:4px}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .msv2 .msv-r1{display:flex;align-items:center;gap:8px;min-width:0}
 .msv-who{font-style:normal;font-size:12.5px;font-weight:800;line-height:19px;padding:0 10px;border-radius:999px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--hi);background:color-mix(in srgb,#8B5CF6 24%,transparent);border:1px solid color-mix(in srgb,#8B5CF6 70%,transparent)}
-.msv-rt{font-style:normal;font-size:13px;font-weight:800;margin-left:auto;white-space:nowrap;color:var(--ink)}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .msv2 .mcb .msvt b{flex:1 1 auto;min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #mob .msv2 .mcb .msvt em.msv-rt{flex:none;font-style:normal;font-size:13px;font-weight:800;white-space:nowrap;color:var(--ink)}
 .msv-fin{display:flex;align-items:center;gap:8px;padding:2px 10px 10px}
 .msv-st{display:inline-flex;align-items:center;gap:5px;margin-right:auto;font-size:13px;font-weight:800;white-space:nowrap}
 .msv-cn{font-style:normal;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;padding:3px 8px;border-radius:8px;border:1px solid var(--line)}
@@ -3347,7 +3351,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.351</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.352</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4199,7 +4203,7 @@ function navBadges(){
  const ST=[['A_FAIRE','À faire','#6B7A99'],['EN_COURS','En cours','#2F6FDE'],['BLOQUE','Bloqué','#E5484D'],['TERMINE','Réponse reçue','#2fb36b']];
  // v4.350 : une colonne par personne ; dans la colonne : à faire, en cours, bloqué, réponse reçue, puis la priorité choisie en glissant
  // v4.351 : une icône par étape ; ordre logique À faire → En cours → Réponse reçue (Bloqué à part)
- const STI={A_FAIRE:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',EN_COURS:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',TERMINE:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',BLOQUE:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>'};
+ const STI={A_FAIRE:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',EN_COURS:'<circle cx="4.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19.5" cy="12" r="1.2"/>',TERMINE:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',BLOQUE:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>'};
  const sti=k=>ic(STI[k]||STI.A_FAIRE),FLOW=['A_FAIRE','EN_COURS','TERMINE','BLOQUE'],SUITE={A_FAIRE:'EN_COURS',EN_COURS:'TERMINE',BLOQUE:'EN_COURS'};
  const qui=i=>(i.destinataires||[]).map(pfirst).concat(i.libres||[]).filter(Boolean);
  const ORD={A_FAIRE:0,EN_COURS:1,BLOQUE:2,TERMINE:3},COLS=[{k:'robert',nom:'Robert'},{k:'jana',nom:'Jana'},{k:'mika',nom:'Mika'}];
@@ -4246,7 +4250,7 @@ function navBadges(){
  // bouton en bas à droite : étape suivante, puis « Archiver » une fois la réponse reçue
  function bouton(i){
   if(i.archive||String(i.id).startsWith('tmp_'))return '';
-  if(i.reporte&&!done(i))return canStep(i)?'<button type="button" class="svb-next" data-rep="1" style="--nc:'+RPC[2]+'" title="Revenir au tableau">'+sti('EN_COURS')+'<span>Reprendre</span></button>':'';
+  if(i.reporte&&!done(i))return canStep(i)?'<button type="button" class="svb-next" data-rep="1" style="--nc:'+RPC[2]+'" title="Revenir au tableau">'+ic('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>')+'<span>Reprendre</span></button>':'';
   if(done(i))return canArch(i)?`<button type="button" class="svb-next" data-arch="1" style="--nc:#8b93a7" title="Archiver ce dossier">${IC.archive}<span>Archiver</span></button>`:'';
   const n=SUITE[i.etat];if(!n||!canStep(i))return '';const t=stl(n);
   return `<button type="button" class="svb-next" data-next="${n}" style="--nc:${t[2]}" title="Passer à « ${t[1]} »" aria-label="Passer à l'étape ${t[1]}">${sti(n)}<span>${t[1]}</span><i aria-hidden="true">›</i></button>`}
@@ -4260,7 +4264,7 @@ function navBadges(){
    +(i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:'')
    +(i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:'');
   const cpt=c?`<div class="svb-cn c-${c.c}" title="Réponse Spark : ${c.r>0?dur(c.r)+' restantes':'délai de 4 h dépassé'}${c.run?'':' (en pause)'}"><b>${c.t}</b>${c.run?'':IC.pz}</div>`:'';
-  return `<article class="svb-c${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="svb-bande" title="${e(st[1])}">${sti(i.etat)}</span><div class="svb-r1">${bulle}<b class="svb-t">${e(tit)}</b>${route}</div><div class="svb-r2"><div class="svb-m">${meta}</div><div class="svb-fin">${cpt}${bouton(i)}</div></div></article>`}
+  return `<article class="svb-c${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="svb-bande" title="${e(st[1])}">${sti(i.etat)}</span><div class="svb-r1"><b class="svb-t" title="${e(tit)}">${e(tit)}</b>${route}</div><div class="svb-r2"><div class="svb-g">${meta?`<div class="svb-m">${meta}</div>`:''}${bulle}</div><div class="svb-fin">${cpt}${bouton(i)}</div></div></article>`}
  async function archiver(i){if(await ask('Archiver ?','« '+titre(i)+' » quitte le tableau et passe dans les archives.','Archiver'))await retirer(i,'arch','suivi_archive')}
  // v4.326 : qui a fait la dernière action (modification, étape, prise en charge, report, commentaire…)
  const LAST=[['modifie_le','modifie_par','Modification'],['etat_le','etat_par','Étape'],['prise_le','prise_par','Prise en charge'],['reporte_le','reporte_par','Remis à demain'],['compteur_le','compteur_par','Compteur'],['archive_le','archive_par','Archivage'],['valide_le','valide_par','Validation'],['cree_le','cree_par','Création']];
@@ -8107,7 +8111,7 @@ const MOB_IC = {
   qr: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2"/><path d="M21 15v.01"/><path d="M15 21h2"/><path d="M21 19v2"/><path d="M12 3v6"/><path d="M12 13v2"/><path d="M3 12h2"/><path d="M12 21v-4"/><path d="M17 12h4"/>',
   flash: '<path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><path d="M6 6h12"/><path d="M12 12v.01"/>',
   img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
-  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', ban: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>', list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', dots: '<circle cx="4.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19.5" cy="12" r="1.2"/>', ban: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>', list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
   bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>', dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   live: '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>', back: '<path d="M15 5l-7 7 7 7"/>',
@@ -8656,7 +8660,7 @@ function mobBack() {
 }
 // ---------- Suivi Spark (mobile), fiche, formulaire Spark
 Object.assign(MOB_IC, { suivi: '<path d="M3 12h4l3-8 4 16 3-8h4"/>' });
-const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'ban'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'refresh'], ['TERMINE', 'Réponse reçue', 'Réponse reçue', '#2fb36b', 'check']];
+const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'ban'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'dots'], ['TERMINE', 'Réponse reçue', 'Réponse reçue', '#2fb36b', 'check']];
 async function mobSuiviLoad() {
   if (!ME.rights.SUIVI || MOB.svBusy) return; MOB.svBusy = true;
   try { if (window.svApi) { await svApi.load(); MOB.sv = svApi.items().slice(); } else { const r = await api('suivi_list', { archives: false }); MOB.sv = ((r && r.items) || []).slice(); } } catch (e) {}
@@ -8682,8 +8686,8 @@ function mobSvCard(i) {
     else if (t && mobSvCan(i)) act = '<button class="msv-next" style="--nc:' + t[3] + '" data-a="svset" data-c="' + nx + '" data-id="' + esc(i.id) + '" aria-label="Passer à l\'étape ' + esc(t[2]) + '">' + mi(t[4], 16) + '<span>' + esc(t[2]) + '</span><i>›</i></button>';
   }
   const cpt = c ? '<em class="msv-cn c-' + c.c + '">' + esc(c.t) + '</em>' : '';
-  const haut = d.length || rt ? '<span class="msv-r1">' + (d.length ? '<i class="msv-who">' + esc(d[0]) + (d.length > 1 ? ' +' + (d.length - 1) : '') + '</i>' : '') + (rt ? '<em class="msv-rt">' + esc(rt) + '</em>' : '') + '</span>' : '';
-  return '<div class="mc msv2' + (c && c.c === 'r' ? ' mlate' : c && c.c === 'o' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '">' + haut + '<span class="msvt"><b>' + esc(tit) + '</b></span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '</button><div class="msv-fin"><span class="msv-st" style="color:' + st[3] + '">' + mi(st[4], 15) + esc(st[2]) + '</span>' + av + cpt + act + '</div></div>';
+  const qui_ = d.length ? '<i class="msv-who">' + esc(d[0]) + (d.length > 1 ? ' +' + (d.length - 1) : '') + '</i>' : '';
+  return '<div class="mc msv2' + (c && c.c === 'r' ? ' mlate' : c && c.c === 'o' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + (rt ? '<em class="msv-rt">' + esc(rt) + '</em>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '</button><div class="msv-fin">' + qui_ + '<span class="msv-st" style="color:' + st[3] + '" aria-label="' + esc(st[2]) + '">' + mi(st[4], qui_ ? 18 : 15) + (qui_ ? '' : esc(st[2])) + '</span>' + av + cpt + act + '</div></div>';
 }
 function mobSuivi() {
   const items = (MOB.sv || []).filter(i => !i.archive);
