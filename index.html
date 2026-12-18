@@ -2691,7 +2691,14 @@ body:has(#login:not(.hide)) #busy .lgx{display:flex}
 #mob .mh .hlpb.mob:active{background:rgba(255,255,255,.14)}
 #mob .mh:not(.mhc) .mhn{margin-right:0}
 /* PC : Messagerie sous la photo de profil, enveloppe retirée du bandeau, logo retiré du bandeau bas */
-html body header #bMsg{display:none!important}
+html body header #bMsg:not(:has(.badge)){display:none!important}
+/* v4.365 : enveloppe des messages non lus (tous les styles), petite secousse toutes les 4 s */
+@keyframes wMsgShk{0%,75%,100%{transform:none}78%{transform:rotate(-14deg)}81%{transform:rotate(12deg)}84%{transform:rotate(-10deg)}87%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}93%{transform:none}}
+html body header #bMsg:has(.badge) svg,#mob .mh .mhm svg{animation:wMsgShk 4s ease-in-out infinite;transform-origin:50% 20%}
+#mob .mh .mhm{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;margin-left:auto;border:0;background:transparent;color:inherit;padding:0}
+#mob .mh .mhm+.hlpb.mob,#mob .mh .mhm~.hlpb.mob{margin-left:0}
+#mob .mh .mhm .badge{top:3px;right:1px}
+@media (prefers-reduced-motion:reduce){html body header #bMsg:has(.badge) svg,#mob .mh .mhm svg{animation:none}}
 #foot .fl > .wlg{display:none!important}
 .meb{position:relative}
 .mebn{position:absolute;top:-3px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ff8a1f;color:#fff;font:700 12px/19px var(--body);text-align:center;box-shadow:0 0 0 2px #2a2d33;pointer-events:none}
@@ -3590,7 +3597,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.364</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.365</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -6907,6 +6914,7 @@ function mmRight(bottom, soft){
     const ml = $('#mList'), atEnd = ml.scrollHeight - ml.scrollTop - ml.clientHeight < 60;
     MSG.lsig = lsig; ml.innerHTML = mmMsgs(list); if (atEnd) ml.scrollTop = ml.scrollHeight; mmDelState(); return;
   }
+  if (soft && MSG.dk === nk && v === 'new' && $('#mText')) return;   // v4.365 : on garde le formulaire en cours (et le curseur)
   if (nk !== MSG.dk) { MSG.dk = nk; MSG.draft = MSG.drafts[nk] || ''; }
   MSG.lsig = lsig; $('#msgp').classList.toggle('th', v !== 'list');
   const closeB = `<button class="ico sm mcl" aria-label="Fermer" title="Fermer">${IC.close}</button>`;
@@ -11361,6 +11369,39 @@ async function actRecView(box) {
     W.textContent = T.split('').map((c, i) => i < k ? c : LT[Math.random() * LT.length | 0]).join('');
     box.classList.toggle('scr', scr); if (St) { const t = scr ? 'Connexion sécurisée…' : 'Canal chiffré établi'; if (St.textContent !== t) St.textContent = t; }
   }, 90);
+})();
+
+// ===== v4.365 : enveloppe des messages non lus dans le bandeau mobile =====
+function mobMsgSync(){
+  const h = document.querySelector('#mob .mh'); if (!h) return;
+  const n = (typeof NOT !== 'undefined' && NOT.msgs) || 0; let b = h.querySelector('.mhm');
+  if (!n) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('button'); b.className = 'mhm'; b.dataset.a = 'msgs'; b.setAttribute('aria-label', 'Messages non lus'); b.innerHTML = IC.mail; h.insertBefore(b, h.querySelector('.hlpb.mob') || h.querySelector('.mhp')); }
+  setBadge(b, n);
+}
+{ const _db2 = drawBadges; drawBadges = function () { const r = _db2.apply(this, arguments); try { mobMsgSync(); } catch (e) {} return r; }; }
+{ const _mr = mobRender; mobRender = function () { const r = _mr.apply(this, arguments); try { mobMsgSync(); } catch (e) {} return r; }; }
+// ===== v4.365 : on ne perd plus le curseur quand une page se redessine pendant qu'on écrit =====
+// Si le champ où l'on écrit est remplacé (rafraîchissement automatique), on remet le curseur dans le nouveau champ du même id,
+// au même endroit, avec le texte tapé s'il a été perdu.
+(function(){
+  const ok = e => e && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && /^(text|search|email|tel|url|number|password|)$/.test(e.type || ''))) && e.id;
+  let F = null;
+  const save = e => { if (ok(e)) F = {el: e, id: e.id, v: e.value, s: e.selectionStart, en: e.selectionEnd}; };
+  document.addEventListener('focusin', e => save(e.target), true);
+  document.addEventListener('input', e => { if (F && e.target === F.el) save(e.target); }, true);
+  document.addEventListener('selectionchange', () => { const a = document.activeElement; if (F && a === F.el) { F.s = a.selectionStart; F.en = a.selectionEnd; } });
+  document.addEventListener('focusout', e => { if (F && e.target === F.el && e.relatedTarget) F = null; }, true);   // l'utilisateur est allé ailleurs
+  new MutationObserver(() => {
+    if (!F || F.el.isConnected) return;
+    if (!F.gone) F.gone = Date.now(); else if (Date.now() - F.gone > 1500) { F = null; return; }   // seulement juste après le remplacement (pas à la prochaine ouverture d'une fenêtre)
+    const a = document.activeElement; if (a && a !== document.body && a !== document.documentElement) { F = null; return; }
+    const n = document.getElementById(F.id); if (!ok(n) || n.disabled || n.readOnly || !n.getClientRects().length) return;
+    if (n.value === '' && F.v) { n.value = F.v; n.dispatchEvent(new Event('input', {bubbles: true})); }
+    const s0 = F.s, e0 = F.en;   // à lire avant focus() : focusin remplace F
+    try { n.focus({preventScroll: true}); n.setSelectionRange(s0, e0); } catch (e) {}
+    save(n);
+  }).observe(document.body, {childList: true, subtree: true});
 })();
 </script>
 <script>
