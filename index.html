@@ -3603,7 +3603,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.367</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.368</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -9966,7 +9966,10 @@ function openAbsMine(id, d){
     <div class="erow"><label class="etm">Période<select id="abP"><option value="j">Journée</option><option value="am"${a && !b ? ' selected' : ''}>Matin</option><option value="pm"${b && !a ? ' selected' : ''}>Après-midi</option></select></label></div>
     <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px">${pend ? absPdfBtn(p, d) + '<button class="s dng warn" id="abDel">Supprimer</button>' : ''}<button class="p" id="abS">${pend ? 'Modifier' : 'Envoyer la demande'}</button></div>`;
   $('#abX').onclick = closeAbs; absPdfBind(p, d);
-  const send = async pl => { try { await wait(() => api('abs_request', pl), true); closeAbs(); await absReload(); toast('Enregistré'); } catch (e) { toast(e.message); } };
+  const send = pl => absSendBg('abs_request', pl, pl.dates ? 'Demande envoyée' : 'Demande retirée', () => absLocal(id, j => {
+    (pl.annuler || []).forEach(k => { const c = j[k]; if (!c) return; if (c[0] === '??') c[0] = ''; if (c[1] === '??') c[1] = ''; if (!c[0] && !c[1] && !c[2] && !Number(c[3])) delete j[k]; });
+    (pl.dates || []).forEach(k => { const c = j[k] ? j[k].slice() : ['', '', '', 0]; if (pl.per !== 'pm') c[0] = '??'; if (pl.per !== 'am') c[1] = '??'; j[k] = c; });
+  }));
   if ($('#abDel')) $('#abDel').onclick = () => send({id, annuler: bl});
   $('#abS').onclick = () => {
     const d1 = $('#abD1').value, d2 = $('#abD2').value || d1; if (!d1) return toast('Choisis une date');
@@ -9975,6 +9978,12 @@ function openAbsMine(id, d){
     send({id, dates, per: $('#abP').value, annuler: pend ? bl : []});
   };
   $('#mAbs').classList.add('on');
+}
+// v4.368 : demandes d'absence affichées tout de suite, envoi en fond
+function absLocal(id, fn){ const pp = (ABS.rows || []).find(x => String(x.id) === String(id)); if (!pp) return; const j = absJ(pp); try { fn(j); } catch (e) {} pp.jours = JSON.stringify(j); }
+function absSendBg(action, pl, msg, local){
+  if (local) local(); closeAbs(); try { absDraw(); } catch (e) {} toast(msg || 'Enregistré');
+  enqueue(() => api(action, pl), () => absReload().catch(() => {})).then(() => { if (!pending) absReload().catch(() => {}); });
 }
 function openAbsView(id, d){
   const p = (ABS.rows || []).find(x => String(x.id) === String(id)); if (!p) return;
@@ -9987,7 +9996,7 @@ function openAbsView(id, d){
     ${absPAdm(id) ? '<div class="esec"><h4>Fichiers</h4><div id="abF"><div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div></div></div>' : ''}
     ${c[5] === 's' ? '<p class="m">Suppression demandée, en attente de validation par un admin.</p>' : ''}<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px">${absPdfBtn(p, d)}${p._me && (a || b) && c[5] !== 's' ? '<button class="s dng warn" id="abDel">Supprimer</button>' : ''}</div>`;
   $('#abX').onclick = closeAbs; absPdfBind(p, d);
-  if ($('#abDel')) $('#abDel').onclick = async () => { try { await wait(() => api('abs_request', {id, annuler: absBlock(p, d)}), true); closeAbs(); await absReload(); toast('Demande de suppression envoyée'); } catch (e) { toast(e.message); } }; $('#mAbs').classList.add('on'); if (absPAdm(id)) absFiles(id, d, false);
+  if ($('#abDel')) $('#abDel').onclick = () => { const bl = absBlock(p, d); absSendBg('abs_request', {id, annuler: bl}, 'Demande de suppression envoyée', () => absLocal(id, j => bl.forEach(k => { if (j[k]) { j[k] = j[k].slice(); j[k][5] = 's'; } }))); }; $('#mAbs').classList.add('on'); if (absPAdm(id)) absFiles(id, d, false);
 }
 function openAbsEdit(id, d){
   const p = (ABS.rows || []).find(x => String(x.id) === String(id)); if (!p) return;
@@ -10004,7 +10013,7 @@ function openAbsEdit(id, d){
     <div class="esec"><h4>Fichiers · ${esc(absDate(d))}</h4><div id="abF"><div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div></div></div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">${absPdfBtn(p, d)}<button class="s" id="abCl">Fermer</button><button class="p" id="abS">Enregistrer</button></div>`;
   $('#abX').onclick = closeAbs; $('#abCl').onclick = closeAbs; absPdfBind(p, d);
-  [['#abOui', true], ['#abNon', false]].forEach(([sel, ok]) => { if ($(sel)) $(sel).onclick = async () => { try { await wait(() => api('abs_delete_resolve', {id, dates: bl, ok}), true); closeAbs(); await absReload(); toast('Enregistré'); } catch (e) { toast(e.message); } }; });
+  [['#abOui', true], ['#abNon', false]].forEach(([sel, ok]) => { if ($(sel)) $(sel).onclick = () => absSendBg('abs_delete_resolve', {id, dates: bl, ok}, ok ? 'Suppression validée' : 'Suppression refusée', () => absLocal(id, j => bl.forEach(k => { if (!j[k]) return; if (ok) delete j[k]; else { j[k] = j[k].slice(); j[k][5] = ''; } }))); });
   $('#abCodes').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; ABS.ed.code = b.dataset.c; $('#abCodes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
   $('#abS').onclick = async () => {
     const d1 = $('#abD1').value, d2 = $('#abD2').value || d1; if (!d1) return toast('Choisis une date');
@@ -11118,8 +11127,9 @@ async function actSetState(a, stt, after) {
   let cl = a.cloture || '';
   if (stt === 'CLOTUREE') { const r = await actAskClose(cl); if (r === null) return; cl = r; }
   const data = Object.assign({}, a, { statut: stt, cloture: cl });
-  try { await wait(() => api('act_save', { data: data })); Object.assign(a, { statut: stt, cloture: cl, modifie_le: new Date().toISOString() }); if (stt === 'CLOTUREE' && !a.cloture_le) a.cloture_le = a.modifie_le; toast('Action « ' + ACT_ST[stt][0] + ' »'); if (after) after(); actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); }
-  catch (e) { toast(e.message); }
+  const old = { statut: a.statut, cloture: a.cloture, modifie_le: a.modifie_le, cloture_le: a.cloture_le };   // v4.368 : affiché tout de suite, envoyé en fond
+  Object.assign(a, { statut: stt, cloture: cl, modifie_le: new Date().toISOString() }); if (stt === 'CLOTUREE' && !a.cloture_le) a.cloture_le = a.modifie_le; toast('Action « ' + ACT_ST[stt][0] + ' »'); if (after) after(); actSumDraw();
+  enqueue(() => api('act_save', { data: data }), () => { Object.assign(a, old); if (after) after(); actSumDraw(); }).then(() => { if (!pending) actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); });
 }
 async function actMount(box, openId) {
   if (!actOk()) { box.innerHTML = '<p class="mpb">Réservé à l’administrateur.</p>'; return; }
@@ -11284,7 +11294,8 @@ function actEdit(id, after) {
     };
     const del = ov.querySelector('#aeDel'); if (del) del.onclick = async () => {
       if (!del.dataset.sure) { del.dataset.sure = '1'; del.innerHTML = IC.trash + 'Confirmer la suppression'; setTimeout(() => { if (del.isConnected) { delete del.dataset.sure; del.innerHTML = IC.trash + 'Supprimer'; } }, 3000); return; }
-      try { await wait(() => api('act_del', { id: a.id })); ACT.items = ACT.items.filter(x => x.id !== a.id); dirty = false; close(true); toast('Action supprimée'); if (after) after(); actSumDraw(); } catch (e) { try { console.error('act_del', e); } catch (x) {} if (del.isConnected) { delete del.dataset.sure; del.innerHTML = IC.trash + 'Supprimer'; } toast('Suppression impossible : ' + (e && e.message ? e.message : 'le serveur n’a pas répondu')); }
+      { const gone = a, at = ACT.items.indexOf(a); ACT.items = ACT.items.filter(x => x.id !== a.id); dirty = false; close(true); toast('Action supprimée'); if (after) after(); actSumDraw();   // v4.368 : retirée tout de suite, supprimée en fond
+        enqueue(() => api('act_del', { id: gone.id }), () => { if (!ACT.items.includes(gone)) ACT.items.splice(Math.max(0, at), 0, gone); if (after) after(); actSumDraw(); }); }
     };
   };
   draw(); ov.classList.add('on'); document.addEventListener('keydown', esc2);
