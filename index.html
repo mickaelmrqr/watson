@@ -3571,6 +3571,8 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono],:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] *{scrollbar-color:var(--bd2) transparent}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] ::-webkit-scrollbar-thumb{background:var(--bd2)!important;border-radius:6px}
 /* fin v4.362 */
+/* v4.363 : cadre léger autour du corps des pages (PC) */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main .pg{border:1px solid var(--line)!important;border-radius:8px!important}
 
 </style>
 </head>
@@ -3588,7 +3590,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.362</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.363</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -5582,7 +5584,7 @@ function cardSec(r){
     <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
 }
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
-const stLabR = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? 'En cours par ' + who(r.etape_par) : (isAwb(cur) && r.etape === 'EN_ATTENTE' && r.etape_par ? 'Mis en attente par ' + who(r.etape_par) : stLabel(r.etape, cur, cur === 'PPWK' ? r.categorie_id : ''));
+const stLabR = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? (cur === 'AWB' ? 'En cours' : 'En cours par ' + who(r.etape_par)) : (isAwb(cur) && r.etape === 'EN_ATTENTE' && r.etape_par ? 'Mis en attente par ' + who(r.etape_par) : stLabel(r.etape, cur, cur === 'PPWK' ? r.categorie_id : ''));
 const ecCls = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? (String(r.etape_par).toLowerCase() === ME.email ? ' ec-me' : ' ec-ot') : '';
 const clh = (r, cl) => { const p = 'En cours par '; if (ecCls(r) === ' ec-me' && String(cl).indexOf(p) === 0) return esc(p) + '<b class="ecn">' + esc(String(cl).slice(p.length)) + '</b>'; return esc(cl); };
 const waitB = r => r.suppr_par ? `<span class="bb wait" title="Le créateur doit valider la suppression">${IC.trash}En attente de suppression</span>` : '';
