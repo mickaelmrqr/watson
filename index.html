@@ -2695,6 +2695,7 @@ html body header #bMsg:not(:has(.badge)){display:none!important}
 /* v4.366 : nombre d'envois en attente sur le bouton « Recharger » */
 header #bRef{position:relative}
 header #bRef .sqn{position:absolute;right:-5px;bottom:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--blue,#2f6fde);color:#fff;font:700 10.5px/17px var(--disp,system-ui);text-align:center;pointer-events:none;box-shadow:0 0 0 2px var(--bg);animation:wSqn .25s ease-out}
+header #bRef .sqn.off{background:#e5484d!important;color:#fff!important}
 html[data-sx=mono] header #bRef .sqn{background:var(--ac);color:var(--panel)}
 @keyframes wSqn{from{transform:scale(.4);opacity:0}}
 /* v4.365 : enveloppe des messages non lus (tous les styles), petite secousse toutes les 4 s */
@@ -3602,7 +3603,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.366</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.367</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3885,10 +3886,21 @@ const parSum = p => Object.keys(p || {}).map(k => { const v = p[k]; return typeo
 let WSEQ = 0, WFLY = 0;
 const API_W = /(_(add|set|save|del|delete|create|update|archive|unarchive|purge|import|sync|order|request|resolve|state|report|send|contact|main|spark)$)|^(save|step|archive|unarchive)$/;
 const API_R = /^(batch|list|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
+// v4.367 : un envoi qui échoue à cause du réseau (coupure, Wi-Fi, serveur Google indisponible) n'est plus perdu :
+// il est retenté tout seul (dès que le réseau revient, sinon de plus en plus espacé), et la pastille du bouton Recharger le montre
+let NETW = false;
+const netErr = e => !!e && (e.name === 'TypeError' || e.name === 'SyntaxError' || /Failed to fetch|NetworkError|Load failed|network/i.test(e.message || ''));
+const netPause = n => new Promise(ok => { const ms = Math.min(30000, 2000 * Math.pow(2, Math.min(n, 4))); let t = 0; const go = () => { clearTimeout(t); removeEventListener('online', go); ok(); }; addEventListener('online', go); t = setTimeout(go, navigator.onLine === false ? 60000 : ms); });
+async function apiNet(action, p){
+  for (let n = 0; ; n++) {
+    try { const d = await apiRaw(action, p); if (NETW) { NETW = false; try { setSync(); } catch (e) {} } return d; }
+    catch (e) { if (!netErr(e) || n >= 40) { if (NETW) { NETW = false; try { setSync(); } catch (_) {} } throw e; } NETW = true; try { setSync(); } catch (_) {} await netPause(n); }
+  }
+}
 async function api(action, p = {}) {
   if (action === 'profile_set' && p.data && p.data.prefs && window.tdlGuard) await window.tdlGuard(p.data.prefs);
   if (API_W.test(action)) { // un envoi de fichier, long, ne fait pas patienter les listes
-    const f = /(file|cvt)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f; try { return await apiRaw(action, p); } finally { WSEQ++; WFLY -= f; } }
+    const f = /(file|cvt)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f; try { return await apiNet(action, p); } finally { WSEQ++; WFLY -= f; } }
   if (!API_R.test(action)) { const d = await apiRaw(action, p); if (action === 'me') todoMask(d); return d; }
   for (let n = 0; ; n++) {
     const seq = WSEQ, busy = WFLY > 0, data = await apiRaw(action, p);
@@ -4181,6 +4193,7 @@ function bootApp(m, snap){
   envInit();
   const mods = Object.keys(MODS).filter(x => ME.rights[x]);
   if (snap) [...mods, 'LIBRARY', 'ENTREPRISES', 'DOCUMENTS'].forEach(x => { const c = LC.get(listKey(x)); if (c && ME.rights[x] && !cache[x]) cache[x] = lcClone(c.d); });
+  if (snap) mods.forEach(x => { const c = LC.get('list|' + skey({module: x, archives: true})); if (c && !cache[x + '_a']) cache[x + '_a'] = lcClone(c.d); });   // v4.367 : archives de la dernière fois
   if (snap && ME.rights.ABSENCES && !ABS.rows) { const r = window.lcPeek('abs_list', {}), g = window.lcPeek('grp_mine', {}); if (r && g) { ABS.rows = r; ABS.g = g; ABS.t = 0; } } // planning affiché tout de suite, puis rechargé
   buildNav();
   applyDisplay(); setSync(); (() => { let b = null; try { b = JSON.parse(sessionStorage.getItem('wback') || 'null'); sessionStorage.removeItem('wback'); } catch (e) {} if (b && b.m && (b.m === '_home' || b.m === 'MYTODO' || ME.rights[b.m] || PGS[b.m])) { showArch = !!b.a; openMod(b.m); } else openMod('_home'); })();
@@ -11401,9 +11414,10 @@ function mobMsgSync(){
 // ===== v4.366 : nombre d'envois en attente, à côté du bouton « Recharger » =====
 { const _ss = setSync; setSync = function () { const r = _ss.apply(this, arguments); try {
   const b = document.getElementById('bRef'); if (b) { let q = b.querySelector('.sqn'); const n = typeof pending === 'number' ? pending : 0;
-    if (n > 0) { if (!q) { q = document.createElement('span'); q.className = 'sqn'; b.appendChild(q); } q.textContent = n > 99 ? '99+' : n; b.title = n + (n > 1 ? ' envois' : ' envoi') + ' en attente…'; }
+    if (n > 0) { if (!q) { q = document.createElement('span'); q.className = 'sqn'; b.appendChild(q); } q.textContent = n > 99 ? '99+' : n; q.classList.toggle('off', NETW); b.title = n + (n > 1 ? ' envois' : ' envoi') + ' en attente' + (NETW ? ' : pas de réseau, envoi dès qu’il revient' : '…'); }
     else if (q) q.remove(); }
   } catch (e) {} return r; }; }
+addEventListener('beforeunload', e => { if (typeof pending === 'number' && pending > 0) { e.preventDefault(); e.returnValue = ''; } });   // v4.367 : envois pas encore partis
 // ===== v4.365 : on ne perd plus le curseur quand une page se redessine pendant qu'on écrit =====
 // Si le champ où l'on écrit est remplacé (rafraîchissement automatique), on remet le curseur dans le nouveau champ du même id,
 // au même endroit, avec le texte tapé s'il a été perdu.
@@ -11420,7 +11434,8 @@ function mobMsgSync(){
     if (!F.gone) F.gone = Date.now(); else if (Date.now() - F.gone > 1500) { F = null; return; }   // seulement juste après le remplacement (pas à la prochaine ouverture d'une fenêtre)
     const a = document.activeElement; if (a && a !== document.body && a !== document.documentElement) { F = null; return; }
     const n = document.getElementById(F.id); if (!ok(n) || n.disabled || n.readOnly || !n.getClientRects().length) return;
-    if (n.value === '' && F.v) { n.value = F.v; n.dispatchEvent(new Event('input', {bubbles: true})); }
+    const v0 = F.el.value;   // valeur du champ au moment où il a été remplacé (vide si l'appli l'a vidé, ex. message envoyé)
+    if (n.value === '' && v0) { n.value = v0; n.dispatchEvent(new Event('input', {bubbles: true})); }
     const s0 = F.s, e0 = F.en;   // à lire avant focus() : focusin remplace F
     try { n.focus({preventScroll: true}); n.setSelectionRange(s0, e0); } catch (e) {}
     save(n);
