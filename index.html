@@ -2692,6 +2692,11 @@ body:has(#login:not(.hide)) #busy .lgx{display:flex}
 #mob .mh:not(.mhc) .mhn{margin-right:0}
 /* PC : Messagerie sous la photo de profil, enveloppe retirée du bandeau, logo retiré du bandeau bas */
 html body header #bMsg:not(:has(.badge)){display:none!important}
+/* v4.366 : nombre d'envois en attente sur le bouton « Recharger » */
+header #bRef{position:relative}
+header #bRef .sqn{position:absolute;right:-5px;bottom:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--blue,#2f6fde);color:#fff;font:700 10.5px/17px var(--disp,system-ui);text-align:center;pointer-events:none;box-shadow:0 0 0 2px var(--bg);animation:wSqn .25s ease-out}
+html[data-sx=mono] header #bRef .sqn{background:var(--ac);color:var(--panel)}
+@keyframes wSqn{from{transform:scale(.4);opacity:0}}
 /* v4.365 : enveloppe des messages non lus (tous les styles), petite secousse toutes les 4 s */
 @keyframes wMsgShk{0%,75%,100%{transform:none}78%{transform:rotate(-14deg)}81%{transform:rotate(12deg)}84%{transform:rotate(-10deg)}87%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}93%{transform:none}}
 html body header #bMsg:has(.badge) svg,#mob .mh .mhm svg{animation:wMsgShk 4s ease-in-out infinite;transform-origin:50% 20%}
@@ -3597,7 +3602,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.365</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.366</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4911,6 +4916,16 @@ async function tdFetch(m, view){
   cache[k] = fresh;
   if (cur === m && key() === k) { rows = fresh; relinkDet(); }
 }
+// v4.366 : préchargement des archives en arrière-plan (une fois par module, puis toutes les 10 min au plus)
+const ARW = {};
+function archWarm(ms){
+  const go = () => (ms || []).forEach(m => {
+    if (!m || !MODS[m] || (ARW[m] && Date.now() - ARW[m] < 600000)) return;
+    ARW[m] = Date.now();
+    api('list', {module: m, archives: true}).then(d => { if (pending > 0 && cache[m + '_a']) return; if (Array.isArray(d) || (d && !d._same)) cache[m + '_a'] = d; }).catch(() => { delete ARW[m]; });
+  });
+  setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, {timeout: 4000}) : go()), 1500);
+}
 async function todoRefresh(quiet){
   const v = tdView; tdAt = Date.now();
   // pages AWB / HP / DOM / Spark : les autres types sont aussi relus pour les pastilles du menu
@@ -4943,6 +4958,7 @@ async function renderTodo(want){
   const all = todoRefresh();
   if (need) { try { await tdFetch(f, tdView); } catch (e) { toast(e.message); } rows = cache[key()] || []; tdDraw(); }
   else if (f) rows = cache[key()] || [];
+  archWarm(tdMods());   // v4.366 : les archives de la page sont chargées en fond, le clic sur « Voir les archives » est immédiat
   return need ? undefined : void all;
 }
 // PPWK : glisser un dossier d'une colonne (type) à une autre
@@ -5268,8 +5284,9 @@ async function renderLsrPage(want){
   lsrPage = true;
   const m = want === 'CCTV' && ME.rights.CCTV ? 'CCTV' : 'SECURITY', seq = ++secSeq;
   focusMod(m);
-  if (!cache[key()]) { try { cache[key()] = await wait(() => api('list', {module: m, archives: showArch})); } catch (e) { return toast(e.message); } }
+  if (!cache[key()]) { $('#main').innerHTML = skx('page', (m === 'CCTV' ? 'CCTV' : 'SCMS') + (showArch ? ' · Archives' : ''), m, 6); try { cache[key()] = await api('list', {module: m, archives: showArch}); } catch (e) { return toast(e.message); } }   // v4.366 : squelette animé au lieu de l'attente
   if (!lsrPage || seq !== secSeq) return;
+  archWarm([m]);
   focusMod(m);
   const canNew = ['ecriture', 'admin'].includes(ME.rights[m]) && (m !== 'CCTV' || cctvDem()) && !showArch;
   const color = '#ee4650', nv = m === 'CCTV' ? 'Demander une CCTV' : 'Nouveau';
@@ -11381,6 +11398,12 @@ function mobMsgSync(){
 }
 { const _db2 = drawBadges; drawBadges = function () { const r = _db2.apply(this, arguments); try { mobMsgSync(); } catch (e) {} return r; }; }
 { const _mr = mobRender; mobRender = function () { const r = _mr.apply(this, arguments); try { mobMsgSync(); } catch (e) {} return r; }; }
+// ===== v4.366 : nombre d'envois en attente, à côté du bouton « Recharger » =====
+{ const _ss = setSync; setSync = function () { const r = _ss.apply(this, arguments); try {
+  const b = document.getElementById('bRef'); if (b) { let q = b.querySelector('.sqn'); const n = typeof pending === 'number' ? pending : 0;
+    if (n > 0) { if (!q) { q = document.createElement('span'); q.className = 'sqn'; b.appendChild(q); } q.textContent = n > 99 ? '99+' : n; b.title = n + (n > 1 ? ' envois' : ' envoi') + ' en attente…'; }
+    else if (q) q.remove(); }
+  } catch (e) {} return r; }; }
 // ===== v4.365 : on ne perd plus le curseur quand une page se redessine pendant qu'on écrit =====
 // Si le champ où l'on écrit est remplacé (rafraîchissement automatique), on remet le curseur dans le nouveau champ du même id,
 // au même endroit, avec le texte tapé s'il a été perdu.
