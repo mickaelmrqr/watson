@@ -3433,6 +3433,145 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-leg i:nth-of-type(3){--c:var(--s-recv)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .svb-leg i:nth-of-type(4){--c:var(--s-block)!important}
 
+/* ===== v4.362 : Monochrome étendu à toutes les pages (PC + mobile) ===== */
+/* --- formes communes : coins plus petits, pas d'ombre --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.absb,.hbtns,.itxc,.drop,.dbf-act,.dbf-menu,.etab,.abt,.cbox,.ucard,.at,.spane,.gm,.tile,.utile,.kpi,.epu,.epc,section.card,.card.still){border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main :is(.absb,.hbtns,.itxc,.cbox,.ucard,.at,.spane,.epu,.dbf-act,.drop){border-color:var(--line)!important;background:transparent!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.sheet,.drawer,.mem,.sug,.toast,.acktip,.dbf-menu,.pop,.menu){border-radius:10px!important;box-shadow:0 12px 32px rgba(0,0,0,.28)!important;border-color:var(--line)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono][data-theme=light] :is(.sheet,.drawer,.mem,.sug,.toast,.acktip,.dbf-menu,.pop,.menu){box-shadow:0 12px 32px rgba(0,0,0,.10)!important}
+/* --- boutons --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.s,.p,button.go,.s.go,.dbf-mb){border-radius:6px!important;font-weight:500!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.s,.dbf-mb):not(.go):not(.p){border-color:var(--bd3)!important;background:transparent!important;color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.s,.dbf-mb):not(.go):not(.p):not(:disabled):hover{background:var(--hov2)!important;border-color:var(--bd2)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.p,.s.go,button.go:not(.stp)){background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.p,.s.go,button.go:not(.stp)):not(:disabled):hover{opacity:.88}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.p,.s.go,button.go:not(.stp)) svg{stroke:currentColor!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.ico,.cp,.hlpb){border-radius:6px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .hlpb{color:var(--mut)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .hlpb:hover{color:var(--ink)!important}
+/* --- onglets (pastilles compactes, actif en bleu pâle) --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.pgtab,.seg2>button,.vb){border-radius:6px!important;box-shadow:none!important;font-weight:500!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .pgtab{background:transparent!important;border-color:transparent!important;color:var(--mut)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .pgtab:hover{color:var(--ink)!important;background:var(--hov2)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.pgtab.on,.seg2>button.on,.vb.on){background:var(--ac-bg)!important;border-color:transparent!important;color:var(--ac)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.pgtab.on,.seg2>button.on,.vb.on) svg{stroke:var(--ac)!important;color:var(--ac)!important}
+/* filtres en pastilles (orange → bleu pâle) */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main button.on:not(.pgtab):not(.mod):not(.ico):not(.s){background:var(--ac-bg)!important;border-color:transparent!important;color:var(--ac)!important}
+/* --- champs --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:6px!important;border-color:var(--bd3)!important;background:transparent!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):focus{border-color:var(--ac)!important;outline:0!important;box-shadow:0 0 0 3px var(--ac-bg)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] select option{background:var(--panel);color:var(--ink)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(input[type=checkbox],input[type=radio]){accent-color:var(--ac)}
+/* --- pastilles / étiquettes colorées → contour neutre --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.ech,.rt,.rte,.chip,.tag,.pill,.bdg){background:transparent!important;border:1px solid var(--bd3)!important;color:var(--ink)!important;border-radius:4px!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .dbic{background:var(--hov2)!important;color:var(--ink)!important;border-radius:6px!important}
+/* --- tableaux --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main table{background:transparent!important;border-radius:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main :is(th){color:var(--mut)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main :is(td.tdy,th.tdy){background:var(--ac-bg)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #main th.tdy{color:var(--ac)!important}
+
+/* --- tableaux Todo / AWB / HP / PPWK / DOM / Spark à ouvrir / SCMS / CCTV : comme le Suivi Spark --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdp{gap:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdc{border:0!important;border-radius:0!important;background:transparent!important;padding:0 12px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdc+.tdc{border-left:1px solid var(--line)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdc.ov{outline:0!important;background:var(--ac-bg)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdch{padding:2px 2px 8px!important;font-size:14px!important;border:0!important;background:transparent!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdch b{font-weight:600!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdch small{color:var(--mut)!important;font-weight:500!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdl{gap:4px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card:not(.still):not(.lib){background:var(--raised)!important;border:1px solid transparent!important;border-radius:6px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card:not(.still):not(.lib):hover{background:var(--hov2)!important;border-color:var(--bd3)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card:not(.still):not(.lib):before,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card:not(.still):not(.lib):hover:before{width:2px!important;top:7px!important;bottom:7px!important;border-radius:2px!important;background:var(--rail,var(--s-todo))!important;animation:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.hascat{padding-left:34px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .rcat{width:30px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .rcat span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.st-go .rcat span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.st-ok .rcat span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.ec-me .rcat span,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .rcat span b.ecn{color:var(--rail,var(--mut))!important;opacity:1!important;font-weight:600!important;text-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.st-go{--rail:var(--s-prog)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.st-ok{--rail:var(--s-recv)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.st-wait{--rail:var(--s-todo)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.al-late:not(.still):not(.lib),:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.al-late:not(.still):not(.lib):hover{--rail:var(--late)!important;border-color:var(--late)!important;background:color-mix(in srgb,var(--late) 8%,var(--raised))!important;animation:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.al-warn:not(.still):not(.lib),:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.al-warn:not(.still):not(.lib):hover{--rail:var(--warn)!important;border-color:color-mix(in srgb,var(--warn) 60%,transparent)!important;animation:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .name{font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card a.ref{color:var(--ac)!important;font-weight:500!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .bub{background:transparent!important;border:1px solid var(--bd3)!important;color:var(--ink)!important;border-radius:6px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .act button.go.stp{border-radius:6px!important;border:1px solid var(--bd3)!important;background:transparent!important;color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .act button.go.stp:hover{background:var(--hov2)!important;border-color:var(--bd2)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card .act button.go.stp svg{stroke:currentColor!important;color:currentColor!important}
+
+/* --- Todo List et RoadMap (.rmg) : colonnes à plat, cases grises, libellé de l'étape en couleur --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmg{gap:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmc{border:0!important;border-radius:0!important;background:transparent!important;padding:0 12px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmc+.rmc{border-left:1px solid var(--line)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmh{font-size:14px!important;font-weight:600!important;padding:2px 2px 8px!important;background:transparent!important;border:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmls{gap:4px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmi{background:var(--raised)!important;border:1px solid transparent!important;border-radius:6px!important;box-shadow:inset 2px 0 0 rgb(var(--rc,138,148,166))!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmi:hover{background:var(--hov2)!important;border-color:var(--bd3)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .rmi:before{background:transparent!important;color:rgb(var(--rc,138,148,166))!important;font-weight:600!important;opacity:1!important}
+/* --- Bibliothèque --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.lib{background:var(--raised)!important;border:1px solid transparent!important;border-radius:6px!important;padding-left:14px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.lib:hover{background:var(--hov2)!important;border-color:var(--bd3)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.lib:before,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .card.lib:hover:before{width:2px!important;top:7px!important;bottom:7px!important;border-radius:2px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.tgc,.ltagsw){border-radius:6px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tgc.on{background:var(--ac-bg)!important;color:var(--ac)!important;border-color:transparent!important}
+/* --- Administration --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .adtb{background:transparent!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .adtb:hover{background:var(--hov2)!important;border-color:var(--bd3)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.adti,.at h3 .mi,.abh .mi,h3>.mi){background:var(--hov2)!important;color:var(--ink)!important;border-radius:6px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.adti,.at h3 .mi,.abh .mi,h3>.mi) svg{stroke:currentColor!important;color:currentColor!important}
+/* --- Points relais --- */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .prc{background:var(--raised)!important;border:1px solid transparent!important;border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .prc:hover{border-color:var(--bd3)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .prt{background:transparent!important;border:1px solid var(--bd3)!important;color:var(--ink)!important;border-radius:4px!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .prch{background:transparent!important;border-color:var(--bd3)!important;border-radius:6px!important;color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .prch:hover{background:var(--hov2)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .prch.on{background:var(--ac-bg)!important;border-color:transparent!important;color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .pri{background:var(--hov2)!important;color:var(--ink)!important;border-radius:6px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .pia{border-radius:6px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .dhlb{border-radius:6px!important;border-color:var(--bd3)!important;background:transparent!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .prbc{border-radius:6px!important}
+
+/* ===== Mobile ===== */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob{background:var(--bg)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mh{background:var(--panel)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mh :is(button,.mht,.mlw,.mag,.hlpb.mob){color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mh .mhp{background:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mnav{background:var(--panel)!important;border-top:1px solid var(--line)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mnav button{color:var(--mut)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mnav button.mon{color:var(--ac)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mnav button.mon svg{color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.msb,.mnb i,.mtt i,.mbig button>b){background:var(--ac)!important;color:var(--panel)!important;border-radius:999px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.msb.r,.mtt i.r){background:var(--late)!important;color:#fff!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mbar{background:var(--raised)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mbar button{color:var(--ink)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mbar button svg{color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.mtt,.mpick button){background:var(--raised)!important;border:1px solid transparent!important;border-top:2px solid var(--c,var(--bd3))!important;border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mtt b{color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.mrows .mrw,.mtgl,.mbig,.mbox,.mli,.mform,.mcb){border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mrows .mrw{background:var(--raised)!important;border-color:transparent!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mc{background:var(--raised)!important;border:1px solid transparent!important;border-left:3px solid var(--sk,var(--s-todo))!important;border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mc.mlate{--sk:var(--late)!important;border-color:var(--late)!important;border-left-width:3px!important;background:color-mix(in srgb,var(--late) 6%,var(--raised))!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mst{background:transparent!important;border:1px solid var(--bd3)!important;color:var(--ink)!important;border-radius:4px!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.mchips button,.mcats button){border-radius:6px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.mchips button.mon,.mcats button.mon,.mtgl.mon){background:var(--ac-bg)!important;border-color:transparent!important;color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mbox button.mon{border-color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.mgo,.mok){background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob :is(.mtl,.magr,.mout2){background:var(--raised)!important;border-color:transparent!important;border-radius:8px!important;box-shadow:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mtc{background:var(--hov2)!important;color:var(--ink)!important;border-color:transparent!important;border-radius:8px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mtc svg{color:currentColor!important;stroke:currentColor!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .magr :is(b,strong,select,span:last-child){color:var(--ac)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mout2{color:var(--late)!important}
+/* Suivi Spark mobile : pastilles à contour, comme sur PC */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .msv-who{background:transparent!important;border:1px solid var(--bd3)!important;color:var(--mut)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .msv-cn{border-radius:6px!important;border:1px solid var(--bd3)!important;color:var(--ink)!important;background:transparent!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .msv-cn.c-o{border-color:var(--warn)!important;color:var(--warn)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .msv-cn.c-r{border-color:var(--late)!important;background:var(--late)!important;color:#fff!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .msv-next{--nc:var(--mut)!important;border-radius:6px!important;border:1px solid var(--bd3)!important;background:transparent!important;color:var(--ink)!important;font-weight:600!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mc.mwarn{border-color:color-mix(in srgb,var(--warn) 60%,transparent)!important;border-left-color:var(--sk)!important}
+/* barres de défilement neutres */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono],:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] *{scrollbar-color:var(--bd2) transparent}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] ::-webkit-scrollbar-thumb{background:var(--bd2)!important;border-radius:6px}
+/* fin v4.362 */
+
 </style>
 </head>
 <body>
@@ -3449,7 +3588,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.361</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.362</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
