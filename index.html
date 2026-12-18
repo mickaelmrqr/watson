@@ -2700,6 +2700,9 @@ header #wq.off{background:#e5484d;color:#fff}
 header #wq.ok{background:color-mix(in srgb,#2fb36b 14%,var(--panel,#fff));border-color:color-mix(in srgb,#2fb36b 45%,transparent);color:#1f9a57}
 html[data-theme=dark] header #wq.up{color:#8fb0e6}html[data-theme=dark] header #wq.ok{color:#62b88a}
 header #wq .wqi{font-style:normal;font-weight:800;font-size:13px;display:inline-block}
+header #wq{gap:4px;padding:0 9px 0 8px;min-width:26px;justify-content:center;transition:opacity .6s ease}
+header #wq.ok{padding:0;width:26px}
+header #wq.fade{opacity:0}
 header #wq .wqa{animation:wqUp 1s ease-in-out infinite}
 @keyframes wqUp{0%{transform:translateY(3px);opacity:.3}50%{transform:none;opacity:1}100%{transform:translateY(-3px);opacity:.3}}
 @keyframes wqIn{from{opacity:0;transform:translateY(-50%) scale(.8)}}
@@ -3611,7 +3614,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.370</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.371</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -11474,11 +11477,11 @@ function wqDraw(){
   clearTimeout(wqT);
   if (n > 0) {
     b.className = 'wq' + (off ? ' off' : ' up'); wqLast = n;
-    b.innerHTML = off ? '<i class="wqi">!</i>Pas de réseau · ' + n : '<i class="wqi wqa">↑</i>' + n + ' à envoyer';
+    b.innerHTML = off ? '<i class="wqi">!</i>' + n : '<i class="wqi wqa">↑</i>' + n;   // v4.371 : juste le nombre
     b.title = off ? 'Pas de réseau : les envois partiront tout seuls dès qu’il revient. Clique pour voir la liste.' : 'Envois en cours vers le serveur. Clique pour voir la liste.';
   } else if (wqLast) {
-    wqLast = 0; b.className = 'wq ok'; b.innerHTML = '<i class="wqi">✓</i>À jour'; b.title = 'Tout est envoyé';
-    wqT = setTimeout(() => { b.className = 'hide'; wqPop(false); }, 2000);
+    wqLast = 0; b.className = 'wq ok'; b.innerHTML = '<i class="wqi">✓</i>'; b.title = 'Tout est envoyé';
+    wqT = setTimeout(() => { b.classList.add('fade'); wqT = setTimeout(() => { b.className = 'hide'; wqPop(false); }, 600); }, 1500);   // v4.371 : disparaît en fondu
   } else { b.className = 'hide'; }
   if (document.getElementById('wqPop')) wqPop(true);
 }
