@@ -3603,7 +3603,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.368</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.369</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3891,6 +3891,31 @@ const API_R = /^(batch|list|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_l
 let NETW = false;
 const netErr = e => !!e && (e.name === 'TypeError' || e.name === 'SyntaxError' || /Failed to fetch|NetworkError|Load failed|network/i.test(e.message || ''));
 const netPause = n => new Promise(ok => { const ms = Math.min(30000, 2000 * Math.pow(2, Math.min(n, 4))); let t = 0; const go = () => { clearTimeout(t); removeEventListener('online', go); ok(); }; addEventListener('online', go); t = setTimeout(go, navigator.onLine === false ? 60000 : ms); });
+// v4.369 : file d'envois gardée sur l'appareil (localStorage « wob ») : un envoi parti mais pas confirmé (page fermée, coupure)
+// est renvoyé au prochain lancement ; le serveur reconnaît son identifiant et ne le refait pas s'il l'avait déjà reçu.
+const OB_TAB = Math.random().toString(36).slice(2, 10), OB_T0 = Date.now();
+const obRid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10) + OB_TAB;
+const obAll = () => { try { return JSON.parse(localStorage.getItem('wob') || '{}') || {}; } catch (e) { return {}; } };
+const obSave = o => { try { if (Object.keys(o).length) localStorage.setItem('wob', JSON.stringify(o)); else localStorage.removeItem('wob'); } catch (e) {} };
+function obPut(action, p){ try { const js = JSON.stringify(p); if (js.length > 400000 || !ME) return; const o = obAll(); o[p.rid] = {a: action, p, t: Date.now(), who: String(ME.email || '').toLowerCase(), ag: AGA || ME.agence || '', tab: OB_TAB}; obSave(o); } catch (e) {} }
+function obDel(rid){ const o = obAll(); if (o[rid]) { delete o[rid]; obSave(o); } }
+setInterval(() => { try { localStorage.setItem('wobhb_' + OB_TAB, String(Date.now())); } catch (e) {} }, 5000);
+try { localStorage.setItem('wobhb_' + OB_TAB, String(Date.now())); } catch (e) {}
+async function obReplay(){
+  if (!ME) return; const o = obAll(), me = String(ME.email || '').toLowerCase(), ag = AGA || ME.agence || '';
+  const alive = tab => { try { return Date.now() - Number(localStorage.getItem('wobhb_' + tab) || 0) < 20000; } catch (e) { return false; } };
+  const l = Object.keys(o).map(k => Object.assign({rid: k}, o[k])).filter(x => x.who === me && (x.ag || '') === ag && x.tab !== OB_TAB && !alive(x.tab)).sort((a, b) => a.t - b.t);
+  if (!l.length) return;
+  let n = 0;
+  for (const x of l) {
+    if (Date.now() - x.t > 7 * 86400000) { obDel(x.rid); continue; }   // plus vieux qu'une semaine : abandonné
+    try { pending++; setSync(); await apiRaw1(x.a, x.p); obDel(x.rid); n++; }
+    catch (e) { if (netErr(e)) break; obDel(x.rid); }
+    finally { pending--; setSync(); }
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith('wobhb_') && k !== 'wobhb_' + OB_TAB && Date.now() - Number(localStorage.getItem(k) || 0) > 86400000).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  if (n) { toast(n + (n > 1 ? ' modifications envoyées' : ' modification envoyée') + ' (en attente depuis la dernière fois)'); try { refresh(); } catch (e) {} }
+}
 async function apiNet(action, p){
   for (let n = 0; ; n++) {
     try { const d = await apiRaw(action, p); if (NETW) { NETW = false; try { setSync(); } catch (e) {} } return d; }
@@ -3900,7 +3925,9 @@ async function apiNet(action, p){
 async function api(action, p = {}) {
   if (action === 'profile_set' && p.data && p.data.prefs && window.tdlGuard) await window.tdlGuard(p.data.prefs);
   if (API_W.test(action)) { // un envoi de fichier, long, ne fait pas patienter les listes
-    const f = /(file|cvt)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f; try { return await apiNet(action, p); } finally { WSEQ++; WFLY -= f; } }
+    const f = /(file|cvt)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f;
+    if (!p.rid) p = Object.assign({}, p, {rid: obRid()}); obPut(action, p);   // v4.369 : identifiant d'envoi + copie gardée sur l'appareil
+    try { const d = await apiNet(action, p); obDel(p.rid); return d; } catch (e) { if (!netErr(e)) obDel(p.rid); throw e; } finally { WSEQ++; WFLY -= f; } }
   if (!API_R.test(action)) { const d = await apiRaw(action, p); if (action === 'me') todoMask(d); return d; }
   for (let n = 0; ; n++) {
     const seq = WSEQ, busy = WFLY > 0, data = await apiRaw(action, p);
@@ -4200,6 +4227,7 @@ function bootApp(m, snap){
   if (snap) drawTiles();
   preload(mods, snap); if (window.svPreload) window.svPreload(); startPoll(); warm(); preloadPages();
   setTimeout(() => { try { livLoad(); } catch (e) {} }, 1500);
+  setTimeout(() => { obReplay().catch(() => {}); }, 4000);   // v4.369 : envois restés en attente la dernière fois
 }
 // réponse du serveur à « me » après un lancement sur la copie locale : on n'applique que si quelque chose a changé
 function meFresh(m, m0){
