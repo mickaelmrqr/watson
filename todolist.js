@@ -209,7 +209,7 @@
   const dayTitle = () => new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
 
   window.tdlOpen = () => {
-    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>Todo List <small id="tdlDay"></small></h3><button type="button" class="s" id="tdlMan">Gérer les todo</button><button type="button" class="s" id="tdlNew">+ Nouveau todo</button></div><div id="tdlBody"></div></div>';
+    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>Todo List <small id="tdlDay"></small></h3><button type="button" class="s" id="tdlMan">Gérer les todo</button><button type="button" class="s nvb" id="tdlNew">' + IC.plus + 'Nouveau todo</button></div><div id="tdlBody"></div></div>';
     $('#tdlMan').onclick = () => open('list');
     $('#tdlNew').onclick = () => edit(null, '');
     const h = $('#tdlBody');
@@ -293,7 +293,7 @@
     want();
     if (V.mode === 'list') {
       const sc = sheet.scrollTop;
-      sheet.innerHTML = head('Mes todo', 'Visibles par toi seul') + '<div class="tdlm"><button type="button" class="s" data-t="new">+ Nouveau todo</button>' +
+      sheet.innerHTML = head('Mes todo', 'Visibles par toi seul') + '<div class="tdlm"><button type="button" class="s nvb" data-t="new">' + IC.plus + 'Nouveau todo</button>' +
         (d.items.map(it => '<div class="tdlrow" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="edit"><b>' + rmI(it.ic) + esc(it.t) + '</b><small>' + recLabel(it) + (it.l.length ? ' · ' + it.l.length + ' lien' + (it.l.length > 1 ? 's' : '') : '') + (it.b.length ? ' · ' + plur(it.b.length, 'bordereau', 'bordereaux') : '') + (it.p.length ? ' · ' + plur(it.p.length, 'photo', 'photos') : '') + '</small></button><button type="button" class="ico sm" data-t="edit" title="Modifier" aria-label="Modifier">' + IC.pencil + '</button><button type="button" class="ico sm tdld" data-t="del" title="Supprimer" aria-label="Supprimer">' + IC.trash + '</button></div>').join('') || '<p class="tdlv">Aucun todo enregistré.</p>') + '</div>';
       sheet.scrollTop = sc;
     } else if (V.mode === 'view') {
@@ -591,10 +591,10 @@
     want();
     return mobHead('', false) + '<div class="mbody tdlmob"><div class="mptr"><h2 class="mpt">Todo List</h2><button type="button" class="mall mdk" data-t="man">Gérer</button></div>' +
       '<div class="tdltabs">' + COLS.map(([k, l]) => '<button type="button" data-t="tab" data-v="' + k + '" data-st="' + k + '" class="' + (mtab === k ? 'on' : '') + '">' + l + ' <b>' + by(k).length + '</b></button>').join('') + '</div>' +
+      '<button type="button" class="mnvb" data-t="new">' + mi('plus', 24) + '<span>Nouveau todo</span></button>' +
       (mtab === 'done' ? viderB(by('done')) : '') +
       (by(mtab).map(it => '<div class="tdlc" data-st="' + mtab + '" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="see"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + '<small>' + recLabel(it) + '</small></button>' + links(it, 'tdll') + wbs(it) + phs(it) +
-        '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="edit" aria-label="Modifier ce todo" title="Modifier">' + IC.pencil + '</button>' + (fini(it) ? delB(' class="ar tdld" data-t="del"') : '<button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button>') + '</div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') +
-      '<button type="button" class="tdlplus" data-t="new">+ Nouveau todo</button></div>';
+        '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="edit" aria-label="Modifier ce todo" title="Modifier">' + IC.pencil + '</button>' + (fini(it) ? delB(' class="ar tdld" data-t="del"') : '<button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button>') + '</div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') + '</div>';
   };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#mob .tdlmob [data-t],#mob .tdlmob [data-cpall],#mob .tdlmob [data-ph]'); if (!b) return;
@@ -725,7 +725,6 @@ html:root:root:root:root #mob .tdltabs button.on[data-st=done]{background:#14a67
 .tdlb{display:flex;gap:6px;margin-top:10px}
 html:root:root:root:root #mob .tdlb button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line)!important;background:rgba(128,138,158,.14)!important;color:var(--ink)!important;font:600 16px var(--body)}
 html:root:root:root:root #mob .tdlb button.ar{flex:0 0 46px}html:root:root:root:root #mob .tdlb button.ar svg{width:20px;height:20px;vertical-align:middle}
-html:root:root:root:root #mob .tdlplus{width:100%;min-height:52px;border-radius:14px;border:1px dashed var(--line)!important;background:none!important;color:var(--ink)!important;font:600 18px var(--body);margin-top:4px}
 `;
   document.head.appendChild(st);
 })();
