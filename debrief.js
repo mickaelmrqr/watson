@@ -554,10 +554,10 @@ var SECTIONS=[
  {type:'AUTH',ic:'mail',title:'Dépôt BAL',desc:'Livraisons dont la mention est « AS AUTHORISED BY CONSIGNEE » ou « AS AUTHORISED BY SHIPPER ».',cols:['route','customer','phone','bord','cmt','st']},
  {type:'TW',ic:'clock',title:'Hors TW',desc:'',cols:['route','customer','address','cp','tw','cmt','st']},
  {type:'GEO',ic:'pin',title:'Géoloc KO',desc:'',cols:['route','customer','address','cp','cmt','st']},
- {type:'FNH',ic:'fnh',title:'Faux NH',desc:'NH à plus de 750 m de l\'adresse, suivi d\'un dépôt en relais (HN) dans les 15 minutes, d\'après les fichiers Map View.',cols:['route','customer','address','bord','nhhn','gap','cmt','st']},
+ {type:'FNH',ic:'fnh',title:'Faux NH',desc:'NH avec une mauvaise géolocalisation, suivi d\'un dépôt en relais (HN).',cols:['route','customer','address','bord','nhhn','gap','cmt','st']},
 {type:'PRAU',ic:'odd',title:'Autre relais',desc:'Le client avait demandé un point relais, le colis a été remis dans un autre.',cols:['route','customer','address','bord','why','cmt','st']},
- {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA…) de l\'export DEL Exceptions.',cols:['route','customer','address','cp','bord','why','cmt','st']},
- {type:'HOR',ic:'clock',title:'Pauses',desc:'Onglet Route Status du Rapport de Debrief : moins de 29 min de pause pour au moins 6 h de présence.',cols:['route','why','det','cmt','st']},
+ {type:'DEX',ic:'home',title:'Échecs de livraison',desc:'Une carte par échec de livraison (NH, CA, ND, BA...)',cols:['route','customer','address','cp','bord','why','cmt','st']},
+ {type:'HOR',ic:'clock',title:'Pauses',desc:'Moins de 29 min de pause.',cols:['route','why','det','cmt','st']},
  {type:'ROUTEA',ic:'rte',title:'Route en /A',desc:'Une ligne par route dont le nom se termine par -A.',cols:['route','why','lines','cmt','st']}
 ];
 /* types d'anomalies retirés (ODD, PR sans ODD, lieu sûr, créneaux, GPS bêta, relais sans demande, relais malgré la demande) : ignorés dans les journées enregistrées avant leur retrait */
@@ -647,7 +647,9 @@ function hwbLinks(v,inl){
   l=l.filter(function(x){return String(x).trim();});
   return l.length?l.map(function(x){return hwbLink(x,inl);}).join(', '):'—';
 }
-var twTol=0;
+var TWDEF=5, twTol=TWDEF, twUser=false;   /* v4.382 : tolérance par défaut = réglage SET.twTol (0 = strict), 5 mn sans réglage ; twUser = choisie à la main dans les anomalies */
+function twDef(){ var v=SET&&SET.twTol; return v===0||v===5||v===15?v:TWDEF; }
+function twSync(){ if(!twUser) twTol=twDef(); }
 function anoms(){return result.anomalies.filter(function(a){return a.type!=='TW'||a.twMin>twTol;});}
 function twLabel(){return twTol===0?'Strict':twTol+' mn';}
 function has(k){return files.some(function(f){return f.kind===k;});}
@@ -948,11 +950,25 @@ function dCourt(iso){return iso.slice(8,10)+'/'+iso.slice(5,7);}
 function dJour(iso){return JSEM[new Date(iso+'T12:00:00').getDay()]+' '+dCourt(iso);}
 function rtLab(r){return CD.routeBase(r);}
 var SXC={src:null,l:[]};
+/* v4.382 : Hors TW avec une tolérance. Les journées enregistrées avant n'ont que le nombre strict : leurs écarts sont relus une fois (dbf_day), puis gardés sur ce poste */
+var TWH={}, twP=null, twErr=false; try{TWH=JSON.parse(localStorage.getItem('watson.dbf.tw')||'{}')||{};}catch(e){TWH={};}
+function twOf(r){ if(r.tw) return r.tw; var h=TWH[r.d+'|'+r.route]; return h&&h.m===r.maj?h:null; }
+function sxTwN(r,f){ var n=r[f].TW||0; if(!n||!twTol||r.live) return n; var h=twOf(r); return h?h[f==='cf'?'c':'a'].filter(function(m){return m>twTol;}).length:NaN; }
+function twManque(){ if(!twTol||IDX===null) return []; var o={}; sxRows().forEach(function(r){ if((r.an.TW||r.cf.TW)&&!twOf(r)) o[r.d]=1; }); return Object.keys(o).sort().reverse().slice(0,45); }
+function sxFill(){
+  if(twP) return twP; var l=twErr?[]:twManque(); if(!l.length) return Promise.resolve();
+  twP=l.reduce(function(p,d){ return p.then(function(){ return api('dbf_day',{date:d}); }).then(function(rows){
+    (rows||[]).forEach(function(r){ var t=stats(parseData(r)).tw||{a:[],c:[]}; TWH[d+'|'+r.route]={m:String(r.maj_le||''),a:t.a,c:t.c}; }); }); },Promise.resolve())
+    .then(function(){ if(twManque().length) twErr=true; },function(){ twErr=true; })
+    .then(function(){ twP=null; try{localStorage.setItem('watson.dbf.tw',JSON.stringify(TWH));}catch(e){} if(root&&root.isConnected&&view==='report'&&result&&tab==='anom') render(); svDraw(); });
+  return twP;
+}
+function twNote(){ return twManque().length?(twErr?'Hors TW : des journées précédentes n\'ont pas pu être relues, comparaison incomplète.':'Hors TW : lecture des journées précédentes…'):''; }
 function sxRows(){   /* une ligne par route et par journée, lue une seule fois */
   if(SXC.src===IDX) return SXC.l;
   SXC={src:IDX,l:(IDX||[]).filter(function(r){return /^\d{4}-\d\d-\d\d$/.test(r.date);}).map(function(r){
     var s={}; try{s=(typeof r.stats==='string'?JSON.parse(r.stats||'{}'):r.stats)||{};}catch(e){}
-    return {d:r.date,route:r.route,lab:rtLab(r.route),pk:pKey(r.partenaire?{name:r.partenaire,kind:r.kind}:null),nom:r.partenaire||'',an:s.an||{},cf:s.cf||{}};
+    return {d:r.date,route:r.route,lab:rtLab(r.route),pk:pKey(r.partenaire?{name:r.partenaire,kind:r.kind}:null),nom:r.partenaire||'',an:s.an||{},cf:s.cf||{},tw:s.tw||null,maj:String(r.maj_le||'')};
   })}; return SXC.l;
 }
 /* la journée affichée (import pas encore enregistré, ou journée ouverte) : comptée sur l'écran, pas sur la copie enregistrée */
@@ -967,7 +983,7 @@ function sxLive(iso){
 function sxModel(o){
   var by={}, dates={}, f=o.cf?'cf':'an';
   o.rows.forEach(function(r){ if(r.d>o.iso) return; dates[r.d]=1; if(!o.keep(r)) return; var c=by[r.d]||(by[r.d]={T:0});
-    o.types.forEach(function(t){ var n=o.tol&&t==='TW'&&!r.live?NaN:(r[f][t]||0); c[t]=(c[t]||0)+n; c.T+=n; }); });
+    o.types.forEach(function(t){ var n=t==='TW'?sxTwN(r,f):(r[o.rep&&t==='DEX'?'cf':f][t]||0); c[t]=(c[t]||0)+n; c.T+=n; }); });
   var ds=Object.keys(dates).sort(), av=ds.filter(function(d){return d<o.iso;}).reverse(), lun=dLun(o.iso);
   var jour=function(d){return {d:d||'',v:d&&by[d]||null};};
   var sem=function(k){ var a=dPlus(lun,-7*k), b=k?dPlus(a,6):o.iso, l=ds.filter(function(d){return d>=a&&d<=b;}), u=l.filter(function(d){return by[d];}), v=null;
@@ -981,24 +997,28 @@ function sxN(x){return x==null?'—':(Math.round(x*10)/10).toString().replace('.
 function sxTr(x,ref){ if(x==null||ref==null) return null; var d=Math.round((Math.round(x*10)/10-Math.round(ref*10)/10)*10)/10; return {s:d>0?1:(d<0?-1:0),t:d>0?'+'+sxN(d):(d<0?'-'+sxN(-d):'=')}; }
 function sxTrH(tr,mail){ if(!tr) return ''; var c=tr.s>0?'#d92d3a':(tr.s<0?'#1f9a57':'#8b93a7'), x=(tr.s>0?'▲ ':(tr.s<0?'▼ ':''))+tr.t.replace('-','−');
   return mail?' <span style="color:'+c+';font-weight:bold;font-size:11px;white-space:nowrap">'+x+'</span>':'<span class="dpf-t '+(tr.s>0?'dpf-up':(tr.s<0?'dpf-dn':'dpf-eq'))+'">'+x+'</span>'; }
+/* fond d'une ligne d'anomalie : 0 = zéro le jour J, 'v' = moyenne de la semaine en baisse par rapport à S-1, 'r' = en hausse, '' sinon */
+function sxFond(j,s,s1){ if(j===0) return '0'; var t=sxTr(s,s1); return !t||!t.s?'':t.s<0?'v':'r'; }
+var SXF={'0':'#a9dcbd','v':'#e3f4ea','r':'#fde6e7'};   /* mail et PDF */
 /* récap d'un rapport : semaine en cours / S-1 et J / J-1, par catégorie et par route */
 function repIso(){ if(mode==='day'&&dayDate) return dayDate; var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dateLabel()); return m?m[3]+'-'+m[2]+'-'+m[1]:todayIso(); }
 function repRecap(key){
+  sxFill();
   var iso=repIso(), live=sxLive(iso), rows=sxRows().filter(function(r){return r.d!==iso;}).concat(live).filter(function(r){return r.pk===key;});
   /* les dates J-1… restent celles de l'agence : une ligne « témoin » par journée enregistrée */
   savedDates().forEach(function(d){ if(d<iso) rows.push({d:d,pk:'',lab:'',an:{},cf:{},tem:true}); });
   var types=SECTIONS.filter(function(s){return selOn(s.type);}).map(function(s){return s.type;});
-  var mk=function(keep){return sxModel({rows:rows,iso:iso,types:types,tol:twTol,keep:function(r){return !r.tem&&keep(r);}});};
+  var mk=function(keep){return sxModel({rows:rows,iso:iso,types:types,rep:true,keep:function(r){return !r.tem&&keep(r);}});};
   var pick=function(m,t){return {s:sxVal(m.w[0],t),s1:sxVal(m.w[1],t),j:sxVal(m.j[0],t),j1:sxVal(m.j[1],t)};}, vu=function(x){return !!(x.s||x.s1||x.j||x.j1);};
   var all=mk(function(){return true;}), T={}; SECTIONS.forEach(function(s){T[s.type]=s;});
-  var cats=types.map(function(t){ var x=pick(all,t); x.type=t; x.title=T[t].title; x.ic=T[t].ic; x.nr=new Set(live.filter(function(r){return r.pk===key&&r.an[t];}).map(function(r){return r.lab;})).size; return x; }).filter(vu);
+  var cats=types.map(function(t){ var x=pick(all,t); x.type=t; x.title=T[t].title; x.ic=T[t].ic; x.nr=new Set(live.filter(function(r){return r.pk===key&&r[t==='DEX'?'cf':'an'][t];}).map(function(r){return r.lab;})).size; return x; }).filter(vu);
   var labs={}; rows.forEach(function(r){ if(!r.tem) labs[r.lab]=1; });
   var routes=Object.keys(labs).sort(function(x,y){return x.localeCompare(y,undefined,{numeric:true});}).map(function(l){
     var m=mk(function(r){return r.lab===l;}), x=pick(m,'T'); x.route=l; x.det=types.filter(function(t){return sxVal(m.j[0],t);}).map(function(t){return T[t].title+' '+sxVal(m.j[0],t);}).join('  ·  '); return x;
   }).filter(vu);
   var w=all.w, tot=pick(all,'T'); tot.nr=routes.filter(function(r){return r.j;}).length;
   var per=function(x){return x.l.length?(x.l.length>1?dCourt(x.l[0])+' au '+dCourt(x.l[x.l.length-1]):dCourt(x.l[0])):'';};
-  return {iso:iso,cats:cats,routes:routes,tot:tot,j:dJour(iso),j1:all.j[1].d?dJour(all.j[1].d):'',ps:per(w[0]),ps1:per(w[1]),tol:twTol>0&&types.indexOf('TW')>=0};
+  return {iso:iso,cats:cats,routes:routes,tot:tot,j:dJour(iso),j1:all.j[1].d?dJour(all.j[1].d):'',ps:per(w[0]),ps1:per(w[1]),tol:types.indexOf('TW')>=0?twNote():''};
 }
 function recapHTML(rc,quoi,cpb){   /* à l'écran, en haut du rapport */
   var cat=quoi==='cat', L=cat?rc.cats:rc.routes; if(!L.length) return '';
@@ -1006,15 +1026,15 @@ function recapHTML(rc,quoi,cpb){   /* à l'écran, en haut du rapport */
   var nums=function(x){return td(x.s1,null,'dpf-dl')+td(x.s,sxTr(x.s,x.s1),'dpf-gg')+td(x.j1)+td(x.j,sxTr(x.j,x.j1),'dpf-gg'+(cat?'':' dpf-dr'));}, rts=function(x){return cat?'<td class="dpf-n">'+(x.nr||'—')+'</td>':'';};
   return '<h2 class="rsec"><span class="u">'+(cat?'Synthèse par catégorie':'Synthèse par route')+'</span>'+cpb+'</h2><div class="tw"><table class="simple dpf-r"><thead><tr><th>'+(cat?'Catégorie':'Route')+'</th>'+(cat?'<th class="dpf-n">Routes</th>':'')+
     th('S-1',(rc.ps1?rc.ps1+' · ':'')+'moy. par jour','dpf-dl')+th('Semaine en cours',(rc.ps?rc.ps+' · ':'')+'moy. par jour','dpf-gg')+th(rc.j1||'J-1',rc.j1?'J-1':'')+th(rc.j,'Jour J','dpf-gg'+(cat?'':' dpf-dr'))+(cat?'':'<th>Détail du jour</th>')+'</tr></thead><tbody>'+
-    L.map(function(x){return '<tr><td><span class="dpf-c">'+(cat?dico(x.ic):'')+'<b>'+esc(cat?x.title:x.route)+'</b></span></td>'+rts(x)+nums(x)+(cat?'':'<td>'+esc(x.det||'—')+'</td>')+'</tr>';}).join('')+
+    L.map(function(x){return '<tr'+(cat?' class="dpf-f'+sxFond(x.j,x.s,x.s1)+'"':'')+'><td><span class="dpf-c">'+(cat?dico(x.ic):'')+'<b>'+esc(cat?x.title:x.route)+'</b></span></td>'+rts(x)+nums(x)+(cat?'':'<td>'+esc(x.det||'—')+'</td>')+'</tr>';}).join('')+
     '</tbody><tfoot><tr><td><b>Total</b></td>'+rts(rc.tot)+nums(rc.tot)+(cat?'':'<td></td>')+'</tr></tfoot></table></div>'+
-    (cat&&rc.tol?'<p class="mu">Hors TW : comparaison possible seulement avec l\'écart toléré « Strict ».</p>':'');
+    (cat&&rc.tol?'<p class="mu">'+esc(rc.tol)+'</p>':'');
 }
 function recapMail(rc,quoi,tbl,titre){
   var cat=quoi==='cat', L=cat?rc.cats:rc.routes; if(!L.length) return '';
   var n=function(x,tr){return '<b>'+sxN(x)+'</b>'+sxTrH(tr,true);}, row=function(nom,x,fin){var v=[n(x.s1),n(x.s,sxTr(x.s,x.s1)),n(x.j1),n(x.j,sxTr(x.j,x.j1))]; return ['<b>'+esc(nom)+'</b>'].concat(cat?[fin].concat(v):v.concat([fin]));};
   return titre(cat?'Synthèse par catégorie':'Synthèse par route')+tbl([cat?'Catégorie':'Route'].concat(cat?['Routes']:[],['S-1 (moy./jour)','Semaine en cours (moy./jour)',rc.j1?rc.j1+' (J-1)':'J-1',rc.j],cat?[]:['Détail du jour']),
-    L.map(function(x){return row(cat?x.title:x.route,x,cat?String(x.nr||'—'):esc(x.det||'—'));}).concat([row('Total',rc.tot,cat?String(rc.tot.nr||'—'):'')]));
+    L.map(function(x){var l=row(cat?x.title:x.route,x,cat?String(x.nr||'—'):esc(x.det||'—')); if(cat) l.bg=SXF[sxFond(x.j,x.s,x.s1)]||''; return l;}).concat([row('Total',rc.tot,cat?String(rc.tot.nr||'—'):'')]));
 }
 
 /* ---------- Perf dialog : anomalies par période (accessible aussi à la « Lecture ») ---------- */
@@ -1031,7 +1051,7 @@ function svDraw(){
   var st={}, rt={}; rows.forEach(function(r){ if(!st[r.pk]) st[r.pk]=r.pk==='?'?'Non identifié':(r.pk==='L|DHL'?'DHL (tous les livreurs)':r.nom); if(!rt[r.lab]||rt[r.lab].d<=r.d) rt[r.lab]={d:r.d,nom:r.nom}; });
   var stK=Object.keys(st).sort(function(x,y){var k=function(z){return z==='L|DHL'?0:(z==='?'?2:1);}; return k(x)-k(y)||nat(st[x],st[y]);}), rtK=Object.keys(rt).sort(nat);
   if(!st[SV.st]) SV.st=stK[0]; if(!rt[SV.rt]) SV.rt=rtK[0];
-  var types=SECTIONS.map(function(s){return s.type;});
+  var types=SECTIONS.map(function(s){return s.type;}); sxFill();
   var m=sxModel({rows:rows,iso:iso,types:types,cf:SV.cf,keep:SV.g==='st'?function(r){return r.pk===SV.st;}:(SV.g==='rt'?function(r){return r.lab===SV.rt;}:function(){return true;})});
   var lien=function(k,l){return '<button type="button" class="'+(SV.g===k?'on':'')+'" data-sv="g" data-v="'+k+'" aria-pressed="'+(SV.g===k)+'">'+l+'</button>';};
   var opt=function(l,v,f){return l.map(function(k){return '<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(f(k))+'</option>';}).join('');};
@@ -1044,9 +1064,9 @@ function svDraw(){
   var P=[4,3,2,1].map(function(k){return {t:'S-'+k,a:ws(m.w[k]),b:nj(m.w[k]),c:m.w[k],r:m.w[k+1],x:'S-'+(k+1),cl:k===1?'dpf-fin':''};})
     .concat([5,4,3,2,1].map(function(k){var j=m.j[k]; return {t:j.d?dJour(j.d):'—',a:'J-'+k,c:j,r:m.j[k+1],x:'J-'+(k+1),cl:k===1?'dpf-fin':''};}))
     .concat([{t:dJour(m.j[0].d),a:'Jour J',c:m.j[0],r:m.j[1],x:'J-1',cl:'dpf-hl dpf-fin'},{t:'Semaine en cours',a:ws(m.w[0]),b:nj(m.w[0]),c:m.w[0],r:m.w[1],x:'S-1',cl:'dpf-hl'}]);
-  var ligne=function(nom,ic,t){ return '<tr'+(t==='T'?' class="dpf-tt"':'')+'><th scope="row"><span class="dpf-c">'+(ic?dico(ic):'')+'<b>'+esc(nom)+'</b></span></th>'+P.map(function(p){var x=sxVal(p.c,t), tr=sxTr(x,sxVal(p.r,t)); return '<td class="'+p.cl+(x===0?' dpf-z':'')+(x==null?' dpf-na':'')+'"'+(tr?' title="'+esc(tr.s?tr.t.replace('-','−')+' par rapport à '+p.x:'Pareil que '+p.x)+'"':'')+'><b>'+sxN(x)+'</b>'+sxTrH(tr)+'</td>';}).join('')+'</tr>'; };
+  var ligne=function(nom,ic,t){ return '<tr class="'+(t==='T'?'dpf-tt':'dpf-f'+sxFond(sxVal(m.j[0],t),sxVal(m.w[0],t),sxVal(m.w[1],t)))+'"><th scope="row"><span class="dpf-c">'+(ic?dico(ic):'')+'<b>'+esc(nom)+'</b></span></th>'+P.map(function(p){var x=sxVal(p.c,t), tr=sxTr(x,sxVal(p.r,t)); return '<td class="'+p.cl+(x===0?' dpf-z':'')+(x==null?' dpf-na':'')+'"'+(tr?' title="'+esc(tr.s?tr.t.replace('-','−')+' par rapport à '+p.x:'Pareil que '+p.x)+'"':'')+'><b>'+sxN(x)+'</b>'+sxTrH(tr)+'</td>';}).join('')+'</tr>'; };
   h+='<div class="tw"><table class="dpf-g"><thead><tr><th scope="col">Anomalie</th>'+P.map(function(p){return '<th scope="col" class="'+p.cl+'">'+esc(p.t).replace(/ (?=\d|en cours)/,'<br>')+'<small>'+esc(p.a)+'</small>'+(p.b?'<small>'+esc(p.b)+'</small>':'')+'</th>';}).join('')+'</tr></thead><tbody>'+
-    SECTIONS.map(function(s){return ligne(s.title,s.ic,s.type);}).join('')+ligne('Total','','T')+'</tbody></table></div><p class="mu dpf-p">Semaines : moyenne par jour, sur les journées enregistrées'+(SV.g==='ag'?'':SV.g==='st'?' où ce sous-traitant a roulé':' où cette route a roulé')+'. Tendance : chaque semaine par rapport à la précédente, chaque jour par rapport au précédent. Le jour J est la dernière journée enregistrée.</p>';
+    SECTIONS.map(function(s){return ligne(s.title,s.ic,s.type);}).join('')+ligne('Total','','T')+'</tbody></table></div><p class="mu dpf-p">Semaines : moyenne par jour, sur les journées enregistrées'+(SV.g==='ag'?'':SV.g==='st'?' où ce sous-traitant a roulé':' où cette route a roulé')+'. Tendance : chaque semaine par rapport à la précédente, chaque jour par rapport au précédent. Le jour J est la dernière journée enregistrée. Fond : vert = 0 le jour J, vert clair = moyenne de la semaine en baisse par rapport à S-1, rouge clair = en hausse. Hors TW : écart toléré '+twLabel()+'.'+(twManque().length?' <b>'+esc(twNote())+'</b>':'')+'</p>';
   var sc=svBox.querySelector('.tw'), x0=sc?sc.scrollLeft:0; svBox.innerHTML=h; svBox.querySelector('.tw').scrollLeft=sc?x0:9999;   /* écran étroit : on arrive sur le jour J, à droite */
 }
 function svLoad(){
@@ -1067,7 +1087,7 @@ function suivi(box){
 var SVCSS='.dbf .dpf-r th small,.dbf .dpf-g th small{display:block;font-weight:400;color:var(--mut);font-size:12px;letter-spacing:0;text-transform:none;white-space:nowrap}.dbf .dpf-r .dpf-n,.dbf .dpf-g td{text-align:center;white-space:nowrap}.dbf .dpf-r .dpf-c{display:inline-flex;align-items:center;gap:9px}.dbf .dpf-r .dbic{width:26px;height:26px;border-radius:8px}.dbf .dpf-r .dbic svg{width:15px;height:15px}.dbf .dpf-r .dpf-gg{background:rgba(128,138,158,.12)}.dbf .dpf-r .dpf-dl{border-left:4px double var(--mut)!important}.dbf .dpf-r .dpf-dr{border-right:4px double var(--mut)!important}.dbf .dpf-r tfoot td{border-top:2px solid var(--line)}'+
   '.dbf .dpf-t{display:inline-block;margin-left:7px;font-weight:700;font-size:12px;white-space:nowrap}.dbf .dpf-t.dpf-up{color:#d92d3a}.dbf .dpf-t.dpf-dn{color:#1f9a57}.dbf .dpf-t.dpf-eq{color:var(--mut)}html[data-theme=dark] .dbf .dpf-t.dpf-up{color:#ff7b84}html[data-theme=dark] .dbf .dpf-t.dpf-dn{color:#5fd394}'+
   '.dbf .dpf-h{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}.dbf .dpf-h .seg2{flex-wrap:wrap}.dbf .dpf-h select{width:auto;max-width:100%;margin:0}.dbf .dpf-h .dpf-m{margin-left:auto}'+
-  '.dbf .dpf-g{width:100%;border-collapse:separate;border-spacing:0;overflow:visible!important}.dbf .dpf-g th,.dbf .dpf-g td{padding:3px 6px;line-height:1.2;vertical-align:middle;border-bottom:1px solid var(--line);font-size:var(--fs)}.dbf .dpf-g thead th{vertical-align:bottom;text-align:center;font-weight:700;white-space:nowrap}.dbf .dpf-g th:first-child{position:sticky;left:0;z-index:2;text-align:left;background:var(--panel);border-right:1px solid var(--line)}.dbf .dpf-g tbody th{white-space:nowrap;color:var(--ink)}.dbf .dpf-g thead small{font-size:11.5px!important}.dbf .dpf-g .dpf-c{display:inline-flex;align-items:center;gap:8px}.dbf .dpf-g .dbic{width:26px;height:26px;border-radius:8px}.dbf .dpf-g .dbic svg{width:15px;height:15px}.dbf .dpf-g .dpf-fin{border-right:2px solid var(--bd2,var(--line))}.dbf .dpf-g .dpf-hl{background:rgba(128,138,158,.12)}.dbf .dpf-g td>b{display:block}.dbf .dpf-g .dpf-t{margin:1px 0 0}.dbf .dpf-g .dpf-tt>*{border-top:2px solid var(--bd2,var(--line))}.dbf .dpf-g tbody tr:last-child>*{border-bottom:0}.dbf .dpf-g .dpf-z b,.dbf .dpf-g .dpf-na b{color:var(--mut);font-weight:400}.dbf .dpf-p{margin:8px 2px 0}';
+  '.dbf tr.dpf-f0>*{background:color-mix(in srgb,#22a35a 40%,var(--panel))!important}.dbf tr.dpf-fv>*{background:color-mix(in srgb,#22a35a 13%,var(--panel))!important}.dbf tr.dpf-fr>*{background:color-mix(in srgb,#e5484d 13%,var(--panel))!important}.dbf tr.dpf-f0>*,.dbf tr.dpf-f0 b,.dbf tr.dpf-f0 .dpf-t,.dbf .dpf-g tbody tr[class]>th b{color:var(--ink)!important;opacity:1}.dbf .dpf-g{width:100%;border-collapse:separate;border-spacing:0;overflow:visible!important}.dbf .dpf-g th,.dbf .dpf-g td{padding:3px 6px;line-height:1.2;vertical-align:middle;border-bottom:1px solid var(--line);font-size:var(--fs)}.dbf .dpf-g thead th{vertical-align:bottom;text-align:center;font-weight:700;white-space:nowrap}.dbf .dpf-g th:first-child{position:sticky;left:0;z-index:2;text-align:left;background:var(--panel);border-right:1px solid var(--line)}.dbf .dpf-g tbody th{white-space:nowrap;color:var(--ink)}.dbf .dpf-g thead small{font-size:11.5px!important}.dbf .dpf-g .dpf-c{display:inline-flex;align-items:center;gap:8px}.dbf .dpf-g .dbic{width:26px;height:26px;border-radius:8px}.dbf .dpf-g .dbic svg{width:15px;height:15px}.dbf .dpf-g .dpf-fin{border-right:2px solid var(--bd2,var(--line))}.dbf .dpf-g .dpf-hl{background:rgba(128,138,158,.12)}.dbf .dpf-g td>b{display:block}.dbf .dpf-g .dpf-t{margin:1px 0 0}.dbf .dpf-g .dpf-tt>*{border-top:2px solid var(--bd2,var(--line))}.dbf .dpf-g tbody tr:last-child>*{border-bottom:0}.dbf .dpf-g .dpf-z b,.dbf .dpf-g .dpf-na b{color:var(--mut);font-weight:400}.dbf .dpf-p{margin:8px 2px 0}';
 function css(){ if(document.getElementById('dbfCss')) return; var st=document.createElement('style'); st.id='dbfCss'; st.textContent=CSS+LIVCSS+PRXCSS+SVCSS; document.head.appendChild(st); }
 
 /* ---------- rapport final ---------- */
@@ -1378,7 +1398,7 @@ function stamp(){var d=new Date(), p=function(n){return (n<10?'0':'')+n;}; var m
 function buildXlsx(){
   var wb=XLSX.utils.book_new(), m=meta();
   var syn=[['Rapport Check Debrief'],[(m.fac?m.fac+' · ':'')+'journée du '+dateLabel()],[],['Type d\'anomalie','Retenues','Confirmées','À vérifier','À statuer','Excusées']];
-  SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),c.todo+c.conf+c.chk,c.conf,c.chk,c.todo,c.exc]);});
+  SECTIONS.filter(function(s){return selOn(s.type);}).forEach(function(s){var c=counts(s.type); syn.push([s.title+(s.type==='TW'?' (tolérance : '+twLabel()+')':''),repN(s.type),c.conf,c.chk,c.todo,c.exc]);});
   if(selOn('NOTES')) syn.push(['Route Notes (routes concernées)',noteRoutes()]);
   var ws=XLSX.utils.aoa_to_sheet(syn); ws['!cols']=[{wch:30},{wch:12},{wch:12},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb,ws,'Synthèse');
   var names={DB:'Faux DB',SIGN:'Signature NC',AUTH:'Dépôt BAL',TW:'Hors TW',GEO:'Géoloc KO',FNH:'Faux NH',PRAU:'Autre relais',DEX:'Échecs de livraison',HOR:'Pauses',ROUTEA:'Route en A'};
@@ -1404,7 +1424,7 @@ function selHTML(){
   var one=function(t,l,n){return '<label><input type="checkbox" data-rsel="'+t+'"'+(selOn(t)?' checked':'')+'>'+esc(l)+' <span class="mu">('+n+')</span></label>';};
   var all=SECTIONS.map(function(s){return s.type;}).concat(['NOTES']), nb=all.filter(selOn).length;
   return '<div class="rfilt'+(selOpen?' on':'')+'"><span class="mu" id="rselLab">Dans les rapports :</span><div class="rsel"><button type="button" class="s" id="rselBtn" aria-expanded="'+selOpen+'" aria-controls="rselMenu">'+(nb===all.length?'Tout':nb?nb+' sur '+all.length:'Rien')+'<span class="dbf-chev" aria-hidden="true">▾</span></button>'+
-    '<div class="rsel-m" id="rselMenu" role="group" aria-labelledby="rselLab">'+SECTIONS.map(function(s){var c=counts(s.type); return one(s.type,s.title,c.todo+c.conf+c.chk);}).join('')+one('NOTES','Route Notes',noteRoutes())+
+    '<div class="rsel-m" id="rselMenu" role="group" aria-labelledby="rselLab">'+SECTIONS.map(function(s){return one(s.type,s.title+(s.type==='DEX'?' confirmés':''),repN(s.type));}).join('')+one('NOTES','Route Notes',noteRoutes())+
     '<div class="rsel-f"><button type="button" class="s" data-rall="1"'+(nb===all.length?' disabled':'')+'>Tout cocher</button><button type="button" class="s" data-rall="0"'+(nb?'':' disabled')+'>Tout décocher</button></div></div></div></div>';
 }
 var selOpen=false;
@@ -1415,17 +1435,20 @@ function selFit(){ var m=root.querySelector('.rfilt.on .rsel-m'); if(!m) return;
 function selDraw(q){ var m=root.querySelector('.rsel-m'), y=m?m.scrollTop:0; render(); selFit(); m=root.querySelector('.rsel-m'); if(m) m.scrollTop=y; var f=root.querySelector(q); if(f&&!f.disabled) f.focus({preventScroll:true}); else if((f=root.querySelector('#rselBtn'))) f.focus({preventScroll:true}); }
 document.addEventListener('pointerdown',function(e){ if(selOpen&&!(e.target.closest&&e.target.closest('.rsel'))) selTog(false); },true);
 document.addEventListener('keydown',function(e){ if(selOpen&&e.key==='Escape'){ e.stopPropagation(); selTog(false); var b=root&&root.querySelector('#rselBtn'); if(b) b.focus(); } },true);
+/* ce qui entre dans les rapports : tout sauf les excusées ; échecs de livraison : seulement les confirmés (v4.382) */
+function repOk(a){ var s=dec(a).status; return a.type==='DEX'?s==='confirmed':s!=='excused'; }
+function repN(t){ var c=counts(t); return t==='DEX'?c.conf:c.todo+c.conf+c.chk; }
 function groups(){
   var m={}, order=[];
   var add=function(p){var k=pKey(p); if(!m[k]){m[k]={key:k,label:k==='?'?'Partenaire non identifié':(p.kind==='L'?'Livreurs DHL':p.name),n:0};order.push(k);} return m[k];};
-  anoms().forEach(function(a){ if(selOn(a.type)&&dec(a).status!=='excused') add(partnerOf(a)).n++; });
+  anoms().forEach(function(a){ if(selOn(a.type)&&repOk(a)) add(partnerOf(a)).n++; });
   if(selOn('NOTES')) result.notes.forEach(function(n){ add(partnerOfRoute(n.route)); });
   var arr=order.map(function(k){return m[k];});
   arr.sort(function(x,y){var r=function(g){return g.key.indexOf('L|')===0?1:(g.key==='?'?2:0);}; return r(x)-r(y)||x.label.localeCompare(y.label);});
   return arr;
 }
 function inGroup(p){return pKey(p)===mailG;}
-function listOf(s){return selOn(s.type)?anoms().filter(function(a){return a.type===s.type&&dec(a).status!=='excused';}).sort(sortFn):[];}
+function listOf(s){return selOn(s.type)?anoms().filter(function(a){return a.type===s.type&&repOk(a);}).sort(sortFn):[];}
 function mailList(s){return listOf(s).filter(function(a){return inGroup(partnerOf(a));});}
 function mailNotes(){return !selOn('NOTES')?[]:result.notes.filter(function(n){return inGroup(partnerOfRoute(n.route));}).sort(function(x,y){return x.routeLabel.localeCompare(y.routeLabel);});}
 function repMailHTML(key,cp,only){
@@ -1438,7 +1461,7 @@ function repMailHTML(key,cp,only){
   if(only==null) h+='<div style="'+F+'font-size:12px;color:#666b73;margin:0 0 10px">'+esc((meta().fac?meta().fac+' · ':'')+'journée du '+dateLabel())+'</div>';
   var SP='<p style="margin:0;font-size:12px">&nbsp;</p>';
   var tbl=function(head,rows){
-    return '<table cellspacing="0" cellpadding="2" style="border-collapse:collapse;margin:0"><thead><tr>'+head.map(function(x){return '<th'+(cp?' bgcolor="#ffcc00"':'')+' style="'+th+'">'+esc(x)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td style="'+td+'">'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+    return '<table cellspacing="0" cellpadding="2" style="border-collapse:collapse;margin:0"><thead><tr>'+head.map(function(x){return '<th'+(cp?' bgcolor="#ffcc00"':'')+' style="'+th+'">'+esc(x)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){var bg=r.bg||''; return '<tr>'+r.map(function(c){return '<td'+(bg?' bgcolor="'+bg+'"':'')+' style="'+td+(bg?'background:'+bg+';':'')+'">'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
   };
   var sec=function(title,n){ if(cp) return SP+SP+'<table cellspacing="0" cellpadding="0" width="100%" style="border-collapse:collapse;width:100%"><tr><td bgcolor="#1a1a1a" style="'+F+'background:#1a1a1a;color:#ffcc00;padding:4px 10px;font-size:16px;font-weight:bold">'+esc(title)+' ('+n+')</td></tr></table>'; return '<div style="'+F+'font-size:16px;font-weight:bold;background:#1a1a1a;color:#ffcc00;padding:4px 8px;margin:28px 0 4px">'+esc(title)+' ('+n+')</div>';};
   var rt=function(r,n,dn){ var dh=dn?' <span style="font-weight:normal;color:#666b73">· '+esc(dn)+'</span>':''; if(cp) return SP+'<p style="margin:0 0 4px;'+F+'font-size:14px;font-weight:bold;color:#d40511"><b><font color="#d40511" style="color:#d40511;font-weight:bold">Route '+esc(r)+'</font></b> <span style="font-weight:normal;color:#666b73">('+n+')</span>'+dh+'</p>'; return '<div style="'+F+'font-size:14px;font-weight:bold;margin:16px 0 3px">Route '+esc(r)+' <span style="font-weight:normal;color:#666b73">('+n+')</span>'+dh+'</div>';};
@@ -1524,7 +1547,7 @@ function pdfBuild(jsPDF,M,IC,secPages){
   font('bold',10); ink(RED); doc.text('RAPPORT DEBRIEF',L,30,{charSpace:1.2});
   font('bold',22); ink(INK); doc.text(doc.splitTextToSize(pdfT(M.label),CW-10)[0],L,55);
   font('normal',10.5); ink([60,60,60]); doc.text(pdfT((M.fac?M.fac+'  -  ':'')+'Journée du '+M.day),L,72);
-  font('normal',8.5); ink(MUT); doc.text(pdfT('Généré le '+M.at),R,30,{align:'right'});
+  font('normal',8.5); ink(MUT); doc.text(pdfT('Généré le '+M.at),R,30,{align:'right'}); var qui=parQui(); if(qui) doc.text(pdfT('par '+qui),R,41,{align:'right'});
   y=106;
   var tiles=[['Anomalies',M.tot.n,INK],['Routes concernées',M.tot.routes,[47,111,222]]];
   var gap=10, tw=(CW-gap*(tiles.length-1))/tiles.length;
@@ -1549,7 +1572,7 @@ function pdfBuild(jsPDF,M,IC,secPages){
     var cy=d.cell.y+d.cell.height/2+3.3, cx=d.cell.x+d.cell.width/2, nb=pdfT(o.nb), tr=o.tr; font('bold',10); var w1=doc.getTextWidth(nb), w2=0, tt='';
     if(tr){ tt=tr.t; font('bold',8); w2=doc.getTextWidth(tt)+(tr.s?14:7); }
     var x=cx-(w1+w2)/2; font('bold',10); ink(o.nb==='—'?MUT:INK); doc.text(nb,x,cy);
-    if(tr){ var c=tr.s>0?UP:(tr.s<0?DN:MUT), tx=x+w1+6; font('bold',8); ink(c); fill(c);
+    if(tr){ var c=d.cell.styles.fillColor===SXF['0']?INK:tr.s>0?UP:(tr.s<0?DN:MUT), tx=x+w1+6; font('bold',8); ink(c); fill(c);
       if(tr.s>0) doc.triangle(tx,cy-0.6,tx+5,cy-0.6,tx+2.5,cy-5.2,'F'); else if(tr.s<0) doc.triangle(tx,cy-5.2,tx+5,cy-5.2,tx+2.5,cy-0.6,'F');
       doc.text(tt,tx+(tr.s?7:0),cy-0.3); }
   };
@@ -1559,13 +1582,13 @@ function pdfBuild(jsPDF,M,IC,secPages){
   doc.autoTable({startY:y,margin:{left:L,right:L,top:64,bottom:44},theme:'grid',head:hd([{content:pdfT('Catégorie'),colSpan:2,styles:{halign:'left',cellPadding:{left:7}}},'Routes'],['Page']),body:catRows,
     styles:{font:'helvetica',fontSize:9.5,cellPadding:{top:6,bottom:6,left:5,right:5},lineColor:LINE,lineWidth:0.5,textColor:INK,valign:'middle'},headStyles:HS,
     columnStyles:{0:{cellWidth:28},1:{fontStyle:'bold'},2:{halign:'center',cellWidth:40},3:{cellWidth:66},4:{cellWidth:86},5:{cellWidth:66},6:{cellWidth:78},7:{halign:'center',cellWidth:36,textColor:[47,111,222]}},
-    didParseCell:function(d){ if(d.section==='body'&&d.row.index===RC.cats.length){ d.cell.styles.fontStyle='bold'; d.cell.styles.lineWidth={top:1.4,right:0.5,bottom:0.5,left:0.5}; } },
+    didParseCell:function(d){ var sf=d.section==='body'&&RC.cats[d.row.index], cf=sf&&SXF[sxFond(sf.j,sf.s,sf.s1)]; if(cf) d.cell.styles.fillColor=cf; if(d.section==='body'&&d.row.index===RC.cats.length){ d.cell.styles.fontStyle='bold'; d.cell.styles.lineWidth={top:1.4,right:0.5,bottom:0.5,left:0.5}; } },
     didDrawCell:function(d){ dble(d,[3,7]); if(d.section!=='body') return; dessine(d); var s=RC.cats[d.row.index]; if(!s) return;
       if(d.column.index===0){ var c=PDFC[s.type]||INK, sz=16, x=d.cell.x+(d.cell.width-sz)/2, yy=d.cell.y+(d.cell.height-sz)/2; fill(c); doc.roundedRect(x,yy,sz,sz,3,3,'F'); icon(s.type,x+2.5,yy+2.5,sz-5); }
       if(secPages&&secPages[s.type]) doc.link(d.cell.x,d.cell.y,d.cell.width,d.cell.height,{pageNumber:secPages[s.type]});
     }});
   y=doc.lastAutoTable.finalY+14;
-  font('normal',8); ink(MUT); doc.text(pdfT('Moyennes par journée enregistrée. Rouge : plus d\'anomalies, vert : moins.'+(RC.tol?' Hors TW : comparaison possible seulement avec l\'écart toléré « Strict ».':'')),L,y); y+=20;
+  font('normal',8); ink(MUT); doc.text(doc.splitTextToSize(pdfT('Moyennes par journée enregistrée. Rouge : plus d\'anomalies, vert : moins. Fond : vert = 0 ce jour, vert clair = semaine en baisse par rapport à S-1, rouge clair = en hausse.'+(RC.tol?' '+RC.tol:'')),CW),L,y); y+=20;
   if(RC.routes.length){
     doc.addPage(); y=66; font('bold',13); ink(INK); doc.text(pdfT('Synthèse par route'),L,y); y+=8;   /* v4.380 : toujours en haut d'une page */
     var rr=RC.routes.map(function(r){return [pdfT(r.route)].concat(nums(r)).concat([pdfT(r.det||'-')]);}); rr.push(['Total'].concat(nums(RC.tot)).concat(['']));
@@ -1651,7 +1674,7 @@ function repModel(key){
   var p2=function(n){return (n<10?'0':'')+n;}, now=new Date(), dl=dateLabel(), dm=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dl);
   var M={label:g.label,fac:meta().fac||'',date:dl,day:dm?jour(dm[3]+'-'+dm[2]+'-'+dm[1]):dl,at:p2(now.getDate())+'/'+p2(now.getMonth()+1)+'/'+now.getFullYear()+' à '+p2(now.getHours())+':'+p2(now.getMinutes()),sherloc:SHERLOC,secs:[],notes:null,tot:{n:0,routes:0},byRoute:[]};
   var RT={}, add=function(r,t){ var o=RT[r]||(RT[r]={route:r,n:0,c:{},o:[]}); if(!o.c[t]){o.c[t]=0;o.o.push(t);} o.c[t]++; if(t!=='Notes') o.n++; };
-  var DESC={TW:'Écart « TW Diff » des Not Ready et Futile Pickup au-delà de la tolérance ('+twLabel()+').',GEO:'Ramasses (NR, FP) et livraisons (NH, CA) dont la géolocalisation du scan est à contrôler (seuil '+GEO_SEUIL+' m).'};
+  var DESC={HOR:'Moins de '+horS().pauseMin+' min de pause.',TW:'Écart « TW Diff » des Not Ready et Futile Pickup '+(twTol?'au-delà de la tolérance de '+twLabel():'(strict, sans tolérance)')+'.',GEO:'Ramasses (NR, FP) et livraisons (NH, CA) dont la géolocalisation du scan ne correspond pas à l\'adresse.'};
   SECTIONS.forEach(function(s){
     var list=mailList(s); if(!list.length) return;
     var cols=MCOLS[s.type].filter(function(k){return k!=='route';});
@@ -1689,10 +1712,12 @@ function pdfIcons(){
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+DIC[map[t]]+'</svg>');
   }); }))).then(function(){ PDFI=out; return out; });
 }
+/* « Prénom Nom » de la personne connectée, sous la date du PDF */
+function parQui(){ var c=function(t){return String(t||'').trim().toLowerCase().replace(/(^|[\s'’-])(\S)/g,function(x,a,b){return a+b.toUpperCase();});}; try{ return (c(ME.prenom)+' '+c(ME.nom)).trim(); }catch(e){ return ''; } }
 function pdfReport(btn,key){
   flashBtn(btn,'…');
   var label=(groups().filter(function(g){return g.key===key;})[0]||{label:'rapport'}).label;
-  loadPdf().then(pdfIcons).then(function(IC){
+  loadPdf().then(sxFill).then(pdfIcons).then(function(IC){
     var M=repModel(key), J=window.jspdf.jsPDF, b=pdfBuild(J,M,IC,null); b=pdfBuild(J,M,IC,b.pages); /* 2e passe : numéros de page de la synthèse */
     dlBlob('rapport-debrief-'+label.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+stamp()+'.pdf',b.doc.output('blob'));
   }).then(function(){flashBtn(btn,'PDF prêt ✓');},function(e){ try{console.error(e);}catch(x){} flashBtn(btn,'Échec PDF'); });
@@ -1845,6 +1870,8 @@ function stats(d){
   d.a.forEach(function(a){ var e=effective(a); if(e!=='excused') st.an[a.type]=(st.an[a.type]||0)+1; if(e==='confirmed') st.cf[a.type]=(st.cf[a.type]||0)+1; });
   if(d.t) st.t=CD.totSum(d.t);
   if(d.p0) st.p0=d.p0;
+  var tws=d.a.filter(function(a){return a.type==='TW'&&effective(a)!=='excused';}), twm=function(a){return +a.twMin||0;};
+  if(tws.length) st.tw={a:tws.map(twm),c:tws.filter(function(a){return effective(a)==='confirmed';}).map(twm)};
   return st;
 }
 function toRow(route,d){ var p=d.p||{}, x=CD.totSum(d.t); return {route:route,partenaire:p.name||'',kind:p.kind||'',vol:x?x.vol:'',nh:x?x.nh:'',ca:x?x.ca:'',stats:JSON.stringify(stats(d)),data:JSON.stringify({a:d.a,n:d.n,l:d.l,s:d.s,ok:d.ok,fac:d.fac,p:d.p,p0:d.p0,t:d.t,mv:d.mv,c:d.c})}; }
@@ -2331,7 +2358,8 @@ var HSEUILS={pauseMin:29};
 var HLAB=[['pauseMin','Pause trop courte : moins de (min), pour au moins 6 h de présence']];
 function horS(){ var o={}; Object.keys(HSEUILS).forEach(function(k){ o[k]=SET&&SET[k]>0?+SET[k]:HSEUILS[k]; }); if(o.pauseMin===30) o.pauseMin=29; return o; }
 function setView(){
-  var h='<section class="zone panel"><div class="zh"><h2>Pauses</h2><div class="tb"><button type="button" class="s" id="sdef">Valeur de départ</button><button type="button" class="p" id="ssave">Enregistrer le seuil</button></div></div><div class="seuils">'+HLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="1" data-seuil="'+s[0]+'" value="'+esc(horS()[s[0]])+'"></label>';}).join('')+'</div><div class="mu" style="margin-top:8px">S\'applique à la prochaine analyse des fichiers.</div></section>';
+  var h='<section class="zone panel"><div class="zh"><h2>Pauses</h2><div class="tb"><button type="button" class="s" id="sdef">Valeur de départ</button><button type="button" class="p" id="ssave">Enregistrer le seuil</button></div></div><div class="seuils">'+HLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="1" data-seuil="'+s[0]+'" value="'+esc(horS()[s[0]])+'"></label>';}).join('')+'</div><div class="mu" style="margin-top:8px">S\'applique à la prochaine analyse des fichiers.</div></section>'+
+    '<section class="zone panel"><div class="zh"><h2>Hors TW</h2></div><div class="seg" role="group" aria-label="Écart toléré par défaut"><span class="mu">Écart toléré par défaut</span>'+[[0,'Strict'],[5,'5 mn'],[15,'15 mn']].map(function(o){return '<button type="button" class="'+(twDef()===o[0]?'p':'s')+'" data-twd="'+o[0]+'" aria-pressed="'+(twDef()===o[0])+'">'+o[1]+'</button>';}).join('')+'</div><div class="mu" style="margin-top:8px">Utilisé à l\'ouverture du Debrief, pour les anomalies, les rapports et Perf dialog. Dans les anomalies, tu peux le changer pour la visite en cours : les rapports suivent.</div></section>';
   return h;
 }
 
@@ -2357,15 +2385,17 @@ function onClick(e){
   if(t.closest('#delDay')){delDay();return;}
   var vw=t.closest('[data-view]'); if(vw){view=vw.getAttribute('data-view'); menuOn=false; render(); return;}
   if(t.closest('#xlsBtn')){downloadXlsx();return;}
-  if(t.closest('#sdef')){SET={};render();return;}
+  if(t.closest('#sdef')){var gt=SET.twTol; SET=gt===undefined?{}:{twTol:gt};render();return;}
   if(t.closest('#ssave')){
     var o={}; root.querySelectorAll('[data-seuil]').forEach(function(i){var v=parseFloat(i.value); if(v>0) o[i.getAttribute('data-seuil')]=v;});
+    if(SET&&SET.twTol!==undefined) o.twTol=SET.twTol;
     SET=o; if(mode!=='day'&&files.length) run(); render(); FX.on('mod','#main .dbf .seuils');
     enqueue(function(){ return api('dbf_cfg_save',{cle:'seuils',valeur:o}).then(function(){toast('Seuil enregistré');}); }, null, 'dbf'); return;
   }
   var rcp=t.closest('[data-rcp]'); if(rcp){ copyPiece(rcp,rcp.getAttribute('data-rkey'),+rcp.getAttribute('data-rcp')); return; }
   var ra=t.closest('[data-ract]'); if(ra){var k=ra.getAttribute('data-rkey'), ac=ra.getAttribute('data-ract'); if(ac==='show'){repTab=k;render();} else if(ac==='copy') copyReport(ra,k); else pdfReport(ra,k); return;}
-  var tw=t.closest('[data-tw]'); if(tw){twTol=+tw.getAttribute('data-tw');render();return;}
+  var tw=t.closest('[data-tw]'); if(tw){twTol=+tw.getAttribute('data-tw');twUser=true;render();return;}
+  var twd=t.closest('[data-twd]'); if(twd){ SET=Object.assign({},SET,{twTol:+twd.getAttribute('data-twd')}); twUser=false; twSync(); render(); enqueue(function(){ return api('dbf_cfg_save',{cle:'seuils',valeur:SET}).then(function(){toast('Tolérance par défaut : '+twLabel());}); }, null, 'dbf'); return; }
   var rm=t.closest('[data-rm]'); if(rm){var id=+rm.getAttribute('data-rm'); FX.out('del',rm.closest('li')); files=files.filter(function(x){return x.id!==id;}); run(); return;}
   var tg=t.closest('[data-toggle]'); if(tg){var k2=tg.getAttribute('data-toggle'); showExc[k2]=!showExc[k2]; render(); return;}
   var nb=t.closest('[data-note]'); if(nb){e.stopPropagation(); openNotes(nb.getAttribute('data-note')); return;}
@@ -2471,7 +2501,7 @@ function build(){
   });
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||e.cancelBubble||!layer.querySelector('.modal.on')||document.querySelector('#mAsk.on,#mDp.on')) return; e.stopPropagation(); if($('#overlay').classList.contains('on')){ closeModal(true); if($('#overlayGeo').classList.contains('on')) return; } closeAll(); },true);
 }
-function useIdx(x){ IDX=x.rows||[]; SET=(x.cfg&&x.cfg.seuils)||{}; rules=(x.cfg&&x.cfg.regles)||{}; PRX=(x.cfg&&x.cfg.prexc)||{}; if(x.cfg&&x.cfg.livreurs) setLiv(x.cfg.livreurs); }
+function useIdx(x){ IDX=x.rows||[]; SET=(x.cfg&&x.cfg.seuils)||{}; twSync(); rules=(x.cfg&&x.cfg.regles)||{}; PRX=(x.cfg&&x.cfg.prexc)||{}; if(x.cfg&&x.cfg.livreurs) setLiv(x.cfg.livreurs); }
 function loadIndex(){
   if(idxBusy) return; idxBusy=true; render();   /* v4.326 : écran squelette à la place du voile d'attente */
   api('dbf_index').then(function(x){ useIdx(x); idxBusy=false; render(); },function(e){ idxBusy=false; render(); toast(e.message||'Chargement impossible'); });
