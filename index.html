@@ -2734,8 +2734,9 @@ html body header #bMsg:has(.badge) svg,#mob .mh .mhm svg{animation:wMsgShk 4s ea
 .svr .svpz{display:inline-flex;vertical-align:middle;margin-top:5px;opacity:.95}
 .svr .svpz svg{width:11px;height:11px;transform:rotate(90deg)}
 /* Administration : tuiles à gauche (une par ligne), archives compactes à droite */
-.adm .adg{grid-template-columns:minmax(0,1fr) minmax(0,330px);align-items:start}
-.adm #atB{order:1;min-height:0}
+.adm .adg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,330px);align-items:start}
+.adm #atR{order:1;min-height:0}.adm #atR .adt{display:flex;flex-direction:column;gap:8px;max-width:520px}.adm #atR .adtb{padding:10px 12px}
+.adm #atB{order:0;min-height:0}
 .adm #atArch{order:2;min-height:0;padding:10px 12px;gap:8px;font-size:12px}
 .adm #atB .adt{display:flex;flex-direction:column;gap:8px;max-width:520px}
 .adm #atB .adtb{padding:10px 12px}
@@ -2743,6 +2744,7 @@ html body header #bMsg:has(.badge) svg,#mob .mh .mhm svg{animation:wMsgShk 4s ea
 .adm #atArch th,.adm #atArch td{font-size:12px;padding:4px 5px}.adm #atArch td b{font-size:12px}
 .adm #atArch .acts{flex-direction:column;align-items:stretch;gap:6px}
 .adm #atArch .acts .s{font-size:12px;padding:6px 9px;min-height:0;justify-content:center}
+@media(max-width:1180px){.adm .adg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.adm #atArch{grid-column:1/-1}html.fitpg #admPg>.adm{overflow:auto}html.fitpg #admPg .adg{height:auto;grid-template-rows:none}.adm .adg>section{min-height:max-content!important}}
 @media(max-width:900px){.adm .adg{grid-template-columns:minmax(0,1fr)}.adm #atArch{order:2}}
 /* Mobile : état de l'envoi des dossiers créés */
 #mobSync{position:fixed;z-index:60;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 14px;border-radius:999px;font:600 14px/1.25 var(--body);color:#fff;background:#2F6FDE;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -3801,7 +3803,7 @@ html[data-sx=mono]:not(#z#z) #mob .mnvb{border-radius:8px}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.383</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.384</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4194,7 +4196,8 @@ function apiRaw(action, p = {}) {
   if (BATCH_OFF || !BATCHABLE.test(action)) return apiRaw1(action, p);
   return new Promise((ok, ko) => { BQ.push({action, p, ok, ko}); if (!BT) BT = setTimeout(bFlush, 20); });
 }
-function bFlush(){ const q = BQ; BQ = []; BT = 0; for (let i = 0; i < q.length; i += 6) bSend(q.slice(i, i + 6)); }
+const BLOURD = /^(suivi_list|ent_list|notifs_list|dbf_index|perf_demandes)$/;   // v4.384 : lectures longues, chacune dans sa requête (les autres listes ne les attendent plus)
+function bFlush(){ const q0 = BQ, q = q0.filter(x => !BLOURD.test(x.action)); BQ = []; BT = 0; q0.filter(x => BLOURD.test(x.action)).forEach(x => bSend([x])); for (let i = 0; i < q.length; i += 6) bSend(q.slice(i, i + 6)); }
 async function bSend(q){
   const items = q.map((x, i) => { x.lk = LC_KEEP.test(x.action) ? x.action + '|' + skey(x.p) : ''; const c = x.lk && LC.get(x.lk); return {k: String(i), a: x.action, p: x.p, h: c && c.h ? c.h : undefined}; });
   const one = x => apiRaw1(x.action, x.p).then(d => { if (x.lk) LC.put(x.lk, '', d); x.ok(d); }, x.ko);
@@ -4468,6 +4471,7 @@ function bootApp(m, snap){
   if (snap) drawTiles();
   preload(mods, snap); if (window.svPreload) window.svPreload(); startPoll(); warm(); preloadPages();
   setTimeout(() => { try { livLoad(); } catch (e) {} }, 1500);
+  setTimeout(() => { try { archWarm(mods.filter(x => x !== 'DOCUMENTS' && x !== 'LIBRARY' && x !== 'ENTREPRISES')); } catch (e) {} }, 5000);   // v4.384 : archives de toutes les pages prêtes avant le premier clic
   setTimeout(() => { obReplay().catch(() => {}); }, 4000);   // v4.369 : envois restés en attente la dernière fois
 }
 // réponse du serveur à « me » après un lancement sur la copie locale : on n'applique que si quelque chose a changé
@@ -4765,7 +4769,14 @@ function navBadges(){
  const sh=n=>wbUrl(n);
  const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Copié : '+t)}catch(x){toast('Copie impossible')}};
  const RPC=['REPORTE','Remis à demain','#8B5CF6'];const stl=k=>k==='REPORTE'?RPC:(ST.find(x=>x[0]===k)||ST[0]);const isRp=i=>!!(i.reporte&&i.etat!=='TERMINE');
- async function load(){const ar=S.arch,r=await api('suivi_list',{archives:ar});const same=!!(r&&r._same&&S.loaded&&S.loadedArch===ar);S.loaded=true;S.loadedArch=ar;S.items=(r.items||[]).slice().sort(tri);S.cols=Array.isArray(r.colonnes)?r.colonnes:[];S.chef=!!r.chef;S.motifs=r.motifs||[];S.partners=(r.partners||[]).map(p=>typeof p==='string'?{email:p,prenom:p.split('@')[0]}:p);S.libres=Array.isArray(r.libres)?r.libres:[];S.heures=r.heures||[8,19];S.at=Date.now();S.ouvre=r.ouvre!==false;S.items.forEach(i=>{const c=S.pre[i.id];if((i.nf||i.nc)&&(!c||c.fl.length!==(i.nf||0)||c.cm.length!==(i.nc||0)))fetchD(i.id,false)});return same}
+ // v4.384 : la dernière liste connue (actifs ou archives) s'affiche tout de suite, le serveur est vérifié ensuite
+ S.mem={};
+ const repFin=i=>{const d=new Date(i.reporte_au);d.setHours(0,1,0,0);return d.getTime()};   // « Remis à demain » : de retour à 0 h 01
+ function repMaj(){S.items.forEach(i=>{if(i.reporte&&i.reporte_au&&Date.now()>=repFin(i))i.reporte=false})}
+ function vite(ar){const r=S.mem[ar]||(window.lcPeek?lcPeek('suivi_list',{archives:ar}):null);if(!r||!Array.isArray(r.items))return false;pose(r,ar);return true}
+ function chauffe(){if(!adm()||S.arch||(S.wA&&Date.now()-S.wA<600000))return;S.wA=Date.now();setTimeout(()=>{api('suivi_list',{archives:true}).then(r=>{if(r&&r.items&&!S.arch)S.mem[true]=r}).catch(()=>{S.wA=0})},3000)}
+ async function load(){const ar=S.arch,r=await api('suivi_list',{archives:ar});S.mem[ar]=r;if(S.arch!==ar)return true;const same=!!(r&&r._same&&S.loaded&&S.loadedArch===ar);pose(r,ar);if(!ar){S.items.forEach(i=>{const c=S.pre[i.id];if((i.nf||i.nc)&&(!c||c.fl.length!==(i.nf||0)||c.cm.length!==(i.nc||0)))fetchD(i.id,false)});chauffe()}return same}
+ function pose(r,ar){S.loaded=true;S.loadedArch=ar;S.items=(r.items||[]).slice().sort(tri);S.cols=Array.isArray(r.colonnes)?r.colonnes:[];S.chef=!!r.chef;S.motifs=r.motifs||[];S.partners=(r.partners||[]).map(p=>typeof p==='string'?{email:p,prenom:p.split('@')[0]}:p);S.libres=Array.isArray(r.libres)?r.libres:[];S.heures=r.heures||[8,19];S.at=Date.now();S.ouvre=r.ouvre!==false;repMaj()}
  const mine=i=>!isP()&&cols().some(c=>c.moi&&c.k===colK(i));
  const canStep=i=>!i.archive&&(canW()||own(i)||isP()||mine(i));
  const canMaj=i=>!i.archive&&!isP()&&(canW()||own(i)||mine(i));
@@ -4816,7 +4827,7 @@ function navBadges(){
   const nrp=S.items.filter(isRp).length;   // v4.327 : « Remis à demain » devient un bouton (la zone de la colonne 1 disparaît)
   const leg=!S.arch?'<span class="svb-leg">'+FLOW.map((k,n)=>{const t=stl(k);return (n===1||n===2?'<u aria-hidden="true">→</u>':n===3?'<u class="sep" aria-hidden="true"></u>':'')+`<i style="--c:${t[2]}">${sti(k)}${t[1]}</i>`}).join('')+'</span>':'';
   ab.innerHTML=leg+(!S.arch?`<button class="s" data-a="rep" id="svRepB" title="Suivis remis à demain (on peut y déposer une case)">${IC.clock}Remis à demain${nrp?`<span class="svrn">${nrp}</span>`:''}</button>`:'')+(adm()?`<button class="s" data-a="arch">${S.arch?IC.unarchive+'Voir les actifs':IC.archive+'Voir les archives'}</button>`:'')+(canW()&&!S.arch?`<button class="s nvb" data-a="new">${IC.plus}Nouveau</button>`:'');
-  ab.onclick=ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k==='new')openForm();else if(k==='rep')openRep();else if(k==='arch'){S.arch=!S.arch;closeRep();reload()}};
+  ab.onclick=ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k==='new')openForm();else if(k==='rep')openRep();else if(k==='arch'){S.arch=!S.arch;closeRep();if(vite(S.arch))draw();else{S.items=[];bar();S.host.innerHTML=skx('board',3,2)}reload()}};
   ab.ondragover=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.add('ov')};
   ab.ondragleave=ev=>{const b=ev.target.closest('#svRepB');if(b&&!b.contains(ev.relatedTarget))b.classList.remove('ov')};
   ab.ondrop=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id){if(isP())toast('Un partenaire ne peut pas remettre à demain');else report(id,false)}};
@@ -4836,7 +4847,7 @@ function navBadges(){
   const af=l.filter(i=>i.etat==='A_FAIRE'),mi_=l.filter(i=>i.etat!=='A_FAIRE'&&i.etat!=='TERMINE'),fin=l.filter(i=>i.etat==='TERMINE');
   return af.map(i=>card(i)).join('')+(af.length&&mi_.length?'<div class="svb-sep" aria-hidden="true"></div>':'')+mi_.map(i=>card(i)).join('')+(fin.length?'<div class="svb-pousse" aria-hidden="true"></div>'+fin.map(i=>card(i)).join(''):'')}
  function draw(){
-  badge();
+  repMaj();badge();
   const h=S.host;if(!h||!h.isConnected)return;
   bar();
   const L=S.arch?S.items.slice().sort((a,b)=>String(b.archive_le).localeCompare(String(a.archive_le))):S.items.filter(i=>!isRp(i)).sort(tri);
@@ -4885,9 +4896,10 @@ function navBadges(){
   const old=Object.assign({},i);i.etat=to;i.rang=Date.now();if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_state',{id,etat:to})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id)refD()}
  function askMotif(){return new Promise(res=>{let m=document.getElementById('svRp');if(m)m.remove();m=document.createElement('div');m.className='modal on';m.id='svRp';m.style.zIndex='80';m.innerHTML='<div class="sheet" style="max-width:420px"><h3>Remettre à demain</h3><p class="m">Indiquez le motif (obligatoire). Le suivi repasse à « À faire ».</p><textarea id="svRpT" rows="3" maxlength="300" placeholder="Motif" style="width:100%;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="s" id="svRpNo">Annuler</button><button type="button" class="s go" id="svRpOk" disabled>Remettre à demain</button></div></div>';document.body.appendChild(m);const t=m.querySelector('#svRpT'),ok=m.querySelector('#svRpOk');const end=v=>{m.remove();res(v)};t.oninput=()=>{ok.disabled=!t.value.trim()};ok.onclick=()=>{const v=t.value.trim();if(v)end(v)};m.querySelector('#svRpNo').onclick=()=>end(null);m.onmousedown=ev=>{if(ev.target===m)end(null)};t.onkeydown=ev=>{if(ev.key==='Escape'){ev.stopPropagation();end(null)}};setTimeout(()=>t.focus(),50)})}
-  async function report(id,annuler,motif){const i=S.items.find(x=>x.id===id);if(!i||(!annuler&&isP()))return;if(!annuler&&motif==null){motif=await askMotif();if(!motif)return}const old=Object.assign({},i);i.reporte=!annuler;if(!annuler){i.reporte_prenom=ME.prenom||'';i.reporte_par=me();i.reporte_motif=motif;i.etat='A_FAIRE';i.resolu_le='';i.d_res_fin=false;i.veille=false}else i.reporte_motif='';draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
+  async function report(id,annuler,motif){const i=S.items.find(x=>x.id===id);if(!i||(!annuler&&isP()))return;if(!annuler&&motif==null){motif=await askMotif();if(!motif)return}const old=Object.assign({},i);i.reporte=!annuler;i.reporte_au='';if(!annuler){i.reporte_prenom=ME.prenom||'';i.reporte_par=me();i.reporte_motif=motif;i.etat='A_FAIRE';i.resolu_le='';i.d_res_fin=false;i.veille=false}else i.reporte_motif='';draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_report',{id,annuler:!!annuler,motif:motif||''})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id&&!S.F)drawD()}
- async function retirer(i,kind,action){closeM();FX.out(kind,FX.card(i.id));const av=S.items;S.items=S.items.filter(x=>x.id!==i.id);draw();try{await api(action,{id:i.id})}catch(x){S.items=av;draw();toast(x.message)}await reload()}
+ async function retirer(i,kind,action){closeM();FX.out(kind,FX.card(i.id));const av=S.items;S.items=S.items.filter(x=>x.id!==i.id);oubli(i.id);if(action==='suivi_archive'&&S.mem[true])S.mem[true].items.unshift(Object.assign({},i,{archive:true,archive_le:new Date().toISOString()}));draw();try{await api(action,{id:i.id})}catch(x){S.mem={};S.items=av;draw();toast(x.message)}await reload()}
+ function oubli(id){Object.keys(S.mem).forEach(k=>{const r=S.mem[k];if(r&&r.items)r.items=r.items.filter(x=>x.id!==id)})}
  function closeSteps(){const m=q('#mBand');if(m)m.classList.remove('on')}
  // ---- fenêtre (mêmes composants que les autres pages)
  function mod(){let o=q('#svM');if(!o){o=document.createElement('div');o.className='modal';o.id='svM';o.innerHTML='<div class="sheet wide" id="svS"></div>';document.body.appendChild(o);o.addEventListener('mousedown',ev=>{if(ev.target===o&&!S.F)closeM()});o.addEventListener('click',onM);o.addEventListener('keydown',onK);o.addEventListener('change',onCh);document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&o.classList.contains('on')&&!q('#mAsk.on')&&!q('#mBand.on')){if(S.F)return;closeM()}})}o.classList.add('on');return q('#svS')}
@@ -4973,7 +4985,7 @@ function navBadges(){
   else if(a==='edit'&&i)openForm(i);
   else if(a==='del'&&i){if(await ask('Supprimer ?','« '+nom(i)+' » sera définitivement supprimé.','Supprimer')){await retirer(i,'del','suivi_delete')}}
   else if(a==='archive'&&i){if(await ask('Archiver ?','« '+titre(i)+' » quitte le tableau et passe dans les archives.','Archiver')){await retirer(i,'arch','suivi_archive')}}
-  else if(a==='unarch'&&i){closeM();S.items=S.items.filter(x=>x.id!==i.id);draw();try{await api('suivi_archive',{id:i.id,annuler:true});toast('Dossier sorti des archives')}catch(x){toast(x.message)}S.loaded=false;await reload()}
+  else if(a==='unarch'&&i){closeM();S.items=S.items.filter(x=>x.id!==i.id);oubli(i.id);draw();try{await api('suivi_archive',{id:i.id,annuler:true});toast('Dossier sorti des archives')}catch(x){toast(x.message)}S.loaded=false;await reload()}
   else if(a&&a[0]==='f'&&a[1]==='_')formAct(a,t);
   else if(a==='pt_users'){closeM();if(typeof openUsersPage==='function')openUsersPage()}
   else if(a==='pt_save'){const m=q('#svLb').value.split('\n').map(x=>x.trim()).filter(Boolean);const r=await api('suivi_libres_set',{libres:m});S.libres=Array.isArray(r)?r:m;toast('Partenaires enregistrés');closeM();draw()}
@@ -5051,8 +5063,8 @@ function navBadges(){
  const badge=()=>{try{navBadges()}catch(x){}};
  window.svTodo=()=>{if(!S.loadedArch&&(S.loaded||S.items.length))S.todoN=S.items.filter(i=>!i.archive&&(i.etat==='A_FAIRE'||i.etat==='BLOQUE')).length;return S.todoN||0};
  window.svPartners=async function(){try{if(!S.loaded)await wait(()=>load());openPartners()}catch(x){toast(x.message)}};
- window.svPreload=function(){if(!(ME.rights&&ME.rights.SUIVI)||S.loaded||S.pending)return;S.pending=load().then(badge).catch(()=>{}).then(()=>{S.pending=null})};
- window.svInit=function(host){S.host=host;S.arch=false;const ok=()=>S.loaded&&!S.loadedArch;const fail=x=>{if(ok())toast(x.message||'Erreur');else host.innerHTML='<p class="m">'+e(x.message||'Erreur')+'</p>'};
+ window.svPreload=function(){if(!(ME.rights&&ME.rights.SUIVI)||S.pending||(S.loaded&&S.at&&S.mem[false]))return;if(!S.loaded&&vite(false))badge();S.pending=load().then(badge).catch(()=>{}).then(()=>{S.pending=null})};
+ window.svInit=function(host){S.host=host;S.arch=false;const ok=()=>S.loaded&&!S.loadedArch;if(!ok())vite(false);const fail=x=>{if(ok())toast(x.message||'Erreur');else host.innerHTML='<p class="m">'+e(x.message||'Erreur')+'</p>'};
   if(ok())draw();else host.innerHTML=skx('board',3,2);
   if(S.pending)return S.pending.then(()=>ok()?draw():load().then(draw)).catch(fail);
   return load().then(draw).catch(fail)};
@@ -5060,7 +5072,7 @@ function navBadges(){
  window.svApi={canW:canW,last:lastBy,names:pnames,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep,cols:cols,colK:colK,colNom:i=>colDe(colK(i)).nom,tri:tri,cnt:cnt,rep:repL,titre:titre,who:qui,canArch:canArch,archiver:id=>{const i=S.items.find(x=>x.id===id);return i?archiver(i):Promise.resolve()}};
  window.svGo=async function(id,arch){if(isP())renderHome();else openMod('SUIVI');const sl=ms=>new Promise(r=>setTimeout(r,ms));
   // v4.326 : fiche archivée (trouvée par la recherche) : on attend les actifs, puis on passe en « Archives »
-  if(arch){for(let k=0;k<40&&!(S.host&&S.host.isConnected&&S.loaded&&!S.loadedArch);k++)await sl(200);S.arch=true;try{await load();draw()}catch(x){toast(x.message);return}}
+  if(arch){for(let k=0;k<40&&!(S.host&&S.host.isConnected&&S.loaded&&!S.loadedArch);k++)await sl(200);S.arch=true;if(vite(true)&&S.items.some(x=>x.id===id)){draw();openDetail(id);load().then(same=>{if(!same)draw()}).catch(()=>{});return}try{await load();draw()}catch(x){toast(x.message);return}}
   for(let k=0;k<30;k++){await sl(200);if(S.items.some(x=>x.id===id)){openDetail(id);return}}toast('Élément introuvable (archivé ?)')};
  // v4.326 : recherche globale (actifs + archives), gardée 60 s ; n'utilise pas S pour ne pas toucher à l'écran Suivi
  const SS={a:[],r:[],t:0,p:null};
@@ -5068,6 +5080,7 @@ function navBadges(){
   load(){
    if(!ME||!ME.rights||!ME.rights.SUIVI)return Promise.resolve(false);
    if(SS.p)return SS.p;if(Date.now()-SS.t<60000)return Promise.resolve(false);
+   if(!SS.t&&window.lcPeek){const a=S.mem[false]||lcPeek('suivi_list',{archives:false}),r=S.mem[true]||lcPeek('suivi_list',{archives:true});if(a&&a.items)SS.a=a.items;if(r&&r.items)SS.r=r.items}   // v4.384 : la recherche commence avec la dernière copie
    const f=ar=>api('suivi_list',{archives:ar}).then(r=>(r&&r.items)||[],()=>null);
    SS.p=Promise.all([f(false),f(true)]).then(([a,r])=>{SS.p=null;if(a)SS.a=a;if(r)SS.r=r;SS.t=(a||r)?Date.now():0;return !!(a||r)});
    return SS.p},
@@ -7541,6 +7554,8 @@ function envReglages(el){
 }
 
 // ------------------------------------------------------------ Page « Administration » (réservée aux admins)
+// v4.384 : réglages de l'administrateur, déplacés de Paramètres vers Administration (colonne du milieu)
+const ADM_REG = [['archi', 'Délai avant suppression des archives', 90, 105, 130], ['sec', 'Rappels des SCMS', 238, 70, 80], ['dom', 'Délais J4 et J10, jours ouvrés', 150, 104, 240], ['suivi', 'Colonnes, compteur et heures ouvrées', 40, 150, 170], ['etal', 'Délai avant alerte, par étape', 166, 106, 62], ['trait', 'Heure du traitement', 47, 111, 222], ['histo', 'Durée de conservation', 196, 120, 20]];
 const admTile = (id, icon, t, d, r, g, b) => `<button type="button" class="adtb" id="${id}" style="--c:${r},${g},${b}"><span class="adti">${icon}</span><span class="adtx"><b>${t}</b><small>${d}</small></span></button>`;
 const ADM_MODS = [['AWB', 'AWB'], ['PPWK', 'PPWK'], ['SPARK', 'Spark à ouvrir'], ['DOM', 'DOM'], ['HP', 'HP'], ['RTO', 'RTO'], ['SECURITY', 'LSR'], ['CCTV', 'CCTV']];
 let ADM = null, ADMP = null, GRPD = null;
@@ -7567,8 +7582,10 @@ async function renderAdminPage(){
       <tfoot><tr><td>Total</td><td>${ADM ? totA + rmN : '…'}</td><td>${ADM ? totS : '…'}</td></tr></tfoot></table>
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
+    <section class="at" id="atR"><h3><span class="mi">${IC.gear}</span>Réglages</h3><div class="adt">${ADM_REG.map(([s, d, r, g, b]) => { const x = SECTIONS.find(y => y.id === s); return admTile('admR_' + s, IC[x.ic] || IC.gear, x.l, d, r, g, b); }).join('')}</div></section>
     <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svPartners ? admTile('admPart', IC.users, 'Partenaires', 'Utilisateurs partenaires du Suivi Spark', 40, 150, 170) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Suivi Actions : types et récidives', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
+  ADM_REG.forEach(([s]) => { $('#admR_' + s).onclick = () => { setSec = s; $('#mSet').classList.add('on'); renderAdmin(); }; });
   $('#admGrp').onclick = () => openGrp();
   if ($('#admAg')) $('#admAg').onclick = () => openAgences();
   if ($('#admPpl')) $('#admPpl').onclick = async () => { try { if (!ABS.rows || Date.now() - ABS.t > 60000) { ABS.rows = await wait(() => absLoad()); ABS.t = Date.now(); } openAbsMgr(); } catch (e) { toast(e.message); } };
@@ -7615,11 +7632,11 @@ async function renderEtAlert(el){
 }
 async function renderAdmin(){
   if (isAdmin() && !PARAMS) { try { PARAMS = await wait(() => api('params_get')); } catch (e) { return toast(e.message); } }
-  const secs = SECTIONS.filter(x => !x.adm || isAdmin());
-  const nav = secs.map((x, i) => `${x.adm && !secs[i - 1].adm ? '<hr class="sep">' : ''}<button data-s="${x.id}" class="${x.id === setSec ? 'on' : ''}">${x.l}</button>`).join('');
-  $('#sSet').innerHTML = `<div class="sh"><div class="tt"><h3>${setSec === 'users' ? '' : 'Paramètres'}</h3></div><button class="ico sm" id="sX" aria-label="Fermer" title="Fermer">${IC.close}</button></div><div class="set inmodal">${setSec === 'users' ? '' : `<div class="snav">${nav}</div>`}<div class="spane" id="spane"></div></div>`;
+  const solo = setSec === 'users' || SECTIONS.some(x => x.id === setSec && x.adm), secs = SECTIONS.filter(x => !x.adm);   // v4.384 : les réglages de l'administrateur s'ouvrent seuls, depuis Administration
+  const nav = secs.map(x => `<button data-s="${x.id}" class="${x.id === setSec ? 'on' : ''}">${x.l}</button>`).join('');
+  $('#sSet').innerHTML = `<div class="sh"><div class="tt"><h3>${solo ? '' : 'Paramètres'}</h3></div><button class="ico sm" id="sX" aria-label="Fermer" title="Fermer">${IC.close}</button></div><div class="set inmodal">${solo ? '' : `<div class="snav">${nav}</div>`}<div class="spane" id="spane"></div></div>`;
   $('#sX').onclick = closeSet;
-  $('.set').classList.toggle('tn', setSec === 'users');
+  $('.set').classList.toggle('tn', solo);
   if ($('.snav')) $('.snav').onclick = e => { const b = e.target.closest('button'); if (b) { setSec = b.dataset.s; renderAdmin(); } };
   renderSec();
 }
@@ -9619,7 +9636,7 @@ function dbfOpen(box, sui) {   // sui : onglet Perf dialog (ouvert aussi au droi
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=270'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=271'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
