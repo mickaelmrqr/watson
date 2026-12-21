@@ -633,10 +633,12 @@ function noteBtnA(a){
 function noteRoutes(){return new Set(result.notes.map(function(n){return n.routeLabel;})).size;}
 /* un bordereau = lien vers Sherloc, dans un nouvel onglet */
 var SHERLOC='https://sherloc.dhl.com/#/hwb/';
+/* v4.379 : une référence « 8 chiffres . 6 chiffres » s'ouvre dans FSC */
+function refUrl(h){return (/^\d{8}\.\d{6}$/.test(h)?'http://fsc.avi-dc.dhl.com/app?translateUrl=true&reference=':SHERLOC)+encodeURIComponent(h);}
 function hwbLink(h,inl){
   h=String(h==null?'':h).trim(); if(!h) return '—';
-  if(!/^\d{8,}$/.test(h)) return esc(h);
-  return '<a class="hl" href="'+SHERLOC+encodeURIComponent(h)+'" target="_blank" rel="noopener noreferrer"'+(inl?' style="color:#0b57d0"':'')+'>'+esc(h)+'</a>';
+  if(!/^(\d{8,}|\d{8}\.\d{6})$/.test(h)) return esc(h);
+  return '<a class="hl" href="'+refUrl(h)+'" target="_blank" rel="noopener noreferrer"'+(inl?' style="color:#0b57d0"':'')+'>'+esc(h)+'</a>';
 }
 function hwbLinks(v,inl){
   var l=Array.isArray(v)?v:String(v==null?'':v).split(/,\s*/);
@@ -1399,7 +1401,7 @@ function pdfBuild(jsPDF,M,IC,secPages){
         styles:{font:'helvetica',fontSize:8.6,cellPadding:{top:4.5,bottom:4.5,left:6,right:6},lineColor:LINE,lineWidth:0.5,textColor:INK,valign:'middle',overflow:'linebreak'},
         headStyles:{fillColor:tint(c,0.86),textColor:INK,fontStyle:'bold',fontSize:8.2,lineColor:tint(c,0.6)},alternateRowStyles:{fillColor:SOFT},columnStyles:cs,
         didDrawCell:function(d){ if(d.section!=='body'||keys[d.column.index]!=='bord') return; var lh=d.cell.styles.fontSize*doc.getLineHeightFactor(), tl=d.cell.text||[], top=d.cell.y+d.cell.height/2-tl.length*lh/2;
-          tl.forEach(function(t,i){ t=String(t).replace(/,\s*$/,'').trim(); if(/^\d{8,}$/.test(t)) doc.link(d.cell.x,top+i*lh,d.cell.width,lh,{url:M.sherloc+t}); }); }
+          tl.forEach(function(t,i){ t=String(t).replace(/,\s*$/,'').trim(); if(/^(\d{8,}|\d{8}\.\d{6})$/.test(t)) doc.link(d.cell.x,top+i*lh,d.cell.width,lh,{url:refUrl(t)}); }); }
       });
       y=doc.lastAutoTable.finalY+20;
     });

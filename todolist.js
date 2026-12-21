@@ -1,4 +1,4 @@
-// Todo List personnelle (v4.324) : v4.374 + bordereaux (lien Sherloc, tout copier, scan) et photos avec légende (rangées sur le serveur) ; v4.375 : ajout direct depuis la fiche ; v4.376 : la pastille des envois compte les modifications de la Todo List
+// Todo List personnelle (v4.324) : v4.379 : un todo « Une fois » terminé reste jusqu'à ce que son propriétaire le supprime (poubelle, ou « Tout supprimer ») ; références FSC ; v4.374 + bordereaux (lien Sherloc, tout copier, scan) et photos avec légende (rangées sur le serveur) ; v4.375 : ajout direct depuis la fiche ; v4.376 : la pastille des envois compte les modifications de la Todo List
 // Rangée dans les préférences du compte (prefs.tdl), comme la RoadMap : chacun ne voit que ses tâches.
 // Les changements sont rejoués sur la version la plus récente du serveur avant d'être enregistrés
 // (pour qu'un PC resté ouvert n'écrase pas ce qui a été fait sur le téléphone).
@@ -10,7 +10,10 @@
   const MAXLEN = 20000;   // toutes les préférences d'un compte tiennent dans une seule case de la feuille (50 000 caractères)
   const MAXL = 8;
   const MAXB = 30, MAXP = 8, MAXC = 80;   // v4.374 : bordereaux, photos et longueur d'une légende, par todo
-  const wbOf = v => String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // v4.379 : une référence FSC (8 chiffres, un point, 6 chiffres) garde son point
+  const neuf = typeof isFsc === 'function';   // index.html encore ancien dans le cache : on reste sur Sherloc
+  const fsc = v => neuf && isFsc(v), href = v => neuf ? wbUrl(v) : SHERLOC + encodeURIComponent(v), app = v => neuf ? wbApp(v) : 'Sherloc';
+  const wbOf = v => { const s = String(v == null ? '' : v).trim().toUpperCase(); return fsc(s) ? s : s.replace(/[^A-Z0-9]/g, ''); };
 
   // ---------------------------------------------------------- Règles
   const today = () => absIso(new Date());
@@ -28,10 +31,10 @@
   }))});
   // Une tâche répétée repart « À faire » chaque jour ; une ponctuelle garde son étape jusqu'au bout
   const state = (it, day) => it.r === 'once' ? (it.s || 'todo') : (it.sd === day && it.s ? it.s : 'todo');
-  const expired = (it, day) => it.r === 'once' && it.s === 'done' && it.sd < day;
+  const fini = it => it.r === 'once' && it.s === 'done';   // v4.379 : terminé pour de bon ; il reste affiché tant qu'on ne le supprime pas
   function visible(it, date) {
     const day = absIso(date);
-    if (it.r === 'once') return !expired(it, day) && (!it.d || it.d <= day);
+    if (it.r === 'once') return fini(it) || !it.d || it.d <= day;
     if (isHol(date)) return false;
     return it.r === 'week' ? it.j.includes(dow(date)) : dow(date) <= 5;
   }
@@ -73,7 +76,6 @@
     }
     return d;
   }
-  const purge = d => { const t = today(); d.items = d.items.filter(x => !expired(x, t)); return d; };
   const photoIds = d => new Set([].concat(...d.items.map(x => x.p.map(y => y.i))));
 
   // ---------------------------------------------------------- Enregistrement
@@ -92,13 +94,13 @@
   const keepSession = m => { if (m && m.session) { token = m.session; try { localStorage.setItem('wst', token); } catch (e) {} } };
   const remember = () => { try { const c = LC.get('me'); if (c) LC.put('me', '', Object.assign({}, c.d, {prefs: ME.prefs})); } catch (e) {} };
   // Ce que le serveur doit avoir gardé (l'ordre, les étapes et le contenu de chaque todo)
-  const empreinte = d => JSON.stringify(purge(d).items.map(x => [x.id, x.s, x.sd, x.r, x.j, x.d, x.t.trim(), x.x.trim(), x.l.length, x.ic, x.b.join(','), x.p.map(y => y.i + ':' + y.c).join('|')]));
+  const empreinte = d => JSON.stringify(d.items.map(x => [x.id, x.s, x.sd, x.r, x.j, x.d, x.t.trim(), x.x.trim(), x.l.length, x.ic, x.b.join(','), x.p.map(y => y.i + ':' + y.c).join('|')]));
   async function flush() {
     let essais = 0;
     try {
       while (Q.length) {
         const ops = Q.slice(), m = await api('me'); keepSession(m);
-        const base = norm(m.prefs && m.prefs.tdl), avant = photoIds(base); ops.forEach(o => apply(base, o)); purge(base);
+        const base = norm(m.prefs && m.prefs.tdl), avant = photoIds(base); ops.forEach(o => apply(base, o));
         const apres = photoIds(base);
         await apiRaw('profile_set', {data: {prefs: Object.assign({}, m.prefs, {tdl: base})}});
         // Relecture : si le serveur n'a pas gardé la modification, on la renvoie
@@ -108,7 +110,7 @@
         essais = 0;
         ME.prefs = Object.assign({}, ME.prefs, {tdl: lu}); remember();
         Q.splice(0, ops.length); wqTdl();
-        dropFiles([...avant].filter(i => !apres.has(i)));   // photos d'un todo supprimé, périmé, ou retirées d'un todo
+        dropFiles([...avant].filter(i => !apres.has(i)));   // photos d'un todo supprimé, ou retirées d'un todo
         redraw();
       }
     } finally { flushing = false; wqTdl(); }
@@ -176,8 +178,7 @@
     ids.forEach(i => { delete TF.map[i]; delete FULL[i]; });
     api('tdl_file_del', {ids}).catch(() => {});
   }
-  const wbHref = n => (typeof SHERLOC !== 'undefined' ? SHERLOC : 'https://sherloc.dhl.com/#/hwb/') + encodeURIComponent(n);
-  const wbs = (it, cls) => it.b.length ? '<div class="tdlw ' + (cls || '') + '">' + it.b.map(n => '<a class="tdlwb" href="' + esc(wbHref(n)) + '" target="_blank" rel="noopener noreferrer" draggable="false" title="Ouvrir dans Sherloc">' + esc(n) + '</a>').join('') +
+  const wbs = (it, cls) => it.b.length ? '<div class="tdlw ' + (cls || '') + '">' + it.b.map(n => '<a class="tdlwb" href="' + esc(href(n)) + '" target="_blank" rel="noopener noreferrer" draggable="false" title="Ouvrir dans ' + app(n) + '">' + esc(n) + '</a>').join('') +
     '<button type="button" class="tdlcp" data-cpall="1" title="Copier ' + (it.b.length > 1 ? 'les ' + it.b.length + ' bordereaux' : 'le bordereau') + '" aria-label="Copier ' + (it.b.length > 1 ? 'les ' + it.b.length + ' bordereaux' : 'le bordereau') + '">' + IC.copy + (it.b.length > 1 ? '<em>Tout copier</em>' : '') + '</button></div>' : '';
   const phThumb = y => { const f = TF.map[y.i]; return f && f.thumb ? '<img alt="" draggable="false" src="data:image/jpeg;base64,' + f.thumb + '">' : IC.camera; };
   const phs = it => it.p.length ? '<div class="tdlps">' + it.p.map(y => '<button type="button" class="tdlph" data-ph="' + esc(y.i) + '" draggable="false" title="' + esc(y.c || 'Photo') + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + (y.c ? '<small>' + esc(y.c) + '</small>' : '') + '</button>').join('') + '</div>' : '';
@@ -199,8 +200,10 @@
     } catch (e) { toast('Photo indisponible : ' + e.message); }
   }
   const rmI = k => { try { return k && window.rmIcons ? window.rmIcons.svg(k) : ''; } catch (e) { return ''; } };
-  const card = it => { const ex = links(it, 'tdll') + wbs(it) + phs(it); return '<div class="rmi mv tdli" tabindex="0" draggable="true" data-id="' + esc(it.id) + '"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + (ex ? '<div class="tdle">' + ex + '</div>' : '') + '<small class="tdlr">' + recLabel(it) + '</small>' +
-    '<span class="rmo"><button type="button" data-e="1" title="Modifier ce todo" aria-label="Modifier ce todo">' + IC.pencil + '</button><button type="button" data-p="top" title="Mettre en haut de la liste" aria-label="Mettre en haut de la liste">▲</button><button type="button" data-p="bot" title="Mettre en bas de la liste" aria-label="Mettre en bas de la liste">▼</button></span></div>'; };
+  const delB = cls => '<button type="button"' + cls + ' title="Supprimer ce todo" aria-label="Supprimer ce todo">' + IC.trash + '</button>';
+  const card = (it, k) => { const ex = links(it, 'tdll') + wbs(it) + phs(it); return '<div class="rmi mv tdli" tabindex="0" draggable="true" data-id="' + esc(it.id) + '"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + (ex ? '<div class="tdle">' + ex + '</div>' : '') + '<small class="tdlr">' + recLabel(it) + '</small>' +
+    '<span class="rmo"><button type="button" data-e="1" title="Modifier ce todo" aria-label="Modifier ce todo">' + IC.pencil + '</button>' + (k === 'done' ? (fini(it) ? delB(' class="tdld" data-d="1"') : '') : '<button type="button" data-p="top" title="Mettre en haut de la liste" aria-label="Mettre en haut de la liste">▲</button><button type="button" data-p="bot" title="Mettre en bas de la liste" aria-label="Mettre en bas de la liste">▼</button>') + '</span></div>'; };
+  const viderB = L => L.some(fini) ? '<button type="button" class="tdlvd" data-t="vider" title="Supprimer tous les todo « Une fois » terminés">' + IC.trash + 'Tout supprimer</button>' : '';
   MOB_IC.mytodo = '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8.5 13 2.5 2.5 4.5-5"/>';
   const EMPTY = {todo: 'Rien à faire', doing: 'Rien en cours', done: 'Rien de terminé'};
   const dayTitle = () => new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
@@ -212,7 +215,9 @@
     const h = $('#tdlBody');
     h.addEventListener('click', e => {
       if (e.target.closest('a')) return;
+      if (e.target.closest('[data-t="vider"]')) return vider();
       const c = e.target.closest('.tdli'); if (!c) return;
+      if (e.target.closest('[data-d]')) return remove(c.dataset.id);
       if (e.target.closest('[data-cpall]')) return copyAll(c.dataset.id);   // v4.374
       const ph = e.target.closest('[data-ph]'); if (ph) return showPh(ph.dataset.ph);
       const p = e.target.closest('[data-p]'); if (p) return commit({k: p.dataset.p, id: c.dataset.id});
@@ -249,7 +254,7 @@
     const keep = [...h.querySelectorAll('.rmls')].map(x => x.scrollTop), foc = h.contains(document.activeElement) && document.activeElement.closest('.tdli');
     const fid = foc ? foc.dataset.id : '';
     $('#tdlDay').textContent = dayTitle();
-    h.innerHTML = '<div class="rmg tdlg">' + COLS.map(([k, l]) => { const L = vis.filter(x => state(x, day) === k); return '<section class="rmc" data-st="' + k + '"><div class="rmh">' + l + ' <small>' + L.length + '</small></div><div class="rmls">' + (L.map(card).join('') || '<p class="tdlv">' + EMPTY[k] + '</p>') + '</div></section>'; }).join('') + '</div>';
+    h.innerHTML = '<div class="rmg tdlg">' + COLS.map(([k, l]) => { const L = vis.filter(x => state(x, day) === k); return '<section class="rmc" data-st="' + k + '"><div class="rmh">' + l + ' <small>' + L.length + '</small>' + (k === 'done' ? viderB(L) : '') + '</div><div class="rmls">' + (L.map(x => card(x, k)).join('') || '<p class="tdlv">' + EMPTY[k] + '</p>') + '</div></section>'; }).join('') + '</div>';
     h.querySelectorAll('.rmls').forEach((x, i) => { x.scrollTop = keep[i] || 0; });
     if (fid) { const c = h.querySelector('.tdli[data-id="' + CSS.escape(fid) + '"]'); if (c) c.focus({preventScroll: true}); }
   }
@@ -289,10 +294,10 @@
     if (V.mode === 'list') {
       const sc = sheet.scrollTop;
       sheet.innerHTML = head('Mes todo', 'Visibles par toi seul') + '<div class="tdlm"><button type="button" class="s" data-t="new">+ Nouveau todo</button>' +
-        (d.items.filter(x => !expired(x, day)).map(it => '<div class="tdlrow" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="edit"><b>' + rmI(it.ic) + esc(it.t) + '</b><small>' + recLabel(it) + (it.l.length ? ' · ' + it.l.length + ' lien' + (it.l.length > 1 ? 's' : '') : '') + (it.b.length ? ' · ' + plur(it.b.length, 'bordereau', 'bordereaux') : '') + (it.p.length ? ' · ' + plur(it.p.length, 'photo', 'photos') : '') + '</small></button><button type="button" class="ico sm" data-t="edit" title="Modifier" aria-label="Modifier">' + IC.pencil + '</button><button type="button" class="ico sm tdld" data-t="del" title="Supprimer" aria-label="Supprimer">' + IC.trash + '</button></div>').join('') || '<p class="tdlv">Aucun todo enregistré.</p>') + '</div>';
+        (d.items.map(it => '<div class="tdlrow" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="edit"><b>' + rmI(it.ic) + esc(it.t) + '</b><small>' + recLabel(it) + (it.l.length ? ' · ' + it.l.length + ' lien' + (it.l.length > 1 ? 's' : '') : '') + (it.b.length ? ' · ' + plur(it.b.length, 'bordereau', 'bordereaux') : '') + (it.p.length ? ' · ' + plur(it.p.length, 'photo', 'photos') : '') + '</small></button><button type="button" class="ico sm" data-t="edit" title="Modifier" aria-label="Modifier">' + IC.pencil + '</button><button type="button" class="ico sm tdld" data-t="del" title="Supprimer" aria-label="Supprimer">' + IC.trash + '</button></div>').join('') || '<p class="tdlv">Aucun todo enregistré.</p>') + '</div>';
       sheet.scrollTop = sc;
     } else if (V.mode === 'view') {
-      const it = d.items.find(x => x.id === V.id); if (!it || expired(it, day)) return close();
+      const it = d.items.find(x => x.id === V.id); if (!it) return close();
       const vis = visible(it, new Date());
       const hd = head(rmI(it.ic) + esc(it.t), recLabel(it));
       const top = (it.x ? '<p class="tdlfull">' + esc(it.x) + '</p>' : '') + links(it, 'tdll col') + wbs(it, 'col') + (it.p.length ? '<div class="tdlpg">' + it.p.map(y => '<figure><button type="button" class="tdlph" data-ph="' + esc(y.i) + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + '</button>' + (y.c ? '<figcaption>' + esc(y.c) + '</figcaption>' : '') + '</figure>').join('') + '</div>' : '');
@@ -311,7 +316,7 @@
         '<label for="tdlX">Texte</label><textarea id="tdlX" rows="4" maxlength="1500">' + esc(f.x) + '</textarea>' +
         '<label for="tdlB">Bordereaux</label><div class="tdlwbs" id="tdlWbs">' + wbChips(f) + '</div>' +
         '<div class="tdlwbi"><input id="tdlB" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" placeholder="Numéro, puis Entrée" aria-label="Ajouter un bordereau" value="' + esc(f.pend) + '"><button type="button" class="s" data-t="wbadd">Ajouter</button><button type="button" class="s" data-t="wbscan">' + IC.scan + 'Scanner</button></div>' +
-        '<p class="tdlh">Tape, colle ou scanne un ou plusieurs numéros : chacun ouvre Sherloc, et « Tout copier » les copie tous.</p>' +
+        '<p class="tdlh">Tape, colle ou scanne un ou plusieurs numéros : chacun ouvre Sherloc (ou FSC), et « Tout copier » les copie tous.</p>' +
         '<label>Photos</label><div id="tdlPh">' + phBlock(f) + '</div><input type="file" id="tdlF" accept="image/*" multiple hidden>' +
         '<label>Icône</label>' + icPick(f) +
         '<label>Liens</label>' + f.l.map((y, i) => '<div class="tdllk" data-i="' + i + '"><input class="tdlu" inputmode="url" autocomplete="off" maxlength="400" placeholder="Adresse (https://…)" aria-label="Adresse du lien" value="' + esc(y.u) + '"><input class="tdln" autocomplete="off" maxlength="60" placeholder="Nom" aria-label="Nom du lien" value="' + esc(y.n) + '"><button type="button" class="ico sm" data-t="lkdel" title="Retirer ce lien" aria-label="Retirer ce lien">' + IC.close + '</button></div>').join('') +
@@ -371,7 +376,7 @@
     if (V.saving) return;
     const q = V.q, id = V.id, it = item(); if (!it || !q.np.length) return; qRead();
     const essai = {k: 'add', id, p: q.np.map((y, k) => ({i: 'i00000000' + k, c: y.c.trim()}))};
-    if (JSON.stringify(purge(apply(data(), essai))).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte, retire des photos ou supprime des todo');
+    if (JSON.stringify(apply(data(), essai)).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte, retire des photos ou supprime des todo');
     V.saving = true; let n = 0;
     try {
       await wait(async () => {
@@ -501,7 +506,7 @@
     }
     const mk = () => ({id: f.id, t, x: f.x.trim(), ic: f.ic || '', l, r: f.r, j: f.r === 'week' ? f.j.slice().sort() : [], d: f.r === 'once' ? (f.d || today()) : '', b: f.b.slice(), p: f.p.map(y => ({i: y.i, c: y.c.trim().slice(0, MAXC)}))});
     const essai = mk(); essai.p = essai.p.concat(f.np.map(y => ({i: 'i000000000', c: y.c.trim().slice(0, MAXC)})));
-    if (JSON.stringify(purge(apply(data(), {k: 'save', id: f.id, item: essai, place: f.place}))).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte, retire des photos ou supprime des todo');
+    if (JSON.stringify(apply(data(), {k: 'save', id: f.id, item: essai, place: f.place})).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte, retire des photos ou supprime des todo');
     if (f.np.length) {   // photos pas encore sur le serveur : envoyées une à une (celles déjà parties ne sont pas renvoyées si on réessaie)
       V.saving = true;
       try {
@@ -520,6 +525,10 @@
   async function remove(id) {
     const it = data().items.find(x => x.id === id); if (!it) return;
     if (await ask('Supprimer ce todo ?', '« ' + it.t + ' » sera supprimé définitivement' + (it.r === 'once' ? '.' : ', ainsi que ses répétitions.'), 'Supprimer')) commit({k: 'del', id});
+  }
+  async function vider() {   // v4.379 : supprime d'un coup les todo « Une fois » terminés (les répétés ne sont pas touchés)
+    const ids = data().items.filter(fini).map(x => x.id), n = ids.length; if (!n) return;
+    if (await ask('Supprimer les todo terminés ?', plur(n, 'todo « Une fois » terminé sera supprimé', 'todo « Une fois » terminés seront supprimés') + ' définitivement. Les todo répétés restent.', 'Supprimer')) commit(...ids.map(id => ({k: 'del', id})));
   }
   sheet.addEventListener('input', e => {
     if (V.mode === 'form') V.dirty = true;
@@ -582,8 +591,9 @@
     want();
     return mobHead('', false) + '<div class="mbody tdlmob"><div class="mptr"><h2 class="mpt">Todo List</h2><button type="button" class="mall mdk" data-t="man">Gérer</button></div>' +
       '<div class="tdltabs">' + COLS.map(([k, l]) => '<button type="button" data-t="tab" data-v="' + k + '" data-st="' + k + '" class="' + (mtab === k ? 'on' : '') + '">' + l + ' <b>' + by(k).length + '</b></button>').join('') + '</div>' +
+      (mtab === 'done' ? viderB(by('done')) : '') +
       (by(mtab).map(it => '<div class="tdlc" data-st="' + mtab + '" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="see"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + '<small>' + recLabel(it) + '</small></button>' + links(it, 'tdll') + wbs(it) + phs(it) +
-        '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="edit" aria-label="Modifier ce todo" title="Modifier">' + IC.pencil + '</button><button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button></div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') +
+        '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="edit" aria-label="Modifier ce todo" title="Modifier">' + IC.pencil + '</button>' + (fini(it) ? delB(' class="ar tdld" data-t="del"') : '<button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button>') + '</div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') +
       '<button type="button" class="tdlplus" data-t="new">+ Nouveau todo</button></div>';
   };
   document.addEventListener('click', e => {
@@ -593,6 +603,8 @@
     if (b.dataset.ph) return showPh(b.dataset.ph);
     if (t === 'tab') { mtab = b.dataset.v; mobRender(); }
     else if (t === 'man') open('list');
+    else if (t === 'vider') vider();
+    else if (t === 'del') remove(id);
     else if (t === 'new') edit(null, '');
     else if (t === 'see') open('view', id);
     else if (t === 'edit') edit(id, '');
@@ -628,11 +640,16 @@ html body #app #nav .mod .mi .tdbub i.o{background:#ff8a1f}html body #app #nav .
 #mob .mnav [data-v=mytodo] .mnb .msb.o:not(:only-child){margin-right:auto}
 .pg[data-m="MYTODO"] .abh h3 small{font:500 var(--fs) var(--body);color:var(--mut);margin-left:8px;display:inline-block}
 .pg[data-m="MYTODO"] .abh h3 small::first-letter{text-transform:uppercase}
-.rmg.tdlg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rmg.tdlg{grid-template-columns:minmax(0,35fr) minmax(0,42fr) minmax(0,23fr)}
 .tdlg .rmc[data-st=doing]{--rc:47,111,222}
 .tdlg .tdli{cursor:grab}.tdlg .tdli.drg{opacity:.45}
 .tdli>b{display:block;overflow-wrap:anywhere}
-.tdlg .rmi.mv.tdli{padding-right:100px!important}.tdlg .tdli .rmo button svg{width:15px;height:15px;vertical-align:middle}.tdlg .tdli .rmo{flex-direction:row;bottom:auto}
+.tdlg .rmi.mv.tdli{padding-right:100px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .tdlg .rmc[data-st=done] .rmi.mv.tdli{padding-right:76px!important}
+.rmo .tdld svg,.tdlb .tdld svg{color:#E5484D}
+html:root:root:root:root .tdlvd{display:inline-flex;align-items:center;gap:5px;height:auto;min-height:26px;margin:0;padding:2px 9px;border-radius:999px;border:1px solid var(--line)!important;background:none!important;box-shadow:none!important;color:#E5484D!important;font:600 12px var(--body);text-transform:none;letter-spacing:0;white-space:nowrap;cursor:pointer}
+html:root:root:root:root .tdlvd:hover{border-color:#E5484D!important}.tdlvd svg{width:14px;height:14px;flex:none}
+.tdlg .rmc[data-st=done] .rmh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.tdlg .rmh .tdlvd{margin-left:auto}
+html:root:root:root:root #mob .tdlvd{display:flex;justify-content:center;width:100%;min-height:44px;margin-bottom:10px;border-radius:12px;font-size:16px}#mob .tdlvd svg{width:18px;height:18px}.tdlg .tdli .rmo button svg{width:15px;height:15px;vertical-align:middle}.tdlg .tdli .rmo{flex-direction:row;bottom:auto}
 .tdlx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px;font-size:var(--fs);opacity:.85}
 .tdll{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.tdll.col{flex-direction:column;align-items:flex-start}
 .tdll a{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--bg);font-size:var(--fs)}

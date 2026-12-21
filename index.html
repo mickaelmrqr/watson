@@ -2106,30 +2106,26 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 #agz,#agz select{color:var(--orange);font-weight:400}
 #agz{border-left:2px solid rgba(222,228,240,.7)}
 #bRef{position:relative}
-/* v4.378 : pendant un envoi ou un rechargement, deux flèches (haut / bas) se déplacent à la place de l'icône ; coche verte à la fin du rechargement */
-#bRef .rfa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .2s;overflow:visible;animation:none!important}
-#bRef .rfa path{fill:none;stroke:var(--orange);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#bRef .rfa .u{animation:rfU 1.1s ease-in-out infinite}
-#bRef .rfa .d{animation:rfD 1.1s ease-in-out infinite}
-#bRef .rfa .k{opacity:0;transition:opacity .2s}
-#bRef .rfa .k path{stroke:#2fb36b}
-#bRef.sy .rfa,#bRef.spin .rfa,#bRef.ok .rfa{opacity:1}
-#bRef.sy>svg:not(.rfa),#bRef.spin>svg:not(.rfa),#bRef.ok>svg:not(.rfa){opacity:0;animation:none}
-#bRef>svg:not(.rfa){transition:opacity .2s}
-#bRef.ok .rfa .u,#bRef.ok .rfa .d{opacity:0;animation:none}
-#bRef.ok .rfa .k{opacity:1}
-@keyframes rfU{0%{transform:translateY(5px);opacity:0}25%,65%{opacity:1}100%{transform:translateY(-5px);opacity:0}}
-@keyframes rfD{0%{transform:translateY(-5px);opacity:0}25%,65%{opacity:1}100%{transform:translateY(5px);opacity:0}}
-@media (prefers-reduced-motion:reduce){#bRef .rfa .u,#bRef .rfa .d{animation:none;opacity:1}}
+#nhRow{grid-template-columns:minmax(0,1fr) auto}@media(max-width:760px){#nhRow{grid-template-columns:minmax(0,1fr)}.nhh input{flex:1 1 0;min-width:0!important}}#nhRow.hide{display:none}.nhh{display:flex;align-items:center;gap:8px}.nhh label{color:var(--mut)}.nhh input{width:auto;min-width:104px}
+/* v4.379 : deux flèches fines (haut / bas). Au repos : fixes, avec une coche verte. Pendant un envoi ou un rechargement : orange, animées, sans coche */
+#bRef .rfa{position:absolute;left:50%;top:50%;width:22px!important;height:22px!important;margin:-11px 0 0 -11px;pointer-events:none;overflow:visible;animation:none!important}
+#bRef .rfa path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+#bRef .rfa .k{transition:opacity .2s}
+#bRef .rfa .k path{stroke:#2fb36b;stroke-width:2.4}
+#bRef:is(.sy,.spin,.wq) .rfa .u path,#bRef:is(.sy,.spin,.wq) .rfa .d path{stroke:var(--orange)}
+#bRef:is(.sy,.spin,.wq) .rfa .u{animation:rfU 1.1s ease-in-out infinite}
+#bRef:is(.sy,.spin,.wq) .rfa .d{animation:rfD 1.1s ease-in-out infinite}
+#bRef:is(.sy,.spin,.wq,.er) .rfa .k{opacity:0}
+@keyframes rfU{0%{transform:translateY(4px);opacity:0}25%,65%{opacity:1}100%{transform:translateY(-4px);opacity:0}}
+@keyframes rfD{0%{transform:translateY(-4px);opacity:0}25%,65%{opacity:1}100%{transform:translateY(4px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#bRef#bRef .rfa .u,#bRef#bRef .rfa .d{animation:none;opacity:1}}
 #bUpd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:10px;border:1px solid var(--orange);background:transparent;color:var(--orange);font:700 12px var(--disp);cursor:pointer}
 #bUpd svg{width:14px;height:14px}
 #bUpd:hover{background:var(--orange);color:#fff}
 #bUpd.hide{display:none}
 footer #sync{display:none!important}
-#bRef .sdot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--green);pointer-events:none;box-sizing:border-box;transition:background .3s,opacity .2s}
-#bRef.sy .sdot{opacity:0}
-#bRef.er .sdot{background:var(--red)}
-#bRef.spin .sdot,#bRef.ok .sdot{opacity:0}
+#bRef .sdot{position:absolute;left:calc(50% + 4px);top:calc(50% + 4px);width:8px;height:8px;border-radius:50%;background:var(--red);pointer-events:none;opacity:0;transition:opacity .2s}
+#bRef.er:not(.sy):not(.spin):not(.wq) .sdot{opacity:1}
 footer .ver,html[data-theme="light"] footer .ver{color:#ffd9cb;border-color:rgba(255,120,80,.75)}
 .card.ec-ot{--rail:#7d8fab;background:color-mix(in srgb,var(--panel) 86%,#7d8fab);border-color:rgba(125,143,171,.5)}
 .card.ec-me{box-shadow:none}
@@ -2702,8 +2698,6 @@ html body header #bMsg:not(:has(.badge)){display:none!important}
 /* v4.376 : le nombre d'envois en cours est un badge sur le bouton Recharger, qui garde son anneau qui tourne */
 #bRef .wqb{position:absolute;top:-3px;right:-4px;z-index:3;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 var(--disp,system-ui);text-transform:none;letter-spacing:0;color:#fff;background:#2f6fde;box-shadow:0 0 0 2px var(--bg,#1b2230);cursor:pointer;pointer-events:auto;transition:opacity .6s ease;animation:wqIn .2s ease-out}
 #bRef .wqb.off{background:#e5484d}
-#bRef .wqb.ok{background:#2fb36b;padding:0;min-width:17px}
-#bRef .wqb.fade{opacity:0}
 #bRef .wqb.hide{display:none}
 @keyframes wqIn{from{opacity:0;transform:scale(.6)}}
 .wqpop{position:fixed;z-index:200;width:320px;max-height:60vh;overflow:auto;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:12px 14px;font:13px/1.4 var(--body,system-ui)}
@@ -3750,7 +3744,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .svb-fin>:not(.svb-cn){grid-column:8}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .svb-col:not(:first-of-type) .svb-l>article.svb-c:first-of-type{border-top:2px solid var(--line)!important}
 /* Todo List : trois tableaux côte à côte (À faire / En cours / Terminé) */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px!important;align-items:stretch;overflow:hidden!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg{display:grid!important;grid-template-columns:minmax(0,35fr) minmax(0,42fr) minmax(0,23fr);grid-auto-rows:minmax(0,1fr);gap:12px!important;align-items:stretch;overflow:hidden!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc{display:flex!important;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:0!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--panel)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc+.rmc{border-left:1px solid var(--line)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmls{display:block!important;flex:1 1 0;min-height:0;overflow-y:auto}
@@ -3766,6 +3760,19 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .tdlv{padding:14px!important;text-align:center}
 @media(max-width:900px){:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;overflow:auto!important}}
 
+/* ===== v4.379 : titres et numéros (bordereaux, réf. Spark, FSC…) à la taille du menu, sur PC seulement.
+   Todo List, AWB, HP, PPWK, DOM, Spark à ouvrir, RTO, SCMS, CCTV (.tdc) et Suivi Spark (.svb-c). :not(#z#z) = priorité sur tous les styles ===== */
+html{--mnu:14px}html[data-sx=mono]{--mnu:13.5px}
+html:not(#z#z):not([data-mob="1"]) #main .tdc .card :is(.name,.refs .ref,.refs .ref small,.refs .rc),
+html:not(#z#z):not([data-mob="1"]) #main .tdli>b,
+html:not(#z#z):not([data-mob="1"]) #main .tdli .tdlwb,
+html:not(#z#z):not([data-mob="1"]) #main .svb-c :is(.svb-t,.svb-bd a){font-size:var(--mnu)!important}
+/* Tableau : colonne « Terminé » plus étroite, donc sans la récurrence */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc[data-st=done] .wth.wtt{grid-template-columns:minmax(0,1fr)}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc[data-st=done] .wth.wtt>span:not(:first-child){display:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc[data-st=done] .rmi{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o"}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc[data-st=done] .rmi>:not(b):not(.rmo){display:none!important}
+/* ===== fin v4.379 ===== */
 </style>
 </head>
 <body>
@@ -3782,7 +3789,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.378</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.379</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3887,6 +3894,11 @@ const IC = {
   RTO: ic('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>')
 };
 const SHERLOC = 'https://sherloc.dhl.com/#/hwb/';
+// v4.379 : une référence « 8 chiffres . 6 chiffres » s'ouvre dans FSC, tout le reste dans Sherloc
+const FSCURL = 'http://fsc.avi-dc.dhl.com/app?translateUrl=true&reference=';
+const isFsc = v => /^\d{8}\.\d{6}$/.test(String(v == null ? '' : v).trim());
+const wbUrl = v => isFsc(v) ? FSCURL + encodeURIComponent(String(v).trim()) : SHERLOC + encodeURIComponent(v);
+const wbApp = v => isFsc(v) ? 'FSC' : 'Sherloc';
 const isoD = v => { if (!v) return ''; const t = String(v); if (/^\d{4}-\d\d-\d\d$/.test(t.slice(0, 10)) && t.length <= 10) return t; const d = new Date(v); return isNaN(d) ? t.slice(0, 10) : d.toLocaleDateString('sv-SE', {timeZone:'Europe/Paris'}); };
 const canHist = m => !!ME && (ME.rights[m] === 'admin' || ME.rights['HIST_' + m] === 'lecture');
 const fdateD = v => isoD(v).split('-').reverse().join('/');
@@ -4052,7 +4064,7 @@ const fetchList = (m, arch) => m === 'LIBRARY' ? api('lib_list') : m === 'ENTREP
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 function fdate(v,time){if(!v)return '';const d=new Date(v);const tz=(window.ME&&ME.prefs&&ME.prefs.tz)||undefined;const o=tz?{timeZone:tz}:{};return d.toLocaleDateString('fr-FR',o)+(time?' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',...o}):'')}
-const link = (v, label) => v ? `<a class="ref" href="${SHERLOC}${encodeURIComponent(v)}" target="_blank" rel="noopener" title="Ouvrir dans Sherloc">${label ? `<small>${label}</small>` : ''}${esc(v)}</a>` : '';
+const link = (v, label) => v ? `<a class="ref" href="${wbUrl(v)}" target="_blank" rel="noopener" title="Ouvrir dans ${wbApp(v)}">${label ? `<small>${label}</small>` : ''}${esc(v)}</a>` : '';
 
 // ------------------------------------------------------------ Attente bloquante (flou + « Patienter… »)
 let busyN = 0;
@@ -4377,7 +4389,7 @@ window.onload = () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   $('#bAdm').innerHTML = IC.admin; $('#bAdm').onclick = () => footGo('ADMIN'); $('#bRm').onclick = () => footGo('ROADMAP');
   $('#bSet').innerHTML = IC.gear; $('#bOut').innerHTML = IC.out; $('#qrX').innerHTML = IC.close;
-  $('#bRef').innerHTML = IC.refresh; $('#bQR').innerHTML = IC.qr; $('#bMsg').innerHTML = IC.mail; $('#bSearch').innerHTML = IC.search; $('#bBell').innerHTML = IC.bell;
+  $('#bRef').innerHTML = ''; rfRing(); $('#bQR').innerHTML = IC.qr; $('#bMsg').innerHTML = IC.mail; $('#bSearch').innerHTML = IC.search; $('#bBell').innerHTML = IC.bell;
 };
 function initGoogle(){
   google.accounts.id.initialize({client_id: WATSON.CLIENT_ID, callback: r => { token = r.credential; sessionStorage.setItem('wtk', token); if (!WSP.on) WSP.play(1500); start(); }, auto_select: true});
@@ -4738,7 +4750,7 @@ function navBadges(){
  const annP=m=>{try{return (ME.annuaire&&ME.annuaire[String(m||'').toLowerCase()])||''}catch(x){return ''}};   // v4.327 : prénom de l'annuaire quand le partenaire n'en a pas
  const pname=m=>{const p=S.partners.find(x=>String(x.email).toLowerCase()===String(m).toLowerCase());if(p)return p.prenom||annP(m)||p.email;if(String(m).toLowerCase()===me()&&ME.prenom)return ME.prenom;try{return who(m)}catch(x){return String(m).split('@')[0]}};
  const fd=v=>{if(!v)return '—';try{return fdate(v,true)}catch(x){return String(v)}};
- const sh=n=>'https://sherloc.dhl.com/#/hwb/'+encodeURIComponent(n);
+ const sh=n=>wbUrl(n);
  const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Copié : '+t)}catch(x){toast('Copie impossible')}};
  const RPC=['REPORTE','Remis à demain','#8B5CF6'];const stl=k=>k==='REPORTE'?RPC:(ST.find(x=>x[0]===k)||ST[0]);const isRp=i=>!!(i.reporte&&i.etat!=='TERMINE');
  async function load(){const ar=S.arch,r=await api('suivi_list',{archives:ar});const same=!!(r&&r._same&&S.loaded&&S.loadedArch===ar);S.loaded=true;S.loadedArch=ar;S.items=(r.items||[]).slice().sort(tri);S.cols=Array.isArray(r.colonnes)?r.colonnes:[];S.chef=!!r.chef;S.motifs=r.motifs||[];S.partners=(r.partners||[]).map(p=>typeof p==='string'?{email:p,prenom:p.split('@')[0]}:p);S.libres=Array.isArray(r.libres)?r.libres:[];S.heures=r.heures||[8,19];S.at=Date.now();S.ouvre=r.ouvre!==false;S.items.forEach(i=>{const c=S.pre[i.id];if((i.nf||i.nc)&&(!c||c.fl.length!==(i.nf||0)||c.cm.length!==(i.nc||0)))fetchD(i.id,false)});return same}
@@ -5737,13 +5749,13 @@ async function reloadAll(){
   } catch (e) { toast(e.message || 'Rechargement impossible'); }
   reloading = false; rfEnd();
 }
-let rfTot = 4, rfDn = 0, rfTm = 0;
+let rfTot = 4, rfDn = 0, rfTm = 0, rfPct = 0;
 function rfSet(p){ const v = Math.max(0, Math.min(1, p)), b = $('#bRef'); b.style.setProperty('--rf', String(v)); const r = b.querySelector('.rft'); if (r) r.textContent = Math.round(v * 100) + ' %'; }
-function rfStart(){ clearTimeout(rfTm); rfRing(); const b = $('#bRef'); b.classList.remove('ok'); b.classList.add('spin'); rfDn = 0; rfTot = 4; b.title = 'Rechargement… 0 %'; rfSet(0.04); }
-function rfStep(){ rfRing(); rfDn++; const p = Math.min(0.96, rfDn / Math.max(rfTot, 1)); rfSet(p); $('#bRef').title = 'Rechargement… ' + Math.round(p * 100) + ' %'; }
+function rfStart(){ clearTimeout(rfTm); rfRing(); const b = $('#bRef'); b.classList.remove('ok'); b.classList.add('spin'); rfDn = 0; rfTot = 4; b.title = 'Rechargement… 0 %'; rfSet(0.04); rfPct = 0; }
+function rfStep(){ rfRing(); rfDn++; const p = Math.min(0.96, rfDn / Math.max(rfTot, 1)); rfSet(p); $('#bRef').title = 'Rechargement… ' + Math.round(p * 100) + ' %'; rfPct = Math.round(p * 100); wqRe(); }
 function rfDone(){ rfRing(); rfSet(1); const b = $('#bRef'); b.classList.add('ok'); b.title = 'Données à jour'; }
-function rfEnd(){ const b = $('#bRef'); b.classList.remove('spin'); rfTm = setTimeout(() => { b.classList.remove('ok'); rfSet(0); b.title = 'Recharger les données'; setSync(); }, 1500); }
-function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfa')) b.insertAdjacentHTML('beforeend', '<svg class="rfa" viewBox="0 0 24 24" aria-hidden="true"><g class="u"><path d="M8 19V6M4.5 9.5L8 6l3.5 3.5"/></g><g class="d"><path d="M16 5v13M12.5 14.5L16 18l3.5-3.5"/></g><g class="k"><path d="M6 12.5l4 4 8-9"/></g></svg>'); }   // v4.378 : flèches haut / bas (envoi et rechargement) au lieu du cercle
+function rfEnd(){ const b = $('#bRef'); b.classList.remove('spin'); wqDraw(); rfTm = setTimeout(() => { b.classList.remove('ok'); rfSet(0); b.title = 'Recharger les données'; setSync(); }, 1500); }
+function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfa')) b.insertAdjacentHTML('beforeend', '<svg class="rfa" viewBox="0 0 24 24" aria-hidden="true"><g class="u"><path d="M7 17V4.5M4 7.5l3-3 3 3"/></g><g class="d"><path d="M14.5 4v12.5M11.5 13.5l3 3 3-3"/></g><g class="k"><path d="M14.5 20l2.4 2.4 4.9-5.6"/></g></svg>'); }   // v4.379 : deux flèches fines ; au repos elles sont fixes avec une coche verte
 // ------------------------------------------------------------ Nouvelle version disponible
 (function(){
   const bu = $('#bUpd'); bu.innerHTML = IC.refresh + '<span>Mettre à jour</span>';
@@ -5770,7 +5782,13 @@ function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfa')) b.insertA
   setTimeout(chk, 20000);
   window.wChkVer = chk;
 })();
-$('#bRef').onclick = () => { if (failed && pending === 0 && SERR.length) return showErr(); reloadAll(); };
+// v4.379 : pendant une synchro, le clic ouvre (ou ferme) la liste ; au repos, il recharge et ouvre la liste
+$('#bRef').onclick = () => {
+  if (failed && pending === 0 && SERR.length) return showErr();
+  if (document.getElementById('wqPop')) return wqPop(false);
+  if (!reloading && pending === 0 && !WREG.size && !EQW.size) reloadAll();
+  wqPop(true);
+};
 sdot(); setSync();
 
 // ------------------------------------------------------------ Liste
@@ -6882,7 +6900,7 @@ window.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#mPhoto')
 
 // ------------------------------------------------------------ Correction automatique des numéros scannés (v4.337)
 // « JJD… » devient « JD… » (un J en trop) ; « 0034… » devient « 34… » (le « 00 » en trop). Sur chaque numéro d'une saisie (espace, virgule ou point-virgule entre deux).
-const scanFix = v => String(v == null ? '' : v).replace(/(^|[\s,;]+)JJD(?=\d)/g, '$1JD').replace(/(^|[\s,;]+)0034/g, '$134');
+const scanFix = v => String(v == null ? '' : v).replace(/(^|[\s,;]+)JJD(?=\d)/g, '$1JD').replace(/(^|[\s,;]+)0034(?!\d{4}\.\d{6}(?!\d))/g, '$134');
 const SCAN_IN = /^(f_waybill(_atr|_rt)?|q_wb2|svBi|fWb|mobIn)$/;   // champs de numéro : caméra, douchette (clavier), collage ou saisie
 document.addEventListener('input', e => {
   const t = e.target; if (!t || t.tagName !== 'INPUT' || !SCAN_IN.test(t.id || '')) return;
@@ -7065,6 +7083,7 @@ function checkPC(){
   const msgsUp = (NOT.msgs || 0) > lastMsgs; lastMsgs = NOT.msgs || 0;
   const p = PCN();
   if (!p.on || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  if (!nhOk()) return;   // v4.379 : hors des heures choisies
   if (!document.hidden && document.hasFocus()) return;
   fresh.forEach(n => {
     if (n.lu === 'oui') return;
@@ -7074,6 +7093,10 @@ function checkPC(){
   });
   if (msgsUp && p.msg) pcNotify('Nouveau message', 'Tu as reçu un message sur Watson.', () => openMsg());
 }
+// v4.379 : heures de notification (prefs.nh = {on, a, b}) ; en dehors, rien sur le PC ni sur le téléphone (le serveur applique la même règle), tout reste dans la cloche
+const NHN = () => { const d = (ME && ME.prefs && ME.prefs.ds) || {}, h = (ME && ME.prefs && ME.prefs.nh) || {}, ok = v => /^\d\d:\d\d$/.test(v || ''); return {on: h.on === true, a: ok(h.a) ? h.a : ok(d.h1) ? d.h1 : '08:00', b: ok(h.b) ? h.b : ok(d.h4) ? d.h4 : '18:00'}; };
+const nhOk = (dt = new Date()) => { const h = NHN(); if (!h.on || h.a === h.b) return true; const m = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0'); return h.a < h.b ? m >= h.a && m < h.b : m >= h.a || m < h.b; };
+function setNh(o){ ME.prefs = Object.assign({}, ME.prefs, {nh: Object.assign(NHN(), o)}); enqueue(() => api('profile_set', {data:{prefs: ME.prefs}})); }
 function setPc(o){ ME.prefs = Object.assign({}, ME.prefs, {pc: Object.assign({}, PCN(), o)}); enqueue(() => api('profile_set', {data:{prefs: ME.prefs}})); }
 
 // ------------------------------------------------------------ Messagerie 1 à 1
@@ -7660,6 +7683,9 @@ async function renderSec(){
   } else if (setSec === 'notif') {
     const pc = PCN(), supp = typeof Notification !== 'undefined', perm = supp ? Notification.permission : 'denied';
     el.innerHTML = `<h3>Notifications</h3><p class="lead">Dans l'appli, les notifications s'affichent en haut à droite de l'écran et dans la cloche.</p>
+      <h4 style="font:700 16px var(--disp);letter-spacing:.5px;color:var(--mut);margin:18px 0 6px">HEURES DE NOTIFICATION</h4>
+      <div class="prow"><div><b>Recevoir seulement à certaines heures</b><div class="m">Pour ton téléphone et le navigateur de ton PC. En dehors, tout reste dans la cloche, et ton téléphone affiche un seul rappel à la reprise.</div></div><div>${sw('nhOn', NHN().on)}</div></div>
+      <div class="prow${NHN().on ? '' : ' hide'}" id="nhRow"><div><b>Tous les jours</b><div class="m" id="nhTx"></div></div><div class="nhh"><label for="nhA">de</label><input type="time" id="nhA" value="${NHN().a}"><label for="nhB">à</label><input type="time" id="nhB" value="${NHN().b}"></div></div>
       <h4 style="font:700 16px var(--disp);letter-spacing:.5px;color:var(--mut);margin:18px 0 6px">SUR CE PC (NAVIGATEUR)</h4>
       <div class="prow"><div><b>Activer les notifications du navigateur</b><div class="m">${!supp ? "Ce navigateur ne gère pas les notifications." : perm === 'denied' ? "Bloquées dans le navigateur : autorise-les dans les réglages du site (cadenas à côté de l'adresse)." : "S'affichent quand l'appli est ouverte dans un onglet mais que tu es sur une autre fenêtre ou un autre onglet."}</div></div><div>${sw('pcOn', pc.on === true && perm === 'granted', supp && perm !== 'denied' ? '' : 'disabled')}</div></div>
       <div class="prow"><div><b>Création d'un SCMS</b></div><div>${sw('pcScms', pc.scms === true)}</div></div>
@@ -7668,6 +7694,9 @@ async function renderSec(){
       <h4 style="font:700 16px var(--disp);letter-spacing:.5px;color:var(--mut);margin:22px 0 6px">PAR E-MAIL</h4>
       <div class="soon">Bientôt disponible.</div>`;
     envReglages(el);
+    { const tx = () => { const h = NHN(); $('#nhTx').textContent = h.a > h.b ? 'Jusqu’au lendemain matin.' : ''; }; tx();
+      $('#nhOn').onchange = e => { setNh({on: e.target.checked}); $('#nhRow').classList.toggle('hide', !e.target.checked); };
+      ['a', 'b'].forEach(k => { const i = $(k === 'a' ? '#nhA' : '#nhB'); i.onchange = () => { const v = i.value, h = NHN(); if (!v || v === h[k === 'a' ? 'b' : 'a']) { i.value = h[k]; return toast(v ? 'Choisis deux heures différentes' : 'Heure requise'); } if (v !== h[k]) { setNh({[k]: v}); tx(); } }; }); }
     $('#pcOn').onchange = async e => {
       if (!e.target.checked) return setPc({on:false});
       const r = await Notification.requestPermission();
@@ -8853,7 +8882,7 @@ function mobDetail() {
   const m = MOB.dm, r = mobFind(m, MOB.did); if (!r) return mobHead('', true) + '<div class="mbody"><p class="mmpty">Introuvable.</p></div>';
   const wb = r.waybill || '';
   const rows = Object.keys(MOB_FL).filter(k => r[k]).map(k => '<div class="mdr"><span>' + MOB_FL[k] + '</span><b>' + esc(r[k]) + '</b></div>').join('') + (r.categorie_id ? '<div class="mdr"><span>Catégorie</span><b>' + esc(mobCatName(r.categorie_id)) + '</b></div>' : '') + '<div class="mdr"><span>Créé par</span><b>' + esc(who(r.cree_par)) + ' · ' + esc(fdate(r.cree_le, true)) + '</b></div>';
-  return mobHead(mobName(m, r) || wb, true) + '<div class="mbody" data-id="' + esc(r.id) + '"><div class="mdn">' + (wb ? '<a href="' + SHERLOC + encodeURIComponent(wb) + '" target="_blank" rel="noopener">' + esc(wb) + '</a><button data-a="copy" data-v="' + esc(wb) + '" aria-label="Copier">' + mi('copy', 29) + '</button>' : '') + '</div>' +
+  return mobHead(mobName(m, r) || wb, true) + '<div class="mbody" data-id="' + esc(r.id) + '"><div class="mdn">' + (wb ? '<a href="' + wbUrl(wb) + '" target="_blank" rel="noopener">' + esc(wb) + '</a><button data-a="copy" data-v="' + esc(wb) + '" aria-label="Copier">' + mi('copy', 29) + '</button>' : '') + '</div>' +
     '<button class="mstep" data-a="stepsheet"><span>Étape</span><b>' + esc(mobStepLab(m, r)) + '</b>' + mi('step', 34) + '</button>' + '<div class="mdl">' + rows + '</div><button class="mfull" data-a="full">Fiche complète</button></div>';
 }
 // feuille des étapes
@@ -9278,7 +9307,7 @@ function mobSvSheet(id) {
   const i = (MOB.sv || []).find(x => String(x.id) === String(id)); if (!i) return; const can = mobSvCan(i);
   let s = document.getElementById('mobSheet'); if (!s) { s = document.createElement('div'); s.id = 'mobSheet'; s.onclick = mobClick; document.body.appendChild(s); }
   const row = (l, v) => v ? '<div class="mdr"><span>' + l + '</span><b>' + v + '</b></div>' : '';
-  const bs = (i.bordereaux || []).map(b => '<a href="' + SHERLOC + encodeURIComponent(b) + '" target="_blank" rel="noopener">' + esc(b) + '</a>').join(' · ');
+  const bs = (i.bordereaux || []).map(b => '<a href="' + wbUrl(b) + '" target="_blank" rel="noopener">' + esc(b) + '</a>').join(' · ');
   const states = MOB_SV.slice().sort((a, b) => ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(a[0]) - ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(b[0])).map(x => '<button class="msp' + (i.etat === x[0] ? ' cur' : '') + '" data-a="svset" data-id="' + esc(i.id) + '" data-c="' + x[0] + '"' + (can ? '' : ' disabled') + '><span class="mdot">' + mi(x[4], 30) + '</span><span class="mspl">' + x[2] + '</span><span class="msw"></span></button>').join('');
   s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobSvName(i)) + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + row('Client', esc(i.nom_client || '')) + row('Bordereaux', bs) + row('Routes', esc((i.routes || []).join(' · '))) + row('Colonne', window.svApi ? esc(svApi.colNom(i)) : '') + row('Réponse', window.svApi ? esc(svApi.rep(i)) : '') + row('Créé', esc(who(i.cree_par)) + ' · ' + esc(fdate(i.cree_le, true))) + '<div style="height:10px"></div>' + states + '</div>';
 }
@@ -9515,7 +9544,7 @@ function dbfOpen(box) {
   if (!dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { DBF.mount(box); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=265'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=266'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) DBF.mount(box); }, () => { box.innerHTML = '<p class="mpb">Analyse indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -10638,7 +10667,9 @@ function libSave(){
     try {
       if (typeof ME !== 'undefined' && ME && typeof cur === 'string' && cur) {
         const M = MODS[cur];
-        const page = cur === '_home' ? 'Accueil' : M ? M.label : '';
+        // v4.379 : toutes les pages ont leur nom (avant : seulement celles de MODS, donc rien pour Todo List, Suivi Spark, Debrief, Outils…)
+        const tb = cur === 'OUTILS' && document.querySelector('#main .pgtab.on');
+        const page = ({_home: 'Accueil', MYTODO: 'Todo List', ADMIN: 'Administration', ROADMAP: 'RoadMap', LIBRARY: 'Bibliothèque'})[cur] || (tb && tb.textContent.trim()) || (M || PGS[cur] || {}).label || '';
         let sub = '';
         if ($('#mSet').classList.contains('on')) sub = 'Paramètres'; else if ($('#mAdm').classList.contains('on')) sub = 'Administration';
         else if ($('#mLib').classList.contains('on')) sub = (($('#sLib h3') || {}).textContent || '').trim();
@@ -11346,7 +11377,7 @@ function actRow(a) {
   const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, cl = a.statut === 'CLOTUREE', G = actRecs(a), al = G.some(g => g.n >= actCfg().seuil), gr = k => G.filter(g => g.k === k && g.n >= 2);
   const rb = (g, txt) => '<button type="button" class="acrb' + (g.n >= actCfg().seuil ? ' al' : '') + (g.k === 'r' ? ' rt' : '') + '" data-rk="' + g.k + '" data-rv="' + esc(g.v) + '" title="' + esc(g.tip + ' : ' + g.n + ' actions (' + actPer() + '). Clic = voir ces actions') + '">' + esc(txt) + '<em>×' + g.n + '</em></button>';
   const txt = (lab, v, ph) => '<div class="acx"><span class="aclab3">' + lab + '</span>' + (String(v || '').trim() ? '<p>' + esc(v) + '</p>' : '<p class="acdim">' + (ph || '—') + '</p>') + '</div>';
-  const wb = b => '<span class="rc acbo"><a class="ref" href="' + SHERLOC + encodeURIComponent(b) + '" target="_blank" rel="noopener" title="Ouvrir dans Sherloc">' + esc(b) + '</a><button type="button" class="cp sm" data-copy="' + esc(b) + '" title="Copier" aria-label="Copier ' + esc(b) + '">' + IC.copy + '</button></span>';
+  const wb = b => '<span class="rc acbo"><a class="ref" href="' + wbUrl(b) + '" target="_blank" rel="noopener" title="Ouvrir dans ' + wbApp(b) + '">' + esc(b) + '</a><button type="button" class="cp sm" data-copy="' + esc(b) + '" title="Copier" aria-label="Copier ' + esc(b) + '">' + IC.copy + '</button></span>';
   return '<div class="acc' + (al ? ' recal' : '') + '" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><div class="acband"><span>' + esc(st[0]) + '</span></div><div class="acmain">' +
     // v275 : en-tête dans la colonne de gauche — motif, routes dessous, bordereaux ; partenaire et date de création à droite de la colonne
     '<div class="acbody' + ((a.kpis || []).length ? '' : ' nok') + '"><div class="acleft"><div class="ac1"><div class="ac1l"><div class="ac1t"><b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') + '</div>' +
@@ -11699,33 +11730,35 @@ const WREG = new Map(), EQW = new Set();
 const WQ_LAB = {save: 'Enregistrement du dossier', step: 'Changement d’étape', archive: 'Archivage', unarchive: 'Désarchivage', suivi_ordre: 'Ordre ou colonne · Suivi Spark', suivi_state: 'Étape · Suivi Spark', suivi_report: 'Remis à demain · Suivi Spark', suivi_save: 'Dossier · Suivi Spark', suivi_comment_add: 'Commentaire · Suivi Spark', comment_add: 'Commentaire', comment_del: 'Commentaire supprimé', msg_send: 'Message', msg_delete: 'Conversation supprimée', file_add: 'Fichier', file_delete: 'Fichier supprimé', abs_request: 'Demande d’absence', abs_set: 'Planning des absences', abs_delete_resolve: 'Suppression d’absence', act_save: 'Action', act_del: 'Action supprimée', profile_set: 'Réglages', ent_save: 'Entreprise', pr_save: 'Point relais', lib_save: 'Bibliothèque', notif_delete: 'Notification', notif_clear: 'Notifications'};
 const wqLab = x => { const p = x.p || {}, d = p.data || {}, w = d.waybill || p.waybill || ''; return (WQ_LAB[x.a] || String(x.a).replace(/_/g, ' ')) + (p.module && x.a !== 'suivi_ordre' ? ' · ' + ((MODS[p.module] && MODS[p.module].label) || p.module) : '') + (w ? ' · ' + w : ''); };
 WQ_LAB.hp_j0_set = 'Changement du J0';
-let wqLast = 0, wqT = 0, wqOk = false;   // v4.376 : wqOk = la coche verte est affichée (plusieurs redessins d'affilée ne doivent plus l'effacer)
+let wqT = 0;
 function wqBadge(){ const bt = document.getElementById('bRef'); if (!bt) return null; let b = bt.querySelector('.wqb'); if (!b) { bt.insertAdjacentHTML('beforeend', '<span class="wqb hide" aria-live="polite"></span>'); b = bt.querySelector('.wqb'); } return b; }
+// v4.379 : le nombre disparaît dès que tout est parti (la coche verte est maintenant dans l'icône) ; la liste se ferme seule 2,5 s après
 function wqDraw(){
   const b = wqBadge(); if (!b || !ME) return;
   const n = WREG.size + EQW.size, off = typeof NETW !== 'undefined' && NETW && n > 0;
+  b.parentElement.classList.toggle('wq', n > 0);
   if (n > 0) {
-    clearTimeout(wqT); wqOk = false;
-    b.className = 'wqb' + (off ? ' off' : ''); wqLast = n;
-    b.textContent = off ? '!' + n : String(n);   // v4.376 : juste le nombre ; l'anneau du bouton montre que ça tourne
+    b.className = 'wqb' + (off ? ' off' : '');
+    b.textContent = off ? '!' + n : String(n);
     b.title = off ? 'Pas de réseau : les envois partiront tout seuls dès qu’il revient. Clique pour voir la liste.' : n + (n > 1 ? ' envois en cours vers le serveur' : ' envoi en cours vers le serveur') + '. Clique pour voir la liste.';
-  } else if (wqLast) {
-    clearTimeout(wqT); wqLast = 0; wqOk = true; b.className = 'wqb ok'; b.textContent = '✓'; b.title = 'Tout est envoyé';
-    wqT = setTimeout(() => { b.classList.add('fade'); wqT = setTimeout(() => { wqOk = false; b.className = 'wqb hide'; wqPop(false); }, 600); }, 1500);   // v4.371 : disparaît en fondu
-  } else if (!wqOk) { b.className = 'wqb hide'; }
-  if (document.getElementById('wqPop')) wqPop(true);
+  } else b.className = 'wqb hide';
+  wqRe();
 }
+function wqRe(){ if (document.getElementById('wqPop')) wqPop(true); }   // liste ouverte : on la redessine
 function wqPop(show){
-  let m = document.getElementById('wqPop');
+  let m = document.getElementById('wqPop'); clearTimeout(wqT);
   if (!show) { if (m) m.remove(); return; }
   const l = [...WREG.values()].sort((a, b) => a.t - b.t);
-  if (!m) { m = document.createElement('div'); m.id = 'wqPop'; m.className = 'wqpop'; document.body.appendChild(m); setTimeout(() => document.addEventListener('mousedown', function f(e){ if (!e.target.closest('#wqPop,.wqb')) { wqPop(false); document.removeEventListener('mousedown', f); } }), 0); }
-  const b = document.querySelector('#bRef .wqb'), r = b && b.getBoundingClientRect(), z = parseFloat(document.documentElement.style.zoom) || 1;
-  if (r) { m.style.top = Math.round((r.bottom + 8) / z) + 'px'; m.style.left = Math.max(8, Math.min(Math.round((r.left + r.width / 2) / z - 160), Math.round(innerWidth / z) - 328)) + 'px'; }
+  if (!m) { m = document.createElement('div'); m.id = 'wqPop'; m.className = 'wqpop'; m.setAttribute('role', 'status'); document.body.appendChild(m); setTimeout(() => document.addEventListener('mousedown', function f(e){ if (!e.target.closest('#wqPop,#bRef')) { wqPop(false); document.removeEventListener('mousedown', f); } }), 0); }
+  const r = document.getElementById('bRef').getBoundingClientRect(), z = parseFloat(document.documentElement.style.zoom) || 1;
+  m.style.top = Math.round((r.bottom + 8) / z) + 'px'; m.style.left = Math.max(8, Math.min(Math.round((r.left + r.width / 2) / z - 160), Math.round(innerWidth / z) - 328)) + 'px';
   const tm = t => new Date(t).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
-  m.innerHTML = '<b>Envois au serveur</b>' + (l.length || EQW.size ? '<ul>' + l.map(x => '<li><span>' + esc(wqLab(x)) + '</span><small>' + (NETW ? 'en attente du réseau' : 'en cours') + ' · ' + tm(x.t) + '</small></li>').join('') + (EQW.size ? '<li><span>' + EQW.size + (EQW.size > 1 ? ' autres modifications' : ' autre modification') + '</span><small>dans la file, partiront juste après</small></li>' : '') + '</ul>' : '<p>Tout est à jour.</p>');
+  const li = (reloading ? '<li><span>Rechargement des données</span><small>en cours · ' + rfPct + ' %</small></li>' : '') +
+    l.map(x => '<li><span>' + esc(wqLab(x)) + '</span><small>' + (NETW ? 'en attente du réseau' : 'en cours') + ' · ' + tm(x.t) + '</small></li>').join('') +
+    (EQW.size ? '<li><span>' + EQW.size + (EQW.size > 1 ? ' autres modifications' : ' autre modification') + '</span><small>dans la file, partiront juste après</small></li>' : '');
+  m.innerHTML = '<b>Synchronisation</b>' + (li ? '<ul>' + li + '</ul>' : '<p>Tout est à jour.</p>');
+  if (!li) wqT = setTimeout(() => wqPop(false), 2500);
 }
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#bRef .wqb')) { e.stopPropagation(); e.preventDefault(); wqPop(!document.getElementById('wqPop')); } }, true);   // v4.376 : le badge ouvre la liste, il ne recharge pas
 addEventListener('beforeunload', e => { if (typeof pending === 'number' && pending > 0) { e.preventDefault(); e.returnValue = ''; } });   // v4.367 : envois pas encore partis
 // ===== v4.365 : on ne perd plus le curseur quand une page se redessine pendant qu'on écrit =====
 // Si le champ où l'on écrit est remplacé (rafraîchissement automatique), on remet le curseur dans le nouveau champ du même id,
@@ -11774,6 +11807,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=7"></script>
+<script src="todolist.js?v=8"></script>
 </body>
 </html>
