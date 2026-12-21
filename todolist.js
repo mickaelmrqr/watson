@@ -1,4 +1,4 @@
-// Todo List personnelle (v4.324) : v4.374 + bordereaux (lien Sherloc, tout copier, scan) et photos avec légende (rangées sur le serveur) ; v4.375 : ajout direct depuis la fiche
+// Todo List personnelle (v4.324) : v4.374 + bordereaux (lien Sherloc, tout copier, scan) et photos avec légende (rangées sur le serveur) ; v4.375 : ajout direct depuis la fiche ; v4.376 : la pastille des envois compte les modifications de la Todo List
 // Rangée dans les préférences du compte (prefs.tdl), comme la RoadMap : chacun ne voit que ses tâches.
 // Les changements sont rejoués sur la version la plus récente du serveur avant d'être enregistrés
 // (pour qu'un PC resté ouvert n'écrase pas ce qui a été fait sur le téléphone).
@@ -78,6 +78,16 @@
 
   // ---------------------------------------------------------- Enregistrement
   let Q = [], flushing = false, lastPull = 0;
+  // v4.376 : la pastille des envois (en haut de page) compte aussi les modifications de la Todo List, jusqu'à ce que le serveur les ait gardées
+  function wqTdl() {
+    try {
+      if (typeof WREG === 'undefined' || typeof wqDraw !== 'function') return;
+      if (typeof WQ_LAB !== 'undefined' && !WQ_LAB.tdl) WQ_LAB.tdl = 'Todo List : modification';
+      [...WREG.keys()].filter(k => String(k).startsWith('tdl:')).forEach(k => WREG.delete(k));
+      Q.forEach((o, i) => WREG.set('tdl:' + i, {a: 'tdl', p: {}, t: o.at || Date.now()}));
+      wqDraw();
+    } catch (e) {}
+  }
   const data = () => { const d = norm(ME && ME.prefs && ME.prefs.tdl); Q.forEach(o => apply(d, o)); return d; };
   const keepSession = m => { if (m && m.session) { token = m.session; try { localStorage.setItem('wst', token); } catch (e) {} } };
   const remember = () => { try { const c = LC.get('me'); if (c) LC.put('me', '', Object.assign({}, c.d, {prefs: ME.prefs})); } catch (e) {} };
@@ -97,14 +107,14 @@
         if (empreinte(voulu) !== empreinte(lu)) { if (++essais < 3) continue; throw new Error('La Todo List n’a pas été enregistrée, nouvel essai automatique'); }
         essais = 0;
         ME.prefs = Object.assign({}, ME.prefs, {tdl: lu}); remember();
-        Q.splice(0, ops.length);
+        Q.splice(0, ops.length); wqTdl();
         dropFiles([...avant].filter(i => !apres.has(i)));   // photos d'un todo supprimé, périmé, ou retirées d'un todo
         redraw();
       }
-    } finally { flushing = false; }
+    } finally { flushing = false; wqTdl(); }
   }
   function send() { if (flushing || !Q.length) return; flushing = true; enqueue(flush, null, 'tdl'); }
-  function commit(...ops) { Q.push(...ops); redraw(); send(); }
+  function commit(...ops) { const t = Date.now(); ops.forEach(o => { if (!o.at) o.at = t; }); Q.push(...ops); wqTdl(); redraw(); send(); }
   // Appelé avant tout autre enregistrement des préférences : on repart de la Todo List du serveur
   window.tdlGuard = async prefs => {
     if (!prefs) return;

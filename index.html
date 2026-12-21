@@ -2696,23 +2696,16 @@ body:has(#login:not(.hide)) #busy .lgx{display:flex}
 #mob .mh:not(.mhc) .mhn{margin-right:0}
 /* PC : Messagerie sous la photo de profil, enveloppe retirée du bandeau, logo retiré du bandeau bas */
 html body header #bMsg:not(:has(.badge)){display:none!important}
-/* v4.370 : pastille des envois au serveur (à gauche du bouton Recharger, sans décaler les icônes) */
-header #wqw{position:relative;display:inline-block;width:0;height:0;align-self:center}
-header #wq{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border-radius:13px;border:1px solid transparent;font:600 12.5px/1 var(--body,system-ui);text-transform:none;letter-spacing:0;white-space:nowrap;cursor:pointer;animation:wqIn .2s ease-out}
-header #wq.up{background:color-mix(in srgb,#2f6fde 14%,var(--panel,#fff));border-color:color-mix(in srgb,#2f6fde 45%,transparent);color:#2f6fde}
-header #wq.off{background:#e5484d;color:#fff}
-header #wq.ok{background:color-mix(in srgb,#2fb36b 14%,var(--panel,#fff));border-color:color-mix(in srgb,#2fb36b 45%,transparent);color:#1f9a57}
-html[data-theme=dark] header #wq.up{color:#8fb0e6}html[data-theme=dark] header #wq.ok{color:#62b88a}
-header #wq .wqi{font-style:normal;font-weight:800;font-size:13px;display:inline-block}
-header #wq{gap:4px;padding:0 9px 0 8px;min-width:26px;justify-content:center;transition:opacity .6s ease}
-header #wq.ok{padding:0;width:26px}
-header #wq.fade{opacity:0}
-header #wq .wqa{animation:wqUp 1s ease-in-out infinite}
-@keyframes wqUp{0%{transform:translateY(3px);opacity:.3}50%{transform:none;opacity:1}100%{transform:translateY(-3px);opacity:.3}}
-@keyframes wqIn{from{opacity:0;transform:translateY(-50%) scale(.8)}}
+/* v4.376 : le nombre d'envois en cours est un badge sur le bouton Recharger, qui garde son anneau qui tourne */
+#bRef .wqb{position:absolute;top:-3px;right:-4px;z-index:3;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 var(--disp,system-ui);text-transform:none;letter-spacing:0;color:#fff;background:#2f6fde;box-shadow:0 0 0 2px var(--bg,#1b2230);cursor:pointer;pointer-events:auto;transition:opacity .6s ease;animation:wqIn .2s ease-out}
+#bRef .wqb.off{background:#e5484d}
+#bRef .wqb.ok{background:#2fb36b;padding:0;min-width:17px}
+#bRef .wqb.fade{opacity:0}
+#bRef .wqb.hide{display:none}
+@keyframes wqIn{from{opacity:0;transform:scale(.6)}}
 .wqpop{position:fixed;z-index:200;width:320px;max-height:60vh;overflow:auto;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:12px 14px;font:13px/1.4 var(--body,system-ui)}
 .wqpop b{display:block;margin-bottom:8px;font-size:13.5px}.wqpop ul{list-style:none;margin:0;padding:0}.wqpop li{padding:7px 0;border-top:1px solid var(--line,#eee)}.wqpop li span{display:block;font-weight:600}.wqpop li small{color:var(--mut,#777)}.wqpop p{margin:0;color:var(--mut,#777)}
-@media (prefers-reduced-motion:reduce){header #wq .wqa,header #wq{animation:none}}
+@media (prefers-reduced-motion:reduce){#bRef .wqb{animation:none}}
 /* v4.365 : enveloppe des messages non lus (tous les styles), petite secousse toutes les 4 s */
 @keyframes wMsgShk{0%,75%,100%{transform:none}78%{transform:rotate(-14deg)}81%{transform:rotate(12deg)}84%{transform:rotate(-10deg)}87%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}93%{transform:none}}
 html body header #bMsg:has(.badge) svg,#mob .mh .mhm svg{animation:wMsgShk 4s ease-in-out infinite;transform-origin:50% 20%}
@@ -3777,7 +3770,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 <header>
   <div class="logo"><span class="wlg" style="--lw:38px" role="img" aria-label="Watson"></span>Watson<span id="agz" class="hide"></span></div>
   <div class="hmid">
-  <span id="wqw"><button id="wq" type="button" class="hide" aria-live="polite"></button></span><button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button>
+  <button id="bRef" class="ico hide" title="Recharger les données" aria-label="Recharger les données"></button>
 <button id="bQR" class="ico hide" title="Mes identifiants" aria-label="Mes identifiants"></button>
   <button id="bLib" class="ico hide" title="Bibliothèque" aria-label="Bibliothèque"></button>
 <button id="bSearch" class="ico hide" title="Rechercher (Ctrl+K)" aria-label="Rechercher"></button></div>
@@ -3786,7 +3779,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.375</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.376</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -11680,32 +11673,33 @@ const WREG = new Map(), EQW = new Set();
 { const _ss = setSync; setSync = function () { const r = _ss.apply(this, arguments); try { wqDraw(); } catch (e) {} return r; }; }
 const WQ_LAB = {save: 'Enregistrement du dossier', step: 'Changement d’étape', archive: 'Archivage', unarchive: 'Désarchivage', suivi_ordre: 'Ordre ou colonne · Suivi Spark', suivi_state: 'Étape · Suivi Spark', suivi_report: 'Remis à demain · Suivi Spark', suivi_save: 'Dossier · Suivi Spark', suivi_comment_add: 'Commentaire · Suivi Spark', comment_add: 'Commentaire', comment_del: 'Commentaire supprimé', msg_send: 'Message', msg_delete: 'Conversation supprimée', file_add: 'Fichier', file_delete: 'Fichier supprimé', abs_request: 'Demande d’absence', abs_set: 'Planning des absences', abs_delete_resolve: 'Suppression d’absence', act_save: 'Action', act_del: 'Action supprimée', profile_set: 'Réglages', ent_save: 'Entreprise', pr_save: 'Point relais', lib_save: 'Bibliothèque', notif_delete: 'Notification', notif_clear: 'Notifications'};
 const wqLab = x => { const p = x.p || {}, d = p.data || {}, w = d.waybill || p.waybill || ''; return (WQ_LAB[x.a] || String(x.a).replace(/_/g, ' ')) + (p.module && x.a !== 'suivi_ordre' ? ' · ' + ((MODS[p.module] && MODS[p.module].label) || p.module) : '') + (w ? ' · ' + w : ''); };
-let wqLast = 0, wqT = 0;
+let wqLast = 0, wqT = 0, wqOk = false;   // v4.376 : wqOk = la coche verte est affichée (plusieurs redessins d'affilée ne doivent plus l'effacer)
+function wqBadge(){ const bt = document.getElementById('bRef'); if (!bt) return null; let b = bt.querySelector('.wqb'); if (!b) { bt.insertAdjacentHTML('beforeend', '<span class="wqb hide" aria-live="polite"></span>'); b = bt.querySelector('.wqb'); } return b; }
 function wqDraw(){
-  const b = document.getElementById('wq'); if (!b || !ME) return;
+  const b = wqBadge(); if (!b || !ME) return;
   const n = WREG.size + EQW.size, off = typeof NETW !== 'undefined' && NETW && n > 0;
-  clearTimeout(wqT);
   if (n > 0) {
-    b.className = 'wq' + (off ? ' off' : ' up'); wqLast = n;
-    b.innerHTML = off ? '<i class="wqi">!</i>' + n : '<i class="wqi wqa">↑</i>' + n;   // v4.371 : juste le nombre
-    b.title = off ? 'Pas de réseau : les envois partiront tout seuls dès qu’il revient. Clique pour voir la liste.' : 'Envois en cours vers le serveur. Clique pour voir la liste.';
+    clearTimeout(wqT); wqOk = false;
+    b.className = 'wqb' + (off ? ' off' : ''); wqLast = n;
+    b.textContent = off ? '!' + n : String(n);   // v4.376 : juste le nombre ; l'anneau du bouton montre que ça tourne
+    b.title = off ? 'Pas de réseau : les envois partiront tout seuls dès qu’il revient. Clique pour voir la liste.' : n + (n > 1 ? ' envois en cours vers le serveur' : ' envoi en cours vers le serveur') + '. Clique pour voir la liste.';
   } else if (wqLast) {
-    wqLast = 0; b.className = 'wq ok'; b.innerHTML = '<i class="wqi">✓</i>'; b.title = 'Tout est envoyé';
-    wqT = setTimeout(() => { b.classList.add('fade'); wqT = setTimeout(() => { b.className = 'hide'; wqPop(false); }, 600); }, 1500);   // v4.371 : disparaît en fondu
-  } else { b.className = 'hide'; }
+    clearTimeout(wqT); wqLast = 0; wqOk = true; b.className = 'wqb ok'; b.textContent = '✓'; b.title = 'Tout est envoyé';
+    wqT = setTimeout(() => { b.classList.add('fade'); wqT = setTimeout(() => { wqOk = false; b.className = 'wqb hide'; wqPop(false); }, 600); }, 1500);   // v4.371 : disparaît en fondu
+  } else if (!wqOk) { b.className = 'wqb hide'; }
   if (document.getElementById('wqPop')) wqPop(true);
 }
 function wqPop(show){
   let m = document.getElementById('wqPop');
   if (!show) { if (m) m.remove(); return; }
   const l = [...WREG.values()].sort((a, b) => a.t - b.t);
-  if (!m) { m = document.createElement('div'); m.id = 'wqPop'; m.className = 'wqpop'; document.body.appendChild(m); setTimeout(() => document.addEventListener('mousedown', function f(e){ if (!e.target.closest('#wqPop,#wq')) { wqPop(false); document.removeEventListener('mousedown', f); } }), 0); }
-  const b = document.getElementById('wq'), r = b && b.getBoundingClientRect(), z = parseFloat(document.documentElement.style.zoom) || 1;
-  if (r) { m.style.top = Math.round((r.bottom + 6) / z) + 'px'; m.style.left = Math.max(8, Math.round((r.left + r.width / 2) / z - 160)) + 'px'; }
+  if (!m) { m = document.createElement('div'); m.id = 'wqPop'; m.className = 'wqpop'; document.body.appendChild(m); setTimeout(() => document.addEventListener('mousedown', function f(e){ if (!e.target.closest('#wqPop,.wqb')) { wqPop(false); document.removeEventListener('mousedown', f); } }), 0); }
+  const b = document.querySelector('#bRef .wqb'), r = b && b.getBoundingClientRect(), z = parseFloat(document.documentElement.style.zoom) || 1;
+  if (r) { m.style.top = Math.round((r.bottom + 8) / z) + 'px'; m.style.left = Math.max(8, Math.min(Math.round((r.left + r.width / 2) / z - 160), Math.round(innerWidth / z) - 328)) + 'px'; }
   const tm = t => new Date(t).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
   m.innerHTML = '<b>Envois au serveur</b>' + (l.length || EQW.size ? '<ul>' + l.map(x => '<li><span>' + esc(wqLab(x)) + '</span><small>' + (NETW ? 'en attente du réseau' : 'en cours') + ' · ' + tm(x.t) + '</small></li>').join('') + (EQW.size ? '<li><span>' + EQW.size + (EQW.size > 1 ? ' autres modifications' : ' autre modification') + '</span><small>dans la file, partiront juste après</small></li>' : '') + '</ul>' : '<p>Tout est à jour.</p>');
 }
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#wq')) wqPop(!document.getElementById('wqPop')); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#bRef .wqb')) { e.stopPropagation(); e.preventDefault(); wqPop(!document.getElementById('wqPop')); } }, true);   // v4.376 : le badge ouvre la liste, il ne recharge pas
 addEventListener('beforeunload', e => { if (typeof pending === 'number' && pending > 0) { e.preventDefault(); e.returnValue = ''; } });   // v4.367 : envois pas encore partis
 // ===== v4.365 : on ne perd plus le curseur quand une page se redessine pendant qu'on écrit =====
 // Si le champ où l'on écrit est remplacé (rafraîchissement automatique), on remet le curseur dans le nouveau champ du même id,
@@ -11754,6 +11748,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=6"></script>
+<script src="todolist.js?v=7"></script>
 </body>
 </html>
