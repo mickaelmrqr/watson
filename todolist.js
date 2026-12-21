@@ -1,4 +1,4 @@
-// Todo List personnelle (v4.324) : v4.374 + bordereaux (lien Sherloc, tout copier, scan) et photos avec légende (rangées sur le serveur)
+// Todo List personnelle (v4.324) : v4.374 + bordereaux (lien Sherloc, tout copier, scan) et photos avec légende (rangées sur le serveur) ; v4.375 : ajout direct depuis la fiche
 // Rangée dans les préférences du compte (prefs.tdl), comme la RoadMap : chacun ne voit que ses tâches.
 // Les changements sont rejoués sur la version la plus récente du serveur avant d'être enregistrés
 // (pour qu'un PC resté ouvert n'écrase pas ce qui a été fait sur le téléphone).
@@ -61,6 +61,10 @@
     const it = d.items[i];
     if (o.k === 'del') d.items.splice(i, 1);
     else if (o.k === 'state') { it.s = o.s === 'todo' ? '' : o.s; it.sd = o.day; }
+    else if (o.k === 'add') {   // v4.375 : bordereaux et photos ajoutés depuis la fiche
+      (o.b || []).forEach(c => { c = wbOf(c); if (c && c.length <= 40 && !it.b.includes(c) && it.b.length < MAXB) it.b.push(c); });
+      (o.p || []).forEach(y => { if (y && /^[A-Za-z0-9_-]{1,40}$/.test(String(y.i || '')) && !it.p.some(z => z.i === String(y.i)) && it.p.length < MAXP) it.p.push({i: String(y.i), c: String(y.c || '').slice(0, MAXC)}); });
+    }
     else if (o.k === 'top' || o.k === 'bot') { d.items.splice(i, 1); d.items[o.k === 'top' ? 'unshift' : 'push'](it); }
     else if (o.k === 'move' && o.ref !== o.id) {
       d.items.splice(i, 1);
@@ -246,12 +250,12 @@
   }
 
   // ---------------------------------------------------------- Fenêtres : liste, fiche, formulaire
-  const V = {mode: '', id: '', back: '', f: null, dirty: false, pick: false};
+  const V = {mode: '', id: '', back: '', f: null, dirty: false, pick: false, q: {np: [], pend: ''}};   // q : ajouts faits depuis la fiche (photos pas encore envoyées, numéro en cours de frappe)
   const modal = document.createElement('div'); modal.className = 'modal'; modal.id = 'mTdl'; modal.innerHTML = '<div class="sheet" id="sTdl"></div>'; document.body.appendChild(modal);
   const sheet = modal.firstChild;
-  function open(mode, id) { V.mode = mode; V.id = id || ''; V.back = ''; modalDraw(); modal.classList.add('on'); }
+  function open(mode, id) { V.mode = mode; V.id = id || ''; V.back = ''; V.q = {np: [], pend: ''}; sheet.dataset.vid = ''; modalDraw(); modal.classList.add('on'); }
   function discard() { const f = V.f; if (V.mode === 'form' && f && f.up && f.up.length) { const u = f.up; f.up = []; dropFiles(u); } }   // photos envoyées pour un formulaire abandonné
-  function close() { discard(); V.mode = ''; V.f = null; V.dirty = false; V.pick = false; modal.classList.remove('on'); }
+  function close() { discard(); V.mode = ''; V.f = null; V.dirty = false; V.pick = false; V.q = {np: [], pend: ''}; sheet.dataset.vid = ''; modal.classList.remove('on'); }
   function back() { if (V.mode === 'form' && V.back) { discard(); V.mode = V.back; V.f = null; V.dirty = false; V.pick = false; return modalDraw(); } close(); }
   function edit(id, from) {
     const it = id && data().items.find(x => x.id === id);
@@ -280,10 +284,16 @@
     } else if (V.mode === 'view') {
       const it = d.items.find(x => x.id === V.id); if (!it || expired(it, day)) return close();
       const vis = visible(it, new Date());
-      sheet.innerHTML = head(rmI(it.ic) + esc(it.t), recLabel(it)) + '<div class="tdlm">' + (it.x ? '<p class="tdlfull">' + esc(it.x) + '</p>' : '') + links(it, 'tdll col') + wbs(it, 'col') + (it.p.length ? '<div class="tdlpg">' + it.p.map(y => '<figure><button type="button" class="tdlph" data-ph="' + esc(y.i) + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + '</button>' + (y.c ? '<figcaption>' + esc(y.c) + '</figcaption>' : '') + '</figure>').join('') + '</div>' : '') +
-        (vis ? '<label>Étape</label>' + seg('st', COLS, state(it, day)) : '<p class="tdlv">Pas prévu aujourd’hui.</p>') +
+      const hd = head(rmI(it.ic) + esc(it.t), recLabel(it));
+      const top = (it.x ? '<p class="tdlfull">' + esc(it.x) + '</p>' : '') + links(it, 'tdll col') + wbs(it, 'col') + (it.p.length ? '<div class="tdlpg">' + it.p.map(y => '<figure><button type="button" class="tdlph" data-ph="' + esc(y.i) + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + '</button>' + (y.c ? '<figcaption>' + esc(y.c) + '</figcaption>' : '') + '</figure>').join('') + '</div>' : '');
+      const bot = (vis ? '<label>Étape</label>' + seg('st', COLS, state(it, day)) : '<p class="tdlv">Pas prévu aujourd’hui.</p>') +
         '<label>Priorité</label><div class="tdls"><button type="button" data-t="top">▲ Haut de liste</button><button type="button" data-t="bot">▼ Bas de liste</button></div>' +
-        '<div class="tdlf"><button type="button" class="s" data-t="edit">Modifier</button></div></div>';
+        '<div class="tdlf"><button type="button" class="s" data-t="edit">Modifier</button></div>';
+      if (sheet.dataset.vid !== V.id || !$('#tdlVt')) {   // v4.375 : première fois (ou retour du formulaire) : tout dessiner
+        sheet.innerHTML = hd + '<div class="tdlm"><div class="tdlm" id="tdlVt"></div>' + qBlock() + '<div class="tdlm" id="tdlVb"></div></div>';
+        sheet.dataset.vid = V.id; qDraw();
+      } else sheet.querySelector('.sh').outerHTML = hd;
+      $('#tdlVt').innerHTML = top; $('#tdlVb').innerHTML = bot;
     } else if (V.mode === 'form') {
       const f = V.f;
       sheet.innerHTML = head(f.nouveau ? 'Nouveau todo' : 'Modifier le todo', 'Visible par toi seul') + '<div class="tdlm">' +
@@ -305,6 +315,88 @@
     }
   }
   // ---- v4.374 : formulaire, bordereaux et photos
+  // ---- v4.375 : bordereaux et photos ajoutés directement depuis la fiche (enregistrés tout de suite)
+  const item = () => data().items.find(x => x.id === V.id);
+  const coarse = () => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } };
+  const qBlock = () => '<div class="tdlq"><label for="tdlQ">Ajouter un bordereau ou une photo</label>' +
+    '<div class="tdlwbi"><input id="tdlQ" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" placeholder="Numéro, puis Entrée" aria-label="Ajouter un bordereau" value="' + esc(V.q.pend) + '"><button type="button" class="s" data-t="qadd">Ajouter</button><button type="button" class="s" data-t="qscan">' + IC.scan + 'Scanner</button></div>' +
+    '<div class="tdlqb">' + (coarse() ? '<button type="button" class="s" data-t="qcam">' + IC.camera + 'Prendre une photo</button><button type="button" class="s" data-t="qgal">Galerie</button>' : '<button type="button" class="s" data-t="qgal">' + IC.camera + 'Ajouter des photos</button>') + '</div>' +
+    '<input type="file" id="tdlFQ" accept="image/*" multiple hidden><input type="file" id="tdlFC" accept="image/*" capture="environment" hidden><div id="tdlQp"></div></div>';
+  function qDraw() {   // photos choisies mais pas encore enregistrées : une légende chacune, puis « Enregistrer »
+    const e = $('#tdlQp'); if (!e) return;
+    const q = V.q, n = q.np.length;
+    e.innerHTML = n ? '<div class="tdlprs">' + q.np.map((y, i) => phRow('q', i, '<img alt="" draggable="false" src="data:image/jpeg;base64,' + y.thumb + '">', y.c)).join('') + '</div>' +
+      '<div class="tdlf"><button type="button" class="s" data-t="qcancel">Annuler</button><button type="button" class="p" data-t="qsave">' + (n > 1 ? 'Enregistrer les ' + n + ' photos' : 'Enregistrer la photo') + '</button></div>' : '';
+  }
+  function qRead() {
+    const q = V.q, i = $('#tdlQ'); if (i) q.pend = i.value;
+    sheet.querySelectorAll('.tdlpr[data-s="q"]').forEach(r => { const y = q.np[+r.dataset.i]; if (y) y.c = r.querySelector('.tdlcap').value.slice(0, MAXC); });
+  }
+  function quickWb(txt) {   // les numéros valides sont ajoutés tout de suite au todo
+    const it = item(), r = {n: 0, dup: 0, short: [], max: false};
+    if (!it) return r;
+    const neuf = [], k = wbAdd(txt, it.b, c => neuf.push(c));
+    if (neuf.length) commit({k: 'add', id: V.id, b: neuf});
+    return k;
+  }
+  function quickAdd() {
+    const i = $('#tdlQ'); if (!i || V.mode !== 'view') return;
+    const r = quickWb(i.value); i.value = r.short.join(' '); V.q.pend = i.value;
+    const m = wbMsg(r); toast(m || (r.n ? plur(r.n, 'bordereau ajouté', 'bordereaux ajoutés') : ''));
+  }
+  async function qPhotos(files) {
+    const q = V.q, it = item(), id = V.id; if (V.mode !== 'view' || !it) return; qRead();
+    const room = MAXP - it.p.length - q.np.length;
+    if (room <= 0) return toast(MAXP + ' photos au maximum par todo');
+    const L = files.filter(x => /^image\//.test(x.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(x.name)).slice(0, room);
+    if (files.length > L.length) toast(L.length < room || !files.length ? 'Seules les images sont gardées' : 'Seulement ' + plur(room, 'photo', 'photos') + ' de plus pour ce todo');
+    const n0 = q.np.length;
+    await wait(async () => { for (const x of L) { try { const c = await compressImg(x); q.np.push({name: c.name, mime: c.mime, b64: c.b64, thumb: c.thumb, c: ''}); } catch (e) { toast(e.message); } } }, true);
+    if (V.q !== q || V.mode !== 'view' || V.id !== id) return;
+    qDraw();
+    const z = $('#tdlQp'); if (z) z.scrollIntoView({block: 'nearest'});
+    if (!coarse()) { const i = sheet.querySelectorAll('.tdlpr[data-s="q"] .tdlcap')[n0]; if (i) i.focus(); }
+  }
+  async function qSave() {   // chaque photo part au serveur puis est rattachée au todo, une à une : rien ne reste en route si ça s'arrête
+    if (V.saving) return;
+    const q = V.q, id = V.id, it = item(); if (!it || !q.np.length) return; qRead();
+    const essai = {k: 'add', id, p: q.np.map((y, k) => ({i: 'i00000000' + k, c: y.c.trim()}))};
+    if (JSON.stringify(purge(apply(data(), essai))).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte, retire des photos ou supprime des todo');
+    V.saving = true; let n = 0;
+    try {
+      await wait(async () => {
+        while (q.np.length) {
+          const y = q.np[0], cur = item();
+          if (!cur) throw new Error('ce todo n’existe plus');
+          if (cur.p.length >= MAXP) throw new Error(MAXP + ' photos au maximum par todo');
+          const r = await api('tdl_file_add', {tid: id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb});
+          TF.map[r.id] = {id: r.id, tid: id, nom: y.name, mime: y.mime, thumb: y.thumb};
+          if (!data().items.some(x => x.id === id)) { dropFiles([r.id]); throw new Error('ce todo n’existe plus'); }
+          commit({k: 'add', id, p: [{i: r.id, c: y.c.trim().slice(0, MAXC)}]});
+          q.np.shift(); n++;
+          if (V.q === q && V.mode === 'view' && V.id === id) qDraw();
+        }
+      });
+    } catch (e) { V.saving = false; if (V.q === q && V.mode === 'view') qDraw(); return toast('Photo non envoyée : ' + e.message); }
+    V.saving = false;
+    if (V.q === q && V.mode === 'view' && V.id === id) { qDraw(); toast(plur(n, 'photo ajoutée', 'photos ajoutées')); }
+  }
+  function qAct(t, b) {
+    const q = V.q; qRead();
+    const plein = () => { const it = item(); if (it && it.p.length + q.np.length >= MAXP) { toast(MAXP + ' photos au maximum par todo'); return true; } return false; };
+    if (t === 'qadd') { quickAdd(); const i = $('#tdlQ'); if (i) i.focus(); }
+    else if (t === 'qscan') scanMany();
+    else if (t === 'qcam') { if (!plein()) $('#tdlFC').click(); }
+    else if (t === 'qgal') { if (!plein()) $('#tdlFQ').click(); }
+    else if (t === 'phdel') { q.np.splice(+b.closest('.tdlpr').dataset.i, 1); qDraw(); }
+    else if (t === 'phview') { const y = q.np[+b.closest('.tdlpr').dataset.i]; if (y) viewImg('data:' + y.mime + ';base64,' + y.b64, y.name, y.c); }
+    else if (t === 'qcancel') { q.np.length = 0; qDraw(); }
+    else if (t === 'qsave') qSave();
+  }
+  async function leave() {   // ✕ ou Échap dans la fiche : on prévient s'il reste des photos pas enregistrées
+    if (V.mode === 'view' && V.q.np.length && !await ask('Abandonner les photos ?', plur(V.q.np.length, 'photo n’est pas encore enregistrée', 'photos ne sont pas encore enregistrées') + '.', 'Abandonner')) return;
+    close();
+  }
   const wbChips = f => f.b.map(n => '<span class="tdlchip">' + esc(n) + '<button type="button" data-t="wbdel" data-n="' + esc(n) + '" title="Retirer ' + esc(n) + '" aria-label="Retirer ' + esc(n) + '">' + IC.close + '</button></span>').join('');
   const phRow = (s, i, im, c) => '<div class="tdlpr" data-s="' + s + '" data-i="' + i + '"><button type="button" class="tdlph" data-t="phview" aria-label="Agrandir la photo">' + im + '</button><input class="tdlcap" maxlength="' + MAXC + '" autocomplete="off" placeholder="Légende" aria-label="Légende de la photo" value="' + esc(c) + '"><button type="button" class="ico sm" data-t="phdel" title="Retirer cette photo" aria-label="Retirer cette photo">' + IC.close + '</button></div>';
   const phBlock = f => '<div class="tdlprs">' + f.p.map((y, i) => phRow('p', i, phThumb(y), y.c)).concat(f.np.map((y, i) => phRow('n', i, '<img alt="" draggable="false" src="data:image/jpeg;base64,' + y.thumb + '">', y.c))).join('') + '</div>' +
@@ -312,11 +404,12 @@
   const wbDraw = () => { const e = $('#tdlWbs'); if (e && V.f) e.innerHTML = wbChips(V.f); };
   const phDraw = () => { const e = $('#tdlPh'); if (e && V.f) e.innerHTML = phBlock(V.f); };
   const wbSplit = txt => scanFix(String(txt || '').toUpperCase()).split(/[\s,;]+/).map(wbOf).filter(Boolean);
-  function addWb(txt) {   // ajoute des numéros à la fiche ; sont refusés les numéros trop courts (6 caractères au moins), déjà présents, ou au-delà de 30
-    const f = V.f, r = {n: 0, dup: 0, short: [], max: false};
-    wbSplit(txt).forEach(c => { if (c.length < 6) r.short.push(c); else if (f.b.includes(c)) r.dup++; else if (f.b.length >= MAXB) r.max = true; else { f.b.push(c); r.n++; } });
+  function wbAdd(txt, cur, put) {   // trie les numéros : refusés les numéros trop courts (6 caractères au moins), déjà présents, ou au-delà de 30 ; put(c) pour chaque numéro gardé
+    const r = {n: 0, dup: 0, short: [], max: false}, vu = cur.slice();
+    wbSplit(txt).forEach(c => { if (c.length < 6) r.short.push(c); else if (vu.includes(c)) r.dup++; else if (vu.length >= MAXB) r.max = true; else { vu.push(c); put(c); r.n++; } });
     return r;
   }
+  const addWb = txt => wbAdd(txt, V.f.b, c => V.f.b.push(c));
   const wbMsg = r => r.max ? 'Maximum ' + MAXB + ' bordereaux' : r.short.length ? 'Numéro trop court : ' + r.short[0] : r.dup && !r.n ? 'Déjà dans la liste' : '';
   function addFromInput() {
     const i = $('#tdlB'); if (!i || !V.f) return;
@@ -328,15 +421,16 @@
     const sc = $('#mScan'), msg = $('#scanMsg'); sc.classList.add('on', 'tdlscan');
     msg.textContent = 'Place les codes-barres dans le cadre, l’un après l’autre.';
     let last = '', at = 0, n = 0;
+    const live = V.mode === 'view', vid = V.id;   // v4.375 : depuis la fiche, chaque code lu est enregistré tout de suite
     try {
       reader = new ZXing.BrowserMultiFormatReader();
       await reader.decodeFromConstraints({video: {facingMode: 'environment'}}, 'vid', res => {
-        if (!res || !V.f || V.mode !== 'form') return;
+        if (!res || (live ? V.mode !== 'view' || V.id !== vid : !V.f || V.mode !== 'form')) return;
         const c = wbOf(scanFix(String(res.getText()).toUpperCase())), now = Date.now();
         if (!c) return;
         if (c === last && now - at < 3000) { at = now; return; }
         last = c; at = now;
-        const r = addWb(c); wbDraw(); V.dirty = true;
+        const r = live ? quickWb(c) : addWb(c); if (!live) { wbDraw(); V.dirty = true; }
         if (r.n) { n++; msg.textContent = plur(n, 'ajouté', 'ajoutés') + ' · dernier : ' + c; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }
         else msg.textContent = r.max ? 'Maximum ' + MAXB + ' bordereaux' : r.dup ? 'Déjà dans la liste : ' + c : 'Code ignoré (trop court) : ' + c;
       });
@@ -423,11 +517,15 @@
       const v = e.target.value, m = v.match(/^([\s\S]*[\s,;])([^\s,;]*)$/); if (!m) return;
       const r = addWb(m[1]); e.target.value = (r.short.join(' ') + ' ' + m[2]).trim(); V.f.pend = e.target.value; wbDraw();
       const g = wbMsg(r); if (g) toast(g);
+    } else if (e.target.id === 'tdlQ' && V.mode === 'view') {   // v4.375 : même chose dans la fiche, mais les numéros terminés sont enregistrés tout de suite
+      const v = e.target.value, m = v.match(/^([\s\S]*[\s,;])([^\s,;]*)$/); if (!m) return;
+      const r = quickWb(m[1]); e.target.value = (r.short.join(' ') + ' ' + m[2]).trim(); V.q.pend = e.target.value;
+      const g = wbMsg(r); if (g) toast(g);
     }
   });
-  sheet.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'tdlB') { e.preventDefault(); addFromInput(); } });
-  sheet.addEventListener('paste', e => { if (e.target.id === 'tdlB') setTimeout(addFromInput, 0); });
-  sheet.addEventListener('change', e => { if (e.target.id === 'tdlF') { const l = [...e.target.files]; e.target.value = ''; addPhotos(l); } });
+  sheet.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'tdlB') { e.preventDefault(); addFromInput(); } else if (e.key === 'Enter' && e.target.id === 'tdlQ') { e.preventDefault(); quickAdd(); } });
+  sheet.addEventListener('paste', e => { if (e.target.id === 'tdlB') setTimeout(addFromInput, 0); else if (e.target.id === 'tdlQ') setTimeout(quickAdd, 0); });
+  sheet.addEventListener('change', e => { if (e.target.id === 'tdlF') { const l = [...e.target.files]; e.target.value = ''; addPhotos(l); } else if (e.target.id === 'tdlFQ' || e.target.id === 'tdlFC') { const l = [...e.target.files]; e.target.value = ''; qPhotos(l); } });
   sheet.addEventListener('click', e => {
     if (V.mode === 'view') {   // v4.374 : bordereaux et photos de la fiche
       if (e.target.closest('[data-cpall]')) return copyAll(V.id);
@@ -435,13 +533,14 @@
     }
     const b = e.target.closest('[data-t]'); if (!b) return;
     const t = b.dataset.t, row = b.closest('.tdlrow'), id = row ? row.dataset.id : V.id;
-    if (t === 'x') return V.mode === 'form' ? back() : close();
+    if (t === 'x') return V.mode === 'form' ? back() : leave();
     if (t === 'cancel') return back();
     if (t === 'save') return save();
     if (t === 'new') return edit(null, 'list');
     if (t === 'edit') return edit(id, V.mode);
     if (t === 'del') return remove(id);
     if (t === 'top' || t === 'bot') { commit({k: t, id}); return toast(t === 'top' ? 'Placé en haut de la liste' : 'Placé en bas de la liste'); }
+    if (V.mode === 'view' && /^(qadd|qscan|qcam|qgal|qcancel|qsave|phdel|phview)$/.test(t)) return qAct(t, b);   // v4.375
     if (V.mode === 'view' && t === 'seg') return commit({k: 'state', id: V.id, s: b.dataset.v, day: today()});
     if (V.mode !== 'form') return;
     if (/^(wbadd|wbdel|wbscan|phadd|phdel|phview)$/.test(t)) return formAct(t, b);
@@ -458,10 +557,10 @@
   });
   let downOut = false;
   modal.addEventListener('mousedown', e => { downOut = e.target === modal; });
-  modal.addEventListener('click', e => { if (e.target === modal && downOut && !(V.mode === 'form' && V.dirty)) close(); });
+  modal.addEventListener('click', e => { if (e.target === modal && downOut && !(V.mode === 'form' && V.dirty) && !(V.mode === 'view' && V.q.np.length)) close(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !modal.classList.contains('on') || $('#mAsk').classList.contains('on') || $('#mScan').classList.contains('on') || $('#mPhoto').classList.contains('on')) return;
-    e.stopPropagation(); back();
+    e.stopPropagation(); if (V.mode === 'view') leave(); else back();
   }, true);
 
   // ---------------------------------------------------------- Téléphone : un onglet par colonne
@@ -551,7 +650,10 @@ html:root:root:root:root .tdlchip button{display:inline-flex;align-items:center;
 .tdlchip button svg{width:12px;height:12px}
 .tdlwbi{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
 @media(max-width:600px){.tdlwbi{grid-template-columns:1fr 1fr}.tdlwbi input{grid-column:1/-1}}
-.tdlwbi .s svg,.tdlm .tdladd svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.tdlwbi .s svg,.tdlm .tdladd svg,.tdlqb .s svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.tdlq{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}.tdlq>label{margin:0}
+.tdlqb{display:flex;flex-wrap:wrap;gap:6px}#tdlVt:empty,#tdlQp:empty{display:none}#tdlQp{display:flex;flex-direction:column;gap:8px}
+@media(max-width:600px){.tdlqb .s{flex:1 1 0}.tdlqb .s:first-child{flex:2 1 0}}
 .tdlprs{display:flex;flex-direction:column;gap:8px}.tdlprs:empty{display:none}
 .tdlpr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
 .tdlpr .tdlph img,.tdlpr .tdlph>svg{width:56px;height:56px}
