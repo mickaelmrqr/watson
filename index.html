@@ -347,6 +347,7 @@ html[data-theme=light] .bb.wk{color:#C22B31}
 .dt3 small{display:block;font:700 var(--fs) var(--disp);letter-spacing:.5px;color:var(--mut)}
 .dt3 b{display:block;font:700 var(--fs-ref) var(--disp);color:var(--hi);margin-top:2px}
 .dt3 span{font-size:var(--fs);color:var(--mut)}
+.dt3.clk{cursor:pointer}.dt3.clk:hover{border-color:var(--mut)}.dt3 small svg{width:12px;height:12px;margin-left:6px;vertical-align:-1px;opacity:.6}.j0p{margin-top:6px;font-size:var(--fs);color:var(--mut)}
 .dt3.now:before{background:var(--blue)} .dt3.warn:before{background:#ff9f1a}.dt3.warn{border-color:rgba(255,159,26,.6)}.dt3.warn b{color:#ffc47d} .dt3.late:before{background:#ff3b3b}.dt3.late{animation:dflash 1.1s ease-in-out infinite;border-color:rgba(255,60,60,.7)} .dt3.late b{color:#ff9d9d}
 .dstat{display:flex;align-items:center;gap:10px;margin:10px 0 4px;transition:opacity .2s}
 .dstat .sp{flex:1}
@@ -3779,7 +3780,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.376</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.377</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4009,6 +4010,7 @@ const MODS = {
     {k:'nom_client',l:'Nom du client',t:'text',up:1},
     {k:'paye',l:'Payé',t:'bool'},
     {k:'paye_le',l:'Payé le',t:'date'},
+    {k:'j0',l:'J0 (début du suivi)',t:'date',req:1},
     {k:'visibilite',l:'Visibilité',t:'vis'}],
     show:[] },
   RTO: { label: 'RTO', name: r => r.nom_client, fields: [
@@ -5111,6 +5113,14 @@ const tdCols = (b = tdBoard) => {
 const tdMods = () => [...new Set(tdCols().map(c => c.m))];
 const tdKey = m => m + (tdView === 'arch' ? '_a' : '');
 // HP encore en attente alors que J+3 est atteint
+// v4.377 : J+3 d'un HP à partir de son J0, comme le serveur (3 jours ouvrés, week-ends et jours fériés exclus ; Alsace-Moselle selon le réglage)
+function hpJ3(iso){
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(iso || '')); if (!m) return '';
+  const nx = d => { for (let i = 0; i < 40 && (d.getDay() % 6 === 0 || absHol(d)); i++) d.setDate(d.getDate() + 1); return d; };
+  let d = nx(new Date(+m[1], +m[2] - 1, +m[3], 12));
+  for (let i = 0; i < 3; i++) { d.setDate(d.getDate() + 1); d = nx(d); }
+  return absIso(d);
+}
 function hpDu(r){ if (r.etape !== 'EN_ATTENTE' || r.paye === true) return false; const d = dayDiff(r.j3); return d !== null && d <= 0; }
 // Au moins un jour ouvré (hors week-ends et fériés) est passé depuis cette date
 function ouvrePasse(v){
@@ -5336,7 +5346,7 @@ function wbPeekBody(x, d){
   } else {
     const M = MODS[x.module];
     fields = M.fields.map(f => {
-      if (f.t === 'photos' || f.t === 'file' || f.k === 'visibilite') return '';
+      if (f.t === 'photos' || f.t === 'file' || f.k === 'visibilite' || f.k === 'j0') return '';
       if (f.k === 'contacter_client') return row(f.l, r.contacter_client === false ? 'Ne surtout pas contacter le client !' : r.contact_fait_le ? 'Client contacté le ' + fdate(r.contact_fait_le, true) : ctcPB(r) ? 'Pas besoin de contacter le client' : r.contact_fait_le ? 'Client contacté le ' + fdate(r.contact_fait_le, true) : 'À contacter');
       if (f.t === 'bool') return r[f.k] === true ? row(f.l, 'Oui') : '';
       const v = viewCell(f, r); return v && v !== '—' ? row(f.l, v) : '';
@@ -6359,8 +6369,8 @@ async function loadHist(r, band, force){
 const who = e => { e = String(e || '').toLowerCase(); return (ME.annuaire && ME.annuaire[e]) || (e === ME.email ? ME.prenom : e.split('@')[0]); };
 const SYS = e => String(e).toLowerCase() === 'auto' ? 'Automatique' : who(e);
 function histHtml(h, m){
-  const M = MODS[m], lab = k => ({categorie_id:'Catégorie', contacter_client:'Client', photos:'Photos', fichier:'Fichier', contact:'Contact client', motif_cb:'CB active', motif_cash:'Argent liquide', motif_libre:'Autre motif', paye:'Payé', paye_le:'Date de paiement'})[k] || (M.fields.find(f => f.k === k) || {}).l || k;
-  const fv = (k, v) => { if (k === 'contacter_client') return (v === true || v === 'TRUE') ? 'Contacter le client' : v === 'pas_besoin' ? 'Pas besoin de contacter le client' : 'Ne pas contacter le client'; if (v === '' || v == null) return '—'; if (v === true || v === 'TRUE') return 'Oui'; if (v === false || v === 'FALSE') return 'Non';
+  const M = MODS[m], lab = k => ({categorie_id:'Catégorie', contacter_client:'Client', photos:'Photos', fichier:'Fichier', contact:'Contact client', motif_cb:'CB active', motif_cash:'Argent liquide', motif_libre:'Autre motif', paye:'Payé', paye_le:'Date de paiement', j0:'J0', j3:'J+3'})[k] || (M.fields.find(f => f.k === k) || {}).l || k;
+  const fv = (k, v) => { if ((k === 'j0' || k === 'j3') && v) return fdateD(v); if (k === 'contacter_client') return (v === true || v === 'TRUE') ? 'Contacter le client' : v === 'pas_besoin' ? 'Pas besoin de contacter le client' : 'Ne pas contacter le client'; if (v === '' || v == null) return '—'; if (v === true || v === 'TRUE') return 'Oui'; if (v === false || v === 'FALSE') return 'Non';
     if (k === 'categorie_id') { const c = ME.categories_awb.find(c => c.id === v); return c ? c.libelle : v; }
     if (k === 'visibilite') return v === 'prive' ? 'Privé' : 'Partagé'; const t = String(v); return t.length > 80 ? t.slice(0, 77) + '…' : t; };
   const ftime = v => new Date(v).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', second:'2-digit', ...((ME.prefs && ME.prefs.tz) ? {timeZone: ME.prefs.tz} : {})});
@@ -6463,6 +6473,7 @@ function renderDet(){
   const hideView = k => k === 'urgent' || k === 'visibilite' || k === 'wrong_ok' || k === 'paye';
   const fields = M.fields.map(x => {
     if (x.t === 'photos' || x.t === 'file') return '';
+    if (x.k === 'j0') return ed && r ? `<dt>${x.l}</dt><dd class="ed"><div style="flex:1">${editCell(x, v)}<div class="j0p" id="j0p"></div></div></dd>` : '';
     if (cur === 'PPWK' && PPCAT[x.k]) {
       const on = catOn(v.categorie_id, x.k);
       if (ed) return `<dt data-wb2="${x.k}"${on ? '' : ' hidden'}>${x.l}</dt><dd class="ed" data-wb2="${x.k}"${on ? '' : ' hidden'}>${editCell(x, v)}</dd>`;
@@ -6501,7 +6512,8 @@ function renderDet(){
     const dd = new Date(d), df = al.d[l], cls = al[l] || (l !== 'J1' && df > 0 ? 'now' : '');
     const sub = l === 'J1' && al.J1 ? '<em class="cc">Contacter le client</em>' + (al.J1 === 'late' ? `dépassé de ${-df} j` : '') : (al[l] === 'late' ? `dépassé de ${-df} j` : '');
     return `<div class="dt3 ${cls}"><small>${l}</small><b>${dd.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'})}</b><span>${sub || '&nbsp;'}</span></div>`; }).join('')}</div>` : '';
-  const hpx = r && !ed && cur === 'HP' ? `<div class="dates">${[['J0', r.j0], ['J+3', r.j3]].map(([l, d]) => `<div class="dt3 ${l === 'J+3' && tdRank('HP', r) <= 1 ? 'warn' : ''}"><small>${l}</small><b>${d ? new Date(d).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) : '…'}</b><span>&nbsp;</span></div>`).join('')}</div><div class="hpd">${r.retour_id ? '<button class="s" id="dRetV">' + IC.open + 'Voir le Spark à ouvrir</button>' : ''}</div>` : '';
+  const j0ok = !!r && w && !showArch && r.archive !== true && !r.suppr_par && !String(r.id).startsWith('tmp_');
+  const hpx = r && !ed && cur === 'HP' ? `<div class="dates">${[['J0', r.j0], ['J+3', r.j3]].map(([l, d]) => `<div class="dt3 ${l === 'J+3' && tdRank('HP', r) <= 1 ? 'warn' : ''}${l === 'J0' && j0ok ? ' clk' : ''}"${l === 'J0' && j0ok ? ' data-j0="1" role="button" title="Modifier le J0 (le J+3 est recalculé)"' : ''}><small>${l}${l === 'J0' && j0ok ? IC.pencil : ''}</small><b>${d ? new Date(d).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) : '…'}</b><span>&nbsp;</span></div>`).join('')}</div><div class="hpd">${r.retour_id ? '<button class="s" id="dRetV">' + IC.open + 'Voir le Spark à ouvrir</button>' : ''}</div>` : '';
   el.innerHTML = `<div class="sh"><div class="tt"><h3>${esc(title)}</h3>${stat ? '' : bubs}</div>${btns}</div>${stat}${sp ? '<div class="dsp' + (cur === 'CCTV' ? ' cct' : '') + '"><div class="dspl">' : ''}${dates}${hpx}
     ${cur === 'SECURITY' && r && !ed ? '' : `<dl class="det">${fields}${meta.filter(m => m[1]).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
     ${sp ? '' : xb}
@@ -6536,6 +6548,12 @@ function renderDet(){
   if ($('#dRem')) $('#dRem').onclick = () => openRem({module:cur, id:r.id});
   if ($('#dRetV')) $('#dRetV').onclick = () => { const id = r.retour_id; closeDet(); openNotif({module:'SPARK', ref_id:id, id:'', detail:'{}', lu:'oui'}); };
   if (ed && cur === 'HP') { const cb = $('#f_paye'), dp = $('#f_paye_le'); cb.onchange = () => { dp.value = cb.checked ? (dp.value || todayISO()) : ''; }; }
+  if (ed && cur === 'HP' && r && $('#f_j0')) {
+    const j = $('#f_j0'), pv = $('#j0p');
+    const upd = () => { const s = hpJ3(j.value); pv.textContent = s ? 'Nouveau J+3 : ' + new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : ''; };
+    j.oninput = j.onchange = upd; upd();
+    if (det.focusK === 'j0') { det.focusK = ''; setTimeout(() => { try { j.focus(); } catch (e) {} }, 60); }
+  }
   if (ed) {
     el.querySelectorAll('input.up').forEach(i => i.addEventListener('input', () => { const p = i.selectionStart; i.value = i.value.toUpperCase(); i.setSelectionRange(p, p); }));
     const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
@@ -6544,6 +6562,7 @@ function renderDet(){
       const data = {};
       for (const x of M.fields) {
         if (x.t === 'photos' || x.t === 'file') continue;
+        if (x.k === 'j0') { if (!r) continue; const nv = ($('#f_j0').value || '').trim(); if (!hpJ3(nv)) return toast('Le J0 est obligatoire'); if (nv !== isoD(r.j0)) { data.j0 = nv; data.j3 = hpJ3(nv) + 'T12:00:00'; } continue; }
         if (x.t === 'motif') {
           data.motif_cb = $('#f_motif_cb').checked; data.motif_cash = $('#f_motif_cash').checked; data.motif_libre = $('#f_motif_libre').value.trim();
           if (!data.motif_cb && !data.motif_cash && !data.motif_libre) return toast('Choisis au moins un motif');
@@ -6566,6 +6585,7 @@ function renderDet(){
     const f0 = el.querySelector('dd input:not([type=checkbox]),dd textarea'); if (f0 && !r) setTimeout(() => f0.focus(), 80);
   }
   el.onclick = e => {
+    const j0t = e.target.closest('[data-j0]'); if (j0t) { det.editing = true; det.focusK = 'j0'; renderDet(); return; }
     const sc = e.target.closest('[data-scan]'); if (sc) return scanInto(sc.dataset.scan);
     const cp = e.target.closest('[data-copy]'); if (cp) return navigator.clipboard.writeText(cp.dataset.copy).then(() => toast('Copié : ' + cp.dataset.copy));
     const tg = e.target.closest('[data-tg]'); if (tg && !tg.disabled) { const k = tg.dataset.tg; const nv = k === 'visibilite' ? (r.visibilite === 'prive' ? 'agence' : 'prive') : !(r[k] === true);
@@ -6612,7 +6632,10 @@ function saveLocal(r, data, extra){
   if (r) FX.on('mod', FX.card(r.id)); else FX.on('add', FX.card(rows[0] && rows[0].id));
   const refresh = async () => { const fresh = await api('list', {module:m, archives:false}); cache[m] = fresh; if (key() === m) { rows = fresh; relinkDet(); drawCards(); } else tdDraw(); };
   enqueue(async () => {
-    const newId = await api('save', {module:m, id: r ? r.id : null, data});
+    let sd = data, j0n = '';
+    if (m === 'HP' && r && data.j0) { sd = Object.assign({}, data); j0n = sd.j0; delete sd.j0; delete sd.j3; }   // v4.377 : le J0 a sa propre action serveur, qui recalcule le J+3
+    const newId = await api('save', {module:m, id: r ? r.id : null, data: sd});
+    if (j0n) await api('hp_j0_set', {id: r.id, j0: j0n});
     if (!r && extra && newId) {
       for (const f of (extra.files || [])) await api('file_add', {module:m, ref_id:newId, name:f.name, mime:f.mime, b64:f.b64});
       for (const ph of (extra.photos || [])) await api('file_add', {module:m, ref_id:newId, name:ph.name, mime:ph.mime, b64:ph.b64, thumb_b64:ph.thumb});
@@ -11673,6 +11696,7 @@ const WREG = new Map(), EQW = new Set();
 { const _ss = setSync; setSync = function () { const r = _ss.apply(this, arguments); try { wqDraw(); } catch (e) {} return r; }; }
 const WQ_LAB = {save: 'Enregistrement du dossier', step: 'Changement d’étape', archive: 'Archivage', unarchive: 'Désarchivage', suivi_ordre: 'Ordre ou colonne · Suivi Spark', suivi_state: 'Étape · Suivi Spark', suivi_report: 'Remis à demain · Suivi Spark', suivi_save: 'Dossier · Suivi Spark', suivi_comment_add: 'Commentaire · Suivi Spark', comment_add: 'Commentaire', comment_del: 'Commentaire supprimé', msg_send: 'Message', msg_delete: 'Conversation supprimée', file_add: 'Fichier', file_delete: 'Fichier supprimé', abs_request: 'Demande d’absence', abs_set: 'Planning des absences', abs_delete_resolve: 'Suppression d’absence', act_save: 'Action', act_del: 'Action supprimée', profile_set: 'Réglages', ent_save: 'Entreprise', pr_save: 'Point relais', lib_save: 'Bibliothèque', notif_delete: 'Notification', notif_clear: 'Notifications'};
 const wqLab = x => { const p = x.p || {}, d = p.data || {}, w = d.waybill || p.waybill || ''; return (WQ_LAB[x.a] || String(x.a).replace(/_/g, ' ')) + (p.module && x.a !== 'suivi_ordre' ? ' · ' + ((MODS[p.module] && MODS[p.module].label) || p.module) : '') + (w ? ' · ' + w : ''); };
+WQ_LAB.hp_j0_set = 'Changement du J0';
 let wqLast = 0, wqT = 0, wqOk = false;   // v4.376 : wqOk = la coche verte est affichée (plusieurs redessins d'affilée ne doivent plus l'effacer)
 function wqBadge(){ const bt = document.getElementById('bRef'); if (!bt) return null; let b = bt.querySelector('.wqb'); if (!b) { bt.insertAdjacentHTML('beforeend', '<span class="wqb hide" aria-live="polite"></span>'); b = bt.querySelector('.wqb'); } return b; }
 function wqDraw(){
