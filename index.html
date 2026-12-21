@@ -748,6 +748,10 @@ html[data-theme=light] .cb.todo{color:#B45309}html[data-theme=light] .cb.done{co
 #mPhoto .phbar button{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;margin:0;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:#23262d;color:#fff;font:600 14px var(--body),sans-serif;cursor:pointer}
 #mPhoto .phbar button:hover{background:#333844}
 #mPhoto .phbar svg{width:20px;height:20px;flex:none}
+/* v4.374 : légende d'une photo (Todo List) */
+#phCap{display:none;position:absolute;left:0;right:0;bottom:0;margin:0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;color:#fff;font:500 16px/1.35 var(--body),sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.75));overflow-wrap:anywhere;pointer-events:none}
+#mPhoto.cap #phCap{display:block}
+#mPhoto.cap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}
 #mContact{z-index:60}#mHist{z-index:70}
 .dfls{margin-top:8px;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
 .dfl{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 4px 2px 10px;border-radius:10px;background:var(--raised);border:1px solid var(--line)}
@@ -3760,7 +3764,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmi{grid-template-columns:var(--wtt);grid-template-areas:"t r o" "x x x" "l l l";row-gap:3px;align-items:center}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmi>b{grid-area:t}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmi>.tdlx{grid-area:x;white-space:normal;overflow:hidden;text-overflow:ellipsis}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmi>.tdll{grid-area:l;margin-top:2px}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmi>.tdle{grid-area:l;margin-top:2px}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmi>.tdlr{grid-area:r}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmi>.rmo{grid-area:o;justify-self:end}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .tdlv{padding:14px!important;text-align:center}
@@ -3782,7 +3786,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.373</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.374</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -3822,7 +3826,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
   <label for="cMoyen">Moyen de contact</label><select id="cMoyen"></select>
   <label for="cCom">Commentaire</label><textarea id="cCom" rows="3" maxlength="500" placeholder="Ex. : message laissé, rappel prévu…"></textarea>
   <div class="foot"><button class="p" id="cOk" style="flex:1">Enregistrer</button><button class="s" id="cNo">Annuler</button></div></div></div>
-<div class="modal" id="mPhoto" role="dialog" aria-label="Aperçu de l’image"><div class="phbar"><button type="button" id="phDl" title="Télécharger l’image"></button><button type="button" id="phX" title="Fermer l’aperçu"></button></div><img id="phImg" alt="Photo"></div>
+<div class="modal" id="mPhoto" role="dialog" aria-label="Aperçu de l’image"><div class="phbar"><button type="button" id="phDl" title="Télécharger l’image"></button><button type="button" id="phX" title="Fermer l’aperçu"></button></div><img id="phImg" alt="Photo"><p id="phCap"></p></div>
 <div class="modal" id="mHist"><div class="sheet wide"><div class="sh"><div class="tt"><h3 id="hTitle"></h3><div class="sub">Historique</div></div><button class="ico sm" id="hX" aria-label="Fermer" title="Fermer"></button></div><div id="histBox" style="margin-top:6px"></div></div></div>
 <div id="ntoasts"></div>
 <div class="modal" id="mBand"><div class="sheet" id="band"></div></div>
@@ -6842,7 +6846,7 @@ $('#cX').innerHTML = IC.close; $('#phDl').innerHTML = IC.download + '<span>Tél�
 $('#cX').onclick = $('#cNo').onclick = () => $('#mContact').classList.remove('on');
 $('#mPhoto').onclick = e => { e.stopPropagation(); if (e.target.closest('#phDl')) return dlImg(); closeImg(); };
 /* v4.355 : un seul aperçu d'image dans l'application */
-function viewImg(src, nom){ const i = $('#phImg'); i.src = src; i.dataset.nom = nom && nom !== 'Photo' ? nom : ''; $('#mPhoto').classList.add('on'); }
+function viewImg(src, nom, cap){ const i = $('#phImg'); i.src = src; i.dataset.nom = nom && nom !== 'Photo' ? nom : ''; $('#phCap').textContent = cap || ''; $('#mPhoto').classList.toggle('cap', !!cap); $('#mPhoto').classList.add('on'); }   // v4.374 : légende facultative
 function closeImg(){ $('#mPhoto').classList.remove('on'); }
 async function dlImg(){
   const i = $('#phImg'), src = i.getAttribute('src'); if (!src) return;
@@ -11750,6 +11754,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=4"></script>
+<script src="todolist.js?v=5"></script>
 </body>
 </html>
