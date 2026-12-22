@@ -2517,6 +2517,7 @@ function geoReceive(got,bad){
     var mv=x.mv;
     if(!result){ msg.push({k:'bad',t:x.name+' : charge d\'abord les fichiers du jour, ou choisis une journée enregistrée.'}); return; }
     if(day&&mv.date!==day){ msg.push({k:'bad',t:mv.route+' : fichier du '+mv.date+', la journée affichée est du '+day+'. Ignoré.'}); return; }
+    if(!mv.rows.length){ msg.push({k:'bad',t:mv.route+' : fichier vide, à retélécharger (il n\'a pas été pris en compte).'}); return; }
     var rec={f:x.name,route:mv.route,date:mv.date,g:geoGaps(mv.rows),liv:geoLiv(mv.rows),fnh:geoFaux(mv.rows)}, r0='';
     if(mode==='day'){
       r0=Object.keys(daySt).filter(function(r){return geoSame(r.toUpperCase(),mv.route);})[0];
