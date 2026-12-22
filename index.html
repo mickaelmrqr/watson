@@ -4182,6 +4182,24 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 .acstp{font-size:11.5px;font-weight:700;color:var(--sc);align-self:center}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main :is(.tdp,#list.grid) .card .rcat span.rci,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main :is(.tdp,#list.grid) .card .rstp{display:none!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main :is(.tdp,#list.grid) .card .rcat span.rcl{display:inline!important}
+/* v4.405 : Suivi Spark, case « Bloqués » à droite (halo rouge dès qu'il y en a) et 3 colonnes au milieu */
+html:not(#z#z#z#z) .svs>.svs-d.svs-bl{border:1px solid color-mix(in srgb,#E5484D 45%,var(--line))!important;background:color-mix(in srgb,#E5484D 8%,var(--panel))!important}
+html:not(#z#z#z#z) .svs>.svs-d.svs-bl.vif{border:2px solid #E5484D!important;background:color-mix(in srgb,#E5484D 14%,var(--panel))!important;box-shadow:0 0 0 3px rgba(229,72,77,.22),0 0 18px 3px rgba(229,72,77,.6)!important;animation:svHalo 1.8s ease-in-out infinite}
+@keyframes svHalo{50%{box-shadow:0 0 0 5px rgba(229,72,77,.3),0 0 30px 9px rgba(229,72,77,.75)}}
+@media(prefers-reduced-motion:reduce){html:not(#z#z#z#z) .svs>.svs-d.svs-bl.vif{animation:none}}
+html:not(#z#z#z#z) .svs>.svs-bl .svs-dh svg{color:#E5484D!important}
+html:not(#z#z#z#z) .svs>.svs-bl.vif .svs-dh strong{color:#D0332C}
+html:not(#z#z#z#z) .svs>.svs-bl .svs-di{background:color-mix(in srgb,#E5484D 12%,var(--panel))!important}
+html:not(#z#z#z#z) .svs>.svs-bl.ov{outline:2px dashed #E5484D;outline-offset:-6px}
+html:not(#z#z#z#z)[data-vx] .svs>.svs-d.svs-bl.vif{background:linear-gradient(150deg,#A81E22,#E5484D)!important;border:2px solid #FF8A8F!important;color:#fff!important}
+html:not(#z#z#z#z)[data-vx] .svs>.svs-d.svs-bl.vif :is(.svs-dh,.svs-di,.svs-dp,b,small,strong,svg){color:#fff!important}
+html:not(#z#z#z#z)[data-vx] .svs>.svs-d.svs-bl.vif .svs-di{background:rgba(255,255,255,.18)!important}
+html:not(#z#z#z#z)[data-vx] .svs>.svs-d.svs-bl.vide{background:rgba(255,255,255,.93)!important;border:0!important;color:var(--ink)!important}
+html:not(#z#z#z#z)[data-vx] .svs>.svs-d.svs-bl.vide :is(.svs-dh,b,strong){color:var(--ink)!important}
+html:not(#z#z#z#z)[data-vx] .svs>.svs-d.svs-bl.vide small{color:var(--mut)!important}
+html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{grid-template-columns:repeat(3,minmax(165px,1fr))!important}
+@media(min-width:1101px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg[data-m=SUIVI]>#svSum.svs>.svs-d{max-height:31%}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg[data-m=SUIVI]>#svSum.svs{padding:6px 6px 6px 8px;margin:-6px -6px -6px -8px}}
+@media(max-width:1100px){html:not([data-mob="1"]) .svs{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -4198,7 +4216,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.404</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.405</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -5199,6 +5217,8 @@ function navBadges(){
  const I_PJ=ic('<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>');
  const bdc=b=>`<span class="svb-bd"><a href="${sh(b)}" target="_blank" rel="noopener" draggable="false">${e(b)}</a><i data-cp="${e(b)}" title="Copier" aria-label="Copier">${IC.copy}</i></span>`;
  // ---- v4.388 : résumé en haut (partenaires × étapes, « Remis à demain ») et style Verrière
+ // v4.405 : les « Bloqués » ont leur case à droite (comme « Remis à demain ») et quittent les colonnes du milieu
+ const sansBl=()=>!S.arch&&!isP(),estBl=i=>i.etat==='BLOQUE'&&!isRp(i)&&!i.archive;
  const vx=()=>!!document.documentElement.dataset.vx,enV=()=>vx()&&!S.arch,EK={A_FAIRE:'a',EN_COURS:'c',TERMINE:'r',BLOQUE:'b'};
  const tabV=()=>{const v=S.tab||(()=>{try{return localStorage.getItem('svtab')}catch(x){return ''}})();return cols().some(c=>c.k===v)?v:'all'};
  const pastN=(n,c)=>{let h=0;for(const x of String(n))h=(h*31+x.charCodeAt(0))%360;return `<i class="${c||'svs-i'}" style="--h:${h}" aria-hidden="true">${e(String(n||'?')[0].toUpperCase())}</i>`};
@@ -5209,10 +5229,12 @@ function navBadges(){
   const h=S.host;if(!h||!h.parentNode)return;let o=h.parentNode.querySelector('#svSum');
   if(S.arch||isP()){if(o)o.remove();return}
   if(!o){o=document.createElement('section');o.id='svSum';o.className='svs';o.setAttribute('aria-label','Résumé des dossiers');h.parentNode.insertBefore(o,h);
-   o.addEventListener('click',ev=>{const b=ev.target.closest('[data-o],[data-a="rep"]');if(!b)return;if(b.dataset.o)openDetail(b.dataset.o);else openRep()});
-   o.addEventListener('dragover',ev=>{const b=ev.target.closest('.svs-d'),i=S.items.find(x=>x.id===S.drag);if(!b||!i||done(i))return;ev.preventDefault();b.classList.add('ov')});
+   o.addEventListener('click',ev=>{const b=ev.target.closest('[data-o],[data-a="rep"],[data-a="bl"]');if(!b)return;if(b.dataset.o)openDetail(b.dataset.o);else if(b.dataset.a==='bl')openBl();else openRep()});
+   o.addEventListener('dragover',ev=>{const b=ev.target.closest('.svs-d'),i=S.items.find(x=>x.id===S.drag);if(!b||!i)return;if(b.classList.contains('svs-bl')?estBl(i)||!canStep(i):done(i))return;ev.preventDefault();b.classList.add('ov')});
    o.addEventListener('dragleave',ev=>{const b=ev.target.closest('.svs-d');if(b&&!b.contains(ev.relatedTarget))b.classList.remove('ov')});
-   o.addEventListener('drop',ev=>{const b=ev.target.closest('.svs-d');if(!b)return;ev.preventDefault();b.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id)report(id,false)})}
+   o.addEventListener('drop',ev=>{const b=ev.target.closest('.svs-d');if(!b)return;ev.preventDefault();b.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(!id)return;S.drag=null;if(S.host)dragOff(S.host);if(b.classList.contains('svs-bl'))move(id,'BLOQUE');else report(id,false)});
+   o.addEventListener('dragstart',ev=>{const c=ev.target.closest&&ev.target.closest('.svs-di[draggable=true]');if(!c)return;S.drag=c.dataset.o;ev.dataTransfer.setData('text/plain',c.dataset.o);ev.dataTransfer.effectAllowed='move'});
+   o.addEventListener('dragend',()=>{S.drag=null;if(S.host)dragOff(S.host)})}
   const L=S.items.filter(i=>!i.archive&&!isRp(i)).sort(tri),R=S.items.filter(isRp).sort(tri),M=new Map();
   L.forEach(i=>{const q=[...new Set(qui(i))];(q.length?q:['']).forEach(n=>{if(!M.has(n))M.set(n,[]);M.get(n).push(i)})});
   const G=[...M].sort((a,b)=>(!a[0]-!b[0])||b[1].length-a[1].length||a[0].localeCompare(b[0],'fr'));
@@ -5222,7 +5244,9 @@ function navBadges(){
   const tab=tete+(G.length?`<div class="svs-l">${G.map(([n,l])=>`<div class="svs-g"><div class="svs-gh">${pastN(n||'?')}<b>${e(n||'Sans partenaire')}</b><small>${l.length}</small></div><div class="svs-gc">${l.slice().sort((a,b)=>rang(a)-rang(b)).map(puce).join('')}</div></div>`).join('')}</div>`:'<p class="svs-0">Aucun dossier en cours.</p>');
   const mx=3;
   const dem=`<div class="svs-d${R.length?'':' vide'}"><button type="button" class="svs-dh" data-a="rep" title="Ouvrir la liste des dossiers remis à demain">${IC.clock}<span><b>Remis à demain</b><small>${R.length?e(jourR(R)):'Dépose une case ici pour la remettre à demain'}</small></span><strong>${R.length}</strong></button>${R.slice(0,mx).map(i=>`<button type="button" class="svs-di" data-o="${e(i.id)}" title="${e(infoB(i)+(i.reporte_motif?' ; motif : '+i.reporte_motif:''))}">${pastN(qui(i)[0]||colDe(colK(i)).nom)}<span><b>${e(titre(i))}</b><small>${e([(i.bordereaux||[])[0],(i.routes||[])[0]].filter(Boolean).join(', ')||'Suivi par '+colDe(colK(i)).nom)}</small></span></button>`).join('')}${R.length>mx?`<button type="button" class="svs-dp" data-a="rep">et ${R.length-mx} autre${R.length-mx>1?'s':''}</button>`:''}</div>`;
-  const y=(o.querySelector('.svs-p')||{}).scrollTop||0;o.innerHTML=`<div class="svs-p">${tab}</div>${dem}`;if(y)o.querySelector('.svs-p').scrollTop=y}
+  const B=S.items.filter(estBl).sort(tri);
+  const blo=`<div class="svs-d svs-bl${B.length?' vif':' vide'}"><button type="button" class="svs-dh" data-a="bl" title="Ouvrir la liste des dossiers bloqués">${sti('BLOQUE')}<span><b>Bloqués</b><small>${B.length?'À débloquer':'Dépose une case ici pour la bloquer'}</small></span><strong>${B.length}</strong></button>${B.slice(0,mx).map(i=>`<button type="button" class="svs-di" data-o="${e(i.id)}" draggable="${vx()&&canMaj(i)}" title="${e(infoB(i))}">${pastN(qui(i)[0]||colDe(colK(i)).nom)}<span><b>${e(titre(i))}</b><small>${e([(i.bordereaux||[])[0],(i.routes||[])[0]].filter(Boolean).join(', ')||'Suivi par '+colDe(colK(i)).nom)}</small></span></button>`).join('')}${B.length>mx?`<button type="button" class="svs-dp" data-a="bl">et ${B.length-mx} autre${B.length-mx>1?'s':''}</button>`:''}</div>`;
+  const y=(o.querySelector('.svs-p')||{}).scrollTop||0;o.innerHTML=`<div class="svs-p">${tab}</div>${blo}${dem}`;if(y)o.querySelector('.svs-p').scrollTop=y}
  // onglets par personne (Verrière) : filtre mémorisé ; y déposer une case change le responsable
  function ongletsV(){
   const h=S.host;if(!h||!h.parentNode)return;let o=h.parentNode.querySelector('#svVT');
@@ -5238,7 +5262,8 @@ function navBadges(){
   o.innerHTML=b('all',IC.users,"Toute l'équipe")+cols().map((c,x)=>b(c.k,`<i class="vq q${x%4}" aria-hidden="true">${e(c.nom[0])}</i>`,c.nom,c.moi?'Mes dossiers':'')).join('')}
  function etapesV(L){
   const t=tabV(),l=t==='all'?L:L.filter(i=>colK(i)===t);
-  return `<div class="svb vxb">${FLOW.map(k=>{const x=l.filter(i=>i.etat===k),s=stl(k);return `<section class="svb-col vk e-${EK[k]}" data-col="${k}" aria-label="${s[1]}"><div class="svb-h">${sti(k)}<strong>${x.length}</strong><b>${s[1]}</b><span class="vk-b" aria-hidden="true">${FLOW.map(y=>`<i class="e-${EK[y]}${y===k?' on':''}"></i>`).join('')}</span></div><div class="svb-l">${x.map(i=>card(i)).join('')||'<p class="svb-0">Aucun dossier</p>'}</div></section>`}).join('')}</div>`}
+  const F=sansBl()?FLOW.filter(k=>k!=='BLOQUE'):FLOW;
+  return `<div class="svb vxb${F.length===3?' v3':''}">${F.map(k=>{const x=l.filter(i=>i.etat===k),s=stl(k);return `<section class="svb-col vk e-${EK[k]}" data-col="${k}" aria-label="${s[1]}"><div class="svb-h">${sti(k)}<strong>${x.length}</strong><b>${s[1]}</b><span class="vk-b" aria-hidden="true">${F.map(y=>`<i class="e-${EK[y]}${y===k?' on':''}"></i>`).join('')}</span></div><div class="svb-l">${x.map(i=>card(i)).join('')||'<p class="svb-0">Aucun dossier</p>'}</div></section>`}).join('')}</div>`}
  // case du style Verrière : icône de l'étape (trait en couleur), titre, bordereau, route et partenaire, responsable, bouton rond « étape suivante »
  function carteV(i,fen){
   const st=stl(i.etat),c=cnt(i),rl=repL(i),bs=i.bordereaux||[],tit=titre(i),dr=!S.arch&&!fen&&canMaj(i),d=qui(i),rts=i.routes||[],co=colDe(colK(i)),x=Math.max(0,cols().findIndex(y=>y.k===co.k));
@@ -5286,8 +5311,9 @@ function navBadges(){
   const rp=ev.target.closest('[data-rep]');if(rp){ev.stopPropagation();report(rp.closest('.svb-c').dataset.id,true);return}const cd=ev.target.closest('.svb-c');if(cd){closeRep();openDetail(cd.dataset.id)}}
  // ---- v4.327 : fenêtre « Remis à demain » (mêmes cases que le tableau, mêmes boutons)
  function repBox(){let o=q('#svRM');if(!o){o=document.createElement('div');o.className='modal';o.id='svRM';o.innerHTML='<div class="sheet wide" id="svRS"></div>';document.body.appendChild(o);o.addEventListener('mousedown',ev=>{if(ev.target===o)closeRep()});o.addEventListener('click',ev=>{if(ev.target.closest('[data-a="close"]')){closeRep();return}boardClick(ev)});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&o.classList.contains('on')&&!q('#svM.on')&&!q('#mAsk.on')&&!q('#mBand.on')){ev.stopPropagation();closeRep()}},true)}return o}
- function drawRep(){const o=q('#svRM');if(!o||!o.classList.contains('on'))return;const L=S.items.filter(isRp);const sh=q('#svRS'),y=(sh.querySelector('.svrm')||{}).scrollTop||0;sh.innerHTML=hd('Remis à demain'+(L.length?' · '+L.length:''),'','close')+`<div class="svrm" style="--c:${RPC[2]}">${L.slice().sort(tri).map(i=>card(i,true)).join('')||'<p class="m svrv0">Aucun suivi remis à demain.</p>'}</div>`;const b=sh.querySelector('.svrm');if(b)b.scrollTop=y}
- function openRep(){if(S.arch)return;repBox().classList.add('on');drawRep()}
+ function drawRep(){const o=q('#svRM');if(!o||!o.classList.contains('on'))return;const bl=S.fen==='bl',L=S.items.filter(bl?estBl:isRp);const sh=q('#svRS'),y=(sh.querySelector('.svrm')||{}).scrollTop||0;sh.innerHTML=hd((bl?'Bloqués':'Remis à demain')+(L.length?' · '+L.length:''),'','close')+`<div class="svrm" style="--c:${bl?'#E5484D':RPC[2]}">${L.slice().sort(tri).map(i=>card(i,true)).join('')||'<p class="m svrv0">'+(bl?'Aucun suivi bloqué.':'Aucun suivi remis à demain.')+'</p>'}</div>`;const b=sh.querySelector('.svrm');if(b)b.scrollTop=y}
+ function openRep(){if(S.arch)return;S.fen='rep';repBox().classList.add('on');drawRep()}
+ function openBl(){if(S.arch)return;S.fen='bl';repBox().classList.add('on');drawRep()}
  function closeRep(){const o=q('#svRM');if(o)o.classList.remove('on')}
  // v4.351 : « À faire » en haut, un trait, les autres dossiers ouverts, puis « Réponse reçue » calé en bas
  function pile(l){
@@ -5301,7 +5327,7 @@ function navBadges(){
   const L=S.arch?S.items.slice().sort((a,b)=>String(b.archive_le).localeCompare(String(a.archive_le))):S.items.filter(i=>!isRp(i)).sort(tri);
   const keep=[...h.querySelectorAll('.svb-col')].map(x=>[x.dataset.col,x.querySelector('.svb-l').scrollTop]);
   somme();ongletsV();
-  h.innerHTML=enV()?etapesV(L):(S.arch?'<p class="m svnote">Archives</p>':'')+`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k);return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h"><b>${e(co.nom)}</b>${co.moi?'<i>(moi)</i>':''}<small>${l.length}</small></div><div class="svb-l">${pile(l)||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
+  h.innerHTML=enV()?etapesV(L):(S.arch?'<p class="m svnote">Archives</p>':'')+`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k&&!(sansBl()&&i.etat==='BLOQUE'));return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h"><b>${e(co.nom)}</b>${co.moi?'<i>(moi)</i>':''}<small>${l.length}</small></div><div class="svb-l">${pile(l)||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
   keep.forEach(([k,y])=>{const x=h.querySelector('.svb-col[data-col="'+k+'"] .svb-l');if(x)x.scrollTop=y});
   drawRep();
   if(!h._sv){h._sv=1;
