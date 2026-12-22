@@ -7,7 +7,7 @@
   const MAXB = 200, MAXP = 40;
   IC.GRID = ic('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/>');
 
-  const S = {arch: false, data: [null, null], files: {}, err: '', seq: 0};
+  const S = {busyE: {}, arch: false, data: [null, null], files: {}, err: '', seq: 0};
   const ok = () => !!(ME && ME.rights && ME.rights.GRID && !ME.rights.PARTENAIRE);
   const canW = () => (ME.rights.GRID === 'ecriture' || ME.rights.GRID === 'admin');
   const L = () => S.data[S.arch ? 1 : 0];
@@ -26,13 +26,13 @@
   const reste = g => isDate(g.fin) ? Math.round((jour(g.fin) - jour(today())) / 86400000) : null;
   const ouvre = d => d.getDay() !== 0 && d.getDay() !== 6 && !frHol(d.getFullYear())[absIso(d)];
   const envoi = (fin, n) => { let d = new Date(jour(fin).getTime() - n * 86400000); for (let i = 0; i < 20 && !ouvre(d); i++) d = new Date(d.getTime() - 86400000); return absIso(d); };
-  function rebours(g) {
-    if (g.etat === 'termine') return '<span class="grdj fin">Terminé</span>';
-    const r = reste(g); if (r === null) return '';
-    const cls = r < 0 ? 'ret' : r <= 1 ? 'urg' : r <= 7 ? 'bt' : '';
-    const t = r < 0 ? 'Retard ' + (-r) + ' j' : r === 0 ? 'Jour J' : 'J-' + r;
-    const tip = r < 0 ? 'Fin prévue dépassée de ' + (-r) + (r === -1 ? ' jour' : ' jours') : r === 0 ? 'Fin prévue aujourd’hui' : r + (r === 1 ? ' jour restant' : ' jours restants');
-    return '<span class="grdj ' + cls + '" title="' + tip + '">' + t + '</span>';
+  function compte(g) {
+    if (g.etat === 'termine') return '<div class="grdcd gcf" title="Terminé">' + IC.check + '<small>Terminé</small></div>';
+    const r = reste(g); if (r === null) return '<div class="grdcd"></div>';
+    const cls = r < 0 ? 'gcr' : r <= 1 ? 'gc1' : r <= 7 ? 'gc7' : '';
+    const t = r < 0 ? '+' + (-r) : r === 0 ? 'Jour J' : 'J-' + r;
+    const s = r < 0 ? (r === -1 ? 'jour de retard' : 'jours de retard') : r === 0 ? 'fin prévue' : (r === 1 ? 'jour restant' : 'jours restants');
+    return '<div class="grdcd ' + cls + (r === 0 ? ' gc0' : '') + '" title="' + (r < 0 ? (-r) + ' ' + s : r === 0 ? 'Fin prévue aujourd’hui' : r + ' ' + s) + '"><b>' + t + '</b><small>' + s + '</small></div>';
   }
   function alertesTxt(fin) {
     if (!isDate(fin)) return 'Alertes au créateur à J-7, J-1 et Jour J.';
@@ -57,34 +57,51 @@
     draw();
   }
   async function reload() { const a = S.arch ? 1 : 0; if (busyL[a]) await busyL[a]; return load(S.arch); }
+  const videMsg = () => S.arch ? 'Aucun GRID archivé' : 'Aucun GRID pour le moment';
+  // message seul (vide, chargement, erreur) : toujours dans une carte
+  const vide = (titre, plus) => '<div class="grdvide"><span class="grdvi">' + IC.GRID + '</span><b>' + titre + '</b>' + (plus || '') + '</div>';
+  const videListe = () => vide(videMsg(), S.arch ? '<p>Les GRID terminés que tu archives apparaissent ici.</p>' : canW() ? '<p>Ajoute un GRID pour suivre sa date de fin.</p>' : '');
+  const attente = () => S.err ? vide('Impossible de charger', '<p>' + esc(S.err) + '</p><button type="button" class="s" data-gr="retry">Réessayer</button>') : vide('Chargement…');
   function draw() {
     if (typeof MOB !== 'undefined' && MOB.on) { if (MOB.view === 'grid') mobRender(); return; }
     const box = document.getElementById('grdBody'); if (!box || cur !== PAGE) return;
     const d = L(), b = document.getElementById('grdArch');
     if (b) b.innerHTML = S.arch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives' + (S.data[0] && S.data[0].archives ? ' <b>' + S.data[0].archives + '</b>' : '');
-    if (!d) { box.innerHTML = S.err ? '<p class="grdv">Impossible de charger : ' + esc(S.err) + ' <button type="button" class="s" data-gr="retry">Réessayer</button></p>' : '<p class="grdv">Chargement…</p>'; return; }
+    if (!d) { box.innerHTML = attente(); return; }
     const l = tri(d.items);
-    if (!l.length) { box.innerHTML = '<p class="grdv">' + (S.arch ? 'Aucun GRID archivé.' : 'Aucun GRID pour le moment.') + '</p>'; return; }
-    box.innerHTML = '<div class="grdw"><table class="grdt"><thead><tr><th>N° GRID</th><th>Demande</th><th>Bordereaux</th><th>Photos</th><th>État</th><th>Début</th><th>Fin prévue</th><th>Reste</th></tr></thead><tbody>' +
-      l.map(g => '<tr data-id="' + esc(g.id) + '" data-st="' + g.etat + '">' +
-        '<td class="gn"><button type="button" data-gr="open" title="Ouvrir la fiche">' + esc(g.numero) + '</button></td>' +
-        '<td class="gdm"><div title="' + esc(g.demande) + '">' + esc(g.demande) + '</div></td>' +
-        '<td class="gwb">' + wbCell(g) + '</td><td class="gph">' + phCell(g) + '</td>' +
-        '<td>' + etatSel(g) + '</td><td class="gdt">' + jfr(g.debut) + '</td><td class="gdt">' + jfr(g.fin) + '</td><td class="gac">' + (archB(g) || rebours(g)) + '</td></tr>').join('') + '</tbody></table></div>';
+    box.innerHTML = l.length ? l.map(carte).join('') : videListe();
   }
   const wbCell = (g, max = 3) => g.b.slice(0, max).map(n => '<a class="grdw1" target="_blank" rel="noopener" href="' + esc(wbHref(n)) + '">' + esc(n) + '</a>').join('') + (g.b.length > max ? '<button type="button" class="grdplus" data-gr="open">+' + (g.b.length - max) + '</button>' : '');
   const thumb = i => { const f = S.files[i]; return f && f.thumb ? '<img alt="" draggable="false" src="data:image/jpeg;base64,' + f.thumb + '">' : IC.camera; };
   const phCell = (g, max = 3) => g.p.slice(0, max).map(p => '<button type="button" class="grdth" data-gr="ph" data-ph="' + esc(p.i) + '" title="' + esc(p.c || 'Voir la photo') + '">' + thumb(p.i) + (p.c ? '<small>' + esc(p.c) + '</small>' : '') + '</button>').join('') + (g.p.length > max ? '<button type="button" class="grdplus" data-gr="open">+' + (g.p.length - max) + '</button>' : '');
-  const etatSel = g => '<select class="grde" data-st="' + g.etat + '" aria-label="État du GRID ' + esc(g.numero) + '"' + (canW() && !g.archive ? '' : ' disabled') + '>' + ETATS.map(([v, l]) => '<option value="' + v + '"' + (v === g.etat ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
-  const archB = g => !canW() ? '' : g.archive ? '<button type="button" class="s grdarc" data-gr="unarch">' + IC.unarchive + 'Désarchiver</button>' : g.etat === 'termine' ? '<button type="button" class="s grdarc" data-gr="arch">' + IC.archive + 'Archiver</button>' : '';
+  const rang = g => Math.max(0, ETATS.findIndex(x => x[0] === g.etat));
+  const etapes = g => '<ol class="grdstep" aria-label="État : ' + ETATS[rang(g)][1] + '">' + ETATS.map(([v, l], i) => '<li class="' + (i < rang(g) ? 'fait' : i === rang(g) ? 'ici' : '') + '"><i>' + (i < rang(g) || (i === rang(g) && v === 'termine') ? IC.check : '') + '</i><span>' + l + '</span></li>').join('') + '</ol>';
+  const CAL = ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>');
+  const PLAY = ic('<path d="M7 4.5v15l12-7.5z"/>'), RETOUR = ic('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>');
+  const bouton = (g, gr, cls, icone, txt) => '<button type="button" class="grdab ' + cls + '" data-gr="' + gr + '" title="' + txt + '" aria-label="' + txt + ' (GRID ' + esc(g.numero) + ')"' + (S.busyE[g.id] ? ' disabled' : '') + '>' + icone + '</button>';
+  // à droite de la carte : l'étape suivante en grand, le retour en petit
+  function actions(g) {
+    if (!canW()) return '';
+    if (g.archive) return bouton(g, 'unarch', 'gbarc', IC.unarchive, 'Désarchiver');
+    const r = rang(g);
+    return (r > 0 ? bouton(g, 'prev', 'gbret', RETOUR, 'Revenir à « ' + ETATS[r - 1][1] + ' »') : '') +
+      (r === 0 ? bouton(g, 'next', 'gbgo', PLAY, 'Démarrer') : r === 1 ? bouton(g, 'next', 'gbok', IC.check, 'Terminer') : bouton(g, 'arch', 'gbarc', IC.archive, 'Archiver'));
+  }
+  const carte = g => '<div class="grdc" data-id="' + esc(g.id) + '" data-st="' + g.etat + '">' + compte(g) +
+    '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + jfr(g.debut) + ' → ' + jfr(g.fin) + '</span></div>' +
+    (g.demande ? '<p title="' + esc(g.demande) + '">' + esc(g.demande) + '</p>' : '') +
+    (g.b.length || g.p.length ? '<div class="grdcx">' + (g.p.length ? '<div class="gph">' + phCell(g, 4) + '</div>' : '') + (g.b.length ? '<div class="gwb">' + wbCell(g, 4) + '</div>' : '') + '</div>' : '') + '</div>' +
+    '<div class="grdcs">' + etapes(g) + '<div class="grdabs">' + actions(g) + '</div></div></div>';
 
   // ---------------------------------------------------------- Actions sur la liste
   async function setEtat(id, v) {
-    const g = find(id); if (!g || g.etat === v) return;
-    const avant = g.etat; g.etat = v; draw();
+    const g = find(id); if (!g || g.etat === v || S.busyE[id]) return;
+    const avant = g.etat; g.etat = v; S.busyE[id] = 1; draw();
     try { await api('grid_save', {id, etat: v}); toast('GRID ' + g.numero + ' : ' + ETATS.find(x => x[0] === v)[1]); }
-    catch (e) { g.etat = avant; draw(); toast('Non enregistré : ' + e.message); }
+    catch (e) { g.etat = avant; toast('Non enregistré : ' + e.message); }
+    delete S.busyE[id]; const h = find(id); if (h && h !== g) h.etat = g.etat; draw();
   }
+  const pas = (id, n) => { const g = find(id), v = g && ETATS[rang(g) + n]; if (v) setEtat(id, v[0]); };
   async function archiver(id, on) {
     const g = find(id); if (!g) return false;
     try { await wait(() => api('grid_archive', {id, archive: on})); } catch (e) { toast('Non enregistré : ' + e.message); return false; }
@@ -269,10 +286,13 @@
 
   // ---------------------------------------------------------- Page (PC)
   function onClick(e) {
-    if (e.target.closest('a') || e.target.closest('select')) return;
+    if (e.target.closest('a')) return;
     const b = e.target.closest('[data-gr]'), row = e.target.closest('[data-id]'), id = row && row.dataset.id, t = b && b.dataset.gr;
     if (t === 'retry') return load(S.arch);
     if (t === 'new') return edit('');
+    if ((t === 'next' || t === 'prev' || t === 'arch' || t === 'unarch') && e.detail > 1) return;   // double-clic : une seule étape
+    if (t === 'next') return pas(id, 1);
+    if (t === 'prev') return pas(id, -1);
     if (t === 'arch') return archiver(id, true);
     if (t === 'unarch') return archiver(id, false);
     if (t === 'ph') return showPh(b.dataset.ph);
@@ -285,7 +305,6 @@
     $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><button type="button" class="s" id="grdArch" data-gr="toggle"></button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody"></div></div>';
     const pg = $('#main .pg');
     pg.addEventListener('click', onClick);
-    pg.addEventListener('change', e => { if (e.target.classList.contains('grde')) setEtat(e.target.closest('[data-id]').dataset.id, e.target.value); });
     draw(); load(false);
   };
   window.grdRefresh = () => { if (ok() && cur === PAGE) load(S.arch); };
@@ -305,43 +324,58 @@
     const l = d ? tri(d.items) : [];
     return mobHead('', false) + '<div class="mbody grdmob"><div class="mptr"><h2 class="mpt">GRID</h2><button type="button" class="mall mdk" data-gr="toggle">' + (S.arch ? 'Actifs' : 'Archives') + '</button></div>' +
       (canW() && !S.arch ? '<button type="button" class="mnvb" data-gr="new">' + mi('plus', 24) + '<span>Nouveau GRID</span></button>' : '') +
-      (!d ? '<p class="grdv">' + (S.err ? 'Impossible de charger : ' + esc(S.err) + ' <button type="button" class="s" data-gr="retry">Réessayer</button>' : 'Chargement…') + '</p>' : !l.length ? '<p class="grdv">' + (S.arch ? 'Aucun GRID archivé.' : 'Aucun GRID pour le moment.') + '</p>' :
-        l.map(g => '<div class="grdc" data-id="' + esc(g.id) + '" data-st="' + g.etat + '"><div class="grdch"><b>' + esc(g.numero) + '</b>' + rebours(g) + '</div>' + (g.demande ? '<p>' + esc(g.demande) + '</p>' : '') +
-          '<small>' + jfr(g.debut) + ' → ' + jfr(g.fin) + '</small>' + (g.b.length ? '<div class="gwb">' + wbCell(g, 4) + '</div>' : '') + (g.p.length ? '<div class="gph">' + phCell(g, 4) + '</div>' : '') +
-          '<div class="grdcb">' + etatSel(g) + archB(g) + '</div></div>').join('')) + '</div>';
+      (!d ? attente() : !l.length ? videListe() : l.map(carte).join('')) + '</div>';
   };
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#mob .grdmob')) onClick(e); });
-  document.addEventListener('change', e => { if (e.target.classList && e.target.classList.contains('grde') && e.target.closest('#mob .grdmob')) setEtat(e.target.closest('[data-id]').dataset.id, e.target.value); });
   setInterval(() => { if (ME && !document.hidden && cur === PAGE && !F) window.grdRefresh(); }, 300000);
 
   // ---------------------------------------------------------- Styles
   const st = document.createElement('style');
   const R = 'html:root:root:root:root ';
+  const B = 'html:root:root :is(#grdBody,#mob) ';
   st.textContent = [
     '.mod[data-m="GRID"],.pg[data-m="GRID"],.ht[data-m="GRID"]{--mc:20,170,160}',
-    '.grdv{color:var(--mut);text-align:center;margin:40px 10px}',
     '#grdArch b{margin-left:4px}',
-    '.grdw{overflow:auto;min-height:0;flex:1;border:1px solid var(--line);border-radius:14px;background:var(--panel)}',
-    '.pg[data-m="GRID"]{display:flex;flex-direction:column;min-height:0}.pg[data-m="GRID"] #grdBody{display:flex;flex-direction:column;min-height:0;flex:1}',
-    R + '.grdt{width:100%;border-collapse:collapse;font-size:13.5px}',
-    R + '.grdt th{position:sticky;top:0;z-index:1;background:var(--raised);text-align:left;font-size:12px;font-weight:600;color:var(--mut);padding:8px 10px;white-space:nowrap}',
-    R + '.grdt td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:middle}',
-    R + '.grdt tbody tr{cursor:pointer}' + R + '.grdt tbody tr:hover{background:var(--hov)}',
-    R + '.grdt tr[data-st=termine] td.gdm,' + R + '.grdt tr[data-st=termine] td.gdt{color:var(--mut)}',
-    R + '.grdt td.gn button{border:0!important;background:none!important;box-shadow:none!important;padding:0;margin:0;min-height:0;font:700 14.5px var(--disp);color:var(--ink)!important;cursor:pointer;white-space:nowrap}',
-    '.grdt td.gdm{min-width:140px;width:30%}.grdt td.gdm div{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}',
-    '.grdt td.gdt,.grdt td.gac{white-space:nowrap}',
-    '.grdt td.gwb a,.grdc .gwb a{display:block;width:max-content;font:600 12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);text-decoration:underline;text-underline-offset:2px}',
-    R + '.grdplus{border:0!important;background:none!important;box-shadow:none!important;padding:0 4px;margin:0;min-height:0;color:var(--mut)!important;font:600 12px var(--disp);cursor:pointer}',
-    '.grdt td.gph{white-space:nowrap}',
+    '.pg[data-m="GRID"]{display:flex;flex-direction:column;min-height:0}.pg[data-m="GRID"] #grdBody{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto;padding-bottom:8px}',
+    '.grdc{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;border:1px solid var(--line);border-left:6px solid #8A94A6;border-radius:16px;background:var(--panel);padding:14px 16px;cursor:pointer;box-shadow:0 1px 3px rgba(10,25,50,.08);transition:box-shadow .15s,transform .15s}',
+    '.grdc:hover{box-shadow:0 8px 22px rgba(10,25,50,.16);transform:translateY(-1px)}',
+    '.grdc[data-st=encours]{border-left-color:#2F6FDE}.grdc[data-st=termine]{border-left-color:#22A565}',
+    '.grdcd{flex:none;width:92px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;background:rgba(128,138,158,.12);color:var(--ink);text-align:center}',
+    '.grdcd b{font:800 24px/1.1 var(--disp);white-space:nowrap}.grdcd.gc0 b{font-size:19px}.grdcd small{font-size:11px;line-height:1.2;opacity:.8;padding:0 4px}',
+    '.grdcd.gc7{background:rgba(232,145,12,.16);color:#B86E00}.grdcd.gc1{background:rgba(229,72,77,.15);color:#D13438}.grdcd.gcr{background:#E5484D;color:#fff}.grdcd.gcf{background:rgba(34,165,101,.15);color:#178A50}',
+    '.grdcd svg{width:30px;height:30px;stroke-width:2.6}',
+    'html[data-theme=dark] .grdcd.gc7{color:#F5A93C}html[data-theme=dark] .grdcd.gc1{color:#FF7A7E}html[data-theme=dark] .grdcd.gcf{color:#4ACB8A}',
+    '.grdcm{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px}',
+    '.grdct{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}',
+    R + '.grdnum{width:auto;border:0!important;background:none!important;box-shadow:none!important;padding:0;margin:0;min-height:0;font:800 18px var(--disp);color:var(--ink)!important;cursor:pointer;overflow-wrap:anywhere;text-align:left}',
+    '.grddt{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-size:12.5px;white-space:nowrap}.grddt svg{width:14px;height:14px}',
+    '.grdcm p{margin:0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+    '.grdcx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:2px}.grdcx .gwb{display:flex;flex-wrap:wrap;align-items:center;gap:6px}',
+    '.grdcx .gwb a{padding:2px 10px;border:1px solid var(--line);border-radius:999px;font:600 12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);text-decoration:none}.grdcx .gwb a:hover{text-decoration:underline}',
+    '.grdcs{flex:0 1 auto;display:flex;align-items:center;justify-content:space-between;gap:22px;margin-left:auto}',
+    '.grdstep{display:flex;margin:0;padding:0;list-style:none}',
+    '.grdstep li{position:relative;width:66px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--mut);white-space:nowrap}',
+    '.grdstep li+li::before{content:"";position:absolute;top:9px;right:calc(50% + 12px);width:42px;height:3px;border-radius:2px;background:var(--line)}',
+    '.grdstep li i{box-sizing:border-box;width:21px;height:21px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}.grdstep li i svg{width:12px;height:12px;stroke-width:3.2}',
+    '.grdstep li.fait i{background:#2F6FDE;border-color:#2F6FDE;color:#fff}.grdstep li.fait+li::before{background:#2F6FDE}',
+    '.grdstep li.ici{color:var(--ink);font-weight:700}.grdstep li.ici i{border-color:#2F6FDE;border-width:6px}',
+    '.grdc[data-st=afaire] .grdstep li.ici i{border-color:#8A94A6}',
+    '.grdc[data-st=termine] .grdstep li.fait i,.grdc[data-st=termine] .grdstep li.ici i{background:#22A565;border-color:#22A565;border-width:2px;color:#fff}.grdc[data-st=termine] .grdstep li+li::before{background:#22A565}',
+    '.grdabs{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:94px}.grdabs:empty{display:none}',
+    B + '.grdab{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:0;padding:0;margin:0;border-radius:50%;border:0!important;cursor:pointer;box-shadow:0 2px 6px rgba(10,25,50,.18)!important;transition:transform .12s,filter .12s}',
+    B + '.grdab svg{width:22px;height:22px;margin:0;stroke-width:2.4}',
+    B + '.grdab:hover{transform:scale(1.08);filter:brightness(1.08)}' + B + '.grdab:disabled{opacity:.5;cursor:wait;transform:none}',
+    B + '.grdab.gbgo{background:#2F6FDE!important;color:#fff!important}' + B + '.grdab.gbok{background:#22A565!important;color:#fff!important}',
+    B + '.grdab.gbarc{background:#41526B!important;color:#fff!important}',
+    B + '.grdab.gbret{width:36px;height:36px;background:rgba(128,138,158,.16)!important;color:var(--mut)!important;box-shadow:none!important}' + B + '.grdab.gbret svg{width:17px;height:17px}',
+    R + '.grdplus{width:auto;border:0!important;background:none!important;box-shadow:none!important;padding:0 4px;margin:0;min-height:0;color:var(--mut)!important;font:600 12px var(--disp);cursor:pointer}',
+    '.gph{white-space:nowrap}',
     R + '.grdth{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:auto;height:auto;min-height:0;padding:0;margin:0 6px 0 0;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;color:var(--mut)!important;vertical-align:top}',
-    '.grdth img,.grdth>svg{display:block;width:40px;height:40px;object-fit:cover;border-radius:7px;border:1px solid var(--line);background:var(--bg);box-sizing:border-box}.grdth>svg{padding:9px}',
+    '.grdth img,.grdth>svg{display:block;width:44px;height:44px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:var(--bg);box-sizing:border-box}.grdth>svg{padding:10px}',
     '.grdth small{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}',
-    R + '.grde{width:auto;margin:0;padding:5px 26px 5px 10px;min-height:32px;border-radius:999px;font:600 12.5px var(--disp);border:1px solid var(--line);background-color:var(--raised);color:var(--ink);cursor:pointer}',
-    R + '.grde[data-st=encours]{border-color:#2F6FDE;color:#4B8BF4}' + R + '.grde[data-st=termine]{border-color:#22A565;color:#22A565}' + R + '.grde option{color:var(--ink);background:var(--bg)}',
-    '.grdj{display:inline-block;white-space:nowrap;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font:700 12.5px var(--disp)}',
-    '.grdj.bt{border-color:#E8910C;color:#E8910C}.grdj.urg{border-color:#E5484D;color:#E5484D}.grdj.ret{border-color:#E5484D;background:#E5484D;color:#fff}.grdj.fin{color:var(--mut)}',
-    R + '.grdarc{width:auto;margin:0;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;min-height:32px}.grdarc svg{width:16px;height:16px;margin:0}',
+    '.grdvide{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:34px 20px}',
+    '.grdvi{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:18px;background:rgba(20,170,160,.16);color:rgb(12,135,127)}.grdvi svg{width:30px;height:30px}',
+    '.grdvide b{font:700 17px var(--disp);color:var(--ink)}.grdvide p{margin:0;color:var(--mut)}',
     '#mGrd{z-index:40}#mGrd .sheet{max-width:640px;width:94vw;overflow-y:auto;max-height:100%}#mGrd .tt{display:flex;align-items:center;justify-content:space-between;gap:10px}#mGrd .tt h3{flex:1;margin:0;overflow-wrap:anywhere}#mGrd .tt h3 svg{width:20px;height:20px;vertical-align:-3px;margin-right:8px}',
     '#mScan.grdscan{z-index:60}',
     '.grdm{display:flex;flex-direction:column;gap:8px}',
@@ -363,12 +397,8 @@
     '.grdpb{display:flex;flex-wrap:wrap;gap:6px}',
     '.grdf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px}.grdf>span{flex:1}',
     R + '.grdf .grdsup{color:#E5484D!important}',
-    '.grdmob .grdc{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px;margin:0 0 10px}',
-    '.grdmob .grdch{display:flex;justify-content:space-between;gap:10px;align-items:center}.grdmob .grdch b{font:700 17px var(--disp);overflow-wrap:anywhere}',
-    '.grdmob .grdc p{margin:6px 0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}',
-    '.grdmob .grdc small{display:block;color:var(--mut)}.grdmob .grdc .gwb,.grdmob .grdc .gph{margin-top:8px}',
-    '.grdmob .grdcb{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}',
-    R + '.grdmob .grde{min-height:42px;font-size:15px}',
+    '.grdmob .grdc{margin:0 0 10px;padding:12px;gap:10px 12px}.grdmob .grdc:hover{transform:none}.grdmob .grdcd{width:78px;min-height:64px}.grdmob .grdcm{flex-basis:160px}',
+    '.grdmob .grdcs{width:100%;gap:8px}.grdmob .grdstep li{width:58px}.grdmob .grdstep li+li::before{width:34px}.grdmob .gph{white-space:normal}',
     '@media(max-width:600px){.grdwbi{grid-template-columns:1fr 1fr}.grdwbi input{grid-column:1/-1}}'
   ].join('\n');
   document.head.appendChild(st);
