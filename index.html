@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(localStorage.getItem('wview')==='table')d.dataset.vw='table';if(t)d.dataset.theme=t;if(y==='sobre')d.dataset.style=y;else if(y==='mono'){d.dataset.style='sobre';d.dataset.sx='mono'}else if(y==='verre'){var c=localStorage.getItem('wvx');d.dataset.style='sobre';d.dataset.sx='mono';d.dataset.vx=c==='orange'||c==='gris'?c:'bleu';d.dataset.theme='light';delete d.dataset.vw}d.dataset.menu='v';if(z)d.style.zoom=z;try{if(localStorage.getItem('wst')||sessionStorage.getItem('wtk'))d.dataset.sp='1'}catch(e){}var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(localStorage.getItem('wview')==='table')d.dataset.vw='table';if(t)d.dataset.theme=t;if(y==='mono'){d.dataset.style='sobre';d.dataset.sx='mono'}else{var c=localStorage.getItem('wvx');d.dataset.style='sobre';d.dataset.sx='mono';d.dataset.vx=c==='orange'||c==='gris'?c:'bleu';d.dataset.theme='light';delete d.dataset.vw}d.dataset.menu='v';if(z)d.style.zoom=z;try{if(localStorage.getItem('wst')||sessionStorage.getItem('wtk'))d.dataset.sp='1'}catch(e){}var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15181F">
@@ -4157,7 +4157,7 @@ html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdl
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.392</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.393</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4679,12 +4679,10 @@ function applyDisplay(){
   const P = (ME && ME.prefs) || {}; let t = P.theme, z = P.zoom;
   try { t = localStorage.getItem('wtheme') || t || 'dark'; z = Number(localStorage.getItem('wzoom')) || z || 1; z = Math.min(1.4, Math.max(0.7, z)); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
-  let sty = 'ardoise'; try { sty = localStorage.getItem('wstyle') || 'ardoise'; } catch (e) {}
+  let sty = ''; try { sty = localStorage.getItem('wstyle') || ''; } catch (e) {}
   const adm0 = ME && String(ME.email || '').toLowerCase() === ADMIN_MAIL;
-  if ((sty === 'mono' || sty === 'verre') && ME && !adm0) sty = 'ardoise';   // v4.361 : Monochrome, v4.388 : Verrière, en essai, réservés à l'administrateur
-  if (sty === 'sobre' && adm0) { sty = 'verre'; try { localStorage.setItem('wstyle', sty); } catch (e) {} }   // v4.388 : Verrière remplace Sobre (pour l'administrateur pendant l'essai)
-  if (sty !== 'sobre' && sty !== 'mono' && sty !== 'verre') { if (sty === 'aurore') try { localStorage.setItem('wstyle', 'ardoise'); } catch (e) {} sty = 'ardoise'; }   // v4.306 : style Aurore retiré pour l'instant (son CSS reste en place, inactif)
-  document.documentElement.dataset.style = sty === 'mono' || sty === 'verre' ? 'sobre' : sty;
+  if (sty !== 'mono') { sty = 'verre'; try { localStorage.setItem('wstyle', sty); } catch (e) {} }   // v4.393 : deux styles pour tous, Verrière (défaut) et Monochrome ; Ardoise, Sobre et Aurore passent en Verrière
+  document.documentElement.dataset.style = 'sobre';
   const vx0 = document.documentElement.dataset.vx || '';
   if (sty === 'verre') { document.documentElement.dataset.vx = vxC(); document.documentElement.dataset.theme = 'light'; } else delete document.documentElement.dataset.vx;   // v4.388 : Verrière = Monochrome clair + une couche (data-vx = couleur) ; pas de mode nuit
   if (sty === 'mono' || sty === 'verre') document.documentElement.dataset.sx = 'mono'; else delete document.documentElement.dataset.sx;   // Monochrome = Sobre + une couche de réglages (data-sx)
@@ -5664,6 +5662,7 @@ async function renderTodo(want){
   box.querySelectorAll('.tdc').forEach(c => c.addEventListener('click', () => focusMod(c.dataset.m), true));
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
   if (tdBoard === 'PPWK') ppwkDnD(box);
+  if (tdBoard === 'AWB' && tdView !== 'arch') awbDnD(box);
   box.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { focusMod(b.dataset.new); tdNewCat = b.dataset.cat; openDetail(null, true); tdNewCat = ''; });
   box.querySelectorAll('[data-advice]').forEach(b => b.onclick = () => { tdAdvice = !tdAdvice; box.querySelector('.tdadv').classList.toggle('hide', !tdAdvice); });
   $('#tdArch').onclick = () => { showArch = !showArch; renderTodo('VIEW'); };
@@ -5693,6 +5692,24 @@ function ppwkDnD(box){
     saveLocal(r, {categorie_id: cat});
     tdDraw();
     toast('Déplacé vers « ' + s.querySelector('.tdch b').textContent + ' »');
+  });
+}
+// v4.393 — AWB : déposer un dossier dans une colonne change son étape
+const AWB_DEPOT = {o: 'EN_COURS', al: 'A_FAIRE', ok: 'TERMINE'};
+function awbDnD(box){
+  let id = null, from = '';
+  const clear = () => box.querySelectorAll('.tdc.ov').forEach(x => x.classList.remove('ov'));
+  box.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.card[draggable="true"]'); if (!c) return; id = c.dataset.id; from = c.closest('.tdc').dataset.wp; e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('drg'); });
+  box.addEventListener('dragend', e => { id = null; clear(); if (e.target.classList) e.target.classList.remove('drg'); });
+  box.addEventListener('dragover', e => { const s = e.target.closest('.tdc'); if (!id || !s || s.dataset.wp === from) { clear(); return; } e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if (!s.classList.contains('ov')) { clear(); s.classList.add('ov'); } });
+  box.addEventListener('drop', e => {
+    const s = e.target.closest('.tdc'); if (!id || !s || s.dataset.wp === from) return; e.preventDefault(); clear();
+    const moved = id; id = null;
+    focusMod('AWB');
+    const r = rows.find(x => x.id === moved), code = AWB_DEPOT[s.dataset.wp];
+    if (!r || !code || r.etape === code || !stepsOf('AWB', r).some(x => x.code === code)) return;
+    doStep(r, code);
+    toast('Étape : ' + stLabel(code, 'AWB'));
   });
 }
 // Compteurs du menu « Todo » : rouge = à faire, bleu = en cours
@@ -6349,7 +6366,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
-  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${cur === 'PPWK' && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -8102,9 +8119,9 @@ async function renderSec(){
     $('#pOk').onclick = async () => { try { const prefs = Object.assign({}, ME.prefs, {ds: {matricule: $('#pMat').value.trim(), activite: $('#pAct').value.trim(), interim: $('#pInt').value.trim(), h1: $('#pH1').value, h2: $('#pH2').value, h3: $('#pH3').value, h4: $('#pH4').value}}); await wait(() => api('profile_set', {data:{tel:$('#pTel').value, identifiant:$('#pId').value, mot_de_passe:$('#pPw').value, prefs}})); ME.prefs = prefs; $('#pPw').value = ''; PRO = null; CREDS = null; api('profile_get').then(x => PRO = x).catch(() => {}); api('my_creds').then(x => { CREDS = x; prepQR(); }).catch(() => {}); toast('Profil enregistré'); } catch (e) { toast(e.message); } };
   } else if (setSec === 'aff') {
     const th = document.documentElement.dataset.theme || P.theme || 'dark', zp = clampZ(Math.round((Number(localStorage.getItem('wzoom')) || P.zoom || 1) * 100)), dnv = document.documentElement.dataset.ultra === '1' ? '2' : (document.documentElement.dataset.dense === '1' ? '1' : '0');
-    const ad = String((ME && ME.email) || '').toLowerCase() === ADMIN_MAIL, vxn = document.documentElement.dataset.vx || '', stn = vxn ? 'verre' : document.documentElement.dataset.sx === 'mono' ? 'mono' : (document.documentElement.dataset.style || 'ardoise');
+    const vxn = document.documentElement.dataset.vx || '', stn = vxn ? 'verre' : 'mono';
     el.innerHTML = `<h3>Affichage</h3><p class="lead">Apparence de l'application.</p>
-      <div class="prow wide"><div><b>Style</b><div class="m">${ad ? 'Ardoise (le design habituel), Verrière (ciel et panneaux de verre) ou Monochrome. Verrière et Monochrome : visibles par toi seulement.' : 'Ardoise (le design habituel) ou Sobre (épuré).'} Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${(ad ? [['ardoise','Ardoise'],['verre','Verrière'],['mono','Monochrome']] : [['ardoise','Ardoise'],['sobre','Sobre']]).map(([v, l]) => `<button data-v="${v}" class="${stn === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="prow wide"><div><b>Style</b><div class="m">Verrière (ciel et panneaux de verre) ou Monochrome. Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['verre','Verrière'],['mono','Monochrome']].map(([v, l]) => `<button data-v="${v}" class="${stn === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       ${vxn ? `<div class="prow wide"><div><b>Couleur</b><div class="m">Teinte du style Verrière (à la place du mode jour ou nuit).</div></div><div class="seg2" id="aVx">${[['bleu','Bleu'],['orange','Orange'],['gris','Gris clair']].map(([v, l]) => `<button data-v="${v}" class="${vxn === v ? 'on' : ''}" aria-pressed="${vxn === v}"><i class="vxp ${v}" aria-hidden="true"></i>${l}</button>`).join('')}</div></div>` : ''}
       <div class="prow"${vxn ? ' hidden' : ''}><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end"><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div>${String((ME && ME.email) || '').toLowerCase() === ADMIN_MAIL ? `<small style="color:var(--mut);white-space:nowrap;margin-left:10px">Listes</small><div class="seg2" id="aView">${[['cases','Cases'],['table','Tableau']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.vw === 'table' ? 'table' : 'cases') === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}</div></div>
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
@@ -10075,7 +10092,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=273'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=274'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
