@@ -31,6 +31,14 @@
 @font-face{font-family:'Z0';font-weight:100 500;src:url(data:font/woff2;base64,d09GMgABAAAAAAIkAA4AAAAABAQAAAHPAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKgZgP1NUQVReADQRCAp4gQ0BNgIkAwgLBgAEIAWBKgcgGxwDIJ4Jtq2DtQeEeCjSjauLoFr7t2fvgkDqAwYBVFhoJocyNmwBy6PKA1WuOZAcVLotlPOfnnPqpj6+TeDVolz+0g0S0NriWYIvHAYW1nnigUK6Q5vsHsUSXSpQV3sdRXFp9Qy15VAACNTVU28pYtZww9Idm7QOnoM8tY/z1CCdvDmoak1ikaExiFH4FcomTy7zwmCDs4//yX7FSATEv/QEOmsthNoyNJehv7R5y/Z9UZvdq9fsiDpi7Y6lG6KtpKamugqI5hoiE1I0iPNITyCTpGgHAiQOhEFrrjPycWBwgV5TeCVAiAKNQAI5MnTHWEAOyBo3zpeefN84utU7lTiis059WBxt655UR5JZqyesmFVvwYl5JRc2bJBmvmDBsREcW1WMX1g84si8eewuLBo/flHRcGi0FxWfXrDy+qN6GgjkUXPWlcffaPzv2ln2Ez7u7bwFflTc/crgwncgvURNCQT/z9KtADR4R3CRUi9V8AeS7rKNgKNa5slEXkfSkNETtbXWkNdRX0/eQEN4c7UN5W3VN/bOduoqNc1Kq+20wVLbTLbFDmstt9QGnW231j4rzbbSWqutscMQw4Oswo5g4WPTbLbRUptkQCFDGQA=) format('woff2');unicode-range:U+0030}
 @font-face{font-family:'Z0';font-weight:600 900;src:url(data:font/woff2;base64,d09GMgABAAAAAAIgAA4AAAAAA/gAAAHMAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKgZgP1NUQVRaADQRCAp4gQ4BNgIkAwgLBgAEIAWBJAcgGxMDKC4LeEM09Tukoj3VLmDgT0xgwo+Nh/r9+J3de78o4prcm7i1H5HKUCqhEhmaaBOdrok3tU3MM5FM4xNU94jPrS213foljBdcBiou9oCNJC/wkH1SyEf+03OO3OT6dj7IuZTLvYSXKaGLgYU1DzwMFNIdytjdM5NJZ6cKdBptrFi3ISwhSoUGINBpqukymiZcOHo7QGJ6DGquyGghH2QPyFaZEoeAQBPhN9i4M3GgH/PNL/9/TvkVIiD+5TDecCG0KxisYLa8fOX6gdu5fXp1gzvE2Rv9Dh4ptRporIAYrBchiP4ZFCljFAiQ3Och2mo86jgwv8HHNC8ECNHQDySoKJiMpYAKKP37Vx+8Xfi7bvXprofvHrbOVF+763Q1tezh+/s3/c+fp3hv/5EuMnOHXyBYIp/fEsibrRpYWK4kvnWG1nffhHG9irtBEKjR+uHUo8eH+y373U75CR/vjj+B+LH5yVfmNqc8E1olCP5v8mmCm2sjADtkjrT+lUCarIDQe232QUXtkNoxlmg3XLvUodt4qb92gMHIbGmkbouvGaXTKrqjnUni5GZt1NuRXLf2MWvM1pZWbhSLU8Zz8zYfyx3t9Q5QoMlCAA==) format('woff2');unicode-range:U+0030}
 :root{--mono:Z0,monospace}
+/* v4.401 : HP, bouton direct « Spark à ouvrir » */
+html:root:root:root:root button.hpsp{display:flex!important;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;width:auto!important;height:auto!important;min-height:32px!important;margin:6px 0 2px!important;padding:5px 12px!important;border:0!important;border-radius:10px!important;background:#2fb36b!important;color:#fff!important;font:600 13.5px/1.2 var(--body)!important;box-shadow:none!important;cursor:pointer}
+html:root:root:root:root button.hpsp svg{width:17px!important;height:17px!important;margin:0!important;flex:none;color:#fff!important}
+html:root:root:root:root button.hpsp:hover{filter:brightness(1.08)}
+html:root:root .card.st-wait:has(button.hpsp){opacity:1!important;filter:none!important}
+html:root:root:root:root button.hpsp.hpspd{align-self:flex-start;min-height:38px!important;margin:10px 0 4px!important;padding:8px 16px!important}
+html:root:root:root:root .mc.mcsp{flex-wrap:wrap!important;max-height:none!important}
+html:root:root:root:root .mc button.hpsp.hpspm{flex:0 0 calc(100% - 20px);min-height:40px!important;margin:0 10px 8px!important;font-size:15px!important}
 </style>
 <title>Watson</title>
 <style>
@@ -4190,7 +4198,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.400</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.401</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -5608,6 +5616,9 @@ function hpJ3(iso){
   return absIso(d);
 }
 function hpDu(r){ if (r.etape !== 'EN_ATTENTE' || r.paye === true) return false; const d = dayDiff(r.j3); return d !== null && d <= 0; }
+// v4.401 : bouton direct « Spark à ouvrir » sur un HP dès le jour du J+3 (mêmes conditions que l'alerte « J+3 atteint »)
+function hpSpOk(r){ const ec = m => ['ecriture', 'admin'].includes(ME.rights[m]); return !!r && r.archive !== true && !r.suppr_par && !String(r.id || '').startsWith('tmp_') && hpDu(r) && ec('HP') && ec('SPARK'); }
+const hpSpBtn = (r, cls) => '<button type="button" class="hpsp' + (cls ? ' ' + cls : '') + '" data-a="hpspark" data-id="' + esc(r.id) + '" title="Créer le « Spark à ouvrir » (ACR > 60€ pas payés)">' + (IC.SPARK || '') + '<span>Créer le Spark à ouvrir</span></button>';
 // Au moins un jour ouvré (hors week-ends et fériés) est passé depuis cette date
 function ouvrePasse(v){
   const s = isoD(v); if (!s) return false;
@@ -6439,7 +6450,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
-  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? rcatH(r, cl, clh(r, cl)) : ''}${head}${cl ? `<div class="rstp">${clh(r, cl)}</div>` : ''}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? rcatH(r, cl, clh(r, cl)) : ''}${head}${cl ? `<div class="rstp">${clh(r, cl)}</div>` : ''}${wk}${hpl}${cur === 'HP' && !showArch && !tmp && hpSpOk(r) ? hpSpBtn(r) : ''}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -6762,6 +6773,7 @@ function onListClick(e){
   if (!b) { if (!r._tmp) openDetail(r, false); return; }
   if (b.disabled) return;
   if (b.dataset.a === 'stepmenu') showStepMenu(b, r);
+  else if (b.dataset.a === 'hpspark') hpVersSpark(r);
   else if (b.dataset.a === 'dl') downloadFile(b.dataset.fid);
 }
 const H = {};                                              // historique par élément
@@ -6787,12 +6799,13 @@ function doStep(r, code){
 // HP « J+3 - Ouvrir Spark » : le dossier quitte la liste et apparaît dans « Spark à ouvrir »
 function hpVersSpark(r){
   if (!['ecriture', 'admin'].includes(ME.rights.SPARK)) return toast('Il faut le droit d’écriture sur « Spark à ouvrir »');
-  const k = key(), before = (cache[k] || []).slice();
+  const k = 'HP', before = (cache[k] || []).slice();
+  const redraw = () => { drawCards(); if (typeof MOB !== 'undefined' && MOB.on) mobRender(); };
   FX.out('arch', FX.card(r.id));
-  cache[k] = before.filter(x => x.id !== r.id); if (cur === 'HP') rows = cache[k];
-  closePop(); if (det && det.r === r) closeDet(); drawCards();
-  enqueue(async () => { await api('step', {module: 'HP', id: r.id, etape: 'OUVRIR_SPARK'}); cache.SPARK = await api('list', {module: 'SPARK', archives: false}); delete cache.HP_a; toast('Copié dans « Spark à ouvrir » et archivé'); drawCards(); },
-    () => { cache[k] = before; if (cur === 'HP') rows = before; drawCards(); });
+  cache[k] = before.filter(x => x.id !== r.id); if (cur === 'HP' && !showArch) rows = cache[k];
+  closePop(); if (det && det.r && det.r.id === r.id) closeDet(); redraw();
+  enqueue(async () => { await api('step', {module: 'HP', id: r.id, etape: 'OUVRIR_SPARK'}); cache.SPARK = await api('list', {module: 'SPARK', archives: false}); delete cache.HP_a; toast('Copié dans « Spark à ouvrir » et archivé'); redraw(); },
+    () => { cache[k] = before; if (cur === 'HP' && !showArch) rows = before; redraw(); });
 }
 async function doArchive(r, archive){
   if (archive && !(await ask('Archiver cet élément ?', 'Il quittera la liste active. Tu pourras le retrouver dans « Voir les archives ».', 'Archiver'))) return;
@@ -7062,7 +7075,7 @@ function renderDet(){
     return `<div class="dt3 ${cls}"><small>${l}</small><b>${dd.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'})}</b><span>${sub || '&nbsp;'}</span></div>`; }).join('')}</div>` : '';
   const j0ok = !!r && w && !showArch && r.archive !== true && !r.suppr_par && !String(r.id).startsWith('tmp_');
   const hpx = r && !ed && cur === 'HP' ? `<div class="dates">${[['J0', r.j0], ['J+3', r.j3]].map(([l, d]) => `<div class="dt3 ${l === 'J+3' && tdRank('HP', r) <= 1 ? 'warn' : ''}${l === 'J0' && j0ok ? ' clk' : ''}"${l === 'J0' && j0ok ? ' data-j0="1" role="button" title="Modifier le J0 (le J+3 est recalculé)"' : ''}><small>${l}${l === 'J0' && j0ok ? IC.pencil : ''}</small><b>${d ? new Date(d).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) : '…'}</b><span>&nbsp;</span></div>`).join('')}</div><div class="hpd">${r.retour_id ? '<button class="s" id="dRetV">' + IC.open + 'Voir le Spark à ouvrir</button>' : ''}</div>` : '';
-  el.innerHTML = `<div class="sh"><div class="tt"><h3>${esc(title)}</h3>${stat ? '' : bubs}</div>${btns}</div>${stat}${sp ? '<div class="dsp' + (cur === 'CCTV' ? ' cct' : '') + '"><div class="dspl">' : ''}${dates}${hpx}
+  el.innerHTML = `<div class="sh"><div class="tt"><h3>${esc(title)}</h3>${stat ? '' : bubs}</div>${btns}</div>${stat}${sp ? '<div class="dsp' + (cur === 'CCTV' ? ' cct' : '') + '"><div class="dspl">' : ''}${dates}${hpx}${r && !ed && cur === 'HP' && !showArch && hpSpOk(r) ? hpSpBtn(r, 'hpspd') : ''}
     ${cur === 'SECURITY' && r && !ed ? '' : `<dl class="det">${fields}${meta.filter(m => m[1]).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
     ${sp ? '' : xb}
     ${sp ? (cur === 'CCTV' ? `</div>${xb}</div>` : `</div><div class="dspr">${xb}</div></div>`) : ''}`;
@@ -7143,6 +7156,7 @@ function renderDet(){
         : (nv === 'prive' ? ['Passer en privé ?', 'Seul toi pourras voir cet élément.', 'Passer en privé'] : ["Partager avec l'agence ?", "Tous les utilisateurs de l'agence verront cet élément.", 'Partager']);
       ask(Q[0], Q[1], Q[2]).then(ok => { if (!ok) return; saveLocal(r, k === 'paye' ? {paye: nv, paye_le: nv ? todayISO() : ''} : {[k]: nv}); det.hl = null; renderDet(); }); return; }
     const sm = e.target.closest('[data-a="stepmenu"]'); if (sm) return showStepMenu(sm, r);
+    if (e.target.closest('[data-a="hpspark"]')) return hpVersSpark(live(r));
     if (e.target.closest('#dArch')) return doArchive(r, true);
     if (e.target.closest('#dUn')) return doArchive(r, false);
   };
@@ -9453,7 +9467,8 @@ function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_
 function mobRow(x) {
   const m = x.m, r = x.r, wb = r.waybill || r.pid || '', fin = mobFinal(m, r);
   const rk = r.archive !== true && !fin ? tdRank(m, r) : 2;
-  return '<div class="mc' + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span></button>' + mobStepBtn(m, r) + '</div>';
+  const hsp = m === 'HP' && hpSpOk(r);
+  return '<div class="mc' + (hsp ? ' mcsp' : '') + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b>' + esc(mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span></button>' + mobStepBtn(m, r) + (hsp ? hpSpBtn(r, 'hpspm') : '') + '</div>';
 }
 function mobGroups(m, items) {
   const g = {}, ord = []; items.forEach(r => { const k = mobStepLab(m, r); if (!g[k]) { g[k] = []; ord.push(k); } g[k].push(r); });
@@ -10006,6 +10021,7 @@ function mobClick(e) {
   else if (a === 'gridgo') window.grdGo(d.id);
   else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
   else if (a === 'card') { mobCamStop(); mobOpenDet(d.m, d.id); }
+  else if (a === 'hpspark') { const r = (cache.HP || []).find(x => String(x.id) === String(d.id)); if (r) hpVersSpark(r); }
   else if (a === 'rowstep') mobStepSheet(d.m, d.id)
   else if (a === 'svcard') mobSvOpen(d.id)
   else if (a === 'svstep') mobSvSheet(d.id)
