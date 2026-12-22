@@ -3781,6 +3781,10 @@ html:not(#z#z):not([data-mob="1"]) #main .svb-c :is(.svb-t,.svb-bd a){font-size:
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc[data-st=done] .rmi{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o"}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc[data-st=done] .rmi>:not(b):not(.rmo){display:none!important}
 /* ===== fin v4.379 ===== */
+/* ===== v4.387 : bulles du menu (PC et bas du mobile) en orange-rouge du logo, dans tous les styles ===== */
+html:not(#z#z) body #app #nav .mod .mi :is(.nbub,.tdbub i){background:#ff5a2b!important;color:#fff!important;font-weight:700!important}
+html:not(#z#z) #mob .mnav :is(.mnb i,.mbd,.mdt){background:#ff5a2b!important;color:#fff!important}
+html:not(#z#z) #mob .mnav .mnb{left:auto!important;right:-14px!important;top:-15px!important;padding:0!important;justify-content:flex-end;pointer-events:none}
 /* ===== v4.381 : un seul style pour tous les boutons « Nouveau » : .nvb sur PC (celui de la page AWB), .mnvb sur mobile ===== */
 html[data-sx=mono]:not(#z#z) :is(.s.nvb,#tdlMan){font-size:13px!important;padding-left:11px!important;padding-right:11px!important}
 html[data-sx=mono]:not(#z#z) .s.nvb svg{width:14px!important;height:14px!important}
@@ -3804,7 +3808,7 @@ html[data-sx=mono]:not(#z#z) #mob .mnvb{border-radius:8px}
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.386</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.387</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -8865,7 +8869,7 @@ function mobNavB(v) {
   try {
     if (v === 'todo') { const n = mobAlAll(); if (n > 0) h = '<i class="msb o">' + n + '</i>'; }
     else if (v === 'ppwk') { const n = mobPpwkRows().length; if (n > 0) h = '<i class="msb o">' + n + '</i>'; }
-    else if (v === 'suivi') h = mobSvBubbles();
+    else if (v === 'suivi') { const n = mobSvN('A_FAIRE') + mobSvN('BLOQUE'); if (n > 0) h = '<i class="msb o">' + (n > 99 ? '99+' : n) + '</i>'; }   // v4.387 : une seule bulle, le même nombre que sur PC
     else if (v === 'mytodo' && window.tdlMobB) h = window.tdlMobB();
   } catch (e) {}
   return h ? '<em class="mnb">' + h + '</em>' : '';
@@ -11899,6 +11903,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=9"></script>
+<script src="todolist.js?v=10"></script>
 </body>
 </html>

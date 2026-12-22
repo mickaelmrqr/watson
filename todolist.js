@@ -148,14 +148,14 @@
     const b = document.querySelector('#seg .mod[data-m="' + PAGE + '"]'); if (!b) return;
     const old = b.querySelector(':scope > .mtn'); if (old) old.remove();
     const mi = b.querySelector('.mi'); if (!mi) return;
-    // v4.326 : comme le reste du menu, les nombres sont sur l'icône (en cours en bleu, à faire en orange)
-    const c = counts(), h = (c.doing ? '<i class="b" title="En cours">' + nb(c.doing) + '</i>' : '') + (c.todo ? '<i class="o" title="À faire">' + nb(c.todo) + '</i>' : '');
+    // v4.387 : une seule bulle sur l'icône, à faire + en cours
+    const c = counts(), n = c.todo + c.doing, h = n ? '<i title="À faire : ' + c.todo + ' · En cours : ' + c.doing + '">' + nb(n) + '</i>' : '';
     let w = mi.querySelector(':scope > .tdbub');
     if (!h) { if (w) w.remove(); return; }
     if (!w) { w = document.createElement('span'); w.className = 'tdbub'; mi.appendChild(w); }
     if (w.innerHTML !== h) w.innerHTML = h;
   };
-  window.tdlMobB = () => { const c = counts(); return (c.todo ? '<i class="msb o">' + nb(c.todo) + '</i>' : '') + (c.doing ? '<i class="msb b">' + nb(c.doing) + '</i>' : ''); };
+  window.tdlMobB = () => { const c = counts(), n = c.todo + c.doing; return n ? '<i class="msb o">' + nb(n) + '</i>' : ''; };
 
   // ---------------------------------------------------------- Affichage
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
@@ -630,9 +630,8 @@
   const st = document.createElement('style');
   st.textContent = `
 .mod[data-m="MYTODO"]{--mc:14,165,233!important}
-html body #app #nav .mod .mi .tdbub{position:absolute;top:calc(50% - 15px);left:calc(50% - 19px);width:38px;z-index:2;display:flex;justify-content:flex-end;gap:3px;pointer-events:none}
+html body #app #nav .mod .mi .tdbub{position:absolute;top:calc(50% - 15px);left:calc(50% + 3px);z-index:2;display:flex;pointer-events:none}
 html body #app #nav .mod .mi .tdbub i{font-style:normal;min-width:16px;height:16px;padding:0 4px;border-radius:8px;color:#fff;font:700 12px/16px var(--body);text-align:center;box-shadow:0 0 0 2px var(--panel);box-sizing:border-box;white-space:nowrap}
-html body #app #nav .mod .mi .tdbub i.o{background:#ff8a1f}html body #app #nav .mod .mi .tdbub i.b{background:#2F6FDE}
 .tdlic{display:flex;flex-wrap:wrap;gap:8px}.tdlic .s{display:inline-flex;align-items:center;gap:8px}.tdlic .s svg{width:20px;height:20px}
 .tdlig{margin-top:6px}
 .tdlo b svg,#mTdl .tt h3 svg,#mob .tdlc .tdlo b svg{width:18px;height:18px;vertical-align:-3px;margin-right:7px}
