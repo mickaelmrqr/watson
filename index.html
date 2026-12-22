@@ -4157,7 +4157,7 @@ html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdl
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.391</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.392</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4444,8 +4444,8 @@ async function wait(fn, soft){ busy(true, soft); try { return await fn(); } fina
 const parSum = p => Object.keys(p || {}).map(k => { const v = p[k]; return typeof v === 'string' ? (v.length > 120 ? '' : k + ':' + v) : (typeof v === 'number' || typeof v === 'boolean' ? k + ':' + v : ''); }).filter(Boolean).join(' · ').slice(0, 300);
 // Une liste demandée avant (ou pendant) une modification peut revenir avec l'ancien état : on la redemande
 let WSEQ = 0, WFLY = 0;
-const API_W = /(_(add|set|save|del|delete|create|update|archive|unarchive|purge|import|sync|order|ordre|raz|maj|copy|clear|request|resolve|state|report|send|contact|main|spark)$)|^(save|step|archive|unarchive)$/;   // v4.370 : + ordre, raz, maj, copy, clear (une lecture partie pendant ces écritures est refaite)
-const API_R = /^(batch|list|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
+const API_W = /(_(add|set|save|del|delete|create|update|archive|unarchive|purge|import|sync|order|ordre|raz|maj|copy|clear|request|resolve|state|report|send|contact|main|spark)$)|^(save|step|archive|unarchive|perf_cible)$/;   // v4.370 : + ordre, raz, maj, copy, clear (une lecture partie pendant ces écritures est refaite)
+const API_R = /^(batch|list|perf_plus|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
 // v4.367 : un envoi qui échoue à cause du réseau (coupure, Wi-Fi, serveur Google indisponible) n'est plus perdu :
 // il est retenté tout seul (dès que le réseau revient, sinon de plus en plus espacé), et la pastille du bouton Recharger le montre
 let NETW = false;
@@ -4543,8 +4543,8 @@ const LC = (() => {
   };
 })();
 window.lcPeek = (action, p) => { const c = LC.get(action + '|' + skey(p || {})); return c ? lcClone(c.d) : null; };
-const BATCHABLE = /^(list|lib_list|ent_list|profile_get|my_creds|notifs_list|users_list|grp_all|grp_mine|params_get|pr_list|abs_list|abs_users|suivi_list|dbf_index|step_dates|agences_list|admin_summary|zones_get|zones20_get|perf_demandes|help_get)$/;
-const LC_KEEP = /^(list|lib_list|ent_list|notifs_list|users_list|grp_all|grp_mine|params_get|pr_list|abs_list|abs_users|suivi_list|dbf_index|agences_list|admin_summary|zones_get|zones20_get|perf_demandes|help_get)$/; // pas les identifiants (profil, mots de passe)
+const BATCHABLE = /^(list|lib_list|ent_list|profile_get|my_creds|notifs_list|users_list|grp_all|grp_mine|params_get|pr_list|abs_list|abs_users|suivi_list|dbf_index|step_dates|agences_list|admin_summary|zones_get|zones20_get|perf_demandes|perf_plus|help_get)$/;
+const LC_KEEP = /^(list|lib_list|ent_list|notifs_list|users_list|grp_all|grp_mine|params_get|pr_list|abs_list|abs_users|suivi_list|dbf_index|agences_list|admin_summary|zones_get|zones20_get|perf_demandes|perf_plus|help_get)$/; // pas les identifiants (profil, mots de passe)
 let BQ = [], BT = 0, BATCH_OFF = false;
 function apiRaw(action, p = {}) {
   if (BATCH_OFF || !BATCHABLE.test(action)) return apiRaw1(action, p);
@@ -8251,7 +8251,7 @@ async function renderUsers(el){
     ['SECURITY', 'LSR', ['', 'lecture', 'ecriture', 'admin'], 'LSR : SCMS et CCTV. L : voir · É : créer et modifier · A : tout'],
     ['CCTV_DEM', 'Dem. CCTV', ['', 'ecriture'], 'Demande CCTV : lien du menu et bouton pour créer une demande'],
     ['ENTREPRISES', 'Entr.', ['', 'lecture', 'ecriture', 'admin'], 'Entreprises et Carte. L : voir · É : modifier · A : tout'],
-    ['DEBRIEF', 'Debrief', ['', 'lecture', 'ecriture', 'admin'], 'Debrief. L : Perf dialog · É ou A : aussi l’Analyse'],
+    ['DEBRIEF', 'Debrief', ['', 'lecture', 'ecriture', 'admin'], 'Debrief. L : Perf dialog et PU loupés · É ou A : aussi l’Analyse'],
     ['ABSENCES', 'Abs.', ['', 'lecture', 'admin'], 'Absences. L : voir · A : gérer'],
     ['PR', 'PR', ['', 'lecture', 'admin'], 'Points relais. L : voir · A : importer et modifier'],
     ['DOCUMENTS', 'Biblio', ['', 'admin'], 'Bibliothèque. Vide : utilisation normale · A : gère tous les documents'],
@@ -8404,7 +8404,7 @@ const PGS = {
   OUTILS: {label: 'Outils', tabs: null},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
-  DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog']},
+  DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog', 'PU loupés'], ord: [1, 0, 2]},   // v4.392 : Perf dialog affiché en premier
   ACTIONS: {label: 'Suivi Actions', tabs: null}
 };
 IC.pz = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
@@ -10054,9 +10054,9 @@ function renderPg(m) {
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#bSet').classList.remove('on');
   if (m === 'OUTILS' && PGT[m] === undefined && !ME.rights.CARTE) PGT[m] = 1;
-  if (m === 'DEBRIEF' && !dbfW()) PGT[m] = 1;   // v253 : Analyse réservée à Écriture / Admin
+  if (m === 'DEBRIEF' && (PGT[m] === undefined || (!PGT[m] && !dbfW()))) PGT[m] = 1;   // v253 : Analyse réservée à Écriture / Admin ; v4.392 : ouvert sur Perf dialog
   const p = PGS[m], t = PGT[m] || 0;
-  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + p.tabs.map((x, i) => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + x + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : t === 3 ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
+  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + (p.ord || p.tabs.map((x, i) => i)).map(i => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + p.tabs[i] + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : t === 3 ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
   if (m === 'DEBRIEF' && !dbfW()) { const b0 = document.querySelector('#main .pgtab[data-i="0"]'); if (b0) b0.remove(); }
   document.querySelectorAll('#main .pgtab').forEach(b => b.onclick = () => { PGT[m] = +b.dataset.i; renderPg(m); });
   if (m === 'CARTE') carteInit();
@@ -10066,16 +10066,16 @@ function renderPg(m) {
   if (m === 'OUTILS' && t === 3) mrgInit(document.getElementById('mrgBox'));
   if (m === 'PR') prInit();
   if (m === 'SUIVI' && window.svInit) window.svInit(document.querySelector('#main .pgbody'));
-  if (m === 'DEBRIEF') dbfOpen(document.querySelector('#main .pgbody'), t === 1);
+  if (m === 'DEBRIEF') dbfOpen(document.querySelector('#main .pgbody'), t);
 }
 // ===== Debrief > Analyse (code dans debrief.js, chargé à la première ouverture ; admins Debrief) =====
 let dbfLib = null;
-function dbfOpen(box, sui) {   // sui : onglet Perf dialog (ouvert aussi au droit « Lecture »)
-  const go = () => sui ? DBF.suivi(box) : DBF.mount(box);
+function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts aussi au droit « Lecture »)
+  const go = () => sui === 2 ? DBF.pul(box) : sui ? DBF.suivi(box) : DBF.mount(box);
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=272'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=273'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -12213,7 +12213,6 @@ async function actRecView(box) {
 }
 { const _rp = renderPg; renderPg = function (m) {
     if (m === 'ACTIONS') return renderActions();
-    if (m === 'DEBRIEF' && PGT.DEBRIEF === 2) PGT.DEBRIEF = dbfW() ? 0 : 1;
     const r = _rp.apply(this, arguments);
     if (m === 'SUIVI') actSum();
     return r;
@@ -12257,7 +12256,7 @@ function mobMsgSync(){
 const WREG = new Map(), EQW = new Set();
 { const _eq = enqueue; enqueue = function (task, onFail, key) { const rec = {t: Date.now()}; EQW.add(rec); const p = _eq(() => { EQW.delete(rec); wqDraw(); return task(); }, onFail, key); Promise.resolve(p).finally(() => { EQW.delete(rec); wqDraw(); }); wqDraw(); return p; }; }
 { const _ss = setSync; setSync = function () { const r = _ss.apply(this, arguments); try { wqDraw(); } catch (e) {} return r; }; }
-const WQ_LAB = {perf_excuse: 'Demande excusée · Perf dialog', save: 'Enregistrement du dossier', step: 'Changement d’étape', archive: 'Archivage', unarchive: 'Désarchivage', suivi_ordre: 'Ordre ou colonne · Suivi Spark', suivi_state: 'Étape · Suivi Spark', suivi_report: 'Remis à demain · Suivi Spark', suivi_save: 'Dossier · Suivi Spark', suivi_comment_add: 'Commentaire · Suivi Spark', comment_add: 'Commentaire', comment_del: 'Commentaire supprimé', msg_send: 'Message', msg_delete: 'Conversation supprimée', file_add: 'Fichier', file_delete: 'Fichier supprimé', abs_request: 'Demande d’absence', abs_set: 'Planning des absences', abs_delete_resolve: 'Suppression d’absence', act_save: 'Action', act_del: 'Action supprimée', profile_set: 'Réglages', ent_save: 'Entreprise', pr_save: 'Point relais', lib_save: 'Bibliothèque', notif_delete: 'Notification', notif_clear: 'Notifications'};
+const WQ_LAB = {perf_excuse: 'Demande excusée · Perf dialog', pkpi_save: 'KPI du jour · Debrief', pul_save: 'PU loupé · Debrief', pul_del: 'PU loupé supprimé · Debrief', pinfo_save: 'News ou Team · Perf dialog', pinfo_del: 'Info enlevée · Perf dialog', perf_cible: 'Targets · Debrief', save: 'Enregistrement du dossier', step: 'Changement d’étape', archive: 'Archivage', unarchive: 'Désarchivage', suivi_ordre: 'Ordre ou colonne · Suivi Spark', suivi_state: 'Étape · Suivi Spark', suivi_report: 'Remis à demain · Suivi Spark', suivi_save: 'Dossier · Suivi Spark', suivi_comment_add: 'Commentaire · Suivi Spark', comment_add: 'Commentaire', comment_del: 'Commentaire supprimé', msg_send: 'Message', msg_delete: 'Conversation supprimée', file_add: 'Fichier', file_delete: 'Fichier supprimé', abs_request: 'Demande d’absence', abs_set: 'Planning des absences', abs_delete_resolve: 'Suppression d’absence', act_save: 'Action', act_del: 'Action supprimée', profile_set: 'Réglages', ent_save: 'Entreprise', pr_save: 'Point relais', lib_save: 'Bibliothèque', notif_delete: 'Notification', notif_clear: 'Notifications'};
 const wqLab = x => { const p = x.p || {}, d = p.data || {}, w = d.waybill || p.waybill || ''; return (WQ_LAB[x.a] || String(x.a).replace(/_/g, ' ')) + (p.module && x.a !== 'suivi_ordre' ? ' · ' + ((MODS[p.module] && MODS[p.module].label) || p.module) : '') + (w ? ' · ' + w : ''); };
 WQ_LAB.hp_j0_set = 'Changement du J0';
 let wqT = 0;
