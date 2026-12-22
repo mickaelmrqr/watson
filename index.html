@@ -4133,7 +4133,7 @@ html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sug button[data-i]:hover,h
 html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli{display:grid!important;grid-template-columns:minmax(0,1fr) max-content;grid-auto-rows:max-content;column-gap:8px;align-content:start;padding-right:8px!important}
 html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli::before{font-size:10.2px!important;letter-spacing:0!important}
 html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>b{grid-column:1;grid-row:1}
-html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdlx{grid-column:1;grid-row:2}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdlx{grid-column:1;grid-row:2;display:-webkit-box!important;-webkit-line-clamp:4;-webkit-box-orient:vertical;max-height:none!important}
 html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdle{grid-column:1/-1;grid-row:3}
 html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli:not(:has(>.tdlx))>.tdle{grid-column:1;grid-row:2}
 html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.rmo{position:static!important;grid-column:2;grid-row:1/span 2;align-self:start;justify-self:end;margin:0!important;max-height:none!important}
@@ -4157,7 +4157,7 @@ html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdl
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.390</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.391</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4180,7 +4180,7 @@ html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdl
 <div class="modal" id="mQR"><div class="sheet"><div class="sh"><div class="tt"><h3>Mes identifiants</h3></div><button class="ico sm" id="qrX" aria-label="Fermer" title="Fermer"></button></div><div class="ids">
   <div class="idc"><b>Identifiant</b><div class="qrt" id="qrId"></div></div>
   <div class="idc"><b>Mot de passe</b><div class="qrt" id="qrPw"></div></div></div></div></div>
-<div class="modal top" id="mSearch"><div class="sheet"><input id="sq" placeholder="Rechercher un nom, une route, un bordereau, un PID…" aria-label="Rechercher" autocomplete="off"><div class="sug static" id="sug"></div></div></div>
+<div class="modal top" id="mSearch"><div class="sheet"><input id="sq" placeholder="Rechercher un nom, une route, un bordereau, un PID…" aria-label="Rechercher" autocomplete="off" spellcheck="false"><div class="sug static" id="sug"></div></div></div>
 <div class="modal mm" id="mMsg"><aside class="drawer mmd" id="msgp"></aside></div>
 <div class="modal right" id="mDrawer"><aside class="drawer" id="drawer"></aside></div>
 <div class="modal" id="mMap"><div class="sheet" id="sMap"><div class="sh"><div class="tt"><h3>Carte</h3></div><button class="ico sm" id="mpX" aria-label="Fermer" title="Fermer"></button></div><div id="mpBody"></div></div></div>
