@@ -997,7 +997,7 @@ function sxN(x){return x==null?'—':(Math.round(x*10)/10).toString().replace('.
 function sxTr(x,ref){ if(x==null||ref==null) return null; var d=Math.round((Math.round(x*10)/10-Math.round(ref*10)/10)*10)/10; return {s:d>0?1:(d<0?-1:0),t:d>0?'+'+sxN(d):(d<0?'-'+sxN(-d):'=')}; }
 function sxTrH(tr,mail){ if(!tr) return ''; var c=tr.s>0?'#d92d3a':(tr.s<0?'#1f9a57':'#8b93a7'), x=(tr.s>0?'▲ ':(tr.s<0?'▼ ':''))+tr.t.replace('-','−');
   return mail?' <span style="color:'+c+';font-weight:bold;font-size:11px;white-space:nowrap">'+x+'</span>':'<span class="dpf-t '+(tr.s>0?'dpf-up':(tr.s<0?'dpf-dn':'dpf-eq'))+'">'+x+'</span>'; }
-/* v4.383 : fond de chaque case d'une anomalie : '0' = zéro, 'v' = en baisse par rapport à la période d'avant, 'r' = en hausse, '' = pareil ou rien à comparer */
+/* v4.383 : fond de chaque case (v4.385 : Total et « Synthèse par route » aussi) : '0' = zéro, 'v' = en baisse par rapport à la période d'avant, 'r' = en hausse, '' = pareil ou rien à comparer */
 function sxFond(x,ref){ if(x===0) return '0'; var t=sxTr(x,ref); return !t||!t.s?'':t.s<0?'v':'r'; }
 function sxFs(x){ return [sxFond(x.s1,x.s2),sxFond(x.s,x.s1),sxFond(x.j1,x.j2),sxFond(x.j,x.j1)]; }   /* rapports : S-1, S, J-1, J */
 var SXF={'0':'#a9dcbd','v':'#e3f4ea','r':'#fde6e7'};   /* mail et PDF */
@@ -1024,7 +1024,7 @@ function repRecap(key){
 function recapHTML(rc,quoi,cpb){   /* à l'écran, en haut du rapport */
   var cat=quoi==='cat', L=cat?rc.cats:rc.routes; if(!L.length) return '';
   var th=function(a,b,c){return '<th class="dpf-n'+(c?' '+c:'')+'">'+esc(a)+(b?'<small>'+esc(b)+'</small>':'')+'</th>';}, td=function(x,tr,c){return '<td class="dpf-n'+(c?' '+c:'')+'"><b>'+sxN(x)+'</b>'+sxTrH(tr)+'</td>';};
-  var nums=function(x){var f=cat&&x!==rc.tot?sxFs(x).map(function(c){return c?' dpf-f'+c:'';}):['','','','']; return td(x.s1,null,'dpf-dl'+f[0])+td(x.s,sxTr(x.s,x.s1),'dpf-gg'+f[1])+td(x.j1,null,f[2])+td(x.j,sxTr(x.j,x.j1),'dpf-gg'+f[3]+(cat?'':' dpf-dr'));}, rts=function(x){return cat?'<td class="dpf-n">'+(x.nr||'—')+'</td>':'';};
+  var nums=function(x){var f=sxFs(x).map(function(c){return c?' dpf-f'+c:'';}); return td(x.s1,null,'dpf-dl'+f[0])+td(x.s,sxTr(x.s,x.s1),'dpf-gg'+f[1])+td(x.j1,null,f[2])+td(x.j,sxTr(x.j,x.j1),'dpf-gg'+f[3]+(cat?'':' dpf-dr'));}, rts=function(x){return cat?'<td class="dpf-n">'+(x.nr||'—')+'</td>':'';};
   return '<h2 class="rsec"><span class="u">'+(cat?'Synthèse par catégorie':'Synthèse par route')+'</span>'+cpb+'</h2><div class="tw"><table class="simple dpf-r"><thead><tr><th>'+(cat?'Catégorie':'Route')+'</th>'+(cat?'<th class="dpf-n">Routes</th>':'')+
     th('S-1',(rc.ps1?rc.ps1+' · ':'')+'moy. par jour','dpf-dl')+th('Semaine en cours',(rc.ps?rc.ps+' · ':'')+'moy. par jour','dpf-gg')+th(rc.j1||'J-1',rc.j1?'J-1':'')+th(rc.j,'Jour J','dpf-gg'+(cat?'':' dpf-dr'))+(cat?'':'<th>Détail du jour</th>')+'</tr></thead><tbody>'+
     L.map(function(x){return '<tr><td><span class="dpf-c">'+(cat?dico(x.ic):'')+'<b>'+esc(cat?x.title:x.route)+'</b></span></td>'+rts(x)+nums(x)+(cat?'':'<td>'+esc(x.det||'—')+'</td>')+'</tr>';}).join('')+
@@ -1033,9 +1033,9 @@ function recapHTML(rc,quoi,cpb){   /* à l'écran, en haut du rapport */
 }
 function recapMail(rc,quoi,tbl,titre){
   var cat=quoi==='cat', L=cat?rc.cats:rc.routes; if(!L.length) return '';
-  var n=function(x,tr){return '<b>'+sxN(x)+'</b>'+sxTrH(tr,true);}, row=function(nom,x,fin){var v=[n(x.s1),n(x.s,sxTr(x.s,x.s1)),n(x.j1),n(x.j,sxTr(x.j,x.j1))]; return ['<b>'+esc(nom)+'</b>'].concat(cat?[fin].concat(v):v.concat([fin]));};
+  var n=function(x,tr){return '<b>'+sxN(x)+'</b>'+sxTrH(tr,true);}, row=function(nom,x,fin){var bg=sxFs(x).map(function(c){return SXF[c]||'';}), l, v=[n(x.s1),n(x.s,sxTr(x.s,x.s1)),n(x.j1),n(x.j,sxTr(x.j,x.j1))]; l=['<b>'+esc(nom)+'</b>'].concat(cat?[fin].concat(v):v.concat([fin])); l.bg=(cat?['','']:['']).concat(bg); return l;};
   return titre(cat?'Synthèse par catégorie':'Synthèse par route')+tbl([cat?'Catégorie':'Route'].concat(cat?['Routes']:[],['S-1 (moy./jour)','Semaine en cours (moy./jour)',rc.j1?rc.j1+' (J-1)':'J-1',rc.j],cat?[]:['Détail du jour']),
-    L.map(function(x){var l=row(cat?x.title:x.route,x,cat?String(x.nr||'—'):esc(x.det||'—')); if(cat) l.bg=['',''].concat(sxFs(x).map(function(c){return SXF[c]||'';})); return l;}).concat([row('Total',rc.tot,cat?String(rc.tot.nr||'—'):'')]));
+    L.map(function(x){return row(cat?x.title:x.route,x,cat?String(x.nr||'—'):esc(x.det||'—'));}).concat([row('Total',rc.tot,cat?String(rc.tot.nr||'—'):'')]));
 }
 
 /* ---------- Perf dialog : anomalies par période (accessible aussi à la « Lecture ») ---------- */
@@ -1069,7 +1069,7 @@ function svDraw(){
     .concat([{t:'Semaine en cours',a:ws(m.w[0]),b:nj(m.w[0]),c:m.w[0],r:m.w[1],x:'S-1',cl:'dpf-hl dpf-fin'}])   /* v4.384 : juste après S-1, puis double ligne et les jours */
     .concat([5,4,3,2,1].map(function(k){var j=m.j[k]; return {t:j.d?dJour(j.d):'—',a:'J-'+k,c:j,r:m.j[k+1],x:'J-'+(k+1),cl:''};}))
     .concat([{t:dJour(m.j[0].d),a:'Jour J',c:m.j[0],r:m.j[1],x:'J-1',cl:'dpf-hl'}]);
-  var ligne=function(nom,ic,t){ return '<tr'+(t==='T'?' class="dpf-tt"':'')+'><th scope="row"><span class="dpf-c">'+(ic?dico(ic):'')+'<b>'+esc(nom)+'</b></span></th>'+P.map(function(p){var x=sxVal(p.c,t), tr=sxTr(x,sxVal(p.r,t)); return '<td class="'+p.cl+(t==='T'?'':' dpf-f'+sxFond(x,sxVal(p.r,t)))+(x===0?' dpf-z':'')+(x==null?' dpf-na':'')+'"'+(tr?' title="'+esc(tr.s?tr.t.replace('-','−')+' par rapport à '+p.x:'Pareil que '+p.x)+'"':'')+'><b>'+sxN(x)+'</b>'+sxTrH(tr)+'</td>';}).join('')+'</tr>'; };
+  var ligne=function(nom,ic,t){ return '<tr'+(t==='T'?' class="dpf-tt"':'')+'><th scope="row"><span class="dpf-c">'+(ic?dico(ic):'')+'<b>'+esc(nom)+'</b></span></th>'+P.map(function(p){var x=sxVal(p.c,t), tr=sxTr(x,sxVal(p.r,t)); return '<td class="'+p.cl+' dpf-f'+sxFond(x,sxVal(p.r,t))+(x===0?' dpf-z':'')+(x==null?' dpf-na':'')+'"'+(tr?' title="'+esc(tr.s?tr.t.replace('-','−')+' par rapport à '+p.x:'Pareil que '+p.x)+'"':'')+'><b>'+sxN(x)+'</b>'+sxTrH(tr)+'</td>';}).join('')+'</tr>'; };
   h+='<div class="tw"><table class="dpf-g"><thead><tr><th scope="col">Anomalie</th>'+P.map(function(p){return '<th scope="col" class="'+p.cl+'">'+esc(p.t).replace(/ (?=\d|en cours)/,'<br>')+'<small>'+esc(p.a)+'</small>'+(p.b?'<small>'+esc(p.b)+'</small>':'')+'</th>';}).join('')+'</tr></thead><tbody>'+
     (secs.length?secs.map(function(s){return ligne(s.title,s.ic,s.type);}).join('')+ligne('Total','','T'):'<tr><td colspan="'+(P.length+1)+'" class="mu">Aucune anomalie cochée.</td></tr>')+'</tbody></table></div>'+(twManque().length?'<p class="mu dpf-p">'+esc(twNote())+'</p>':'');
   var sc=svBox.querySelector('.tw'), x0=sc?sc.scrollLeft:0; var y0=svBox.closest('.pgbody'); y0=y0?y0.scrollTop:0; var mv=svBox.querySelector('.rsel-m'), my=mv?mv.scrollTop:0; svBox.innerHTML=h+pdHTML(rows); svFit(); if((mv=svBox.querySelector('.rsel-m'))) mv.scrollTop=my; { var pb=svBox.closest('.pgbody'); if(pb) pb.scrollTop=y0; } svBox.querySelector('.tw').scrollLeft=sc?x0:9999;   /* écran étroit : on arrive sur le jour J, à droite */
@@ -1622,7 +1622,7 @@ function pdfBuild(jsPDF,M,IC,secPages){
   doc.autoTable({startY:y,margin:{left:L,right:L,top:64,bottom:44},theme:'grid',head:hd([{content:pdfT('Catégorie'),colSpan:2,styles:{halign:'left',cellPadding:{left:7}}},'Routes'],['Page']),body:catRows,
     styles:{font:'helvetica',fontSize:9.5,cellPadding:{top:6,bottom:6,left:5,right:5},lineColor:LINE,lineWidth:0.5,textColor:INK,valign:'middle'},headStyles:HS,
     columnStyles:{0:{cellWidth:28},1:{fontStyle:'bold'},2:{halign:'center',cellWidth:40},3:{cellWidth:66},4:{cellWidth:86},5:{cellWidth:66},6:{cellWidth:78},7:{halign:'center',cellWidth:36,textColor:[47,111,222]}},
-    didParseCell:function(d){ var sf=d.section==='body'&&RC.cats[d.row.index], cf=sf&&SXF[sxFs(sf)[d.column.index-3]]; if(cf) d.cell.styles.fillColor=cf; if(d.section==='body'&&d.row.index===RC.cats.length){ d.cell.styles.fontStyle='bold'; d.cell.styles.lineWidth={top:1.4,right:0.5,bottom:0.5,left:0.5}; } },
+    didParseCell:function(d){ var sf=d.section==='body'&&(RC.cats[d.row.index]||RC.tot), cf=sf&&SXF[sxFs(sf)[d.column.index-3]]; if(cf) d.cell.styles.fillColor=cf; if(d.section==='body'&&d.row.index===RC.cats.length){ d.cell.styles.fontStyle='bold'; d.cell.styles.lineWidth={top:1.4,right:0.5,bottom:0.5,left:0.5}; } },
     didDrawCell:function(d){ dble(d,[3,7]); if(d.section!=='body') return; dessine(d); var s=RC.cats[d.row.index]; if(!s) return;
       if(d.column.index===0){ var c=PDFC[s.type]||INK, sz=16, x=d.cell.x+(d.cell.width-sz)/2, yy=d.cell.y+(d.cell.height-sz)/2; fill(c); doc.roundedRect(x,yy,sz,sz,3,3,'F'); icon(s.type,x+2.5,yy+2.5,sz-5); }
       if(secPages&&secPages[s.type]) doc.link(d.cell.x,d.cell.y,d.cell.width,d.cell.height,{pageNumber:secPages[s.type]});
@@ -1635,7 +1635,7 @@ function pdfBuild(jsPDF,M,IC,secPages){
     doc.autoTable({startY:y,margin:{left:L,right:L,top:64,bottom:44},theme:'grid',rowPageBreak:'avoid',head:hd([{content:'Route',styles:{halign:'left',cellPadding:{left:7}}}],[{content:pdfT('Détail du jour'),styles:{halign:'left',cellPadding:{left:7}}}]),body:rr,
       styles:{font:'helvetica',fontSize:9,cellPadding:{top:5,bottom:5,left:7,right:5},lineColor:LINE,lineWidth:0.5,textColor:INK,valign:'middle'},headStyles:HS,
       columnStyles:{0:{fontStyle:'bold',cellWidth:56},1:{cellWidth:64},2:{cellWidth:82},3:{cellWidth:64},4:{cellWidth:76},5:{textColor:[60,64,72],fontSize:8.4}},
-      didParseCell:function(d){ if(d.section==='body'&&d.row.index===RC.routes.length){ d.cell.styles.fontStyle='bold'; d.cell.styles.lineWidth={top:1.4,right:0.5,bottom:0.5,left:0.5}; } },
+      didParseCell:function(d){ var sf=d.section==='body'&&(RC.routes[d.row.index]||RC.tot), cf=sf&&SXF[sxFs(sf)[d.column.index-1]]; if(cf) d.cell.styles.fillColor=cf; if(d.section==='body'&&d.row.index===RC.routes.length){ d.cell.styles.fontStyle='bold'; d.cell.styles.lineWidth={top:1.4,right:0.5,bottom:0.5,left:0.5}; } },
       didDrawCell:function(d){ dble(d,[1,5]); if(d.section==='body') dessine(d); }});
     y=doc.lastAutoTable.finalY+26;
   }
