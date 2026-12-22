@@ -4158,6 +4158,22 @@ html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdl
 #main .tdlg .rmc{container:tdc/inline-size}
 @container tdc (min-width:425px){html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdlr{max-width:200px}}
 /* ===== fin v4.390 ===== */
+/* v4.396 : des icônes à la place du texte vertical à gauche des cases (dossiers, Todo List, RoadMap, actions) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi{padding-left:36px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st] .rmi::before{content:""!important;left:11px;top:11px;bottom:auto;width:17px;height:17px;writing-mode:horizontal-tb;transform:none;color:inherit;background:color-mix(in srgb,rgb(var(--rc)) 82%,#000)!important;-webkit-mask:var(--rmic) center/contain no-repeat;mask:var(--rmic) center/contain no-repeat}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="wait"] .rmi{--rmic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 9v6M14 9v6'/%3E%3C/svg%3E")}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="todo"] .rmi{--rmic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Cpath d='M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17'/%3E%3C/svg%3E")}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="doing"] .rmi{--rmic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='4.5' cy='12' r='1.2'/%3E%3Ccircle cx='12' cy='12' r='1.2'/%3E%3Ccircle cx='19.5' cy='12' r='1.2'/%3E%3C/svg%3E")}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rmc[data-st="done"] .rmi{--rmic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .rcat span.rci{display:block!important;writing-mode:horizontal-tb!important;transform:none!important;width:18px!important;height:18px!important;max-height:none!important;line-height:0;align-self:flex-start;margin-top:11px;opacity:1!important}
+.rcat .rci .i,.acband .rci .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .card .rcat span.rcl{display:none!important}
+.card .rstp{font-size:11.5px;font-weight:600;line-height:1.25;opacity:.75;overflow-wrap:anywhere}
+.card .rstp b.ecn{font-weight:700}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .acband span.rci{writing-mode:horizontal-tb!important;transform:none!important;line-height:0;align-self:start}
+.acstp{font-size:11.5px;font-weight:700;color:var(--sc);align-self:center}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main :is(.tdp,#list.grid) .card .rcat span.rci,:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main :is(.tdp,#list.grid) .card .rstp{display:none!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main :is(.tdp,#list.grid) .card .rcat span.rcl{display:inline!important}
 </style>
 </head>
 <body>
@@ -4174,7 +4190,7 @@ html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdl
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.395</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.396</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -5194,7 +5210,7 @@ function navBadges(){
   const G=[...M].sort((a,b)=>(!a[0]-!b[0])||b[1].length-a[1].length||a[0].localeCompare(b[0],'fr'));
   const puce=i=>`<button type="button" class="svs-c e-${EK[i.etat]}" data-o="${e(i.id)}" title="${e(infoB(i))}">${e(rtL(i))}</button>`;
   const rang=i=>FLOW.indexOf(i.etat);
-  const tete=`<h4 class="svs-h"><b>Partenaires</b>${FLOW.map(k=>`<span class="e-${EK[k]}" title="${stl(k)[1]}">${sti(k)}${stl(k)[1]} ${L.filter(i=>i.etat===k).length}</span>`).join('')}</h4>`;
+  const tete='<h4 class="svs-h"><b>Partenaires</b></h4>';
   const tab=tete+(G.length?`<div class="svs-l">${G.map(([n,l])=>`<div class="svs-g"><div class="svs-gh">${pastN(n||'?')}<b>${e(n||'Sans partenaire')}</b><small>${l.length}</small></div><div class="svs-gc">${l.slice().sort((a,b)=>rang(a)-rang(b)).map(puce).join('')}</div></div>`).join('')}</div>`:'<p class="svs-0">Aucun dossier en cours.</p>');
   const mx=3;
   const dem=`<div class="svs-d${R.length?'':' vide'}"><button type="button" class="svs-dh" data-a="rep" title="Ouvrir la liste des dossiers remis à demain">${IC.clock}<span><b>Remis à demain</b><small>${R.length?e(jourR(R)):'Dépose une case ici pour la remettre à demain'}</small></span><strong>${R.length}</strong></button>${R.slice(0,mx).map(i=>`<button type="button" class="svs-di" data-o="${e(i.id)}" title="${e(infoB(i)+(i.reporte_motif?' ; motif : '+i.reporte_motif:''))}">${pastN(qui(i)[0]||colDe(colK(i)).nom)}<span><b>${e(titre(i))}</b><small>${e([(i.bordereaux||[])[0],(i.routes||[])[0]].filter(Boolean).join(', ')||'Suivi par '+colDe(colK(i)).nom)}</small></span></button>`).join('')}${R.length>mx?`<button type="button" class="svs-dp" data-a="rep">et ${R.length-mx} autre${R.length-mx>1?'s':''}</button>`:''}</div>`;
@@ -6334,6 +6350,42 @@ const kindOf = r => {
   return ME.etapes.some(x => x.defaut !== undefined) ? (st[i].final === true ? 'ok' : 'go') : ((n >= 4 && i >= n - 2) || (n < 4 && i === n - 1) ? 'ok' : 'go');
 };
 const stLabel = (code, m = cur, cat) => { const s = (cat ? ME.etapes.find(e => e.module === m && e.code === code && String(e.categorie_id || '') === String(cat)) : null) || ME.etapes.find(e => e.module === m && e.code === code); return s ? s.libelle_etat : code; };   // v4.316 : libellé propre à la catégorie PPWK
+// v4.396 : icônes des étapes, à la place du texte vertical à gauche des cases
+const RT_IC={
+ liste:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ points:'<circle cx="4.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19.5" cy="12" r="1.2"/>',
+ ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ okc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',
+ pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+ bloque:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
+ loupe:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ oeil:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>',
+ doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 11v6M9 14h6"/>',
+ cloche:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ avion:'<path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>',
+ camion:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+ depot:'<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>',
+ mains:'<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+ retour:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+ code:'<path d="M4 6v12M7 6v12M11 6v12M14 6v12M18 6v12M20.5 6v12"/>',
+ euro:'<path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M3.5 10h10M3.5 14h9"/>',
+ eclair:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ personne:'<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6 1.3 0 2.5.2 3.5.7"/><circle cx="17.5" cy="17.5" r="4"/><path d="M17.5 15.8v1.9l1.4.8"/>',
+ mallette:'<path d="M3 8h18v12H3z"/><path d="M9 8V5h6v3M3 13h18"/>',
+ sablier:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+ bulle:'<path d="M4 5h16v11H9l-5 4z"/>',
+ stylo:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ imprimante:'<path d="M7 9V3h10v6M7 18H4v-8h16v8h-3"/><path d="M7 15h10v6H7z"/>',
+ scan:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/>',
+ etagere:'<path d="M4 3v18M20 3v18M4 9h16M4 16h16M8 9V6h4v3M12 16v-3h4v3"/>',
+ camionnette:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/>'
+};
+const RT_CODE={A_FAIRE:'liste',OUVERTE:'liste',EN_COURS:'points',TERMINE:'ok',RESOLU:'okc',RTO_FAIT:'okc',INSTRUCTION_APPLIQUEE:'okc',REPONSE_APPLIQUEE:'okc',CLOTUREE:'ok',SURVEILLANCE:'oeil',
+ EN_ATTENTE:'pause',BLOQUE:'bloque',DECOUVERT:'loupe',SCMS_CREE:'doc',RRS_RELANCE:'cloche',EXPORT:'avion',LIVRAISON:'camion',REP_LIVRAISON:'camion',INSTRUCTION_LIVRAISON:'camion',
+ DS:'depot',REP_DS:'depot',FAIRE_HO:'mains',FAIRE_RTO:'retour',REP_FAIRE_RTO:'retour',NEW_AWB_POS:'code',REMB_DOUANES:'euro',PAYE:'euro',OUVRIR_SPARK:'eclair',
+ ATTENTE_CLIENT:'personne',ATTENTE_COMMERCIAL:'mallette',ATTENTE_REPONSE:'sablier',REPONSE_RECUE:'bulle',ATR_SIGNE:'stylo',ATR_ENVOYE:'avion',VU_COMPTA:'oeil',IMPRIME:'imprimante',RANGER_ETAGERE:'etagere'};
+const stIc=(code,m)=>ic(RT_IC[m==='HP'&&code==='EN_ATTENTE'?'scan':RT_CODE[code]]||RT_IC.points);
+const rcatH=(r,cl,html)=>'<div class="rcat" title="'+esc(cl)+'"><span class="rci">'+stIc(r.etape,cur)+'</span><span class="rcl">'+html+'</span></div>';
 const motifTxt = r => [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? String(r.motif_libre) : ''].filter(Boolean).join(' · ');
 function cardSec(r){
   const kind = kindOf(r), tmp = r._tmp === true, w = canWrite(), mt = motifTxt(r);
@@ -6341,7 +6393,7 @@ function cardSec(r){
     : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
   const acts = w && !showArch ? `<div class="act">${avTop(r)}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : `<div class="act" style="padding:0">${avTop(r)}</div>`;
   const rk = showArch ? 2 : secRank('SECURITY', r), alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
-  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}"><div class="rcat" title="${esc(stLabel(r.etape))}"><span>${esc(stLabel(r.etape))}</span></div>${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
+  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}">${rcatH(r, stLabel(r.etape), esc(stLabel(r.etape)))}${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div><div class="rstp">${esc(stLabel(r.etape))}</div>
     <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
 }
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
@@ -6385,7 +6437,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
-  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? `<div class="rcat" title="${esc(cl)}"><span>${clh(r, cl)}</span></div>` : ''}${head}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? rcatH(r, cl, clh(r, cl)) : ''}${head}${cl ? `<div class="rstp">${clh(r, cl)}</div>` : ''}${wk}${hpl}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -10112,7 +10164,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=274'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=275'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -11945,9 +11997,9 @@ function actRow(a) {
   const rb = (g, txt) => '<button type="button" class="acrb' + (g.n >= actCfg().seuil ? ' al' : '') + (g.k === 'r' ? ' rt' : '') + '" data-rk="' + g.k + '" data-rv="' + esc(g.v) + '" title="' + esc(g.tip + ' : ' + g.n + ' actions (' + actPer() + '). Clic = voir ces actions') + '">' + esc(txt) + '<em>×' + g.n + '</em></button>';
   const txt = (lab, v, ph) => '<div class="acx"><span class="aclab3">' + lab + '</span>' + (String(v || '').trim() ? '<p>' + esc(v) + '</p>' : '<p class="acdim">' + (ph || '—') + '</p>') + '</div>';
   const wb = b => '<span class="rc acbo"><a class="ref" href="' + wbUrl(b) + '" target="_blank" rel="noopener" title="Ouvrir dans ' + wbApp(b) + '">' + esc(b) + '</a><button type="button" class="cp sm" data-copy="' + esc(b) + '" title="Copier" aria-label="Copier ' + esc(b) + '">' + IC.copy + '</button></span>';
-  return '<div class="acc' + (al ? ' recal' : '') + '" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><div class="acband"><span>' + esc(st[0]) + '</span></div><div class="acmain">' +
+  return '<div class="acc' + (al ? ' recal' : '') + '" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><div class="acband" title="' + esc(st[0]) + '"><span class="rci">' + ic(RT_IC[RT_CODE[a.statut]] || RT_IC.liste) + '</span></div><div class="acmain">' +
     // v275 : en-tête dans la colonne de gauche — motif, routes dessous, bordereaux ; partenaire et date de création à droite de la colonne
-    '<div class="acbody' + ((a.kpis || []).length ? '' : ' nok') + '"><div class="acleft"><div class="ac1"><div class="ac1l"><div class="ac1t"><b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') + '</div>' +
+    '<div class="acbody' + ((a.kpis || []).length ? '' : ' nok') + '"><div class="acleft"><div class="ac1"><div class="ac1l"><div class="ac1t"><span class="acstp">' + esc(st[0]) + '</span><b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') + '</div>' +
     ((a.routes || []).length ? '<div class="ac1r">' + a.routes.map(r => { const g = gr('r').find(x => x.v === r); return g ? rb(g, r) : '<span class="acrt">' + esc(r) + '</span>'; }).join('') + '</div>' : '') +
     ((a.bordereaux || []).length ? '<div class="acbos">' + a.bordereaux.map(wb).join('') + '</div>' : '') + '</div>' +
     '<span class="acpn">' + (a.partenaire ? '<b>' + esc(actPFirst(a.partenaire)) + '</b>' : '<b class="acdim">Sans partenaire</b>') + '<small title="Date de création">Créée le ' + actDay(a.cree_le || a.modifie_le) + '</small></span></div>' +

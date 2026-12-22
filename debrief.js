@@ -782,12 +782,13 @@ function sortFn(x,y){return (x.routeLabel+x.customer).localeCompare(y.routeLabel
 function twSeg(){
   return '<div class="seg" role="group" aria-label="Tolérance TW" style="margin-top:6px"><span class="mu">Écart toléré</span>'+[[0,'Strict'],[5,'5 mn'],[15,'15 mn']].map(function(o){return '<button type="button" class="'+(twTol===o[0]?'p':'s')+'" data-tw="'+o[0]+'" aria-pressed="'+(twTol===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';
 }
-function rcat(r){return '<div class="rcat" aria-hidden="true"><span>'+esc(r)+'</span></div>';}
+function rcat(r){return '<div class="rcat" aria-hidden="true"><span class="rci"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg></span></div>';}
 function stCls(d){return d.status==='excused'?' excused':(d.status==='confirmed'?' s-conf':(d.status==='check'?' s-chk':''));}
 function rowHTML(a){
   var d=dec(a), pp=partnerOf(a), s=sectionOf(a.type);
   var h='<div class="card hascat'+stCls(d)+(dirtyIds[a.id]?' sync':'')+'" data-id="'+esc(a.id)+'" tabindex="0">'+rcat(a.routeLabel)+
-    '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
+    '<div class="rstp">'+esc(a.routeLabel)+'</div>'+
+     '<div class="r1"><div class="name">'+esc(custLabel(a)||a.comment)+(a.merged>1?' <span class="mu">×'+a.merged+'</span>':'')+'</div>'+stPill(d)+'</div>';
   var rl=/^PR(SD|AU|MD)$/.test(a.type), dx=a.type==='DEX';
   if(a.type==='DB'||a.type==='TW'||a.type==='GEO'||a.type==='FNH'||rl||dx) h+='<div class="m">'+esc(a.address)+'</div>';
   if(a.type==='FNH') h+='<div class="m">NH à <b>'+esc(a.nhTime)+'</b>, dépôt en relais à <b>'+esc(a.time)+'</b></div>';
@@ -877,7 +878,7 @@ function notesCards(){
   order.sort();
   return '<div class="grid">'+order.map(function(r){
     var l=g[r], pp=partnerOfRoute(l[0].route);
-    return '<div class="card hascat still blue">'+rcat(r)+'<div class="r1"><div class="name">'+esc(pp?pp.name:'Route '+r)+'</div><span class="tag">'+l.length+' note'+(l.length>1?'s':'')+'</span></div>'+
+    return '<div class="card hascat still blue">'+rcat(r)+'<div class="rstp">'+esc(r)+'</div>'+'<div class="r1"><div class="name">'+esc(pp?pp.name:'Route '+r)+'</div><span class="tag">'+l.length+' note'+(l.length>1?'s':'')+'</span></div>'+
       l.map(function(n){return '<div class="rn"><div class="mu mono">'+esc(fmtWhen(n.when))+' · '+esc(n.by)+'</div><div>'+esc(n.note)+'</div></div>';}).join('')+'</div>';
   }).join('')+'</div>';
 }
