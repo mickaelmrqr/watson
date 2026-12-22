@@ -4190,7 +4190,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.396</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.397</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4478,7 +4478,7 @@ const parSum = p => Object.keys(p || {}).map(k => { const v = p[k]; return typeo
 // Une liste demandée avant (ou pendant) une modification peut revenir avec l'ancien état : on la redemande
 let WSEQ = 0, WFLY = 0;
 const API_W = /(_(add|set|save|del|delete|create|update|archive|unarchive|purge|import|sync|order|ordre|raz|maj|copy|clear|request|resolve|state|report|send|contact|main|spark)$)|^(save|step|archive|unarchive|perf_cible)$/;   // v4.370 : + ordre, raz, maj, copy, clear (une lecture partie pendant ces écritures est refaite)
-const API_R = /^(batch|list|perf_plus|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
+const API_R = /^(batch|list|grid_list|perf_plus|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
 // v4.367 : un envoi qui échoue à cause du réseau (coupure, Wi-Fi, serveur Google indisponible) n'est plus perdu :
 // il est retenté tout seul (dès que le réseau revient, sinon de plus en plus espacé), et la pastille du bouton Recharger le montre
 let NETW = false;
@@ -4921,7 +4921,7 @@ function buildNav(){
   const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin' && cctvDem()) : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
   const gh = '';
   const rest = (() => { const out = []; let done = false; const plus = cctvDem() ? `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>` : ''; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) ['SECURITY', 'CCTV'].forEach(x => { if (ME.rights[x]) out.push(`<button class="mod" data-m="${x}"><span class="mi">${IC[x]}</span><span><b>${x === 'SECURITY' ? 'SCMS' : 'CCTV'}</b></span></button>`); }); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
-  $('#nav').innerHTML = `<div class="mods" id="seg">${io('_home', 'Accueil', IC.home)}${window.tdlBtn ? window.tdlBtn() : ''}${gh}${rest}${mods.includes('LIBRARY') ? '<button class="mod" data-m="LIBRARY"><span class="mi">' + IC.LIBRARY + '</span><span><b>Bibliothèque</b></span></button>' : ''}${isAdmin() ? '<button class="mod" data-m="ADMIN"><span class="mi">' + IC.admin + '</span><span><b>Administration</b></span></button>' : ''}${window.rmOk && window.rmOk() ? '<button class="mod" data-m="ROADMAP"><span class="mi">' + ic('<circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v3"/><path d="M5 14v3"/><path d="M11 5h10"/><path d="M11 12h7"/><path d="M11 19h9"/>') + '</span><span><b>RoadMap</b></span></button>' : ''}</div>`;
+  $('#nav').innerHTML = `<div class="mods" id="seg">${io('_home', 'Accueil', IC.home)}${window.tdlBtn ? window.tdlBtn() : ''}${gh}${rest}${window.grdBtn ? window.grdBtn() : ''}${mods.includes('LIBRARY') ? '<button class="mod" data-m="LIBRARY"><span class="mi">' + IC.LIBRARY + '</span><span><b>Bibliothèque</b></span></button>' : ''}${isAdmin() ? '<button class="mod" data-m="ADMIN"><span class="mi">' + IC.admin + '</span><span><b>Administration</b></span></button>' : ''}${window.rmOk && window.rmOk() ? '<button class="mod" data-m="ROADMAP"><span class="mi">' + ic('<circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v3"/><path d="M5 14v3"/><path d="M11 5h10"/><path d="M11 12h7"/><path d="M11 19h9"/>') + '</span><span><b>RoadMap</b></span></button>' : ''}</div>`;
   $('#bLib').innerHTML = IC.LIBRARY; $('#bLib').classList.add('hide');
   $('#seg').onclick = e => {
     const gb = e.target.closest('.gb');
@@ -6209,7 +6209,7 @@ async function reloadAll(){
     else if (cur === 'LIBRARY') renderLib();
     else if (cur === 'ENTREPRISES') renderEnt();
     else if (cur && MODS[cur]) { if (showArch) { try { cache[key()] = await api('list', {module:cur, archives:true}); } catch (e) {} } rows = cache[key()] || rows; relinkDet(); renderList(); }
-    if (cur === 'MYTODO' && window.tdlOpen) window.tdlOpen(); if (window.tdlBadges) window.tdlBadges();
+    if (cur === 'MYTODO' && window.tdlOpen) window.tdlOpen(); if (cur === 'GRID' && window.grdRefresh) window.grdRefresh(); if (window.tdlBadges) window.tdlBadges();
     drawTiles(); rfDone(); if (!MOB.on) toast('Données rechargées');
   } catch (e) { toast(e.message || 'Rechargement impossible'); }
   reloading = false; rfEnd();
@@ -6265,6 +6265,7 @@ async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if 
   if (isTd) { $('#bSet').classList.remove('on'); return renderTodo(m); }
   if (m === '_home') return renderHome();
   if (m === 'MYTODO' && window.tdlOpen) return window.tdlOpen();
+  if (m === 'GRID') { if (window.grdOpen && ME.rights.GRID) return window.grdOpen(); return openMod('_home'); }
   if (m === 'ADMIN') { if (!isAdmin()) return openMod('_home'); $('#main').innerHTML = '<div class="pg absb" data-m="ADMIN"><div id="admPg"></div></div>'; return renderAdminPage(); }
    if (m === 'ROADMAP') { if (!(window.rmOk && window.rmOk())) return openMod('_home'); return window.renderRoadmap(); }
   if (m === 'LIBRARY') return renderLib();
@@ -6281,7 +6282,7 @@ async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if 
 }
 async function refresh(quiet){
   if (todoOn()) return todoRefresh(quiet);
-  if (PGS[cur] || cur === 'MYTODO') return;
+  if (PGS[cur] || cur === 'MYTODO' || cur === 'GRID') return;
   const m = cur, k = key();
   try {
     const fresh = await api('list', {module: m, archives: showArch});
@@ -7484,7 +7485,7 @@ function liveRefresh(){
     if (todoOn()) return todoRefresh(true).catch(() => {});
     if (cur === 'LIBRARY') return reloadLib();
     if (cur === 'ENTREPRISES') { if (!ENT.edit) reloadEnt(); return; }
-    if (!cur || cur === '_home' || cur === '_admin' || cur === 'MYTODO' || PGS[cur]) return;   // Accueil : redessiné avec les notifications ; Suivi Spark se relit lui-même
+    if (!cur || cur === '_home' || cur === '_admin' || cur === 'MYTODO' || cur === 'GRID' || PGS[cur]) return;   // Accueil : redessiné avec les notifications ; Suivi Spark se relit lui-même
     refresh(true).catch(() => {});
   } catch (e) {}
 }
@@ -7533,6 +7534,7 @@ function showMsgToasts(){
 async function openNotif(n){
   setRead(n); closeDrawer();
   if (n.module === 'ACTIONS') { if (actOk()) { ACT.open = n.ref_id || null; PGT.ACTIONS = 'list'; openMod('ACTIONS'); } return; }
+  if (n.module === 'GRID') { if (window.grdGo) window.grdGo(n.ref_id); return; }
   if (n.module === 'ADMIN') { if (isAdmin()) renderAdminPage(); return; } if (n.module === 'SUIVI' && n.ref_id) return window.svGo(n.ref_id); if (!n.module || !n.ref_id) { openDrawer(); return; }
   if (n.module === 'ABSENCES') {
     let hz = {}; try { hz = JSON.parse(n.detail || '{}'); } catch (e) {}
@@ -8324,9 +8326,9 @@ async function renderUsers(el){
   const agCases = (sel) => AGS.map(a => `<label class="tchip"><input type="checkbox" data-ag="${esc(a.id)}"${sel.includes(a.id) ? ' checked' : ''}><span>${esc(a.code)}</span></label>`).join('');
   const agOpts = (sel, main) => AGS.filter(a => sel.includes(a.id)).map(a => `<option value="${esc(a.id)}"${a.id === main ? ' selected' : ''}>${esc(a.code)}</option>`).join('');
   let us = US; if (us) api('users_list').then(x => { const ch = JSON.stringify(x) !== JSON.stringify(us); us = US = x; if (ch && el.isConnected) grid(); }).catch(() => {}); else { try { us = US = await wait(() => api('users_list')); } catch (e) { return toast(e.message); } }
-  const MU = [['AWB', 'AWB'], ['PPWK', 'PPWK'], ['HP', 'HP'], ['UNDELS', 'Undels (Spark à ouvrir + DOM)'], ['SECURITY', 'LSR'], ['ENTREPRISES', 'Entreprises + Carte'], ['DEBRIEF', 'Debrief'], ['ABSENCES', 'Absences'], ['PARTENAIRE', 'Partenaire (Suivi + lecture)'], ['PR', 'PR'], ['DOCUMENTS', 'Bibliothèque'], ['PARAMETRES', 'Paramètres']];
+  const MU = [['AWB', 'AWB'], ['PPWK', 'PPWK'], ['HP', 'HP'], ['UNDELS', 'Undels (Spark à ouvrir + DOM)'], ['SECURITY', 'LSR'], ['ENTREPRISES', 'Entreprises + Carte'], ['DEBRIEF', 'Debrief'], ['ABSENCES', 'Absences'], ['GRID', 'GRID'], ['PARTENAIRE', 'Partenaire (Suivi + lecture)'], ['PR', 'PR'], ['DOCUMENTS', 'Bibliothèque'], ['PARAMETRES', 'Paramètres']];
   const CC = {CLASSIQUES: '#3a8cff', CCTV: '#ee4650', PPWK: '#a66a3e', UNDELS: '#22b070'};
-  const seg = (u, m) => { const cur = u.rights[m] || ''; if (m === 'PARTENAIRE') return `<label class="chk"><input type="checkbox" data-pt="${esc(u.email)}"${cur ? ' checked' : ''}>Partenaire</label>`; const  opts = m === 'PARTENAIRE' ? [['', 'Non'], ['lecture', 'Oui']] : m === 'PARAMETRES' ? [['', 'Aucun'], ['admin', 'Admin']] : m === 'DOCUMENTS' ? [['', 'Standard'], ['admin', 'Admin']] : (m === 'ABSENCES' || m === 'PR') ? [['', 'Aucun'], ['lecture', 'Lecture'], ['admin', 'Admin']] : [['', 'Aucun'], ['lecture', 'Lecture'], ['ecriture', 'Écriture'], ['admin', 'Admin']];
+  const seg = (u, m) => { const cur = u.rights[m] || ''; if (m === 'PARTENAIRE') return `<label class="chk"><input type="checkbox" data-pt="${esc(u.email)}"${cur ? ' checked' : ''}>Partenaire</label>`; const  opts = m === 'PARTENAIRE' ? [['', 'Non'], ['lecture', 'Oui']] : m === 'PARAMETRES' ? [['', 'Aucun'], ['admin', 'Admin']] : m === 'DOCUMENTS' ? [['', 'Standard'], ['admin', 'Admin']] : m === 'GRID' ? [['', 'Non'], ['ecriture', 'Oui']] : (m === 'ABSENCES' || m === 'PR') ? [['', 'Aucun'], ['lecture', 'Lecture'], ['admin', 'Admin']] : [['', 'Aucun'], ['lecture', 'Lecture'], ['ecriture', 'Écriture'], ['admin', 'Admin']];
     return `<div class="useg" data-u="${esc(u.email)}" data-m="${m}">${opts.map(([v, l]) => `<button type="button" data-lv="${v}" class="${v === cur ? 'on ' + (v || 'none') : ''}">${l}</button>`).join('')}</div>`; };
   const ini = u => (((u.prenom || '')[0] || '') + ((u.nom || '')[0] || '')).toUpperCase() || (u.email || '?')[0].toUpperCase();
   const full = u => ((u.prenom || '') + ' ' + (u.nom || '')).trim() || u.email;
@@ -8344,6 +8346,7 @@ async function renderUsers(el){
     ['ABSENCES', 'Abs.', ['', 'lecture', 'admin'], 'Absences. L : voir · A : gérer'],
     ['PR', 'PR', ['', 'lecture', 'admin'], 'Points relais. L : voir · A : importer et modifier'],
     ['DOCUMENTS', 'Biblio', ['', 'admin'], 'Bibliothèque. Vide : utilisation normale · A : gère tous les documents'],
+    ['GRID', 'GRID', ['', 'ecriture'], 'Page GRID : voir, ajouter et modifier les GRID, recevoir les alertes des siens'],
     ['AIDE', 'Aide', ['', 'ecriture'], 'Aide : peut modifier les textes d’aide des pages']];
   const LEVEL = {lecture: 1, ecriture: 2, admin: 3};
   const LVL = {'': '', lecture: 'L', ecriture: 'É', admin: 'A'}, LCL = {'': 'n', lecture: 'l', ecriture: 'e', admin: 'a'};
@@ -9365,6 +9368,7 @@ async function mobLoad(force) {
 
 // ---------- v2 : outils
 Object.assign(MOB_IC, {
+  grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/>',
   shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
@@ -9399,14 +9403,14 @@ function mobNavB(v) {
 }
 function mobNav() {
   const it = [['home', 'Accueil', 'home']].concat(window.tdlMob ? [['mytodo', 'Todo', 'mytodo']] : [], mobMods().length ? [['todo', 'Dossiers', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], svOk() ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
-  const on = ({mod: 'more', carte: 'more', lib: 'more', ent: 'more', pr: 'more', gen: 'more', photos: 'more'})[MOB.view] || MOB.view;
+  const on = ({grid: 'more', mod: 'more', carte: 'more', lib: 'more', ent: 'more', pr: 'more', gen: 'more', photos: 'more'})[MOB.view] || MOB.view;
   return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '"><span class="mnw">' + mi(x[2], 34) + mobNavB(x[0]) + '</span>' + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
 function mobRender() {
   if (!MOB.on) return; const e = mobEl(), v = MOB.view; let h = '', nav = false;
   if (v === 'carte' && e.dataset.v === 'carte' && e.querySelector('.mmap > *')) return;
   if (v === 'home') h = mobHome(); else if (v === 'todo' || v === 'ppwk') { h = mobList(v); nav = true; }
-  else if (v === 'mytodo' && window.tdlMob) { h = window.tdlMob(); nav = true; } else if (v === 'notifs') { h = mobNotifs(); } else if (v === 'more') { h = mobMore(); }
+  else if (v === 'mytodo' && window.tdlMob) { h = window.tdlMob(); nav = true; } else if (v === 'grid' && window.grdMob) { h = window.grdMob(); nav = true; } else if (v === 'notifs') { h = mobNotifs(); } else if (v === 'more') { h = mobMore(); }
   else if (v === 'detail') h = mobDetail(); else if (v === 'scan') h = mobScan(); else if (v === 'live') h = mobLive(); else if (v === 'speed') h = mobSpeed();
   else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'photos') h = mobPhotos(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
   const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
@@ -9539,6 +9543,7 @@ function mobMore() {
   const L = [
     rt.CCTV ? T('tile', 'cctv', 'CCTV', 'cam', '#06b6d4') : '', cctvDem() ? T('cctvnew', '', 'Demande de CCTV', 'plus', '#0891b2') : '',
     rt.SECURITY ? T('tile', 'scms', 'SCMS', 'shield', '#ef4444') : '', T('tile', 'carte', 'Carte', 'map', '#22c55e'),
+    rt.GRID && !rt.PARTENAIRE && window.grdMob ? T('tile', 'grid', 'GRID', 'grid', '#14aaa0') : '',
     rt.LIBRARY ? T('tile', 'lib', 'Bibliothèque', 'book', '#6366f1') : '', rt.ENTREPRISES ? T('tile', 'ent', 'Entreprises', 'building', '#ec4899') : '',
     rt.PR ? T('tile', 'pr', 'Points relais', 'pin', '#f97316') : '',
     T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'),
@@ -9994,7 +9999,7 @@ function mobClick(e) {
   else if (a === 'logo') mobLogoGo();
   else if (a === 'cctvnew') { mobSheetClose(); cur = 'CCTV'; rows = cache.CCTV || []; openDetail(null, true); }
   else if (a === 'creds') document.getElementById('bQR').click();
-  else if (a === 'tile') { if (d.k === 'cctv') mobOpenMod('CCTV'); else if (d.k === 'scms') mobOpenMod('SECURITY'); else mobOpenSpecial(d.k); }
+  else if (a === 'tile') { if (d.k === 'cctv') mobOpenMod('CCTV'); else if (d.k === 'scms') mobOpenMod('SECURITY'); else if (d.k === 'grid') mobGo('grid'); else mobOpenSpecial(d.k); }
   else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
   else if (a === 'card') { mobCamStop(); mobOpenDet(d.m, d.id); }
   else if (a === 'rowstep') mobStepSheet(d.m, d.id)
@@ -11288,7 +11293,7 @@ function libSave(){
         const M = MODS[cur];
         // v4.379 : toutes les pages ont leur nom (avant : seulement celles de MODS, donc rien pour Todo List, Suivi Spark, Debrief, Outils…)
         const tb = cur === 'OUTILS' && document.querySelector('#main .pgtab.on');
-        const page = ({_home: 'Accueil', MYTODO: 'Todo List', ADMIN: 'Administration', ROADMAP: 'RoadMap', LIBRARY: 'Bibliothèque'})[cur] || (tb && tb.textContent.trim()) || (M || PGS[cur] || {}).label || '';
+        const page = ({_home: 'Accueil', MYTODO: 'Todo List', GRID: 'GRID', ADMIN: 'Administration', ROADMAP: 'RoadMap', LIBRARY: 'Bibliothèque'})[cur] || (tb && tb.textContent.trim()) || (M || PGS[cur] || {}).label || '';
         let sub = '';
         if ($('#mSet').classList.contains('on')) sub = 'Paramètres'; else if ($('#mAdm').classList.contains('on')) sub = 'Administration';
         else if ($('#mLib').classList.contains('on')) sub = (($('#sLib h3') || {}).textContent || '').trim();
@@ -12426,5 +12431,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 })();
 </script>
 <script src="todolist.js?v=10"></script>
+<script src="grid.js?v=1"></script>
 </body>
 </html>
