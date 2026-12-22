@@ -35,7 +35,7 @@
 html:root:root:root:root button.hpsp{display:flex!important;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;width:auto!important;height:auto!important;min-height:32px!important;margin:6px 0 2px!important;padding:5px 12px!important;border:0!important;border-radius:10px!important;background:#2fb36b!important;color:#fff!important;font:600 13.5px/1.2 var(--body)!important;box-shadow:none!important;cursor:pointer}
 html:root:root:root:root button.hpsp svg{width:17px!important;height:17px!important;margin:0!important;flex:none;color:#fff!important}
 html:root:root:root:root button.hpsp:hover{filter:brightness(1.08)}
-html:root:root .card.st-wait:has(button.hpsp){opacity:1!important;filter:none!important}
+html:root:root .card.hpc.st-wait{opacity:1!important;filter:none!important}   /* v4.403 : les HP ne sont jamais grisés */
 html:root:root:root:root button.hpsp.hpspd{align-self:flex-start;min-height:38px!important;margin:10px 0 4px!important;padding:8px 16px!important}
 html:root:root:root:root .mc.mcsp{flex-wrap:wrap!important;max-height:none!important}
 html:root:root:root:root .mc button.hpsp.hpspm{flex:0 0 calc(100% - 20px);min-height:40px!important;margin:0 10px 8px!important;font-size:15px!important}
@@ -4198,7 +4198,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.402</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.403</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -6456,7 +6456,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
-  return `<div class="card st-${kind}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? rcatH(r, cl, clh(r, cl)) : ''}${head}${cl ? `<div class="rstp">${clh(r, cl)}</div>` : ''}${wk}${hpl}${cur === 'HP' && !showArch && !tmp && hpSpOk(r) ? hpSpBtn(r) : ''}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${cur === 'HP' ? ' hpc' : ''}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? rcatH(r, cl, clh(r, cl)) : ''}${head}${cl ? `<div class="rstp">${clh(r, cl)}</div>` : ''}${wk}${hpl}${cur === 'HP' && !showArch && !tmp && hpSpOk(r) ? hpSpBtn(r) : ''}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -7158,7 +7158,7 @@ function renderDet(){
     const tg = e.target.closest('[data-tg]'); if (tg && !tg.disabled) { const k = tg.dataset.tg; const nv = k === 'visibilite' ? (r.visibilite === 'prive' ? 'agence' : 'prive') : !(r[k] === true);
       const Q = k === 'urgent' ? (nv ? ['Marquer comme urgent ?', 'Les autres utilisateurs seront prévenus.', 'Marquer urgent'] : ["Retirer l'urgence ?", "Cet élément ne sera plus marqué comme urgent.", "Retirer l'urgence"])
         : k === 'wrong_ok' ? (nv ? ['Passer en Wrong OK ?', 'Cet élément sera marqué Wrong OK.', 'Confirmer'] : ['Retirer le Wrong OK ?', 'Cet élément ne sera plus marqué Wrong OK.', 'Confirmer'])
-        : k === 'paye' ? (nv ? ['Marquer comme payé ?', 'La date du jour est enregistrée et le dossier passe à « Terminé ».', 'Payé'] : ['Retirer le paiement ?', 'La date de paiement sera effacée.', 'Retirer'])
+        : k === 'paye' ? (nv ? ['Marquer comme payé ?', 'La date du jour est enregistrée et le dossier passe à « Payé - Mettre en livraison ».', 'Payé'] : ['Retirer le paiement ?', 'La date de paiement sera effacée.', 'Retirer'])
         : (nv === 'prive' ? ['Passer en privé ?', 'Seul toi pourras voir cet élément.', 'Passer en privé'] : ["Partager avec l'agence ?", "Tous les utilisateurs de l'agence verront cet élément.", 'Partager']);
       ask(Q[0], Q[1], Q[2]).then(ok => { if (!ok) return; saveLocal(r, k === 'paye' ? {paye: nv, paye_le: nv ? todayISO() : ''} : {[k]: nv}); det.hl = null; renderDet(); }); return; }
     const sm = e.target.closest('[data-a="stepmenu"]'); if (sm) return showStepMenu(sm, r);
@@ -7190,10 +7190,10 @@ async function delRec(r){
 function saveLocal(r, data, extra){
   const m = cur, k = key(), now = new Date().toISOString();
   if (r) { r = live(r); if (det && det.r && det.r.id === r.id) det.r = r; }
-  if (r) { if (H[r.id]) Object.keys(data).forEach(f => { if (String(r[f] ?? '') !== String(data[f] ?? '')) H[r.id].unshift({date_heure:now, utilisateur:ME.email, action:'modification', champ:f, ancienne_valeur:r[f] ?? '', nouvelle_valeur:data[f]}); }); const paid = m === 'HP' && data.paye === true && r.paye !== true; Object.assign(r, data, {modifie_le: now}); if (paid) Object.assign(r, {etape:'TERMINE', etape_par:ME.email, etape_le:now, paye_le: data.paye_le || todayISO()}); syncOn(r); }
+  if (r) { if (H[r.id]) Object.keys(data).forEach(f => { if (String(r[f] ?? '') !== String(data[f] ?? '')) H[r.id].unshift({date_heure:now, utilisateur:ME.email, action:'modification', champ:f, ancienne_valeur:r[f] ?? '', nouvelle_valeur:data[f]}); }); const paid = m === 'HP' && data.paye === true && r.paye !== true; Object.assign(r, data, {modifie_le: now}); if (paid) Object.assign(r, {paye_le: data.paye_le || todayISO()}, r.etape === 'EN_ATTENTE' ? {etape:'PAYE', etape_par:ME.email, etape_le:now} : {});   /* v4.403 : « Payé - Mettre en livraison », comme le serveur */ syncOn(r); }
   else {
     const row = Object.assign({id:'tmp_' + Date.now(), cree_par:ME.email, cree_le:now, etape:(stepsOf(m, data).find(x => x.defaut === true) || stepsOf(m, data).find(x => x.code === 'A_FAIRE') || stepsOf(m, data)[0] || {}).code || '', etape_par:ME.email, etape_le:now, archive:false, _tmp:true}, data, extra && extra.files ? {fichiers: extra.files.map(f => ({id:'tmp', nom:f.name, taille:f.size}))} : {}, extra && extra.photos && extra.photos[0] ? {thumb: extra.photos[0].thumb} : {});
-    if (m === 'HP' && row.paye === true) row.etape = 'TERMINE';
+    if (m === 'HP' && row.paye === true) row.etape = 'PAYE';
     rows.unshift(row); cache[k] = rows;
   }
   drawCards();
