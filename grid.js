@@ -102,11 +102,13 @@
     return (r > 0 ? bouton(g, 'prev', 'gbret', RETOUR, 'Revenir à « ' + ETATS[r - 1][1] + ' »') : '') +
       (r === 0 ? bouton(g, 'next', 'gbgo', PLAY, 'Démarrer') : r === 1 ? bouton(g, 'next', 'gbok', IC.check, 'Terminer') : bouton(g, 'arch', 'gbarc', IC.archive, 'Archiver'));
   }
+  // v4.400 : sur téléphone, photo et scan directement depuis la carte
+  const rapide = g => !(typeof MOB !== 'undefined' && MOB.on) || !canW() || g.archive ? '' : '<div class="grdqa"><button type="button" data-gr="qphoto">' + IC.camera + 'Photo</button><button type="button" data-gr="qscan">' + IC.scan + 'Scanner</button></div>';
   const carte = g => '<div class="grdc" data-id="' + esc(g.id) + '" data-st="' + g.etat + '">' + compte(g) +
     '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + jfr(g.debut) + ' → ' + jfr(g.fin) + '</span></div>' +
     (g.demande ? '<p title="' + esc(g.demande) + '">' + esc(g.demande) + '</p>' : '') +
     (g.b.length || g.p.length ? '<div class="grdcx">' + (g.p.length ? '<div class="gph">' + phCell(g, 4) + '</div>' : '') + (g.b.length ? '<div class="gwb">' + wbCell(g, 4) + '</div>' : '') + '</div>' : '') + '</div>' +
-    '<div class="grdcs">' + etapes(g) + '<div class="grdabs">' + actions(g) + '</div></div></div>';
+    '<div class="grdcs">' + etapes(g) + '<div class="grdabs">' + actions(g) + '</div></div>' + rapide(g) + '</div>';
 
   // ---------------------------------------------------------- Actions sur la liste
   async function setEtat(id, v) {
@@ -204,21 +206,25 @@
     const sc = $('#mScan'), msg = $('#scanMsg'), f = F; sc.classList.add('on', 'grdscan');
     msg.textContent = 'Place les codes-barres dans le cadre, l’un après l’autre.';
     let last = '', at = 0, n = 0;
+    const lu = txt => {
+      if (F !== f || !sc.classList.contains('on')) return;
+      const c = wbOf(scanFix(String(txt).toUpperCase())), now = Date.now();
+      if (!c) return;
+      if (c === last && now - at < 3000) { at = now; return; }
+      last = c; at = now;
+      const r = wbAdd(c); drawWb();
+      if (r.n) { n++; msg.textContent = n + (n > 1 ? ' ajoutés' : ' ajouté') + ' · dernier : ' + c; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }
+      else msg.textContent = r.max ? 'Maximum ' + MAXB + ' bordereaux' : r.dup ? 'Déjà dans la liste : ' + c : 'Code ignoré (trop court) : ' + c;
+    };
+    // v4.400 : sur téléphone, le même lecteur que Live Scan (image haute définition, bien meilleur sur iPhone)
+    if (typeof MOB !== 'undefined' && MOB.on && typeof mobCamStart === 'function') { MOB.last = ''; camTel = true; return mobCamStart(lu, document.getElementById('vid')); }
     try {
       reader = new ZXing.BrowserMultiFormatReader();
-      await reader.decodeFromConstraints({video: {facingMode: 'environment'}}, 'vid', res => {
-        if (!res || F !== f) return;
-        const c = wbOf(scanFix(String(res.getText()).toUpperCase())), now = Date.now();
-        if (!c) return;
-        if (c === last && now - at < 3000) { at = now; return; }
-        last = c; at = now;
-        const r = wbAdd(c); drawWb();
-        if (r.n) { n++; msg.textContent = n + (n > 1 ? ' ajoutés' : ' ajouté') + ' · dernier : ' + c; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }
-        else msg.textContent = r.max ? 'Maximum ' + MAXB + ' bordereaux' : r.dup ? 'Déjà dans la liste : ' + c : 'Code ignoré (trop court) : ' + c;
-      });
+      await reader.decodeFromConstraints({video: {facingMode: 'environment'}}, 'vid', res => { if (res) lu(res.getText()); });
     } catch (e) { msg.textContent = 'Caméra indisponible : ' + e.message; }
   }
-  { const sc = $('#mScan'); if (sc) new MutationObserver(() => { if (!sc.classList.contains('on') && sc.classList.contains('grdscan')) sc.classList.remove('grdscan'); }).observe(sc, {attributes: true, attributeFilter: ['class']}); }
+  let camTel = false;
+  { const sc = $('#mScan'); if (sc) new MutationObserver(() => { if (!sc.classList.contains('on') && sc.classList.contains('grdscan')) { sc.classList.remove('grdscan'); if (camTel) { camTel = false; mobCamStop(true); const v = document.getElementById('vid'); if (v) v.srcObject = null; } } }).observe(sc, {attributes: true, attributeFilter: ['class']}); }
   async function addPhotos(files) {
     const f = F; if (!f || !files.length) return; read();
     const room = MAXP - f.p.length - f.np.length;
@@ -314,23 +320,57 @@
     if (t === 'arch') return archiver(id, true);
     if (t === 'unarch') return archiver(id, false);
     if (t === 'ph') return showPh(b.dataset.ph);
+    if (t === 'qphoto' || t === 'qscan') { edit(id); if (!F) return; return t === 'qphoto' ? document.getElementById('grdFC').click() : scan(); }
     if (t === 'toggle') { S.arch = !S.arch; draw(); return load(S.arch); }
     if (id) edit(id);
   }
   window.grdBtn = () => ok() ? '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.GRID + '</span><span><b>GRID</b></span></button>' : '';
   window.grdOpen = () => {
     S.arch = false;
-    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><button type="button" class="s" id="grdArch" data-gr="toggle"></button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody"></div></div>';
+    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><button type="button" class="s" id="grdArch" data-gr="toggle"></button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody" class="pgbody"></div></div>';
     const pg = $('#main .pg');
     pg.addEventListener('click', onClick);
     draw(); load(false);
   };
   window.grdPreload = () => { if (!ok()) return; copie(0); return load(false); };
   window.grdRefresh = () => { if (ok() && cur === PAGE) load(S.arch); };
-  // Ouverture depuis une notification
+  // ---------------------------------------------------------- Recherche générale (v4.400)
+  let archLues = false;
+  window.grdHits = q => {
+    if (!ok() || !q || q.length < 2) return [];
+    copie(0); copie(1);
+    if (!archLues) {   // première recherche : les archives sont lues une fois, puis la recherche est relancée
+      archLues = true;
+      Promise.all([load(false), load(true)]).then(() => { const i = document.getElementById('sq'); if (i && i.value.trim().length >= 2) i.dispatchEvent(new Event('input', {bubbles: true})); });
+    }
+    const f = v => typeof wFold === 'function' ? wFold(v) : String(v || '').toLowerCase(), m = f(q), wb = q.toUpperCase().replace(/[^A-Z0-9.]/g, ''), out = [];
+    [0, 1].forEach(a => S.data[a] && S.data[a].items.forEach(g => {
+      const ref = 'GRID ' + g.numero;
+      let sn = null;
+      const b = wb.length >= 3 && g.b.find(n => n.includes(wb)), c = g.p.find(p => f(p.c).includes(m));
+      if (!f(ref + ' ' + g.numero).includes(m)) {
+        if (b) sn = {l: 'Bordereau', t: b};
+        else if (f(g.demande).includes(m)) sn = {l: 'Demande', t: g.demande};
+        else if (c) sn = {l: 'Photo', t: c.c};
+        else return;
+      }
+      if (!out.some(x => x.id === g.id)) out.push({kind: 'grid', module: PAGE, id: g.id, title: ref, sub: String(g.demande || '').split('\n')[0].slice(0, 90), archive: !!g.archive, snip: sn});
+    }));
+    return out.slice(0, 20);
+  };
+  // Téléphone (Live Scan) : les GRID qui contiennent le bordereau lu
+  window.grdLive = async q => {
+    if (!ok()) return '';
+    copie(0); copie(1);
+    if (!archLues) { archLues = true; await Promise.all([load(false), load(true)]); }
+    return window.grdHits(q).map(x => '<button type="button" class="mli" data-a="gridgo" data-id="' + esc(x.id) + '"><b>' + esc(x.title) + '</b><span>' + esc((x.archive ? 'Archivé · ' : '') + (x.sub || '')) + '</span></button>').join('');
+  };
+  // Ouverture depuis une notification ou la recherche
   window.grdGo = async id => {
     if (!ok()) return;
     if (typeof MOB !== 'undefined' && MOB.on) mobGo('grid'); else openMod(PAGE);
+    copie(0); copie(1);
+    if (find(id)) return edit(id);
     await load(false);
     if (!find(id)) await load(true);
     if (find(id)) edit(id);
@@ -398,6 +438,7 @@
     '.grdvide b{font:700 17px var(--disp);color:var(--ink)}.grdvide p{margin:0;color:var(--mut)}',
     '#mGrd{z-index:40}#mGrd .sheet{max-width:640px;width:94vw;overflow-y:auto;max-height:100%}#mGrd .tt{display:flex;align-items:center;justify-content:space-between;gap:10px}#mGrd .tt h3{flex:1;margin:0;overflow-wrap:anywhere}#mGrd .tt h3 svg{width:20px;height:20px;vertical-align:-3px;margin-right:8px}',
     '#mScan.grdscan{z-index:60}',
+    'html[data-mob="1"] #mGrd .grdf{position:sticky;bottom:0;z-index:3;margin-top:12px;padding:10px 0 6px;background:var(--pan,var(--panel,#fff));box-shadow:0 34px 0 var(--pan,var(--panel,#fff))}',
     '.grdm{display:flex;flex-direction:column;gap:8px}',
     '.grdm label{margin:8px 0 0;color:var(--mut);font-size:var(--fs);display:block}',
     '.grdm input,.grdm textarea{width:100%;box-sizing:border-box;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:9px 11px;font:inherit}.grdm textarea{resize:vertical}',
@@ -418,6 +459,9 @@
     '.grdf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px}.grdf>span{flex:1}',
     R + '.grdf .grdsup{color:#E5484D!important}',
     '.grdmob .grdc{margin:0 0 10px;padding:12px;gap:10px 12px}.grdmob .grdc:hover{transform:none}.grdmob .grdcd{width:78px;min-height:64px}.grdmob .grdcm{flex-basis:160px}',
+    '.grdqa{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}',
+    R + '.grdqa button{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:46px;margin:0;padding:8px;border-radius:12px;border:1px solid var(--line)!important;background:rgba(128,138,158,.1)!important;color:var(--ink)!important;font:600 15px var(--disp);box-shadow:none!important;cursor:pointer}',
+    R + '.grdqa button svg{width:22px;height:22px;margin:0}',
     '.grdmob .grdcs{width:100%;gap:8px}.grdmob .grdstep li{width:58px}.grdmob .grdstep li+li::before{width:34px}.grdmob .gph{white-space:normal}',
     '@media(max-width:600px){.grdwbi{grid-template-columns:1fr 1fr}.grdwbi input{grid-column:1/-1}}'
   ].join('\n');
