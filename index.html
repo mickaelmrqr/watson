@@ -4110,6 +4110,37 @@ html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .ltagsw{border-radius:22px!i
 html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main#main .pg>.lbar .s.nvb{height:40px!important;padding:0 17px!important;font:600 15px/1 var(--body)!important}
 }
 /* ===== fin v4.388 (retouches v4.389) ===== */
+/* ===== v4.390 : Verrière, recherche écrite directement dans le bandeau (#sBox) ; #sq et #sug y sont déplacés par sDock() ===== */
+#sBox{display:none}
+@media screen{
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #bSearch{display:none!important}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header:has(#sBox.on){z-index:18}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) .mpm{isolation:isolate}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sBox{order:1;position:relative;flex:999 1 280px;min-width:120px;height:42px;display:flex;align-items:center;gap:10px;padding:0 6px 0 16px;border-radius:22px;background:#fff;color:var(--mut);cursor:text}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sBox:focus-within{box-shadow:0 0 0 2px var(--lk)}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sBox>svg{flex:none;width:19px;height:19px}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sBox #sq{flex:1;min-width:0;width:40px;height:42px!important;margin:0;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;font:400 15.5px/1 var(--body)!important;text-overflow:ellipsis}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sBox #sq::placeholder{color:var(--mut);opacity:1}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sClr{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sClr:hover{background:var(--chip);color:var(--ink)}html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sClr svg{width:16px;height:16px}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sq:placeholder-shown~#sClr{display:none}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sBox #sug{position:absolute;left:0;top:calc(100% + 13px);right:auto;display:none;box-sizing:border-box;width:max(100%,min(780px,calc(100vw - 290px)));max-height:min(620px,calc(100vh - 110px));margin:0;padding:8px;overflow:auto;border:1px solid var(--sb)!important;border-radius:24px!important;background:#fff!important;box-shadow:0 34px 70px -22px rgba(var(--sh),.65)!important;color:var(--ink);cursor:default}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sBox.on:not(.vide) #sug{display:block}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sug button[data-i]{border-radius:15px!important}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sug button[data-i]:hover,html:not(#z#z#z)[data-vx]:not([data-mob="1"]) header #sug button[data-i].hl{background:var(--chip)!important}
+}
+/* ===== v4.390 : Todo List (PC, affichage en cases) : récurrence à droite, sous les icônes, pour gagner une ligne ===== */
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli{display:grid!important;grid-template-columns:minmax(0,1fr) max-content;grid-auto-rows:max-content;column-gap:8px;align-content:start;padding-right:8px!important}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli::before{font-size:10.2px!important;letter-spacing:0!important}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>b{grid-column:1;grid-row:1}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdlx{grid-column:1;grid-row:2}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdle{grid-column:1/-1;grid-row:3}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli:not(:has(>.tdlx))>.tdle{grid-column:1;grid-row:2}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.rmo{position:static!important;grid-column:2;grid-row:1/span 2;align-self:start;justify-self:end;margin:0!important;max-height:none!important}
+html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdlr{grid-column:2;grid-row:1/span 2;align-self:start;justify-self:end;max-width:100px;margin:25px 4px 0 0!important;text-align:right;line-height:1.25;text-wrap:balance}
+#main .tdlg .rmc{container:tdc/inline-size}
+@container tdc (min-width:425px){html:not(#z#z):not([data-mob="1"]):not([data-vw="table"]) #main .tdlg .tdli>.tdlr{max-width:200px}}
+/* ===== fin v4.390 ===== */
 </style>
 </head>
 <body>
@@ -4126,7 +4157,7 @@ html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main#main .pg>.lbar .s.nvb{height
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.389</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.390</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4669,6 +4700,7 @@ function applyDisplay(){
   document.documentElement.dataset.navpos = navPosV(); document.documentElement.dataset.menu = 'v';
   $('meta[name=theme-color]').content = ({ardoise: t === 'light' ? '#F2F4F8' : '#15181F', sobre: t === 'light' ? '#FFFFFF' : '#0F1012', mono: t === 'light' ? '#FFFFFF' : '#111214', aurore: t === 'light' ? '#FFCC00' : '#0E0A09', verre: ({bleu: '#4A9BDF', orange: '#F58A5B', gris: '#CAD0D7'})[vxC()]})[sty];
   if (vx0 !== (document.documentElement.dataset.vx || '') && window.svRedraw) svRedraw();
+  try { sDock(); } catch (e) {}
   try { localStorage.setItem('wtheme', t); localStorage.setItem('wzoom', z); } catch (e) {}
 }
 // ------------------------------------------------------------ v4.372 : affichage « Tableau » (réservé à l'administrateur)
@@ -6356,7 +6388,7 @@ const ANU = {l: [], t: 0};
 async function anuLoad(){
   if (ME.rights.PARTENAIRE || Date.now() - ANU.t < 60000) return;
   ANU.t = Date.now();
-  const done = () => { if ($('#mSearch').classList.contains('on') && sQ.length >= 2) drawSug(sItems.filter(x => x.kind !== 'user')); };
+  const done = () => { if (sOn() && sQ.length >= 2) drawSug(sItems.filter(x => x.kind !== 'user')); };
   try { ANU.l = await api('annuaire'); done(); } catch (e) { ANU.t = 0; }
   if (ME.rights.ABSENCES) try { ABS.rows = await absLoad(); ABS.t = Date.now(); done(); } catch (e) {}
 }
@@ -6388,7 +6420,7 @@ async function livLoad(){
   if (!LIVR.v) { const c = LC.get('livreurs'); if (c && c.d && c.d.routes) LIVR.v = c.d; }
   if (Date.now() - LIVR.t < 300000) return;
   LIVR.t = Date.now();
-  try { const v = await api('livreurs'); if (v && v.routes) { LIVR.v = v; LC.put('livreurs', '', v); if ($('#mSearch').classList.contains('on') && sQ.length >= 2) drawSug(sItems); } } catch (e) { LIVR.t = 0; }
+  try { const v = await api('livreurs'); if (v && v.routes) { LIVR.v = v; LC.put('livreurs', '', v); if (sOn() && sQ.length >= 2) drawSug(sItems); } } catch (e) { LIVR.t = 0; }
 }
 function livHits(q){
   const v = LIVR.v; if (!v || !v.routes || !q || q.length < 2) return [];
@@ -6417,12 +6449,35 @@ function pickUser(it){
 }
 let sBusy = false;
 function svSearchLoad(){
-  const done = () => { if (!$('#mSearch').classList.contains('on') || sQ.length < 2) return; const have = new Set(sItems.map(x => x.module + x.id)), add = localHits(sQ).filter(x => (x.module === 'SUIVI' || x.module === 'ACTIONS') && !have.has(x.module + x.id)); if (add.length) drawSug(sItems.filter(x => x.kind !== 'user' && x.kind !== 'driver').concat(add), sBusy); };
+  const done = () => { if (!sOn() || sQ.length < 2) return; const have = new Set(sItems.map(x => x.module + x.id)), add = localHits(sQ).filter(x => (x.module === 'SUIVI' || x.module === 'ACTIONS') && !have.has(x.module + x.id)); if (add.length) drawSug(sItems.filter(x => x.kind !== 'user' && x.kind !== 'driver').concat(add), sBusy); };
   try { if (window.svSearch) window.svSearch.load().then(ok => { if (ok) done(); }, () => {}); } catch (e) {}
   try { if (actOk()) actLoad().then(done, () => {}); } catch (e) {}
 }
-function openSearch(){ SXRO = {}; SXROP = {}; anuLoad(); livLoad(); svSearchLoad(); if (ME.rights.PR) prLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
-function closeSearch(){ $('#mSearch').classList.remove('on'); }
+// v4.390 : en Verrière, le champ et ses résultats sont rangés dans le bandeau (on écrit directement dedans) ; ailleurs, dans la fenêtre
+const sIn = () => !!$('#sBox') && $('#sBox').contains($('#sq')), sOn = () => $('#mSearch').classList.contains('on') || (!!$('#sBox') && $('#sBox').classList.contains('on'));
+function sLoad(){ SXRO = {}; SXROP = {}; anuLoad(); livLoad(); svSearchLoad(); if (ME.rights.PR) prLoad(); }
+function sDock(fen){   // fen : garder la fenêtre (une autre fenêtre est déjà ouverte)
+  const q = $('#sq'), g = $('#sug'), sh = $('#mSearch .sheet'); let b = $('#sBox'); if (!q || !g || !sh) return;
+  const on = !fen && !!document.documentElement.dataset.vx;
+  if (on === sIn()) return;
+  if (!on) { b.classList.remove('on'); sh.append(q, g); q.placeholder = 'Rechercher un nom, une route, un bordereau, un PID…'; return; }
+  if (!b) {
+    b = document.createElement('div'); b.id = 'sBox'; b.setAttribute('role', 'search'); b.innerHTML = IC.search + '<button type="button" id="sClr" title="Effacer la recherche" aria-label="Effacer la recherche">' + IC.close + '</button>';
+    $('#bSearch').after(b);
+    b.addEventListener('mousedown', e => { if (e.target.closest('#sug,#sClr')) return; if (e.target.id !== 'sq') { e.preventDefault(); $('#sq').focus(); } sShow(); });
+    b.addEventListener('focusin', e => { if (e.target.id === 'sq') sShow(); });
+    $('#sClr').onclick = () => { const x = $('#sq'); x.value = ''; x.dispatchEvent(new Event('input', {bubbles: true})); x.focus(); };
+    document.addEventListener('mousedown', e => { if (sIn() && !e.target.closest('#sBox')) b.classList.remove('on'); });
+    document.addEventListener('focusin', e => { if (sIn() && !e.target.closest('#sBox')) b.classList.remove('on'); });
+  }
+  $('#mSearch').classList.remove('on'); $('#sClr').before(q); b.append(g); q.placeholder = 'Rechercher un dossier, un bordereau, un client…'; q.value = ''; sQ = ''; b.classList.remove('on');
+}
+function sShow(){   // ouvre le panneau sous la barre ; la dernière recherche est reprise si le champ n'est pas vide
+  const b = $('#sBox'), v = $('#sq').value.trim(); if (!ME || b.classList.contains('on')) return;
+  b.classList.add('on'); sLoad(); if (v.length < 2) drawSug([], false, true); else $('#sq').dispatchEvent(new Event('input', {bubbles: true}));
+}
+function openSearch(){ sDock(!!document.querySelector('.modal.on')); if (sIn()) { $('#sq').focus(); $('#sq').select(); sShow(); return; } sLoad(); $('#mSearch').classList.add('on'); $('#sq').value = ''; drawSug([], false, true); setTimeout(() => $('#sq').focus(), 60); }
+function closeSearch(){ if (sIn()) { $('#sBox').classList.remove('on'); $('#sq').value = ''; sQ = ''; sSeq++; clearTimeout(sTimer); sBusy = false; $('#sq').blur(); return; } $('#mSearch').classList.remove('on'); sDock(); }
 function initSearch(){
   const q = $('#sq'), box = $('#sug');
   q.oninput = () => {
@@ -6557,7 +6612,7 @@ function lockRow(x, i){
   return `<button data-i="${i}" class="sulk" data-tip="Dossier privé : petite fiche en lecture"><span class="si">${IC[x.module] || IC.lock}</span><span class="st"><b>${esc(x.nom || x.title || '—')}</b><small>${esc([wbLabel(x), x.wb || x.sub, x.etape ? stLabel(x.etape, x.module) : '', x.archive ? 'archivé' : ''].filter(Boolean).join(' · '))}</small></span><span class="lkw">${x.pe ? upic(x.pe, 22) : ''}${esc(x.par || '')}<span class="lkm">${IC.lock}Privé</span></span></button>`;
 }
 function drawSug0(items, loading, hint){
-  sItems = items; sHl = -1; const box = $('#sug');
+  sItems = items; sHl = -1; const box = $('#sug'); if (sIn()) $('#sBox').classList.toggle('vide', !!hint);   // v4.390 : pas de panneau tant qu'il n'y a pas 2 lettres
   box.innerHTML = items.length ? items.map((x, i) => x.kind === 'user' ? userRow(x, i) : x.kind === 'driver' ? drvRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${x.module === 'SUIVI' ? 'Suivi Spark' : x.module === 'ACTIONS' ? 'Action' : (MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? skx('sug', 2) : '')
     : `<div class="none">${hint ? 'Écris au moins 2 lettres : nom, bordereau, PID, remarque…' : loading ? skx('sug', 3) : 'Aucun résultat'}</div>`;
 }
@@ -6752,7 +6807,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') {
   if ($('#mContact').classList.contains('on')) return $('#mContact').classList.remove('on');
   if ($('#mRem').classList.contains('on')) return closeRem();
   if (bandR) return closePop();
-  if ($('#mSearch').classList.contains('on')) return closeSearch();
+  if (sOn()) return closeSearch();
   if ($('#mDrawer').classList.contains('on')) return closeDrawer();
   if ($('#mScan').classList.contains('on')) stopScan(); else if ($('#mQR').classList.contains('on')) closeQR(); else if (det && !det.editing) closeDet(); } });
 
