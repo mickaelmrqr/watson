@@ -42,6 +42,20 @@
   const tri = l => l.slice().sort((a, b) => (a.etat === 'termine' ? 1 : 0) - (b.etat === 'termine' ? 1 : 0) || String(a.fin || '9').localeCompare(String(b.fin || '9')) || String(a.numero).localeCompare(String(b.numero), 'fr', {numeric: true}));
 
   // ---------------------------------------------------------- Lecture
+  // v4.399 : comme les autres pages, la dernière copie gardée sur l'appareil s'affiche tout de suite, puis la liste est mise à jour
+  function copie(a) {
+    if (S.data[a]) return;
+    try {
+      const r = window.lcPeek && window.lcPeek('grid_list', {arch: !!a});
+      if (r && Array.isArray(r.items)) { Object.assign(S.files, r.files || {}); S.data[a] = r; }
+    } catch (e) {}
+  }
+  function garde(a) {
+    const d = S.data[a]; if (!d) return;
+    const files = {};
+    d.items.forEach(g => (g.p || []).forEach(p => { if (S.files[p.i]) files[p.i] = S.files[p.i]; }));
+    try { LC.put('grid_list|' + skey({arch: !!a}), '', Object.assign({}, d, {files})); } catch (e) {}
+  }
   const busyL = [null, null];
   function load(arch) {   // une seule lecture à la fois par liste
     const a = arch ? 1 : 0;
@@ -52,7 +66,7 @@
     try {
       const r = await api('grid_list', {arch: !!arch});
       Object.assign(S.files, r.files || {});
-      S.data[a] = r; S.err = '';
+      S.data[a] = r; S.err = ''; garde(a);
     } catch (e) { if (seq === S.seq) S.err = e.message; }
     draw();
   }
@@ -65,6 +79,7 @@
   function draw() {
     if (typeof MOB !== 'undefined' && MOB.on) { if (MOB.view === 'grid') mobRender(); return; }
     const box = document.getElementById('grdBody'); if (!box || cur !== PAGE) return;
+    copie(S.arch ? 1 : 0);
     const d = L(), b = document.getElementById('grdArch');
     if (b) b.innerHTML = S.arch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives' + (S.data[0] && S.data[0].archives ? ' <b>' + S.data[0].archives + '</b>' : '');
     if (!d) { box.innerHTML = attente(); return; }
@@ -99,18 +114,21 @@
     const avant = g.etat; g.etat = v; S.busyE[id] = 1; draw();
     try { await api('grid_save', {id, etat: v}); toast('GRID ' + g.numero + ' : ' + ETATS.find(x => x[0] === v)[1]); }
     catch (e) { g.etat = avant; toast('Non enregistré : ' + e.message); }
-    delete S.busyE[id]; const h = find(id); if (h && h !== g) h.etat = g.etat; draw();
+    delete S.busyE[id]; const h = find(id); if (h && h !== g) h.etat = g.etat; garde(0); garde(1); draw();
   }
   const pas = (id, n) => { const g = find(id), v = g && ETATS[rang(g) + n]; if (v) setEtat(id, v[0]); };
   async function archiver(id, on) {
     const g = find(id); if (!g) return false;
     try { await wait(() => api('grid_archive', {id, archive: on})); } catch (e) { toast('Non enregistré : ' + e.message); return false; }
     toast(on ? 'GRID ' + g.numero + ' archivé' : 'GRID ' + g.numero + ' remis dans la liste');
-    const a = on ? 0 : 1, d = S.data[a];
-    if (d) { d.items = d.items.filter(x => x.id !== id); }
+    // la fiche passe d'une liste à l'autre tout de suite, sans attendre le serveur
+    const a = on ? 0 : 1; copie(1 - a);
+    const d = S.data[a], o = S.data[1 - a];
+    if (d) d.items = d.items.filter(x => x.id !== id);
+    g.archive = !!on;
+    if (o) o.items = o.items.filter(x => x.id !== id).concat(g);
     if (S.data[0]) S.data[0].archives = Math.max(0, (S.data[0].archives || 0) + (on ? 1 : -1));
-    S.data[1 - a] = null;
-    draw(); if (S.arch || !on) reload();
+    garde(0); garde(1); draw(); reload();
     return true;
   }
   async function showPh(id) {
@@ -307,6 +325,7 @@
     pg.addEventListener('click', onClick);
     draw(); load(false);
   };
+  window.grdPreload = () => { if (!ok()) return; copie(0); return load(false); };
   window.grdRefresh = () => { if (ok() && cur === PAGE) load(S.arch); };
   // Ouverture depuis une notification
   window.grdGo = async id => {
@@ -319,6 +338,7 @@
 
   // ---------------------------------------------------------- Téléphone : une carte par GRID
   window.grdMob = () => {
+    copie(S.arch ? 1 : 0);
     const d = L();
     if (!d && !S.err) load(S.arch);
     const l = d ? tri(d.items) : [];
