@@ -4216,7 +4216,7 @@ html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.406</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.407</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4970,7 +4970,7 @@ function alN(m, r){
   if (!r || m === 'DOCUMENTS') return 0;
   if (m === 'CCTV') return ME.rights.CCTV === 'admin' ? r.filter(x => x.etape === 'A_FAIRE').length : 0;
   if (m === 'DOM') return r.map(domAlert).filter(a => domLate(a) || domWarn(a)).length;
-  return r.filter(x => kindOfM(m, x) !== 'ok' && (isAwb(m) ? x.etape === 'A_FAIRE' : ((m === 'SPARK' || m === 'RTO') && x.etape === 'A_FAIRE') || (m === 'HP' && hpDu(x)))).length + (m === 'SECURITY' ? r.filter(scmsMissing).length : 0);
+  return r.filter(x => kindOfM(m, x) !== 'ok' && (isAwb(m) ? (x.etape === 'A_FAIRE' || x.etape === 'FAIRE_RTO' || x.etape === 'RTO_REMB') : ((m === 'SPARK' || m === 'RTO') && x.etape === 'A_FAIRE') || (m === 'HP' && hpDu(x)))).length + (m === 'SECURITY' ? r.filter(scmsMissing).length : 0);
 }
 function drawTiles(){
   document.querySelectorAll('.mod').forEach(b => {
@@ -5018,6 +5018,7 @@ function navBadges(){
         const w = document.createElement('div'); w.innerHTML = (m === 'SECURITY' ? lsrTile() : homeTile(m)) || '';
         w.querySelectorAll('.hls').forEach(s => { const t = s.querySelector('.hlt'), its = s.querySelectorAll('.hli[data-id]'); its.forEach(b => ids.add(String(b.dataset.id))); if (t) lines.push([s.classList.contains('u') ? 'u' : 'w', t.childNodes[0].textContent.trim() + ' · ' + its.length]); });
         if ((isAwb(m) || m === 'SPARK' || (m === 'CCTV' && ME.rights.CCTV === 'admin')) && !lines.some(l => /faire/i.test(l[1]))) { const a = (cache[m] || []).filter(x => x.etape === 'A_FAIRE'); if (a.length) { a.forEach(x => ids.add(String(x.id))); lines.push(['w', 'À faire · ' + a.length]); } }
+        if (m === 'AWB') [['RTO_REMB', 'u', 'Remb. Douanes à demander'], ['FAIRE_RTO', 'w', 'Faire un RTO']].forEach(([k, c, t]) => { const a = (cache.AWB || []).filter(x => x.etape === k); if (a.length) { a.forEach(x => ids.add(String(x.id))); lines.push([c, t + ' · ' + a.length]); } });
       }
     } catch (e) {}
     return {lines: lines, ids: ids, cnt: m === 'ENTREPRISES' ? entNR(cache.ENTREPRISES || []) : 0};
@@ -5663,6 +5664,8 @@ function ouvrePasse(v){
 function tdRank(m, r){
   if (r.archive === true || !TD_MODS.includes(m) || kindOfM(m, r) === 'ok') return 2;
   const af = r.etape === 'A_FAIRE';
+  if (m === 'AWB' && r.etape === 'RTO_REMB') return 0;
+  if (m === 'AWB' && r.etape === 'FAIRE_RTO') return 1;
   if (m === 'DOM') { const a = domAlert(r); return domLate(a) ? 0 : (af || domWarn(a)) ? 1 : 2; }
   if (m === 'HP') return hpDu(r) ? (dayDiff(r.j3) < 0 ? 0 : 1) : af ? 1 : 2;
   return af ? (ouvrePasse(r.etape_le || r.cree_le) ? 0 : 1) : 2;
@@ -6004,7 +6007,7 @@ function homeTile(m){
   const ref = x => m === 'SECURITY' ? (x.waybill || '') : (x.waybill || x.pid || '');
   const big = r.filter(x => kindOfM(m, x) !== 'ok').length, sub = 'en cours';
   const k = {'': 0, go: 0, ok: 0}; r.forEach(x => k[kindOfM(m, x)]++);
-  stepsOf(m).forEach(st => { const n = r.filter(x => x.etape === st.code).length; add(n, kindOfM(m, {etape: st.code}) === 'ok' ? 'terminés' : esc(st.libelle_etat), kindOfM(m, {etape: st.code}) === 'ok' ? 'ok' : (st.code === 'EN_ATTENTE' ? 'wt' : (((m === 'SPARK' || isAwb(m) || m === 'RTO') && st.code === 'A_FAIRE') || st.code === 'OUVRIR_SPARK' ? 'w' : ''))); });
+  stepsOf(m).forEach(st => { const n = r.filter(x => x.etape === st.code).length; add(n, kindOfM(m, {etape: st.code}) === 'ok' ? 'terminés' : esc(st.libelle_etat), kindOfM(m, {etape: st.code}) === 'ok' ? 'ok' : (st.code === 'EN_ATTENTE' ? 'wt' : (((m === 'SPARK' || isAwb(m) || m === 'RTO') && st.code === 'A_FAIRE') || st.code === 'OUVRIR_SPARK' || (m === 'AWB' && st.code === 'FAIRE_RTO') ? 'w' : (m === 'AWB' && st.code === 'RTO_REMB' ? 'u' : '')))); });
   
   if (m === 'HP') list('J+3 atteint', 'w', r.filter(hpDu), x => 'J+3 : ' + fdateD(x.j3));
   if (m === 'DOM') {
@@ -6336,9 +6339,12 @@ async function refresh(quiet){
     if (key() === k) { rows = fresh; relinkDet(); drawCards(); }
   } catch (e) {}
 }
+// v4.407 : « RTO fait, demander remb. Douanes » n'est proposée qu'aux AWB passés par « Faire un RTO »
+const rtoVu = r => !!r && (r.rto_vu === true || String(r.rto_vu).toLowerCase() === 'true' || r.etape === 'FAIRE_RTO' || r.etape === 'RTO_REMB' || (typeof H !== 'undefined' && (H[r.id] || []).some(h => h.action === 'etape' && (h.nouvelle_valeur === 'FAIRE_RTO' || h.ancienne_valeur === 'FAIRE_RTO'))));
 const stepsOf = (m, r) => {
   const cid = r ? String(r.categorie_id || '') : null, seen = {};
   return ME.etapes.filter(e => e.module === m && (!e.categorie_id || cid === null || String(e.categorie_id) === cid) && (e.masque !== true || (r && r.etape === e.code)))
+    .filter(e => !(r && m === 'AWB' && e.code === 'RTO_REMB' && !rtoVu(r)))
     .sort((a,b) => a.ordre - b.ordre)
     .filter(e => (cid !== null || m !== 'PPWK') ? true : (seen[e.code] ? false : (seen[e.code] = 1)));
 };
@@ -6427,7 +6433,7 @@ const RT_IC={
 };
 const RT_CODE={A_FAIRE:'liste',OUVERTE:'liste',EN_COURS:'points',TERMINE:'ok',RESOLU:'okc',RTO_FAIT:'okc',INSTRUCTION_APPLIQUEE:'okc',REPONSE_APPLIQUEE:'okc',CLOTUREE:'ok',SURVEILLANCE:'oeil',
  EN_ATTENTE:'pause',BLOQUE:'bloque',DECOUVERT:'loupe',SCMS_CREE:'doc',RRS_RELANCE:'cloche',EXPORT:'avion',LIVRAISON:'camion',REP_LIVRAISON:'camion',INSTRUCTION_LIVRAISON:'camion',
- DS:'depot',REP_DS:'depot',FAIRE_HO:'mains',FAIRE_RTO:'retour',REP_FAIRE_RTO:'retour',NEW_AWB_POS:'code',REMB_DOUANES:'euro',PAYE:'euro',OUVRIR_SPARK:'eclair',
+ DS:'depot',REP_DS:'depot',FAIRE_HO:'mains',FAIRE_RTO:'retour',REP_FAIRE_RTO:'retour',NEW_AWB_POS:'code',REMB_DOUANES:'euro',RTO_REMB:'euro',PAYE:'euro',OUVRIR_SPARK:'eclair',
  ATTENTE_CLIENT:'personne',ATTENTE_COMMERCIAL:'mallette',ATTENTE_REPONSE:'sablier',REPONSE_RECUE:'bulle',ATR_SIGNE:'stylo',ATR_ENVOYE:'avion',VU_COMPTA:'oeil',IMPRIME:'imprimante',RANGER_ETAGERE:'etagere'};
 const stIc=(code,m)=>ic(RT_IC[m==='HP'&&code==='EN_ATTENTE'?'scan':RT_CODE[code]]||RT_IC.points);
 const rcatH=(r,cl,html)=>'<div class="rcat" title="'+esc(cl)+'"><span class="rci">'+stIc(r.etape,cur)+'</span><span class="rcl">'+html+'</span></div>';
@@ -6816,7 +6822,8 @@ function doStep(r, code){
   const m = cur, k = key();
   r = live(r); if (det && det.r && det.r.id === r.id) det.r = r; if (bandR && bandR.id === r.id) bandR = r;
   if (m === 'HP' && code === 'OUVRIR_SPARK') return hpVersSpark(r);
-  const old = {etape:r.etape, etape_par:r.etape_par, etape_le:r.etape_le, paye:r.paye, paye_le:r.paye_le, scms_le:r.scms_le};
+  const old = {etape:r.etape, etape_par:r.etape_par, etape_le:r.etape_le, paye:r.paye, paye_le:r.paye_le, scms_le:r.scms_le, rto_vu:r.rto_vu};
+  if (m === 'AWB' && (code === 'FAIRE_RTO' || r.etape === 'FAIRE_RTO')) r.rto_vu = true;
   if (m === 'SECURITY' && code === 'SCMS_CREE') r.scms_le = new Date().toISOString();
   if (m === 'HP' && code === 'PAYE') { r.paye = true; r.paye_le = r.paye_le || todayISO(); }
   const ev = {date_heure:new Date().toISOString(), utilisateur:ME.email, action:'etape', ancienne_valeur:old.etape, nouvelle_valeur:code};
@@ -6913,7 +6920,7 @@ const STEP_IC2 = {
   RRS_RELANCE: ic('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
   VU_COMPTA: ic('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>')
 };
-['FAIRE_HO', 'REP_FAIRE_RTO'].forEach(k => { STEP_IC2[k] = STEP_IC2.FAIRE_RTO; }); ['REP_LIVRAISON', 'INSTRUCTION_LIVRAISON'].forEach(k => { STEP_IC2[k] = STEP_IC2.LIVRAISON; }); STEP_IC2.REP_DS = STEP_IC2.DS; STEP_IC2.PAYE = STEP_IC2.REMB_DOUANES;
+['FAIRE_HO', 'REP_FAIRE_RTO'].forEach(k => { STEP_IC2[k] = STEP_IC2.FAIRE_RTO; }); ['REP_LIVRAISON', 'INSTRUCTION_LIVRAISON'].forEach(k => { STEP_IC2[k] = STEP_IC2.LIVRAISON; }); STEP_IC2.REP_DS = STEP_IC2.DS; STEP_IC2.PAYE = STEP_IC2.RTO_REMB = STEP_IC2.REMB_DOUANES;
 function stepIc(code) { return STEP_IC[code] || STEP_IC2[code] || ic('<circle cx="12" cy="12" r="4"/>'); }
 function drawBand(){
   const r = bandR; if (!r) return;
@@ -9497,7 +9504,7 @@ function mobHome() {
 
 // ---------- Listes
 function mobStepBtn(m, r) { return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape"><span class="mav">' + (r && r.etape_par && !String(r.id || '').startsWith('tmp_') ? upic(r.etape_par, 26) : '') + '</span>' + mi('step', 36) + '</button>'; }
-const MOB_SKC = { A_FAIRE: '#f08a00', EN_COURS: '#2F6FDE', EN_ATTENTE: '#8a93a3', TERMINE: '#2fb36b', A_ARCHIVER: '#2fb36b', RESOLU: '#2fb36b' }, MOB_SKP = ['#8B5CF6', '#06b6d4', '#ec4899', '#d97706', '#6366f1', '#65a30d', '#0ea5a4', '#a16207', '#e11d48', '#0284c7'];
+const MOB_SKC = { FAIRE_RTO: '#f08a00', RTO_REMB: '#E5484D', A_FAIRE: '#f08a00', EN_COURS: '#2F6FDE', EN_ATTENTE: '#8a93a3', TERMINE: '#2fb36b', A_ARCHIVER: '#2fb36b', RESOLU: '#2fb36b' }, MOB_SKP = ['#8B5CF6', '#06b6d4', '#ec4899', '#d97706', '#6366f1', '#65a30d', '#0ea5a4', '#a16207', '#e11d48', '#0284c7'];
 function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_SKC[code]; let h = 0; for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return MOB_SKP[h % MOB_SKP.length]; }
 function mobRow(x) {
   const m = x.m, r = x.r, wb = r.waybill || r.pid || '', fin = mobFinal(m, r);
@@ -9571,7 +9578,8 @@ async function mobStepSheet(m, id) {
   if (H[r.id] === undefined && !String(r.id).startsWith('tmp_')) { try { H[r.id] = (await api('history', { module: m, id: r.id })).sort((a, b) => String(b.date_heure).localeCompare(String(a.date_heure))); } catch (e) { H[r.id] = null; } const s2 = document.getElementById('mobSheet'); if (s2) s2.innerHTML = mobSheetHtml(m, r); }
 }
 async function mobStep(m, r, code) {
-  const prev = { etape: r.etape, etape_par: r.etape_par, etape_le: r.etape_le, alerte_le: r.alerte_le };
+  const prev = { etape: r.etape, etape_par: r.etape_par, etape_le: r.etape_le, alerte_le: r.alerte_le, rto_vu: r.rto_vu };
+  if (m === 'AWB' && (code === 'FAIRE_RTO' || r.etape === 'FAIRE_RTO')) r.rto_vu = true;
   const fin = (stepsOf(m, r).find(s => s.code === code) || {}).final === true, listView = MOB.view === 'ppwk';
   if (listView && fin) { const el = $m('.mc[data-id="' + CSS.escape(String(r.id)) + '"]'); if (el) { el.classList.add('mout'); await mobSleep(280); } }
   if (m === 'SECURITY' && code === 'SCMS_CREE') r.scms_le = new Date().toISOString();
