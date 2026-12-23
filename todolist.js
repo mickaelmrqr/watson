@@ -258,7 +258,7 @@
     const now = new Date(), day = today(), vis = data().items.filter(x => visible(x, now));
     const keep = [...h.querySelectorAll('.rmls')].map(x => x.scrollTop), foc = h.contains(document.activeElement) && document.activeElement.closest('.tdli');
     const fid = foc ? foc.dataset.id : '';
-    $('#tdlDay').textContent = dayTitle();
+    const jour = $('#tdlDay'); if (jour) jour.textContent = dayTitle();   // v4.415 : pas de date sur l'Accueil
     h.innerHTML = '<div class="rmg tdlg">' + COLS.map(([k, l]) => { const L = vis.filter(x => state(x, day) === k); return '<section class="rmc" data-st="' + k + '"><div class="rmh">' + l + ' <small>' + L.length + '</small>' + (k === 'done' ? viderB(L) : '') + '</div><div class="rmls">' + (L.map(x => card(x, k)).join('') || '<p class="tdlv">' + EMPTY[k] + '</p>') + '</div></section>'; }).join('') + '</div>';
     h.querySelectorAll('.rmls').forEach((x, i) => { x.scrollTop = keep[i] || 0; });
     if (fid) { const c = h.querySelector('.tdli[data-id="' + CSS.escape(fid) + '"]'); if (c) c.focus({preventScroll: true}); }
@@ -644,7 +644,7 @@ html body #app #nav .mod .mi .tdbub i{font-style:normal;min-width:16px;height:16
 #mob .mnav [data-v=mytodo] .mnb .msb.o:not(:only-child){margin-right:auto}
 .pg[data-m="MYTODO"] .abh h3 small{font:500 var(--fs) var(--body);color:var(--mut);margin-left:8px;display:inline-block}
 .pg[data-m="MYTODO"] .abh h3 small::first-letter{text-transform:uppercase}
-.rmg.tdlg{grid-template-columns:minmax(0,35fr) minmax(0,42fr) minmax(0,23fr)}
+.rmg.tdlg{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tdlg .rmc[data-st=doing]{--rc:47,111,222}
 .tdlg .tdli{cursor:grab}.tdlg .tdli.drg{opacity:.45}
 .tdli>b{display:block;overflow-wrap:anywhere}

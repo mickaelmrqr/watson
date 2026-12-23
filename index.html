@@ -3762,7 +3762,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .svb-fin>:not(.svb-cn){grid-column:8}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .svb-col:not(:first-of-type) .svb-l>article.svb-c:first-of-type{border-top:2px solid var(--line)!important}
 /* Todo List : trois tableaux côte à côte (À faire / En cours / Terminé) */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg{display:grid!important;grid-template-columns:minmax(0,35fr) minmax(0,42fr) minmax(0,23fr);grid-auto-rows:minmax(0,1fr);gap:12px!important;align-items:stretch;overflow:hidden!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px!important;align-items:stretch;overflow:hidden!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc{display:flex!important;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:0!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--panel)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmc+.rmc{border-left:1px solid var(--line)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .rmg.tdlg .rmls{display:block!important;flex:1 1 0;min-height:0;overflow-y:auto}
@@ -4214,8 +4214,6 @@ html:root:root #main .accbi svg{width:25px;height:25px;color:#fff!important;stro
 .accbt{display:flex;flex-direction:column;gap:3px;min-width:0}
 .accbt b{font:700 17px/1.2 var(--disp)}
 .accbt small{font-size:13px;line-height:1.3;opacity:.93}
-html:root #main>.pg.accpg>.abh h3 small{display:block;margin:2px 0 0;font:500 var(--fs) var(--body);color:var(--mut)}
-html:root #main>.pg.accpg>.abh h3 small::first-letter{text-transform:uppercase}
 html:not([data-mob="1"]) #main>.pg.accpg{--accw:clamp(230px,19vw,330px)}
 html:not([data-vx]) #main>:is(.pg.accpg,#secPage)>.pgtabs .pgtab small{margin-left:7px;opacity:.75}
 html:not(#z#z#z#z):not([data-vx]):not([data-mob="1"]) #main>.pg.accpg{display:grid!important;grid-template-columns:minmax(0,1fr) var(--accw);grid-template-rows:auto auto minmax(0,1fr);column-gap:14px}
@@ -4235,7 +4233,6 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside>.accb{flex-direc
 html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside .accbt small{display:none}
 html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside .accbt b{font-size:13.5px}
 html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3{font-size:23px!important}
-html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3 small{font-size:12.5px}
 html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh .lg{display:none}
 html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgtabs{padding:0 12px 0 16px!important}
 html:not(#z#z#z#z):not([data-mob="1"]) #main#main>.pg.accpg>.abh>.abr>.s{padding:0 11px!important}
@@ -4246,7 +4243,7 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .rmi.mv.tdli{g
 html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .rmi.mv.tdli>*{grid-column:1!important;grid-row:auto!important;max-width:none!important;text-align:left}
 html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{position:static!important;transform:none!important;display:flex;justify-content:flex-end;margin-top:6px}
 }
-@media(max-width:1000px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3{font-size:19px!important}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3 small{display:none}}
+@media(max-width:1000px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3{font-size:19px!important}}
 @media(max-width:900px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgbody{grid-column:1/-1;margin-right:0!important}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside{grid-column:1/-1;grid-row:4;justify-self:stretch;width:auto;flex-direction:row;flex-wrap:wrap}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside>.accb{flex:1 1 230px}}
 </style>
 </head>
@@ -4264,7 +4261,7 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{pos
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.414</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.415</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -6093,8 +6090,7 @@ let accTab = 'todo';
 function accPaint(tab, actions, body) {
   const tabs = [['todo', 'Todo List', IC.TODO]].concat(ME.rights.ABSENCES ? [['abs', 'Absences', IC.absreq]] : []);
   const box = (id, ic, t, s, cl) => `<button type="button" class="accb ${cl}" id="${id}"><span class="accbi">${ic}</span><span class="accbt"><b>${t}</b><small>${s}</small></span></button>`;
-  const jour = new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
-  $('#main').innerHTML = `<div class="pg absb accpg" data-m="${tab === 'abs' ? '_home' : 'MYTODO'}"><div class="abh"><h3>Bonjour ${esc(ME.prenom || '')} <small id="tdlDay">${jour}</small></h3><div class="abr">${actions}</div></div><div class="pgtabs" role="tablist">${tabs.map(([k, l, ic]) => `<button type="button" class="pgtab${k === tab ? ' on' : ''}" role="tab" aria-selected="${k === tab}" data-acc="${k}">${ic}<span>${l}</span>${k === 'todo' ? '<small id="accTdN"></small>' : ''}</button>`).join('')}</div><div class="pgbody">${body}</div><aside class="accside">${box('dsBtn', IC.print, 'Faire ma daysheet', 'Ta feuille du jour à imprimer', 'ds')}${box('abBtn', IC.absreq, 'Demande d’absence', 'Poser un congé ou une absence', 'ab')}</aside></div>`;
+  $('#main').innerHTML = `<div class="pg absb accpg" data-m="${tab === 'abs' ? '_home' : 'MYTODO'}"><div class="abh"><h3>Bonjour ${esc(ME.prenom || '')}</h3><div class="abr">${actions}</div></div><div class="pgtabs" role="tablist">${tabs.map(([k, l, ic]) => `<button type="button" class="pgtab${k === tab ? ' on' : ''}" role="tab" aria-selected="${k === tab}" data-acc="${k}">${ic}<span>${l}</span>${k === 'todo' ? '<small id="accTdN"></small>' : ''}</button>`).join('')}</div><div class="pgbody">${body}</div><aside class="accside">${box('dsBtn', IC.print, 'Faire ma daysheet', 'Ta feuille du jour à imprimer', 'ds')}${box('abBtn', IC.absreq, 'Demande d’absence', 'Poser un congé ou une absence', 'ab')}</aside></div>`;
   $('#main').querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { if (b.dataset.acc !== tab) openMod('_home', b.dataset.acc); });
   $('#dsBtn').onclick = () => openDaysheet(); $('#abBtn').onclick = () => openAbsReq();
   if (window.tdlBadges) window.tdlBadges();
@@ -12622,7 +12618,7 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=11"></script>
+<script src="todolist.js?v=12"></script>
 <script src="grid.js?v=4"></script>
 <script src="galerie.js?v=2"></script>
 </body>
