@@ -4216,7 +4216,7 @@ html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.409</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.410</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -9613,7 +9613,7 @@ function mobMore() {
     rt.GRID && !rt.PARTENAIRE && window.grdMob ? T('tile', 'grid', 'GRID', 'grid', '#14aaa0') : '',
     rt.LIBRARY ? T('tile', 'lib', 'Bibliothèque', 'book', '#6366f1') : '', rt.ENTREPRISES ? T('tile', 'ent', 'Entreprises', 'building', '#ec4899') : '',
     rt.PR ? T('tile', 'pr', 'Points relais', 'pin', '#f97316') : '',
-    T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'), T('gal', '', 'Galerie photos', 'photo', '#0ea5e9'),
+    T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('gal', '', 'Galerie photos', 'photo', '#0ea5e9'), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'),
     ...(envOn() ? [T('envoi', '', 'Envoyer à un mobile', 'send', '#8b5cf6')] : []), T('params', '', 'Paramètres', 'gear', '#64748b'), T('pc', '', 'Version PC', 'monitor', '#475569')].join('');
   const ags = ME.agences || [], ag = ags.length > 1
     ? '<label class="magr"><span>Agence</span><select id="mobAg">' + ags.map(a => '<option value="' + esc(a.id) + '"' + (a.id === ME.agence ? ' selected' : '') + '>' + esc(a.code) + '</option>').join('') + '</select></label>'
@@ -10216,7 +10216,7 @@ function itpOut(dl){
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
 // v252 : Outils = Cartes et routes, Entreprises, Points relais, Envoyer à un mobile, Images → PDF, Fusionner PDF
-const OUT_TABS = () => [['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true], ['gal', 'Galerie photos', IC.GALERIE, true], ['env', 'Envoyer à un mobile', IC.send, envOn()]].filter(x => x[3]);
+const OUT_TABS = () => [['gal', 'Galerie photos', IC.GALERIE, true], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true], ['env', 'Envoyer à un mobile', IC.send, envOn()]].filter(x => x[3]);
 function outTabs(k){
   return '<div class="pgtabs" role="tablist">' + OUT_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ok="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>';
 }
@@ -12521,6 +12521,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 </script>
 <script src="todolist.js?v=10"></script>
 <script src="grid.js?v=4"></script>
-<script src="galerie.js?v=1"></script>
+<script src="galerie.js?v=2"></script>
 </body>
 </html>
