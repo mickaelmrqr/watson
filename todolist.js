@@ -142,10 +142,13 @@
     return {todo: v.filter(x => state(x, day) === 'todo').length, doing: v.filter(x => state(x, day) === 'doing').length};
   }
   const nb = n => n > 99 ? '99+' : n;
-  window.tdlBtn = () => '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.TODO + '</span><span><b>Todo List</b></span></button>';
+  // v4.414 : sur PC la Todo List est un onglet de l'Accueil (sauf comptes partenaires, dont l'accueil est Suivi Spark)
+  const enAccueil = () => typeof accPaint === 'function' && !(ME && ME.rights.PARTENAIRE);
+  window.tdlBtn = () => enAccueil() ? '' : '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.TODO + '</span><span><b>Todo List</b></span></button>';
   window.tdlBadges = () => {
     if (!ME) return;
-    const b = document.querySelector('#seg .mod[data-m="' + PAGE + '"]'); if (!b) return;
+    const c0 = counts(), tn = document.getElementById('accTdN'); if (tn) tn.textContent = c0.todo + c0.doing || '';
+    const b = document.querySelector('#seg .mod[data-m="' + (enAccueil() ? '_home' : PAGE) + '"]'); if (!b) return;
     const old = b.querySelector(':scope > .mtn'); if (old) old.remove();
     const mi = b.querySelector('.mi'); if (!mi) return;
     // v4.387 : une seule bulle sur l'icône, à faire + en cours
@@ -209,7 +212,9 @@
   const dayTitle = () => new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
 
   window.tdlOpen = () => {
-    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>Todo List <small id="tdlDay"></small></h3><button type="button" class="s" id="tdlMan">Gérer les todo</button><button type="button" class="s nvb" id="tdlNew">' + IC.plus + 'Nouveau todo</button></div><div id="tdlBody"></div></div>';
+    const btns = '<button type="button" class="s" id="tdlMan"><span>Gérer<span class="lg"> les todo</span></span></button><button type="button" class="s nvb" id="tdlNew">' + IC.plus + '<span>Nouveau<span class="lg"> todo</span></span></button>';
+    if (enAccueil() && accOn()) accPaint('todo', btns, '<div id="tdlBody"></div>');
+    else $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>Todo List <small id="tdlDay"></small></h3>' + btns + '</div><div id="tdlBody"></div></div>';
     $('#tdlMan').onclick = () => open('list');
     $('#tdlNew').onclick = () => edit(null, '');
     const h = $('#tdlBody');

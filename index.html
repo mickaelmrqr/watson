@@ -4202,6 +4202,52 @@ html:not(#z#z#z#z)[data-vx] .svs>.svs-d.svs-bl.vide small{color:var(--mut)!impor
 html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{grid-template-columns:repeat(3,minmax(165px,1fr))!important}
 @media(min-width:1101px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg[data-m=SUIVI]>#svSum.svs>.svs-d{max-height:31%}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg[data-m=SUIVI]>#svSum.svs{padding:6px 6px 6px 8px;margin:-6px -6px -6px -8px}}
 @media(max-width:1100px){html:not([data-mob="1"]) .svs{flex-wrap:wrap}}
+/* v4.414 : Accueil à onglets (PC), avec les deux boutons à droite dans des cases, comme sur Suivi Spark */
+.accside{display:flex;flex-direction:column;gap:12px;align-self:start;min-width:0}
+.accb{display:flex;align-items:center;gap:13px;width:100%;min-height:100px;box-sizing:border-box;padding:16px 18px;border:0;border-radius:26px;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 22px 40px -30px rgba(0,0,0,.55);transition:transform .15s,filter .15s}
+html:root:root:root #main .accside>.accb.ds{background:linear-gradient(150deg,#B93F17,#EC7A38)!important;color:#fff!important;border:0!important}
+html:root:root:root #main .accside>.accb.ab{background:linear-gradient(150deg,#136C42,#2BA663)!important;color:#fff!important;border:0!important}
+html:root #main .accb:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.accb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.accbi{flex:none;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.2)}
+html:root:root #main .accbi svg{width:25px;height:25px;color:#fff!important;stroke:#fff}
+.accbt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.accbt b{font:700 17px/1.2 var(--disp)}
+.accbt small{font-size:13px;line-height:1.3;opacity:.93}
+html:root #main>.pg.accpg>.abh h3 small{display:block;margin:2px 0 0;font:500 var(--fs) var(--body);color:var(--mut)}
+html:root #main>.pg.accpg>.abh h3 small::first-letter{text-transform:uppercase}
+html:not([data-mob="1"]) #main>.pg.accpg{--accw:clamp(230px,19vw,330px)}
+html:not([data-vx]) #main>:is(.pg.accpg,#secPage)>.pgtabs .pgtab small{margin-left:7px;opacity:.75}
+html:not(#z#z#z#z):not([data-vx]):not([data-mob="1"]) #main>.pg.accpg{display:grid!important;grid-template-columns:minmax(0,1fr) var(--accw);grid-template-rows:auto auto minmax(0,1fr);column-gap:14px}
+html:not(#z#z#z#z):not([data-vx]):not([data-mob="1"]) #main>.pg.accpg>:is(.abh,.pgtabs){grid-column:1/-1}
+html:not(#z#z#z#z):not([data-vx]):not([data-mob="1"]) #main>.pg.accpg>.pgbody{grid-column:1;grid-row:3;min-width:0}
+html:not(#z#z#z#z):not([data-vx]):not([data-mob="1"]) #main>.pg.accpg>.accside{grid-column:2;grid-row:3}
+html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main>.pg.accpg>.pgbody{grid-row:2;grid-column:1/-1;min-width:0;margin-right:calc(var(--accw) + 14px)!important}
+html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main>.pg.accpg>.accside{grid-row:2;grid-column:1/-1;justify-self:end;width:var(--accw)}
+html.fitpg:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgbody{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+html.fitpg:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgbody>#tdlBody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+html.fitpg:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgbody>#tdlBody>.rmg{flex:1 1 0;min-height:0;grid-auto-rows:minmax(0,1fr)}
+html.fitpg:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgbody>.hcal{flex:1 1 0;min-height:0;overflow:auto}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside{overflow:visible}
+@media(max-width:1350px){
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg{--accw:112px;column-gap:10px}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside>.accb{flex-direction:column;justify-content:center;gap:9px;min-height:112px;padding:13px 7px;border-radius:20px;text-align:center}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside .accbt small{display:none}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside .accbt b{font-size:13.5px}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3{font-size:23px!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3 small{font-size:12.5px}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh .lg{display:none}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgtabs{padding:0 12px 0 16px!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #main#main>.pg.accpg>.abh>.abr>.s{padding:0 11px!important}
+}
+@media(max-width:1180px){
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .rmi.mv.tdli{padding-right:12px!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .rmi.mv.tdli{grid-template-columns:minmax(0,1fr)!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .rmi.mv.tdli>*{grid-column:1!important;grid-row:auto!important;max-width:none!important;text-align:left}
+html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{position:static!important;transform:none!important;display:flex;justify-content:flex-end;margin-top:6px}
+}
+@media(max-width:1000px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3{font-size:19px!important}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3 small{display:none}}
+@media(max-width:900px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgbody{grid-column:1/-1;margin-right:0!important}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside{grid-column:1/-1;grid-row:4;justify-self:stretch;width:auto;flex-direction:row;flex-wrap:wrap}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside>.accb{flex:1 1 230px}}
 </style>
 </head>
 <body>
@@ -4218,7 +4264,7 @@ html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.413</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.414</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4948,7 +4994,7 @@ function buildNav(){
   const inGrp = new Set();
   const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin' && cctvDem()) : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
   const gh = '';
-  const rest = (() => { const out = []; let done = false; const plus = cctvDem() ? `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>` : ''; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (lsrOk()) ['SECURITY', 'CCTV'].forEach(x => { if (ME.rights[x]) out.push(`<button class="mod" data-m="${x}"><span class="mi">${IC[x]}</span><span><b>${x === 'SECURITY' ? 'SCMS' : 'CCTV'}</b></span></button>`); }); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
+  const rest = (() => { const out = []; let done = false; const plus = cctvDem() ? `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>` : ''; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (secTabs()) out.push(`<button class="mod" data-m="SECURITY"><span class="mi">${IC.SECURITY}</span><span><b>Security</b></span></button>`); else if (lsrOk()) ['SECURITY', 'CCTV'].forEach(x => { if (ME.rights[x]) out.push(`<button class="mod" data-m="${x}"><span class="mi">${IC[x]}</span><span><b>${x === 'SECURITY' ? 'SCMS' : 'CCTV'}</b></span></button>`); }); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
   $('#nav').innerHTML = `<div class="mods" id="seg">${io('_home', 'Accueil', IC.home)}${window.tdlBtn ? window.tdlBtn() : ''}${gh}${rest}${window.grdBtn ? window.grdBtn() : ''}${mods.includes('LIBRARY') ? '<button class="mod" data-m="LIBRARY"><span class="mi">' + IC.LIBRARY + '</span><span><b>Bibliothèque</b></span></button>' : ''}${isAdmin() ? '<button class="mod" data-m="ADMIN"><span class="mi">' + IC.admin + '</span><span><b>Administration</b></span></button>' : ''}${window.rmOk && window.rmOk() ? '<button class="mod" data-m="ROADMAP"><span class="mi">' + ic('<circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v3"/><path d="M5 14v3"/><path d="M11 5h10"/><path d="M11 12h7"/><path d="M11 19h9"/>') + '</span><span><b>RoadMap</b></span></button>' : ''}</div>`;
   $('#bLib').innerHTML = IC.LIBRARY; $('#bLib').classList.add('hide');
   $('#seg').onclick = e => {
@@ -4960,7 +5006,7 @@ function buildNav(){
   if (window.__navMO) window.__navMO.disconnect();
   window.__navMO = new MutationObserver(navSync); window.__navMO.observe($('#seg'), {subtree:true, attributes:true, attributeFilter:['class']});
   navSync(); todoBadges(); if (window.tdlBadges) window.tdlBadges();
-  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (todoOn() ? tdBoard : cur) && navOk(b)));
+  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === navKey(todoOn() ? tdBoard : cur) && navOk(b)));
 }
 const moveInd = () => {};
 const entRts = r => { const rs = entR(r).filter(x => String(x.nom || '').trim()), pr = rs.filter(x => x.pu); return (pr.length ? pr : rs).map(x => String(x.nom).trim()); };
@@ -5004,7 +5050,7 @@ function navBadges(){
     if (m === 'SUIVI') return window.svTodo ? window.svTodo() : 0;
     return 0;
   };
-  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (b.dataset.new || ['AWB', 'HP', 'SPARK', 'DOM', 'SECURITY', 'CCTV', 'ENTREPRISES', 'SUIVI'].indexOf(m) < 0) return; const n = cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
+  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (b.dataset.new || ['AWB', 'HP', 'SPARK', 'DOM', 'SECURITY', 'CCTV', 'ENTREPRISES', 'SUIVI'].indexOf(m) < 0) return; const n = m === 'SECURITY' && secTabs() ? secAl('SECURITY') + secAl('CCTV') : cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
 }
 (function(){ let q = 0; const mark = () => { q = 0; document.querySelectorAll('button:not(.ic0)').forEach(b => { if (!b.textContent.trim() && b.querySelector('svg')) b.classList.add('ic0'); }); }; const go = () => { mark(); new MutationObserver(() => { if (!q) q = requestAnimationFrame(mark); }).observe(document.body, {childList: true, subtree: true}); }; if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
 (function(){
@@ -6037,6 +6083,22 @@ function homeTile(m){
 }
 let lsrPage = false;
 const lsrOk = () => !!ME.rights.SECURITY;
+// v4.414 (PC) : SCMS et CCTV deux onglets d'une page « Security » ; Todo List et Absences deux onglets de l'Accueil
+const secTabs = () => !!(ME && ME.rights.SECURITY && ME.rights.CCTV);
+const surPc = () => !MOB.on && !mobWanted();   // jamais sur téléphone, même pendant le démarrage
+const accOn = () => !!ME && !ME.rights.PARTENAIRE && surPc();
+const navKey = m => m === 'MYTODO' && !ME.rights.PARTENAIRE ? '_home' : m === 'CCTV' && secTabs() ? 'SECURITY' : m;   // ligne du menu à allumer
+const secAl = m => m === 'CCTV' && ME.rights.CCTV !== 'admin' ? 0 : (cache[m] || []).filter(x => secRank(m, x) < 2).length;
+let accTab = 'todo';
+function accPaint(tab, actions, body) {
+  const tabs = [['todo', 'Todo List', IC.TODO]].concat(ME.rights.ABSENCES ? [['abs', 'Absences', IC.absreq]] : []);
+  const box = (id, ic, t, s, cl) => `<button type="button" class="accb ${cl}" id="${id}"><span class="accbi">${ic}</span><span class="accbt"><b>${t}</b><small>${s}</small></span></button>`;
+  const jour = new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+  $('#main').innerHTML = `<div class="pg absb accpg" data-m="${tab === 'abs' ? '_home' : 'MYTODO'}"><div class="abh"><h3>Bonjour ${esc(ME.prenom || '')} <small id="tdlDay">${jour}</small></h3><div class="abr">${actions}</div></div><div class="pgtabs" role="tablist">${tabs.map(([k, l, ic]) => `<button type="button" class="pgtab${k === tab ? ' on' : ''}" role="tab" aria-selected="${k === tab}" data-acc="${k}">${ic}<span>${l}</span>${k === 'todo' ? '<small id="accTdN"></small>' : ''}</button>`).join('')}</div><div class="pgbody">${body}</div><aside class="accside">${box('dsBtn', IC.print, 'Faire ma daysheet', 'Ta feuille du jour à imprimer', 'ds')}${box('abBtn', IC.absreq, 'Demande d’absence', 'Poser un congé ou une absence', 'ab')}</aside></div>`;
+  $('#main').querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { if (b.dataset.acc !== tab) openMod('_home', b.dataset.acc); });
+  $('#dsBtn').onclick = () => openDaysheet(); $('#abBtn').onclick = () => openAbsReq();
+  if (window.tdlBadges) window.tdlBadges();
+}
 // v4.411 : sans accès SCMS, la page CCTV a aussi son fond et ses colonnes (En cours / Terminées pour qui ne voit que ses demandes)
 function secPageOk(m){ return m === 'CCTV' || (m === 'SECURITY' && lsrOk()); }
 function cctvPerso(){ return !lsrOk() && ME.rights.CCTV !== 'admin'; }
@@ -6073,6 +6135,7 @@ function secDraw(){
     list.innerHTML = h;
     c.querySelector('.tdch small').textContent = loading ? '' : l.length;
   });
+  pg.querySelectorAll('[data-secn]').forEach(s => { const n = secAl(s.dataset.secn); s.textContent = n || ''; });   // cases à traiter par onglet
   visTag();
   cur = keep[0]; rows = keep[1];
 }
@@ -6081,7 +6144,8 @@ async function renderLsrPage(want){
   const m = want === 'CCTV' && (ME.rights.CCTV || !lsrOk()) ? 'CCTV' : 'SECURITY', seq = ++secSeq;
   const perso = m === 'CCTV' && cctvPerso();
   if (perso) showArch = false;
-  const nomPage = perso ? 'Mes demandes CCTV' : m === 'CCTV' ? 'CCTV' : 'SCMS';
+  const onglets = secTabs() && surPc();
+  const nomPage = onglets ? 'Security' : perso ? 'Mes demandes CCTV' : m === 'CCTV' ? 'CCTV' : 'SCMS';
   focusMod(m);
   if (!cache[key()]) { $('#main').innerHTML = skx('page', nomPage + (showArch ? ' · Archives' : ''), m, 6); try { cache[key()] = await api('list', {module: m, archives: showArch}); } catch (e) { return toast(e.message); } }   // v4.366 : squelette animé au lieu de l'attente
   if (!lsrPage || seq !== secSeq) return;
@@ -6091,9 +6155,12 @@ async function renderLsrPage(want){
   const color = '#ee4650', nv = m === 'CCTV' ? 'Demander une CCTV' : 'Nouveau';
   const cols = showArch ? [['arch', 'Archives', color]] : perso ? [['o', 'En cours', color], ['ok', 'Terminées', TD_PARTS[2][2]]] : TD_PARTS.map(([p, l, c]) => [p, l, c || color]);
   const title = nomPage + (showArch ? ' · Archives' : '');
-  $('#main').innerHTML = `<div class="pg absb" data-m="${m}" id="secPage"><div class="abh"><h3>${title}</h3><div class="abr">${perso ? '' : `<button class="s" id="secArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>`}${canNew ? `<button class="s nvb" id="secNew">${IC.plus}${nv}</button>` : ''}</div></div><div class="tdp" style="--tdn:${cols.length}">${cols.map(([p, l, c]) => `<section class="tdc" data-m="${m}" data-part="${p}" data-wp="${p}" style="--c:${c}"><div class="tdch"><b>${l}</b><small></small><span style="flex:1"></span>${canNew && p === 'o' ? `<button class="ico sm" data-new="${m}" title="${nv}" aria-label="${nv}">${IC.plus}</button>` : ''}</div><div class="tdl" id="list_${m}_${p}"></div></section>`).join('')}</div></div>`;
+  const tabsH = onglets ? `<div class="pgtabs" role="tablist">${[['SECURITY', 'SCMS'], ['CCTV', 'CCTV']].map(([k, l]) => `<button type="button" class="pgtab${k === m ? ' on' : ''}" role="tab" aria-selected="${k === m}" data-sec="${k}">${IC[k]}<span>${l}</span><small data-secn="${k}"></small></button>`).join('')}</div>` : '';
+  $('#main').innerHTML = `<div class="pg absb" data-m="${m}" id="secPage"><div class="abh"><h3>${title}</h3><div class="abr">${perso ? '' : `<button class="s" id="secArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>`}${canNew ? `<button class="s nvb" id="secNew">${IC.plus}${nv}</button>` : ''}</div></div>${tabsH}<div class="tdp" style="--tdn:${cols.length}">${cols.map(([p, l, c]) => `<section class="tdc" data-m="${m}" data-part="${p}" data-wp="${p}" style="--c:${c}"><div class="tdch"><b>${l}</b><small></small><span style="flex:1"></span>${canNew && p === 'o' ? `<button class="ico sm" data-new="${m}" title="${nv}" aria-label="${nv}">${IC.plus}</button>` : ''}</div><div class="tdl" id="list_${m}_${p}"></div></section>`).join('')}</div></div>`;
   const box = $('#secPage');
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
+  box.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { if (b.dataset.sec !== m) { showArch = false; openMod(b.dataset.sec); } });
+  if (onglets) { const o = m === 'CCTV' ? 'SECURITY' : 'CCTV'; if (!cache[o]) api('list', {module: o, archives: false}).then(l => { cache[o] = l; if (secOn()) secDraw(); drawTiles(); navBadges(); }).catch(() => {}); }   // le compteur de l'autre onglet
   const add = () => { focusMod(m); openDetail(null, true); };
   box.querySelectorAll('[data-new], #secNew').forEach(b => b.onclick = add);
   if ($('#secArch')) $('#secArch').onclick = () => { showArch = !showArch; openMod(m); };
@@ -6230,13 +6297,18 @@ function renderHome(){
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === '_home'));
   $('#bSet').classList.remove('on');
   if (ME.rights.PARTENAIRE && window.svHome) { window.svHome(); return; }
+  const pc = accOn();
+  if (pc && window.tdlOpen && (accTab !== 'abs' || !ME.rights.ABSENCES)) { cur = 'MYTODO'; window.tdlOpen(); return; }
   const mods = Object.keys(MODS).filter(m => ME.rights[m] && m !== 'DOCUMENTS' && m !== 'LIBRARY');
   const cal = ME.rights.ABSENCES ? '<div class="ht nc hcal" data-go="abs">' + absBox(21) + '</div>' : '';
+  if (pc) { accPaint('abs', '', cal); absInit(); navBadges(); }
+  else {
   $('#main').innerHTML = `<div class="home"><h2>Bonjour ${esc(ME.prenom || '')}</h2><div class="hv5"><div class="hbtns"><div class="ht" id="dsBtn" tabindex="0" role="button" style="--mc:230,90,50"><div class="hth"><span class="mi">${IC.print}</span><b>Faire ma daysheet</b></div></div><div class="ht" id="abBtn" tabindex="0" role="button" style="--mc:47,179,107"><div class="hth"><span class="mi">${IC.absreq}</span><b>Demande d’absence</b></div></div></div>${cal}
   </div></div>`;
   absInit(); navBadges(); $('#abBtn').onclick = e => { e.stopPropagation(); openAbsReq(); }; $('#abBtn').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openAbsReq(); } };
   $('#dsBtn').onclick = e => { e.stopPropagation(); openDaysheet(); }; $('#dsBtn').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openDaysheet(); } };
-  const hm = $('#main').querySelector('.home');
+  }
+  const hm = $('#main').querySelector(pc ? '.accpg>.pgbody' : '.home');
   const go = e => {
     const l = e.target.closest('.hli');
     if (l && l.dataset.id) return openNotif({module:l.dataset.m, ref_id:l.dataset.id, id:'', detail:'{}', lu:'oui'});
@@ -6313,10 +6385,10 @@ $('#bRef').onclick = () => {
 sdot(); setSync();
 
 // ------------------------------------------------------------ Liste
-async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
+async function openMod(m, onglet){ if (m === '_home') { accTab = onglet === 'abs' && ME.rights.ABSENCES ? 'abs' : 'todo'; if (accOn()) { closeDet(); if (accTab === 'todo' && window.tdlOpen) m = 'MYTODO'; } } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
-  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : m) && navOk(b)));
+  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : navKey(m)) && navOk(b)));
   moveInd();
   if (isTd) { $('#bSet').classList.remove('on'); return renderTodo(m); }
   if (m === '_home') return renderHome();
@@ -7632,7 +7704,7 @@ async function openNotif(n){
   if (n.module === 'ADMIN') { if (isAdmin()) renderAdminPage(); return; } if (n.module === 'SUIVI' && n.ref_id) return window.svGo(n.ref_id); if (!n.module || !n.ref_id) { openDrawer(); return; }
   if (n.module === 'ABSENCES') {
     let hz = {}; try { hz = JSON.parse(n.detail || '{}'); } catch (e) {}
-    await openMod('_home');
+    await openMod('_home', 'abs');
     try { ABS.rows = await absLoad(); ABS.t = Date.now(); } catch (e) {}
     ABS.off = Math.max(-26, Math.min(26, Math.floor((new Date(n.ref_id + 'T12:00:00') - absMon(0)) / 6048e5))); absDraw();
     const ab = $('#absBox'); if (ab) ab.scrollIntoView({behavior: 'smooth', block: 'center'});
@@ -12550,7 +12622,7 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=10"></script>
+<script src="todolist.js?v=11"></script>
 <script src="grid.js?v=4"></script>
 <script src="galerie.js?v=2"></script>
 </body>
