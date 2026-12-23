@@ -4216,7 +4216,7 @@ html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.408</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.409</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4544,7 +4544,7 @@ async function apiNet(action, p){
 async function api(action, p = {}) {
   if (action === 'profile_set' && p.data && p.data.prefs && window.tdlGuard) await window.tdlGuard(p.data.prefs);
   if (API_W.test(action)) { // un envoi de fichier, long, ne fait pas patienter les listes
-    const f = /(file|cvt)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f;
+    const f = /(file|cvt|gal)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f;
     if (!p.rid) p = Object.assign({}, p, {rid: obRid()}); obPut(action, p);   // v4.369 : identifiant d'envoi + copie gardée sur l'appareil
     WREG.set(p.rid, {a: action, p, t: Date.now()}); wqDraw();   // v4.370 : visible dans la pastille des envois
     try { const d = await apiNet(action, p); obDel(p.rid); return d; } catch (e) { if (!netErr(e)) obDel(p.rid); throw e; } finally { WSEQ++; WFLY -= f; WREG.delete(p.rid); wqDraw(); } }
@@ -8569,6 +8569,7 @@ IC.SUIVI = ic('<path d="M11 20l-8-4V8l8-4 8 4v2"/><path d="M3 8l8 4 8-4M11 12v3"
 const PGT = {};
 IC.TODO = ic('<path d="m3 6 2 2 3-3"/><path d="m3 14 2 2 3-3"/><path d="M11 7h10M11 15h10M11 20h7"/>');
 IC.OUTILS = ic('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>');
+IC.GALERIE = ic('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>');
 IC.CARTE = ic('<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z"/><path d="M9 4v13M15 7v13"/>');
 IC.DEBRIEF = ic('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>');
 IC.PR = ic('<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>');
@@ -8903,7 +8904,7 @@ function itpInit(host){
   if (!ITP.name) ITP.name = 'Images_' + itpToday();
   if (!ITP.cov.date) ITP.cov.date = itpToday();
   const POS = id => '<select id="' + id + '" aria-label="Position"><option value="l">À gauche</option><option value="c">Au centre</option><option value="r">À droite</option></select>';
-  host.innerHTML = '<div class="itp2">'
+  host.innerHTML = '<div id="itpLd"></div><div class="itp2">'
     + '<div class="itx-c1"><div class="itxst" id="itpSt"></div>'
     + '<section class="itxc itxs" data-s="0"><h4><i>1</i>Images</h4><div class="itpdz" id="itpDz" tabindex="0" role="button"><b>Ajouter des images</b><small>ou glisse-les ici · JPG, PNG, WebP…</small></div><input type="file" id="itpIn" accept="image/*" multiple hidden><div id="itpL" class="itpl"></div><div id="itpE" class="itxe">Aucune image pour l’instant.</div><div class="itpph" id="itpPh"></div></section>'
     + '<section class="itxc itxs" data-s="1" id="itpO"></section>'
@@ -9476,7 +9477,7 @@ function mobRender() {
   if (v === 'home') h = mobHome(); else if (v === 'todo' || v === 'ppwk') { h = mobList(v); nav = true; }
   else if (v === 'mytodo' && window.tdlMob) { h = window.tdlMob(); nav = true; } else if (v === 'grid' && window.grdMob) { h = window.grdMob(); nav = true; } else if (v === 'notifs') { h = mobNotifs(); } else if (v === 'more') { h = mobMore(); }
   else if (v === 'detail') h = mobDetail(); else if (v === 'scan') h = mobScan(); else if (v === 'live') h = mobLive(); else if (v === 'speed') h = mobSpeed();
-  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'photos') h = mobPhotos(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
+  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'photos') h = mobPhotos(); else if (v === 'gal' && window.galMob) h = window.galMob(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
   const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
   if (!nav && !h.includes('class="mnav"') && !((v === 'scan' && !MOB.form) || v === 'speed' || v === 'live')) nav = true;   // v259 : menu du bas partout sauf écrans caméra
   e.dataset.v = v; e.innerHTML = h + (nav ? mobNav() : '');
@@ -9612,7 +9613,7 @@ function mobMore() {
     rt.GRID && !rt.PARTENAIRE && window.grdMob ? T('tile', 'grid', 'GRID', 'grid', '#14aaa0') : '',
     rt.LIBRARY ? T('tile', 'lib', 'Bibliothèque', 'book', '#6366f1') : '', rt.ENTREPRISES ? T('tile', 'ent', 'Entreprises', 'building', '#ec4899') : '',
     rt.PR ? T('tile', 'pr', 'Points relais', 'pin', '#f97316') : '',
-    T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'),
+    T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'), T('gal', '', 'Galerie photos', 'photo', '#0ea5e9'),
     ...(envOn() ? [T('envoi', '', 'Envoyer à un mobile', 'send', '#8b5cf6')] : []), T('params', '', 'Paramètres', 'gear', '#64748b'), T('pc', '', 'Version PC', 'monitor', '#475569')].join('');
   const ags = ME.agences || [], ag = ags.length > 1
     ? '<label class="magr"><span>Agence</span><select id="mobAg">' + ags.map(a => '<option value="' + esc(a.id) + '"' + (a.id === ME.agence ? ' selected' : '') + '>' + esc(a.code) + '</option>').join('') + '</select></label>'
@@ -9626,6 +9627,7 @@ document.addEventListener('change', e => { if (!e.target || e.target.id !== 'mob
 function mobPhotos() {
   const L = MOB.ph || (MOB.ph = []), n = L.length, busy = !!MOB.phBusy;
   return mobHead('Photos → PDF', true) + '<div class="mbody mph">' +
+    (busy && MOB.phN && window.chargeur ? chargeur('Images en cours d’envoi : ' + MOB.phFait + ' sur ' + MOB.phN, MOB.phFait, MOB.phN) : '') +
     '<div class="mphb"><button class="mgo" data-a="phcam"' + (busy ? ' disabled' : '') + '>' + mi('cam', 30) + 'Photo</button><button class="mgo mph2" data-a="phgal"' + (busy ? ' disabled' : '') + '>' + mi('img', 30) + 'Galerie</button></div>' +
     '<input type="file" id="mobPhC" accept="image/*" capture="environment" hidden><input type="file" id="mobPhG" accept="image/*" multiple hidden>' +
     (n ? '<div class="mphl">' + L.map((p, i) => '<div class="mphi"><img src="' + p.thumb + '" alt=""><b>' + (i + 1) + '</b>' + (busy ? '' : '<button data-a="phdel" data-i="' + i + '" aria-label="Retirer">' + mi('x', 24) + '</button>') + '</div>').join('') + '</div>'
@@ -9650,22 +9652,25 @@ async function mobPhAdd(files) {
   }
   if (MOB.view === 'photos') mobRender();
 }
-// photo réduite (2400 px au plus) avant l'envoi : plus rapide et assez nette pour un document
+// photo réduite (2000 px au plus, v4.409) avant l'envoi : plus rapide et assez nette pour un document
 async function mobPhJpeg(f) {
-  const b = await createImageBitmap(f), k = Math.min(1, 2400 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+  const b = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(b.width, b.height)), c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(b, 0, 0, c.width, c.height); try { b.close(); } catch (e) {}
   const t = document.createElement('canvas'), q = Math.min(1, 160 / Math.max(c.width, c.height)); t.width = Math.max(1, Math.round(c.width * q)); t.height = Math.max(1, Math.round(c.height * q)); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
-  const u = c.toDataURL('image/jpeg', 0.85); return { b64: u.slice(u.indexOf(',') + 1), thumb: t.toDataURL('image/jpeg', 0.7) };
+  const u = c.toDataURL('image/jpeg', 0.8); return { b64: u.slice(u.indexOf(',') + 1), thumb: t.toDataURL('image/jpeg', 0.7) };
 }
 async function mobPhSend() {
-  const L = MOB.ph || []; if (!L.length || MOB.phBusy) return; MOB.phBusy = true; mobRender();
+  const L = MOB.ph || []; if (!L.length || MOB.phBusy) return; MOB.phBusy = true; MOB.phN = L.length; MOB.phFait = 0; mobRender();
+  await apiRaw('lot_photos', { k: 'cvt', n: L.length }).catch(() => {});   // le PC affiche tout de suite que des images arrivent
   const left = []; let ok = 0;
   for (let i = 0; i < L.length; i++) {
     mobPhMsg('Envoi ' + (i + 1) + ' / ' + L.length + '…');
     try { const j = await mobPhJpeg(L[i].file), nm = 'Photo_' + itpToday() + '_' + (i + 1) + '.jpg'; await api('cvt_add', { name: nm, mime: 'image/jpeg', b64: j.b64, thumb: j.thumb }); ok++; } catch (e) { left.push(L[i]); MOB.phErr = e.message; }
+    MOB.phFait = i + 1; if (MOB.view === 'photos') mobRender();
   }
-  MOB.phBusy = false; MOB.ph = left; mobPhReset();
+  apiRaw('lot_photos', { k: 'cvt', n: 0 }).catch(() => {});
+  MOB.phN = 0; MOB.phBusy = false; MOB.ph = left; mobPhReset();
   if (ok) mobOk(ok + ' envoyée' + (ok > 1 ? 's' : ''));
   MOB.phMsg = left.length ? left.length + ' photo(s) non envoyée(s) : ' + (MOB.phErr || 'erreur') : (ok ? 'Sur ton ordinateur : Outils › Conversion image vers PDF (elles y arrivent toutes seules).' : '');
   mobRender();
@@ -9956,6 +9961,7 @@ function mobBack() {
   if (v === 'todo' && MOB.tm) { MOB.tm = ''; return mobRender(); }
   if (['mod', 'carte', 'lib', 'ent', 'pr'].includes(v)) return mobGo('more');
   if (v === 'photos') { if (MOB.phBusy) return; return mobGo('more'); }
+  if (v === 'gal') { if (window.galMobBusy && window.galMobBusy()) return; return mobGo('more'); }
   mobGo('home');
 }
 // ---------- Suivi Spark (mobile), fiche, formulaire Spark
@@ -10090,6 +10096,8 @@ function mobClick(e) {
   else if (a === 'msgs') document.getElementById('bMsg').click();
   else if (a === 'envoi' && envOn()) envOuvrir();
   else if (a === 'photos') mobGo('photos');
+  else if (a === 'gal') mobGo('gal');
+  else if (a.startsWith('gal-') && window.galMobClick) window.galMobClick(a, d);
   else if (a === 'phcam' || a === 'phgal') { const i = document.getElementById(a === 'phcam' ? 'mobPhC' : 'mobPhG'); if (i) i.click(); }
   else if (a === 'phdel') { if (MOB.phBusy) return; (MOB.ph || []).splice(+d.i, 1); mobPhReset(); mobRender(); }
   else if (a === 'phclr') { if (MOB.phBusy) return; MOB.ph = []; mobPhReset(); mobRender(); }
@@ -10163,7 +10171,13 @@ function mobSetFix() {
 
 // v249 : photos prises avec le téléphone (Watson mobile › Plus › Photos → PDF › Envoyer au PC) : elles arrivent ici toutes seules
 const ITPM = {seen: new Set(), t: null, busy: false, ok: null, n: 0};
-function itpPhone(){ clearInterval(ITPM.t); ITPM.t = setInterval(itpPhoneTick, 6000); itpPhoneTick(); }
+function itpPhone(){ clearInterval(ITPM.t); ITPM.t = setInterval(itpPhoneTick, 3500); ITPM.lot = null; ITPM.dl = null; itpPhoneTick(); }
+// v4.409 : animation « des images sont en cours de chargement » (envoi depuis le téléphone, puis réception ici)
+function itpPhoneLd(){
+  const e = ITP.host && ITP.host.querySelector('#itpLd'); if (!e || !window.chargeur) return;
+  const d = ITPM.dl, l = ITPM.lot;
+  chargeurPoser(e, d ? chargeur('Chargement de ' + d.n + ' image' + (d.n > 1 ? 's' : '') + '…', d.fait, d.n) : l ? chargeur('Images en cours d’envoi depuis ton téléphone : ' + l.fait + ' sur ' + l.n, l.fait, l.n) : '');
+}
 function itpPhoneSt(){
   const e = ITP.host && ITP.host.querySelector('#itpPh'); if (!e) return;
   e.innerHTML = '<i class="' + (ITPM.ok === true ? 'ok' : ITPM.ok === false ? 'ko' : '') + '"></i><span><b>Photos du téléphone</b> : sur ton téléphone, ouvre Watson › Plus › Photos → PDF, puis « Envoyer au PC ». Elles s’ajoutent ici toutes seules' + (ITPM.n ? ' (' + ITPM.n + ' reçue' + (ITPM.n > 1 ? 's' : '') + ')' : '') + (ITPM.ok === false ? ' · connexion impossible pour l’instant' : '') + '.</span>';
@@ -10174,10 +10188,11 @@ async function itpPhoneTick(){
   itpPhoneSt();
   if (document.hidden || ITPM.busy) return; ITPM.busy = true;
   try {
-    const l = (await api('cvt_list')) || []; ITPM.ok = true;
+    const r = (await apiRaw('cvt_poll')) || {}, l = r.l || []; ITPM.ok = true; ITPM.lot = r.lot || null;
     const nw = l.filter(x => x && x.id && !ITPM.seen.has(x.id));
     let got = 0;
     for (const x of nw) {
+      ITPM.dl = {fait: got, n: nw.length}; itpPhoneLd();
       ITPM.seen.add(x.id);
       try {
         const o = await api('cvt_get', {id: x.id}), bin = atob(o.b64), u = new Uint8Array(bin.length);
@@ -10187,7 +10202,7 @@ async function itpPhoneTick(){
     }
     if (got) toast(got + ' photo' + (got > 1 ? 's' : '') + ' reçue' + (got > 1 ? 's' : '') + ' du téléphone');
   } catch (e) { ITPM.ok = false; }
-  finally { ITPM.busy = false; itpPhoneSt(); }
+  finally { ITPM.busy = false; ITPM.dl = null; itpPhoneSt(); itpPhoneLd(); }
 }
 function itpPhoneDel(ids){ ids = (ids || []).filter(Boolean); if (ids.length) api('cvt_del', {ids}).catch(() => {}); }
 function itpOut(dl){
@@ -10201,7 +10216,7 @@ function itpOut(dl){
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
 // v252 : Outils = Cartes et routes, Entreprises, Points relais, Envoyer à un mobile, Images → PDF, Fusionner PDF
-const OUT_TABS = () => [['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true], ['env', 'Envoyer à un mobile', IC.send, envOn()]].filter(x => x[3]);
+const OUT_TABS = () => [['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true], ['gal', 'Galerie photos', IC.GALERIE, true], ['env', 'Envoyer à un mobile', IC.send, envOn()]].filter(x => x[3]);
 function outTabs(k){
   return '<div class="pgtabs" role="tablist">' + OUT_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ok="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>';
 }
@@ -10211,10 +10226,10 @@ function renderOutils(){
   const T = OUT_TABS(); let k = PGT.OUTILS; if (!T.some(x => x[0] === k)) k = PGT.OUTILS = T[0][0];
   if (k === 'ent') return renderEnt();
   cur = 'OUTILS'; closePop(); closeDet(); $('#bSet').classList.remove('on'); outSel();
-  const body = k === 'carte' ? '<div class="cbox" id="cBox"></div>' : k === 'pr' ? '<div id="prBox"></div>' : k === 'env' ? '<div id="envTool"></div>' : k === 'mrg' ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>';
+  const body = k === 'carte' ? '<div class="cbox" id="cBox"></div>' : k === 'pr' ? '<div id="prBox"></div>' : k === 'env' ? '<div id="envTool"></div>' : k === 'mrg' ? '<div id="mrgBox"></div>' : k === 'gal' ? '<div id="galBox"></div>' : '<div id="itpBox"></div>';
   $('#main').innerHTML = '<div class="pg absb" data-m="OUTILS"><div class="abh"><h3>Outils</h3></div>' + outTabs(k) + '<div class="pgbody" data-t="' + k + '">' + body + '</div></div>';
   outBind();
-  if (k === 'carte') carteInit(); else if (k === 'pr') prInit(); else if (k === 'env') envToolInit(document.getElementById('envTool')); else if (k === 'mrg') mrgInit(document.getElementById('mrgBox')); else itpInit(document.getElementById('itpBox'));
+  if (k === 'carte') carteInit(); else if (k === 'pr') prInit(); else if (k === 'env') envToolInit(document.getElementById('envTool')); else if (k === 'mrg') mrgInit(document.getElementById('mrgBox')); else if (k === 'gal') { if (window.galInit) window.galInit(document.getElementById('galBox')); } else itpInit(document.getElementById('itpBox'));
 }
 function renderPg(m) {
   if (m === 'OUTILS') return renderOutils();
@@ -12424,7 +12439,7 @@ function mobMsgSync(){
 const WREG = new Map(), EQW = new Set();
 { const _eq = enqueue; enqueue = function (task, onFail, key) { const rec = {t: Date.now()}; EQW.add(rec); const p = _eq(() => { EQW.delete(rec); wqDraw(); return task(); }, onFail, key); Promise.resolve(p).finally(() => { EQW.delete(rec); wqDraw(); }); wqDraw(); return p; }; }
 { const _ss = setSync; setSync = function () { const r = _ss.apply(this, arguments); try { wqDraw(); } catch (e) {} return r; }; }
-const WQ_LAB = {perf_excuse: 'Demande excusée · Perf dialog', pkpi_save: 'KPI du jour · Debrief', pul_save: 'PU loupé · Debrief', pul_del: 'PU loupé supprimé · Debrief', pinfo_save: 'News ou Team · Perf dialog', pinfo_del: 'Info enlevée · Perf dialog', perf_cible: 'Targets · Debrief', save: 'Enregistrement du dossier', step: 'Changement d’étape', archive: 'Archivage', unarchive: 'Désarchivage', suivi_ordre: 'Ordre ou colonne · Suivi Spark', suivi_state: 'Étape · Suivi Spark', suivi_report: 'Remis à demain · Suivi Spark', suivi_save: 'Dossier · Suivi Spark', suivi_comment_add: 'Commentaire · Suivi Spark', comment_add: 'Commentaire', comment_del: 'Commentaire supprimé', msg_send: 'Message', msg_delete: 'Conversation supprimée', file_add: 'Fichier', file_delete: 'Fichier supprimé', abs_request: 'Demande d’absence', abs_set: 'Planning des absences', abs_delete_resolve: 'Suppression d’absence', act_save: 'Action', act_del: 'Action supprimée', profile_set: 'Réglages', ent_save: 'Entreprise', pr_save: 'Point relais', lib_save: 'Bibliothèque', notif_delete: 'Notification', notif_clear: 'Notifications'};
+const WQ_LAB = {gal_add: 'Photo · Galerie', gal_del: 'Photo supprimée · Galerie', perf_excuse: 'Demande excusée · Perf dialog', pkpi_save: 'KPI du jour · Debrief', pul_save: 'PU loupé · Debrief', pul_del: 'PU loupé supprimé · Debrief', pinfo_save: 'News ou Team · Perf dialog', pinfo_del: 'Info enlevée · Perf dialog', perf_cible: 'Targets · Debrief', save: 'Enregistrement du dossier', step: 'Changement d’étape', archive: 'Archivage', unarchive: 'Désarchivage', suivi_ordre: 'Ordre ou colonne · Suivi Spark', suivi_state: 'Étape · Suivi Spark', suivi_report: 'Remis à demain · Suivi Spark', suivi_save: 'Dossier · Suivi Spark', suivi_comment_add: 'Commentaire · Suivi Spark', comment_add: 'Commentaire', comment_del: 'Commentaire supprimé', msg_send: 'Message', msg_delete: 'Conversation supprimée', file_add: 'Fichier', file_delete: 'Fichier supprimé', abs_request: 'Demande d’absence', abs_set: 'Planning des absences', abs_delete_resolve: 'Suppression d’absence', act_save: 'Action', act_del: 'Action supprimée', profile_set: 'Réglages', ent_save: 'Entreprise', pr_save: 'Point relais', lib_save: 'Bibliothèque', notif_delete: 'Notification', notif_clear: 'Notifications'};
 const wqLab = x => { const p = x.p || {}, d = p.data || {}, w = d.waybill || p.waybill || ''; return (WQ_LAB[x.a] || String(x.a).replace(/_/g, ' ')) + (p.module && x.a !== 'suivi_ordre' ? ' · ' + ((MODS[p.module] && MODS[p.module].label) || p.module) : '') + (w ? ' · ' + w : ''); };
 WQ_LAB.hp_j0_set = 'Changement du J0';
 let wqT = 0;
@@ -12506,5 +12521,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 </script>
 <script src="todolist.js?v=10"></script>
 <script src="grid.js?v=4"></script>
+<script src="galerie.js?v=1"></script>
 </body>
 </html>
