@@ -4216,7 +4216,7 @@ html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.410</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.411</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4958,7 +4958,7 @@ function buildNav(){
   if (window.__navMO) window.__navMO.disconnect();
   window.__navMO = new MutationObserver(navSync); window.__navMO.observe($('#seg'), {subtree:true, attributes:true, attributeFilter:['class']});
   navSync(); todoBadges(); if (window.tdlBadges) window.tdlBadges();
-  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (todoOn() ? tdBoard : cur) && !b.dataset.new));
+  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (todoOn() ? tdBoard : cur) && navOk(b)));
 }
 const moveInd = () => {};
 const entRts = r => { const rs = entR(r).filter(x => String(x.nom || '').trim()), pr = rs.filter(x => x.pu); return (pr.length ? pr : rs).map(x => String(x.nom).trim()); };
@@ -6035,6 +6035,10 @@ function homeTile(m){
 }
 let lsrPage = false;
 const lsrOk = () => !!ME.rights.SECURITY;
+// v4.411 : sans accès SCMS, la page CCTV a aussi son fond et ses colonnes (En cours / Terminées pour qui ne voit que ses demandes)
+function secPageOk(m){ return m === 'CCTV' || (m === 'SECURITY' && lsrOk()); }
+function cctvPerso(){ return !lsrOk() && ME.rights.CCTV !== 'admin'; }
+function navOk(b){ return !b.dataset.new || (b.dataset.m === 'CCTV' && cctvPerso()); }   // « Demande CCTV » reste allumé sur sa page
 function focusMod(m){ cur = m; rows = cache[key()] || []; }
 // v267 : une page SCMS et une page CCTV, en colonnes En cours / Alertes / Terminés comme AWB, DOM, HP
 // 0 = rouge, 1 = orange, 2 = le reste. SCMS : rouge « à créer » ; orange relance, client à contacter, plus de 30 jours. CCTV : comme AWB
@@ -6058,7 +6062,7 @@ function secDraw(){
     const l = part === 'arch' ? rows.slice().sort((a, b) => date(b, 'archive_le').localeCompare(date(a, 'archive_le')))
       : part === 'ok' ? rows.filter(r => kindOfM(m, r) === 'ok').sort((a, b) => date(b, 'etape_le').localeCompare(date(a, 'etape_le')))
       : part === 'al' ? open.filter(r => secRank(m, r) < 2).sort((a, b) => secRank(m, a) - secRank(m, b) || date(a, 'cree_le').localeCompare(date(b, 'cree_le')))
-      : open.filter(r => secRank(m, r) === 2).sort((a, b) => (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || date(b, 'cree_le').localeCompare(date(a, 'cree_le')));
+      : open.filter(r => (m === 'CCTV' && cctvPerso()) || secRank(m, r) === 2).sort((a, b) => (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || date(b, 'cree_le').localeCompare(date(a, 'cree_le')));
     let h = '';
     if (loading) h = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
     else if (!l.length) h = '<div class="empty">Rien ici.</div>';
@@ -6072,22 +6076,25 @@ function secDraw(){
 }
 async function renderLsrPage(want){
   lsrPage = true;
-  const m = want === 'CCTV' && ME.rights.CCTV ? 'CCTV' : 'SECURITY', seq = ++secSeq;
+  const m = want === 'CCTV' && (ME.rights.CCTV || !lsrOk()) ? 'CCTV' : 'SECURITY', seq = ++secSeq;
+  const perso = m === 'CCTV' && cctvPerso();
+  if (perso) showArch = false;
+  const nomPage = perso ? 'Mes demandes CCTV' : m === 'CCTV' ? 'CCTV' : 'SCMS';
   focusMod(m);
-  if (!cache[key()]) { $('#main').innerHTML = skx('page', (m === 'CCTV' ? 'CCTV' : 'SCMS') + (showArch ? ' · Archives' : ''), m, 6); try { cache[key()] = await api('list', {module: m, archives: showArch}); } catch (e) { return toast(e.message); } }   // v4.366 : squelette animé au lieu de l'attente
+  if (!cache[key()]) { $('#main').innerHTML = skx('page', nomPage + (showArch ? ' · Archives' : ''), m, 6); try { cache[key()] = await api('list', {module: m, archives: showArch}); } catch (e) { return toast(e.message); } }   // v4.366 : squelette animé au lieu de l'attente
   if (!lsrPage || seq !== secSeq) return;
   archWarm([m]);
   focusMod(m);
   const canNew = ['ecriture', 'admin'].includes(ME.rights[m]) && (m !== 'CCTV' || cctvDem()) && !showArch;
   const color = '#ee4650', nv = m === 'CCTV' ? 'Demander une CCTV' : 'Nouveau';
-  const cols = showArch ? [['arch', 'Archives', color]] : TD_PARTS.map(([p, l, c]) => [p, l, c || color]);
-  const title = (m === 'CCTV' ? 'CCTV' : 'SCMS') + (showArch ? ' · Archives' : '');
-  $('#main').innerHTML = `<div class="pg absb" data-m="${m}" id="secPage"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="secArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${canNew ? `<button class="s nvb" id="secNew">${IC.plus}${nv}</button>` : ''}</div></div><div class="tdp" style="--tdn:${cols.length}">${cols.map(([p, l, c]) => `<section class="tdc" data-m="${m}" data-part="${p}" data-wp="${p}" style="--c:${c}"><div class="tdch"><b>${l}</b><small></small><span style="flex:1"></span>${canNew && p === 'o' ? `<button class="ico sm" data-new="${m}" title="${nv}" aria-label="${nv}">${IC.plus}</button>` : ''}</div><div class="tdl" id="list_${m}_${p}"></div></section>`).join('')}</div></div>`;
+  const cols = showArch ? [['arch', 'Archives', color]] : perso ? [['o', 'En cours', color], ['ok', 'Terminées', TD_PARTS[2][2]]] : TD_PARTS.map(([p, l, c]) => [p, l, c || color]);
+  const title = nomPage + (showArch ? ' · Archives' : '');
+  $('#main').innerHTML = `<div class="pg absb" data-m="${m}" id="secPage"><div class="abh"><h3>${title}</h3><div class="abr">${perso ? '' : `<button class="s" id="secArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>`}${canNew ? `<button class="s nvb" id="secNew">${IC.plus}${nv}</button>` : ''}</div></div><div class="tdp" style="--tdn:${cols.length}">${cols.map(([p, l, c]) => `<section class="tdc" data-m="${m}" data-part="${p}" data-wp="${p}" style="--c:${c}"><div class="tdch"><b>${l}</b><small></small><span style="flex:1"></span>${canNew && p === 'o' ? `<button class="ico sm" data-new="${m}" title="${nv}" aria-label="${nv}">${IC.plus}</button>` : ''}</div><div class="tdl" id="list_${m}_${p}"></div></section>`).join('')}</div></div>`;
   const box = $('#secPage');
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
   const add = () => { focusMod(m); openDetail(null, true); };
   box.querySelectorAll('[data-new], #secNew').forEach(b => b.onclick = add);
-  $('#secArch').onclick = () => { showArch = !showArch; openMod(m); };
+  if ($('#secArch')) $('#secArch').onclick = () => { showArch = !showArch; openMod(m); };
   secDraw(); drawTiles();
   const k = key();
   api('list', {module: m, archives: showArch}).then(fresh => { if (pending > 0 || !lsrPage || seq !== secSeq) return; cache[k] = fresh; focusMod(m); relinkDet(); drawCards(); }).catch(() => {});
@@ -6307,7 +6314,7 @@ sdot(); setSync();
 async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
-  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : m) && !b.dataset.new));
+  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : m) && navOk(b)));
   moveInd();
   if (isTd) { $('#bSet').classList.remove('on'); return renderTodo(m); }
   if (m === '_home') return renderHome();
@@ -6318,7 +6325,7 @@ async function openMod(m){ if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if 
   if (m === 'LIBRARY') return renderLib();
   if (m === 'ENTREPRISES') return renderEnt();
   if (PGS[m]) return renderPg(m);
-  if ((m === 'SECURITY' || m === 'CCTV') && lsrOk()) return renderLsrPage(m);
+  if (secPageOk(m)) return renderLsrPage(m);
   if (cache[key()]) { rows = cache[key()]; renderList(); refresh(); return; }
   // v4.326 : la page est là tout de suite, avec des cases « squelette » à la place des dossiers qui arrivent
   const k0 = key(), lab0 = (MODS[m] && MODS[m].label) || m;
@@ -6354,7 +6361,7 @@ const AWB_CREA = ['A_FAIRE', 'EXPORT', 'LIVRAISON', 'DS', 'FAIRE_RTO'];
 const awbCrea = () => AWB_CREA.filter(c => ME.etapes.some(e => e.module === 'AWB' && e.code === c && e.masque !== true));
 const awbCreaRow = sel => `<dt>Étape</dt><dd><div class="catp" style="flex:1"><div class="ccw">${awbCrea().map(c => `<button type="button" class="cch${(sel || 'A_FAIRE') === c ? ' on' : ''}" data-ev="${c}">${esc(stLabel(c, 'AWB'))}</button>`).join('')}</div></div></dd>`;
 
-function renderList(){ if (todoOn() && boardOf(cur)) return renderTodo(cur); if (lsrPage && (cur === 'SECURITY' || cur === 'CCTV') && lsrOk()) return renderLsrPage(cur);
+function renderList(){ if (todoOn() && boardOf(cur)) return renderTodo(cur); if (lsrPage && secPageOk(cur)) return renderLsrPage(cur);
   const steps = stepsOf(cur);
   $('#main').innerHTML = `<div class="pg absb" data-m="${cur}"><div class="abh"><h3>${(MODS[cur] && MODS[cur].label) || cur}</h3><div class="abr"></div></div>${cur === 'DOM' ? '<div class="advice"><span class="ai" title="Conseil">' + IC.bulb + '</span><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>' : ''}<div class="bar">
     <span style="flex:1"></span>
@@ -6486,7 +6493,7 @@ function card(r){
   const lines = nv ? ((pbs || r.remarque) ? `<div class="m csub">${pbs}${r.remarque ? `<span class="crq">${esc(r.remarque)}</span>` : ''}</div>` : '')
     : M.show.filter(k => !(isAwb(cur) && k === 'categorie_id') && !(dem && k === 'demande')).map(k => { const v = val(r, k); return v ? `<div class="m ${k === 'categorie_id' ? 'cat' : ''}${k === 'demande' ? ' ml' : ''}">${esc(v)}</div>` : ''; }).join('');
   const rb = '';
-  const acts = w && !showArch ? `<div class="act">${avTop(r)}${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : `<div class="act" style="padding:0">${avTop(r)}</div>`;
+  const acts = w && !showArch && !(cur === 'CCTV' && ME.rights.CCTV !== 'admin') ? `<div class="act">${avTop(r)}${rb}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : `<div class="act" style="padding:0">${avTop(r)}</div>`;
   const rk = TD_MODS.includes(cur) ? tdRank(cur, r) : cur === 'CCTV' && !showArch ? secRank(cur, r) : 2;
   const alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : (cur === 'SECURITY' && scmsRel(r)) ? ' al-warn' : '';
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
