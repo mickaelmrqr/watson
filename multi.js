@@ -235,6 +235,7 @@
   css.textContent = `
 html.selmode :is(#main .card,#mob .mc){position:relative!important;cursor:pointer;-webkit-user-select:none;user-select:none}
 html.selmode :is(#main .card,#mob .mc).selc{outline:3px solid #2F6FDE!important;outline-offset:-1px}
+html.selmode:not(#z#z#z) :is(#main .card,#mob .mc).selc{opacity:1!important;filter:none!important}   /* un dossier en attente (grisé) reste bien visible une fois coché */
 html.selmode :is(#main .card,#mob .mc)>.selk{display:block!important;position:absolute!important;top:6px!important;right:6px!important;left:auto!important;bottom:auto!important;width:24px!important;height:24px!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:50%!important;border:2px solid #8a93a3!important;background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:6;pointer-events:none;box-sizing:border-box!important}
 html.selmode :is(#main .card,#mob .mc).selc>.selk{border-color:#2F6FDE!important;background:#2F6FDE!important}
 html.selmode :is(#main .card,#mob .mc).selc>.selk::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
