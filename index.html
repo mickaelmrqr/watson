@@ -4261,7 +4261,7 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{pos
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.415</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.416</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -6449,7 +6449,7 @@ function frameBar(){
   bar.querySelectorAll('button').forEach(b => abr.appendChild(b));
   bar.remove();
 }
-function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c => { if (c.querySelector('.cvis') || c.querySelector('.cvi') || c.querySelector('.dvis')) return; const r = (rows || []).find(x => x.id === c.dataset.id); if (!r || !r.visibilite) return; const p = r.visibilite === 'prive'; const a = c.querySelector('.act'); if (a && a.querySelector('.cvi')) return; const s = document.createElement('span'); s.className = (a ? 'cvi ' : 'cvis ') + (p ? 'pv' : 'sh'); s.dataset.tip = p ? 'Privé' : 'Partagé'; s.setAttribute('aria-label', p ? 'Privé' : 'Partagé'); s.innerHTML = p ? IC.lock : IC.users; if (a) { a.style.padding = ''; a.prepend(s); } else c.appendChild(s); }); } catch (e) {} }
+function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c => { if (c.querySelector('.cvis') || c.querySelector('.cvi') || c.querySelector('.dvis')) return; const r = (rows || []).find(x => x.id === c.dataset.id); if (!r || !r.visibilite) return; const p = r.visibilite === 'prive'; const a = c.querySelector('.act'); if (a && a.querySelector('.cvi')) return; const s = document.createElement('span'); s.className = (a ? 'cvi ' : 'cvis ') + (p ? 'pv' : 'sh'); s.dataset.tip = p ? 'Privé' : 'Partagé'; s.setAttribute('aria-label', p ? 'Privé' : 'Partagé'); s.innerHTML = p ? IC.lock : IC.users; if (a) { a.style.padding = ''; a.prepend(s); } else c.appendChild(s); }); } catch (e) {} try { if (window.selSync) selSync(); } catch (e) {} }
 function drawCards(...a){ const x = drawCards0(...a); visTag(); return x; }
 function drawCards0(){
   if (todoOn()) { tdDraw(); drawTiles(); return; }
@@ -6899,7 +6899,7 @@ const H = {};                                              // historique par él
 function waveCard(){}   // remplacé par FX
 // Après une actualisation, l'objet gardé par une fenêtre ouverte n'est plus celui de la liste : on le retrouve par son numéro
 const live = r => (r && ((cache[key()] || []).find(x => x.id === r.id) || (rows || []).find(x => x.id === r.id))) || r;
-function doStep(r, code){
+function doStep(r, code, lot){   // lot : sélection multiple, les envois partent l'un après l'autre
   const m = cur, k = key();
   r = live(r); if (det && det.r && det.r.id === r.id) det.r = r; if (bandR && bandR.id === r.id) bandR = r;
   if (m === 'HP' && code === 'OUVRIR_SPARK') return hpVersSpark(r);
@@ -6913,6 +6913,7 @@ function doStep(r, code){
   syncOn(r);
   drawCards(); if (det && det.r === r) { renderDet(); } if (bandR === r) drawBand();
   FX.on('mod', FX.card(r.id));
+  if (lot) hintRec = null;
   enqueue(async () => { await api('step', {module:m, id:r.id, etape:code}); syncOff(r); if (key() === k || todoOn()) { drawCards(); waveCard(r.id); } if (det && det.r === r) renderDet(); },
     () => { syncOff(r); Object.assign(r, old); if (H[r.id]) H[r.id] = H[r.id].filter(x => x !== ev); if (key() === k || todoOn()) drawCards(); if (det && det.r === r) renderDet(); });
 }
@@ -9590,6 +9591,7 @@ function mobAfter() {
   if (v === 'home' && !mobDetP) setTimeout(() => { if (MOB.on) mobDetector().catch(() => {}); }, 2500);
   if (v === 'carte') { const el = $m('#mobMap'); if (el && !el.firstChild) { try { mapUI(el, { search: true, slot: 'page' }); } catch (e) { el.innerHTML = '<p class="mmpty">Carte indisponible.</p>'; } } }
   try { wvSync(); } catch (e) {}
+  try { if (window.selSync) selSync(); } catch (e) {}
   if (MOB.flash) { const id = MOB.flash; MOB.flash = ''; document.querySelectorAll('#mob [data-id="' + CSS.escape(String(id)) + '"]').forEach(x => { x.classList.remove('mflash'); void x.offsetWidth; x.classList.add('mflash'); }); }
 }
 function mobOk(txt) { const e = mobEl(); const o = document.createElement('div'); o.className = 'mok'; o.innerHTML = '<span>' + mi('check', 53) + '</span><b>' + esc(txt || 'Fait') + '</b>'; e.appendChild(o); setTimeout(() => o.remove(), 1100); }
@@ -12621,5 +12623,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 <script src="todolist.js?v=12"></script>
 <script src="grid.js?v=4"></script>
 <script src="galerie.js?v=2"></script>
+<script src="multi.js?v=1"></script>
 </body>
 </html>
