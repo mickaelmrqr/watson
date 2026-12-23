@@ -1,7 +1,7 @@
 // Watson : sélection de plusieurs dossiers (appui long), puis Étape, Archiver ou Supprimer en une fois.
 // Droits : les mêmes que dossier par dossier (le serveur les revérifie).
 (() => {
-  const MODS_SEL = ['AWB', 'HP', 'PPWK', 'DOM', 'SPARK', 'SECURITY', 'CCTV'];
+  const MODS_SEL = ['AWB', 'HP', 'PPWK', 'DOM', 'SPARK', 'SECURITY', 'CCTV', 'FSC'];
   const HOLD = 450, HOLD_SOURIS = 550, MOVE = 8;    // durée de l'appui long (ms) au doigt et à la souris (un peu plus, pour laisser glisser une case) ; tolérance (px)
   const SEL = {on: false, m: '', sig: '', ids: new Set()};
   let lp = null, eat = false, eatT = 0;
@@ -135,10 +135,12 @@
     const n = ids.length;
     if (m === 'HP' && code === 'OUVRIR_SPARK' && !(await ask('Créer ' + n + ' Spark à ouvrir ?', (n > 1 ? 'Ces HP seront copiés dans « Spark à ouvrir » puis archivés.' : 'Ce HP sera copié dans « Spark à ouvrir » puis archivé.'), 'Créer'))) return;
     const lab = stLabel(code, m);
+    let bd = '';
+    if (m === 'FSC' && code === 'ENVOYE' && !(bd = await fscBordereau('', n))) return;   // un seul bordereau pour toute la sélection
     quit();
     focusMod(m);
     let done = 0;
-    ids.forEach(id => { const r = (cache[m] || []).find(x => String(x.id) === id); if (!r) return; focusMod(m); doStep(r, code, true); done++; });   // l'un après l'autre
+    ids.forEach(id => { const r = (cache[m] || []).find(x => String(x.id) === id); if (!r) return; focusMod(m); doStep(r, code, true, bd || undefined); done++; });   // l'un après l'autre
     if (phone()) { mobRender(); mobOk(done + ' dossier' + pl(done) + ' modifié' + pl(done)); chain.then(() => mobRender()); }
     else toast(done + ' dossier' + pl(done) + ' → ' + lab);
   }
