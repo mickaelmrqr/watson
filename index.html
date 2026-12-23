@@ -2000,6 +2000,8 @@ html:not([data-navpos="l"]) #seg .mod[data-m="TODO"] .tdn,html:not([data-navpos=
 .fx>.fxv{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:color-mix(in srgb,var(--fxc) 14%,transparent);border-radius:inherit}
 .fx>.fxi{display:grid;place-items:center;filter:blur(1px)}.fx>.fxi svg{width:var(--fxs);height:var(--fxs)}
 .fx>.fxv{z-index:2}.fx>.fxi{z-index:3}.fx .fxg{position:relative;z-index:0;isolation:isolate}
+/* v4.413 : ajout et modification sans flou, la case reste lisible pendant l'envoi */
+.fx-add>.fxv,.fx-mod>.fxv{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--fxc) 10%,transparent)}.fx-add>.fxi,.fx-mod>.fxi{filter:none}.fx-add>.fxi svg,.fx-mod>.fxi svg{opacity:.45}
 .fx .fxg{width:100%!important;height:100%!important;margin:0!important;box-sizing:border-box;list-style:none}.fx .fxg,.fx .fxg *{animation:none!important;transition:none!important}
 .dal{animation:alsoft 1.8s ease-in-out infinite;outline:1px solid #E5484D}.dal.w{animation-name:alsofto;outline-color:#E8830C}
 @media(prefers-reduced-motion:reduce){.dal{animation:none}}
@@ -4216,7 +4218,7 @@ html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.412</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.413</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4266,7 +4268,7 @@ html:not(#z#z#z#z)[data-vx]:not([data-mob="1"]) #main .pg[data-m=SUIVI] .vxb.v3{
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
-<script src="skeleton.js?v=1"></script>
+<script src="skeleton.js?v=2"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -4668,7 +4670,7 @@ function setSync(){
   $('#syncT').textContent = pending > 0 ? 'Synchronisation' : failed ? 'Erreur de synchro' : 'Synchronisé';
   { const b = sdot(); b.classList.toggle('sy', pending > 0); b.classList.toggle('er', !!failed && pending === 0); let rl = false; try { rl = reloading; } catch (e) {} if (!rl) b.title = pending > 0 ? 'Synchronisation en cours…' : failed ? 'Erreur de synchro : clique pour voir' : 'Synchronisé · Recharger les données'; }
 }
-// v4.326 : une case (ou une fiche) modifiée, en attente du serveur, se couvre d'un squelette puis retrouve son contenu avec la coche verte
+// v4.413 : une case (ou une fiche) modifiée, en attente du serveur, porte un fin trait animé ; elle reste utilisable
 function skPending(){ const by = new Set(); try { Object.keys(cache).forEach(k => { const a = cache[k]; if (Array.isArray(a)) a.forEach(r => { if (r && (r._sync || r._tmp === true || String(r.id).startsWith('tmp_'))) by.add(String(r.id)); }); }); (rows || []).forEach(r => { if (r && (r._sync || r._tmp === true)) by.add(String(r.id)); }); } catch (e) {} return by; }
 function skMarks(){
   try {
@@ -5371,7 +5373,7 @@ function navBadges(){
  window.svRedraw=()=>{if(S.host&&S.host.isConnected&&S.loaded)draw()};
  setInterval(()=>{const h=S.host;if(h&&h.isConnected&&!S.arch&&!S.F&&!document.hidden&&!h.querySelector('.drg'))draw()},60000);
  async function reload(){try{await load();draw()}catch(x){toast(x.message)}}
- setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;load().then(same=>{if(!same)draw()}).catch(()=>{})},20000);
+ setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;if((on&&Date.now()-Math.max(S.at||0,S.tent||0)<(window.pollDelai?window.pollDelai():20000)-500)||(S.vol&&Date.now()-S.vol<30000))return;S.tent=S.vol=Date.now();load().then(same=>{if(!same)draw()}).catch(()=>{}).finally(()=>{S.vol=0})},2000);
  window.svRefresh=()=>{S.loaded=false;if(S.host&&S.host.isConnected)reload()};
  async function move(id,to){const i=S.items.find(x=>x.id===id);if(!i||i.etat===to)return;if(!canStep(i)){toast('Déplacement impossible');return}
   const old=Object.assign({},i);i.etat=to;i.rang=Date.now();if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
@@ -7234,7 +7236,7 @@ async function delRec(r){
   }
 }
 function saveLocal(r, data, extra){
-  const m = cur, k = key(), now = new Date().toISOString();
+  const m = cur, k = key(), now = new Date().toISOString(); let neuf = null;
   if (r) { r = live(r); if (det && det.r && det.r.id === r.id) det.r = r; }
   // v4.404 : « Payé » décoché sur un HP « Payé - Mettre en livraison » : retour à « Scanné en HP »
   const unpaid = m === 'HP' && !!r && data.paye !== undefined && data.paye !== true && r.paye === true && r.etape === 'PAYE';
@@ -7242,11 +7244,11 @@ function saveLocal(r, data, extra){
   else {
     const row = Object.assign({id:'tmp_' + Date.now(), cree_par:ME.email, cree_le:now, etape:(stepsOf(m, data).find(x => x.defaut === true) || stepsOf(m, data).find(x => x.code === 'A_FAIRE') || stepsOf(m, data)[0] || {}).code || '', etape_par:ME.email, etape_le:now, archive:false, _tmp:true}, data, extra && extra.files ? {fichiers: extra.files.map(f => ({id:'tmp', nom:f.name, taille:f.size}))} : {}, extra && extra.photos && extra.photos[0] ? {thumb: extra.photos[0].thumb} : {});
     if (m === 'HP' && row.paye === true) row.etape = 'PAYE';
-    rows.unshift(row); cache[k] = rows;
+    rows.unshift(row); cache[k] = rows; neuf = row;
   }
   drawCards();
   if (r) FX.on('mod', FX.card(r.id)); else FX.on('add', FX.card(rows[0] && rows[0].id));
-  const refresh = async () => { const fresh = await api('list', {module:m, archives:false}); cache[m] = fresh; if (key() === m) { rows = fresh; relinkDet(); drawCards(); } else tdDraw(); };
+  const refresh = async (fond) => { const fresh = await api('list', {module:m, archives:false}); if (fond && pending > 0) return; cache[m] = fresh; if (key() === m) { rows = fresh; relinkDet(); drawCards(); } else tdDraw(); };
   enqueue(async () => {
     let sd = data, j0n = '';
     if (m === 'HP' && r && data.j0) { sd = Object.assign({}, data); j0n = sd.j0; delete sd.j0; delete sd.j3; }   // v4.377 : le J0 a sa propre action serveur, qui recalcule le J+3
@@ -7258,8 +7260,8 @@ function saveLocal(r, data, extra){
       for (const ph of (extra.photos || [])) await api('file_add', {module:m, ref_id:newId, name:ph.name, mime:ph.mime, b64:ph.b64, thumb_b64:ph.thumb});
     }
     if (r) { delete H[r.id]; syncOff(r); if (det && det.r === r && !det.editing) renderDet(); }
-    if (pending === 1) { if (r) refresh().catch(() => {}); else await refresh(); } else if (key() === k) drawCards();
-    if (key() === k) { let id = r && r.id; if (!id) { const f = rows.filter(x => x.cree_par === ME.email && (!data.waybill || x.waybill === data.waybill)).sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le)))[0]; id = f && f.id; } if (id) waveCard(id); }
+    if (neuf && newId && typeof newId === 'string') { neuf.id = newId; delete neuf._tmp; }   // v4.413 : la case neuve est utilisable tout de suite
+    if (pending === 1) { if (neuf && key() === k) drawCards(); refresh(true).catch(() => {}); } else if (key() === k) drawCards();
   }, async () => { if (r) { syncOff(r); if (det && det.r === r && !det.editing) renderDet(); } try { await refresh(); } catch (e) {} });
 }
 
@@ -7540,24 +7542,45 @@ const dismissed = new Set(JSON.parse(sessionStorage.getItem('wdis') || '[]'));
 const saveDis = () => sessionStorage.setItem('wdis', JSON.stringify([...dismissed]));
 const ftime = v => new Date(v).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', ...((ME.prefs && ME.prefs.tz) ? {timeZone: ME.prefs.tz} : {})});
 const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-var pollLast = 0;
-function startPoll(){ pollNotifs(); clearInterval(pollT); pollT = setInterval(() => { if (Date.now() - pollLast >= (document.hidden ? 60000 : 20000) - 1000) { pollNotifs(); liveRefresh(); } }, 5000); }
-// v4.304 : la page affichée est relue toutes les 20 s, dans la même requête que les notifications (checksums : le serveur ne renvoie rien si rien n'a changé)
+var pollLast = 0, pollVu = 0, pollFly = 0, actLast = Date.now(), lentVu = 0;
+['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { actLast = Date.now(); }, {passive: true, capture: true}));
+// v4.413 : la page affichée est relue toutes les 8 s (30 s après 10 min sans toucher à l'appli, 60 s onglet caché) ; les notifications toutes les 20 s
+function pollDelai(){ return document.hidden ? 60000 : Date.now() - actLast > 600000 ? 30000 : 8000; }
+window.pollDelai = pollDelai;
+function startPoll(){ pollNotifs(); pollVu = Date.now(); clearInterval(pollT); pollT = setInterval(() => {
+  const now = Date.now();
+  if (now - pollLast >= (document.hidden ? 60000 : 20000) - 500) pollNotifs();
+  if (now - pollVu < pollDelai() - 500 || (pollFly && now - pollFly < 30000)) return;   // pas deux relectures en même temps
+  pollVu = now; const p = liveRefresh(); if (p && p.finally) { pollFly = now; p.catch(() => {}).finally(() => { pollFly = 0; }); }
+}, 1000); }
+// v4.304 : relecture avec empreintes (le serveur ne renvoie rien si rien n'a changé)
 function liveBusy(){
   if (document.hidden || !ME || pending > 0) return true;
   if (document.querySelector('.modal.on, .prdg, #mBand.on, .mew.open, #seg .gw.open, .hlpov, .drg')) return true;
   if (typeof det !== 'undefined' && det && det.editing) return true;
-  const a = document.activeElement; return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)));
+  const a = document.activeElement; if (a && (a.id === 'sq' || a.id === 'eq' || a.id === 'lq')) return false;   // v4.413 : la recherche ne suspend plus la relecture
+  return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)));
 }
 window.liveBusy = liveBusy;
+// v4.413 : sur téléphone, la liste affichée se relit toute seule (avant : seulement en tirant vers le bas)
+function mobLive8(){
+  const v = MOB.view; if (!['home', 'todo', 'ppwk', 'mod'].includes(v) || MOB.busy || MOB.rl || MOB.pull || document.getElementById('mobSheet') || MQ.n > 0) return;
+  const tous = mobMods().concat(ME.rights.PPWK ? ['PPWK'] : []);
+  const ms = (v === 'ppwk' ? ['PPWK'] : v === 'mod' ? [MOB.lm] : v === 'todo' && MOB.tm ? [MOB.tm] : tous).filter(m => m && ME.rights[m]);
+  return Promise.all(ms.map(m => api('list', {module: m, archives: false}).then(d => ({m, d}), () => null))).then(l => {
+    let change = false;
+    l.forEach(x => { if (!x || pending > 0 || (x.d && x.d._same && cache[x.m])) return; cache[x.m] = x.d; change = true; });
+    if (change && MOB.on && MOB.view === v && !liveBusy() && !document.getElementById('mobSheet')) mobRender();
+  });
+}
 function liveRefresh(){
   if (liveBusy()) return;
   try {
+    if (MOB.on) return mobLive8();
     if (todoOn()) return todoRefresh(true).catch(() => {});
-    if (cur === 'LIBRARY') return reloadLib();
-    if (cur === 'ENTREPRISES') { if (!ENT.edit) reloadEnt(); return; }
+    if (cur === 'LIBRARY' || cur === 'ENTREPRISES') { if (Date.now() - lentVu < 20000 || (cur === 'ENTREPRISES' && ENT.edit)) return; lentVu = Date.now(); return cur === 'LIBRARY' ? reloadLib() : reloadEnt(); }   // grandes listes : 20 s
     if (!cur || cur === '_home' || cur === '_admin' || cur === 'MYTODO' || cur === 'GRID' || PGS[cur]) return;   // Accueil : redessiné avec les notifications ; Suivi Spark se relit lui-même
-    refresh(true).catch(() => {});
+    return refresh(true).catch(() => {});
   } catch (e) {}
 }
 // v4.326 : notifications coupées « pour l'instant » pour ces pages (cloche, bulles, pop-ups, notifications du PC). Pour les remettre : vider la liste.

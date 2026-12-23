@@ -47,13 +47,13 @@
     '.htn .d3s,small[id^=cnt_] .d3s{position:relative;overflow:hidden;display:inline-block;vertical-align:middle;border-radius:6px;background:var(--skb)}',
     '.htn .d3s{width:34px;height:20px}small[id^=cnt_] .d3s{width:20px;height:10px;border-radius:4px}',
     '.htn .d3s i,small[id^=cnt_] .d3s i{display:none}',
-    /* case modifiée en attente du serveur : elle se recouvre d\'un squelette (au bout de 0,5 s, pour ne pas clignoter) */
-    '.card>.skov,.skov{position:absolute;inset:0;z-index:7;display:flex;gap:14px;align-items:stretch;padding:13px 16px;border-radius:inherit;background-color:var(--panel);background-image:radial-gradient(circle,rgba(128,138,160,.24) 1px,transparent 1.3px);background-size:14px 14px;opacity:0;animation:skin .25s .5s forwards;pointer-events:none;overflow:hidden}',
-    '.skov .skb{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center}',
-    '.card.skp{pointer-events:none}.card.skp>*:not(.skov){animation:skhide 0s .5s forwards}',
-    '.skov.skd{inset:auto 0 0 0;border-radius:0 0 inherit inherit;flex-direction:column;gap:12px;padding:16px 20px;background-image:none;background-color:var(--panel)}',
-    '#sDet.skp .xb,#sDet.skp>*:not(.sh):not(.skov){animation:skhide 0s .5s forwards}',
-    '@media (prefers-reduced-motion:reduce){.skz::after,.m.ld .srl i::after,.skel::after,.htn .d3s::after,small[id^=cnt_] .d3s::after{animation:none;display:none}.skov{animation:none;opacity:1}}'
+    /* v4.413 : envoi en cours = un fin trait en bas de la case ; la case reste lisible et cliquable */
+    '.synb{position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;overflow:hidden;pointer-events:none;z-index:7;background:rgba(128,138,160,.22)}',
+    '.synb::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:3px;background:var(--blue,#3A8CFF);animation:synmv 1.1s ease-in-out infinite}',
+    '@keyframes synmv{from{transform:translateX(-100%)}to{transform:translateX(250%)}}',
+    '#sDet>.synb{top:0;bottom:auto;border-radius:0 0 3px 3px}',
+    '.card.skp{pointer-events:none}',
+    '@media (prefers-reduced-motion:reduce){.skz::after,.m.ld .srl i::after,.skel::after,.htn .d3s::after,small[id^=cnt_] .d3s::after{animation:none;display:none}.synb::after{animation:none;width:100%;opacity:.6}}'
   ].join('\n');
   var st = document.createElement('style'); st.id = 'skCss'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
@@ -87,15 +87,13 @@
     sug: function (n) { return wrap('sksg0', rep(n || 3, function (i) { return '<div class="sksg" aria-hidden="true">' + s('sksq') + '<div class="skb">' + s('skl ' + W[i % 5]) + s('sks ' + W2[i % 5]) + '</div></div>'; }), 'Recherche en cours'); },
     // en-tête de fiche (titre + pastille) puis informations : contenu d'une fenêtre qui se charge
     detail: function () { return wrap('skpg', '<div class="skhd" aria-hidden="true">' + s('skimg') + '<div class="skb" style="flex:1;display:flex;flex-direction:column;gap:8px">' + s('skpill') + s('skl w70') + s('sks w45') + '</div></div>' + SK.info(5), 'Chargement'); },
-    // voile d'une case modifiée, en attente du serveur
-    ov: function (kind) { return kind === 'det' ? '<div class="skov skd" aria-hidden="true">' + SK.info(6) + '</div>' : '<div class="skov" aria-hidden="true">' + s('skimg') + '<div class="skb">' + s('skpill') + s('skl w85') + s('skl w70') + s('sks w45') + '<div class="skf">' + s('skdot') + s('sks w25') + '</div></div></div>'; },
-    // case ou fenêtre : pose ou retire le voile
+    // case ou fiche en cours d'envoi : pose ou retire le trait ; seule une case neuve (sans numéro serveur) n'est pas cliquable
     mark: function (el, on, kind) {
       if (!el || !SK.on) return;
-      var had = el.querySelector(':scope>.skov');
-      if (on && !had) { el.classList.add('skp'); el.insertAdjacentHTML('beforeend', SK.ov(kind)); if (kind === 'det') { var sh = el.querySelector(':scope>.sh'), v = el.querySelector(':scope>.skov'); if (v) v.style.top = (sh ? Math.round(sh.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop) : 56) + 'px'; } }
-      else if (!on && had) { el.classList.remove('skp'); had.remove(); }
-      else if (!on) el.classList.remove('skp');
+      var had = el.querySelector(':scope>.synb');
+      if (on && !had) el.insertAdjacentHTML('beforeend', '<i class="synb" aria-hidden="true"></i>');
+      else if (!on && had) had.remove();
+      el.classList.toggle('skp', !!on && kind !== 'det' && String(el.getAttribute('data-id') || '').indexOf('tmp_') === 0);
     }
   };
 })();
