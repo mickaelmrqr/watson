@@ -2115,6 +2115,12 @@ html.fitpg .home .hcal>*{flex:1 1 0;min-height:0;overflow:auto}
 #agz,#agz select{color:var(--orange);font-weight:400}
 #agz{border-left:2px solid rgba(222,228,240,.7)}
 #bRef{position:relative}
+#sgBar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:2147483000;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s}
+#sgBar.on{opacity:1}
+#sgBar i{position:absolute;top:0;bottom:0;width:35%;border-radius:3px;background:linear-gradient(90deg,transparent,#ff8a1f,transparent)}
+#sgBar.on i{animation:sgB 1.1s linear infinite}
+@keyframes sgB{from{left:-35%}to{left:100%}}
+@media (prefers-reduced-motion:reduce){#sgBar.on i{animation:none;left:0;width:100%}}
 #nhRow{grid-template-columns:minmax(0,1fr) auto}@media(max-width:760px){#nhRow{grid-template-columns:minmax(0,1fr)}.nhh input{flex:1 1 0;min-width:0!important}}#nhRow.hide{display:none}.nhh{display:flex;align-items:center;gap:8px}.nhh label{color:var(--mut)}.nhh input{width:auto;min-width:104px}
 /* v4.379 : deux flèches fines (haut / bas). Au repos : fixes, avec une coche verte. Pendant un envoi ou un rechargement : orange, animées, sans coche */
 #bRef .rfa{position:absolute;left:50%;top:50%;width:22px!important;height:22px!important;margin:-11px 0 0 -11px;pointer-events:none;overflow:visible;animation:none!important}
@@ -4261,7 +4267,7 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{pos
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.420</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.421</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4691,7 +4697,7 @@ async function apiRaw1(action, p = {}) {
   let j;
   try {
     const r = await fetch(WATSON.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({token, action, agence: AGA || undefined, ...p})});
+      body: JSON.stringify({token, action, agence: AGA || undefined, tab: OB_TAB, ...p})});
     j = await r.json();
   } catch (e) { e.act = action; e.par = parSum(p); throw e; }
   if (!j.ok) { if (j.error === 'AUTH') { logout(); throw new Error('Session expirée'); } const er = new Error(j.error); er.act = action; er.par = parSum(p); throw er; }
@@ -5428,7 +5434,9 @@ function navBadges(){
  window.svRedraw=()=>{if(S.host&&S.host.isConnected&&S.loaded)draw()};
  setInterval(()=>{const h=S.host;if(h&&h.isConnected&&!S.arch&&!S.F&&!document.hidden&&!h.querySelector('.drg'))draw()},60000);
  async function reload(){try{await load();draw()}catch(x){toast(x.message)}}
- setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;if((on&&Date.now()-Math.max(S.at||0,S.tent||0)<(window.pollDelai?window.pollDelai():20000)-500)||(S.vol&&Date.now()-S.vol<30000))return;S.tent=S.vol=Date.now();load().then(same=>{if(!same)draw()}).catch(()=>{}).finally(()=>{S.vol=0})},2000);
+ window.svVu=()=>!!(S.host&&S.host.isConnected);
+ window.svLive=async()=>{if(S.arch||S.F||!ME||!ME.rights||!ME.rights.SUIVI||(S.host&&S.host.querySelector('.drg')))return;const same=await load();if(!same&&window.svVu())draw()};
+ setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;if((on&&Date.now()-Math.max(S.at||0,S.tent||0)<(sgNo?(window.pollDelai?window.pollDelai():20000):60000)-500)||(S.vol&&Date.now()-S.vol<30000))return;S.tent=S.vol=Date.now();load().then(same=>{if(!same)draw()}).catch(()=>{}).finally(()=>{S.vol=0})},2000);
  window.svRefresh=()=>{S.loaded=false;if(S.host&&S.host.isConnected)reload()};
  async function move(id,to){const i=S.items.find(x=>x.id===id);if(!i||i.etat===to)return;if(!canStep(i)){toast('Déplacement impossible');return}
   const old=Object.assign({},i);i.etat=to;i.rang=Date.now();if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
@@ -7727,9 +7735,71 @@ window.pollDelai = pollDelai;
 function startPoll(){ pollNotifs(); pollVu = Date.now(); clearInterval(pollT); pollT = setInterval(() => {
   const now = Date.now();
   if (now - pollLast >= (document.hidden ? 60000 : 20000) - 500) pollNotifs();
+  if (!sgNo) {
+    sgTick(now);
+    if (now - pollVu < 60000) return;   // v4.420 : relecture complète de sécurité (modification faite à la main dans la feuille…)
+  }
   if (now - pollVu < pollDelai() - 500 || (pollFly && now - pollFly < 30000)) return;   // pas deux relectures en même temps
   pollVu = now; const p = liveRefresh(); if (p && p.finally) { pollFly = now; p.catch(() => {}).finally(() => { pollFly = 0; }); }
 }, 1000); }
+// v4.421 : signal de nouveautés. Toutes les 8 s l'appli ne demande que les heures de modification (action « sig ») ;
+// ce qui a changé est rechargé avec l'animation du bandeau : page affichée et notifications tout de suite, le reste toutes les 20 s au plus.
+var sgNo = false, sgVu = null, sgAt = 0, sgFly = 0, sgFond = 0, sgKo = 0;
+function sgAffiche(g){
+  if (MOB.on) return ['home', 'todo', 'ppwk', 'mod'].includes(MOB.view) && g.charAt(0) === 'L';
+  if (todoOn()) return g.charAt(0) === 'L';
+  if (window.svVu && window.svVu()) return g === 'suivi';
+  if (cur === 'LIBRARY') return g === 'lib';
+  if (cur === 'ENTREPRISES') return g === 'ent';
+  if (cur === 'GRID') return g === 'grid';
+  return g === 'L' || g === 'L_' + cur;
+}
+function sgAnim(on){
+  let bar = document.getElementById('sgBar');
+  if (!bar) { bar = document.createElement('div'); bar.id = 'sgBar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>'; document.body.appendChild(bar); }
+  bar.classList.toggle('on', on);
+  if (reloading) return;   // rechargement manuel en cours : le bouton a déjà sa propre animation
+  rfRing(); const b = $('#bRef'); b.classList.toggle('spin', on); b.title = on ? 'Nouveautés : chargement…' : 'Recharger les données';
+}
+async function sgCharge(gs){
+  const t = [], listes = gs.filter(g => g.charAt(0) === 'L');
+  if (listes.length) {
+    const vues = [];
+    const ici = listes.some(sgAffiche);   // la page affichée n'est relue que si c'est elle qui a changé
+    if (ici && MOB.on) t.push(mobLive8());
+    else if (ici && todoOn()) { t.push(todoRefresh(true)); vues.push(...tdMods(), ...TD_MODS); }
+    else if (ici && cur && MODS[cur] && !PGS[cur] && !['_home', '_admin', 'MYTODO', 'GRID', 'LIBRARY', 'ENTREPRISES'].includes(cur)) { t.push(refresh(true)); vues.push(cur); }
+    // les autres listes déjà chargées : mises à jour en arrière-plan, sans redessiner la page affichée
+    const autres = listes.includes('L') ? Object.keys(cache).filter(m => MODS[m]) : listes.map(g => g.slice(2));
+    autres.filter(m => cache[m] && ME.rights[m] && !vues.includes(m) && !(MOB.on && ['home', 'todo', 'ppwk', 'mod'].includes(MOB.view))).forEach(m =>
+      t.push(api('list', {module: m, archives: false}).then(d => { if (!pending && d && !d._same) cache[m] = d; })));
+  }
+  if (gs.includes('suivi') && window.svLive) t.push(window.svLive());
+  if (gs.includes('lib') && cache.LIBRARY) t.push(reloadLib());
+  if (gs.includes('ent') && cache.ENTREPRISES && !ENT.edit) t.push(reloadEnt());
+  if (gs.includes('grid') && ME.rights.GRID && window.grdPreload) t.push(cur === 'GRID' ? window.grdRefresh() : window.grdPreload());
+  if (gs.includes('notif')) t.push(pollNotifs());
+  await Promise.all(t.map(p => Promise.resolve(p).catch(() => {})));
+}
+async function sgTick(now){
+  if (sgFly && now - sgFly < 30000) return;
+  if (!ME || now - sgAt < pollDelai() - 500) return;
+  sgAt = now; sgFly = now;
+  try {
+    const s = await apiRaw1('sig') || {}; sgKo = 0;
+    if (!sgVu) { sgVu = s; return; }
+    const occupe = liveBusy(), t = Date.now(), neuf = Object.keys(s).filter(g => s[g] > (sgVu[g] || 0));
+    const fond = t - sgFond >= 20000;
+    // occupé (saisie, fenêtre ouverte…) : on garde la nouveauté pour le prochain passage ; les notifications passent toujours
+    const gs = neuf.filter(g => g === 'notif' || (!occupe && (sgAffiche(g) || fond)));
+    if (!gs.length) return;
+    if (gs.some(g => g !== 'notif' && !sgAffiche(g))) sgFond = t;
+    gs.forEach(g => { sgVu[g] = s[g]; });
+    sgAnim(true);
+    try { await Promise.all([sgCharge(gs), new Promise(r => setTimeout(r, 700))]); } finally { sgAnim(false); }
+  } catch (e) { if (/Action inconnue/i.test(e.message) || ++sgKo >= 5) sgNo = true; }   // serveur pas à jour : ancienne relecture
+  finally { sgFly = 0; }
+}
 // v4.304 : relecture avec empreintes (le serveur ne renvoie rien si rien n'a changé)
 function liveBusy(){
   if (document.hidden || !ME || pending > 0) return true;
@@ -12743,7 +12813,7 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 })();
 </script>
 <script src="todolist.js?v=12"></script>
-<script src="grid.js?v=5"></script>
+<script src="grid.js?v=6"></script>
 <script src="galerie.js?v=2"></script>
 <script src="multi.js?v=3"></script>
 </body>

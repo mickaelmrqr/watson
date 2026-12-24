@@ -396,7 +396,7 @@
     draw(); load(false);
   };
   window.grdPreload = () => { if (!ok()) return; copie(0); return load(false); };
-  window.grdRefresh = () => { if (ok() && cur === PAGE) load(S.arch); };
+  window.grdRefresh = () => { if (ok() && cur === PAGE) return load(S.arch); };
   // ---------------------------------------------------------- Recherche générale (v4.400)
   let archLues = false;
   window.grdHits = q => {
