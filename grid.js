@@ -308,12 +308,75 @@
     e.stopPropagation(); leave();
   }, true);
 
+  // ---------------------------------------------------------- v4.420 : liste en PDF, rangée par étape
+  const PDF_COUL = {afaire: [138, 148, 166], encours: [240, 130, 20], termine: [40, 160, 95]};
+  const lib = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error('bibliothèque PDF non chargée')); }; document.head.appendChild(s); });
+  async function pdfLib() {
+    if (!window.jspdf) await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    if (!window.jspdf.jsPDF.API.autoTable) await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+    return window.jspdf.jsPDF;
+  }
+  // PDF-DEBUT
+  // les polices du PDF ne connaissent que l'alphabet latin : apostrophes, flèches et émojis sont remplacés ou retirés
+  const net = v => String(v == null ? '' : v).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/→/g, '->').replace(/…/g, '...').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/€/g, 'EUR').replace(/[^\n\x20-\x7E\xA0-\xFF]/g, '').trim();
+  function pdfDoc(J, items, arch) {
+    const doc = new J({orientation: 'landscape', unit: 'mm', format: 'a4'}), W = 297, M = 12;
+    doc.setFont('helvetica', 'bold').setFontSize(18).text(arch ? 'GRID archivés' : 'Liste des GRID', M, 16);
+    doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(100).text(items.length + ' GRID - édité le ' + jfr(today()), W - M, 16, {align: 'right'});
+    let y = 23;
+    ETATS.forEach(([code, label]) => {
+      const l = tri(items.filter(g => (ETATS.some(x => x[0] === g.etat) ? g.etat : 'afaire') === code));
+      if (!l.length) return;
+      if (y > 180) { doc.addPage(); y = 14; }
+      const c = PDF_COUL[code];
+      doc.setFillColor(c[0], c[1], c[2]).rect(M, y, W - 2 * M, 8, 'F');
+      doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(255).text(label + ' (' + l.length + ')', M + 3, y + 5.5);
+      doc.autoTable({
+        startY: y + 8, margin: {left: M, right: M, bottom: 14},
+        head: [['N° de GRID', 'Demande', 'Début', 'Fin prévue', 'Reste', 'Bordereaux', 'Photos']],
+        body: l.map(g => { const r = reste(g); return [net(g.numero), net(g.demande), jfr(g.debut), jfr(g.fin), code === 'termine' || r === null ? '-' : r < 0 ? 'Retard ' + (-r) + ' j' : r === 0 ? 'Jour J' : 'J-' + r, net((g.b || []).join('\n')), (g.p || []).length || '-']; }),
+        theme: 'grid',
+        styles: {font: 'helvetica', fontSize: 9, cellPadding: 2, valign: 'top', overflow: 'linebreak', lineColor: [210, 214, 220]},
+        headStyles: {fillColor: [240, 242, 245], textColor: 30, fontStyle: 'bold'},
+        columnStyles: {0: {cellWidth: 40, fontStyle: 'bold'}, 2: {cellWidth: 23}, 3: {cellWidth: 23}, 4: {cellWidth: 22}, 5: {cellWidth: 42}, 6: {cellWidth: 16, halign: 'center'}},
+        didParseCell: h => { if (h.section === 'body' && h.column.index === 4 && String(h.cell.raw).startsWith('Retard')) { h.cell.styles.textColor = [200, 30, 40]; h.cell.styles.fontStyle = 'bold'; } }
+      });
+      y = doc.lastAutoTable.finalY + 6;
+    });
+    const n = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal').setFontSize(8).setTextColor(130).text('Page ' + i + ' / ' + n, W - M, 204, {align: 'right'}); }
+    return doc;
+  }
+  // PDF-FIN
+  let pdfEnCours = false;
+  async function pdf() {
+    if (pdfEnCours) return;
+    const d = L(), arch = S.arch;
+    if (!d) return toast('Liste pas encore chargée');
+    if (!d.items.length) return toast('Aucun GRID à mettre dans le PDF');
+    pdfEnCours = true;
+    try {
+      const doc = pdfDoc(await pdfLib(), d.items, arch), nom = 'GRID' + (arch ? '-archives' : '') + '-' + today() + '.pdf';
+      // sur téléphone : la feuille de partage (Fichiers, e-mail, impression) ; sinon téléchargement direct
+      if (typeof MOB !== 'undefined' && MOB.on && navigator.canShare) {
+        const f = new File([doc.output('blob')], nom, {type: 'application/pdf'});
+        if (navigator.canShare({files: [f]})) {
+          try { await navigator.share({files: [f]}); return; } catch (e) { if (e.name === 'AbortError') return; }
+        }
+      }
+      doc.save(nom);
+    } catch (e) { toast('PDF impossible : ' + e.message); }
+    finally { pdfEnCours = false; }
+  }
+  const PDFIC = ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>');
+
   // ---------------------------------------------------------- Page (PC)
   function onClick(e) {
     if (e.target.closest('a')) return;
     const b = e.target.closest('[data-gr]'), row = e.target.closest('[data-id]'), id = row && row.dataset.id, t = b && b.dataset.gr;
     if (t === 'retry') return load(S.arch);
     if (t === 'new') return edit('');
+    if (t === 'pdf') return pdf();
     if ((t === 'next' || t === 'prev' || t === 'arch' || t === 'unarch') && e.detail > 1) return;   // double-clic : une seule étape
     if (t === 'next') return pas(id, 1);
     if (t === 'prev') return pas(id, -1);
@@ -327,7 +390,7 @@
   window.grdBtn = () => ok() ? '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.GRID + '</span><span><b>GRID</b></span></button>' : '';
   window.grdOpen = () => {
     S.arch = false;
-    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><button type="button" class="s" id="grdArch" data-gr="toggle"></button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody" class="pgbody"></div></div>';
+    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><button type="button" class="s" id="grdArch" data-gr="toggle"></button><button type="button" class="s" data-gr="pdf" title="Télécharger la liste en PDF">' + PDFIC + 'PDF</button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody" class="pgbody"></div></div>';
     const pg = $('#main .pg');
     pg.addEventListener('click', onClick);
     draw(); load(false);
@@ -382,7 +445,7 @@
     const d = L();
     if (!d && !S.err) load(S.arch);
     const l = d ? tri(d.items) : [];
-    return mobHead('', false) + '<div class="mbody grdmob"><div class="mptr"><h2 class="mpt">GRID</h2><button type="button" class="mall mdk" data-gr="toggle">' + (S.arch ? 'Actifs' : 'Archives') + '</button></div>' +
+    return mobHead('', false) + '<div class="mbody grdmob"><div class="mptr"><h2 class="mpt">GRID</h2><button type="button" class="mall mdk" data-gr="toggle">' + (S.arch ? 'Actifs' : 'Archives') + '</button><button type="button" class="mall mdk" data-gr="pdf">PDF</button></div>' +
       (canW() && !S.arch ? '<button type="button" class="mnvb" data-gr="new">' + mi('plus', 24) + '<span>Nouveau GRID</span></button>' : '') +
       (!d ? attente() : !l.length ? videListe() : l.map(carte).join('')) + '</div>';
   };
