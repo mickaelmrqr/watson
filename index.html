@@ -893,6 +893,11 @@ html[data-theme=light] .hc b{color:var(--ink)}
 .hbub{margin-left:auto;background:#ff8a1f;color:#fff;font:700 12px var(--body);min-width:22px;height:22px;padding:0 7px;border-radius:10px;display:grid;place-items:center}
 .abt{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}table.abt th,table.abt td{padding:3px 1px}.abt th.tdy,.abt td.tdy{background:rgba(255,196,40,.24)}.abt th.tdy{border-radius:8px 8px 0 0}.abt th:first-child{width:100px}table.abt .wk{padding-left:6px}.abc.wend{background:transparent}.abt th.wkh{text-align:left;font-weight:700}
 .abt th{font-size:.7em;line-height:1.1;color:var(--mut);font-weight:700;text-align:center}.abt th.td{color:var(--blue)}
+/* v4.424 : Verrière bleu, la journée en cours ressortait à peine : date orange, colonne teintée et encadrée */
+html:not(#z#z#z)[data-vx=bleu] table.abt th.tdy{background-color:#f57c14!important;color:#fff!important;border-radius:10px 10px 0 0}
+html:not(#z#z#z)[data-vx=bleu] table.abt td.tdy{background-color:#ffe0bd!important;box-shadow:inset 2px 0 0 #f57c14,inset -2px 0 0 #f57c14}
+html:not(#z#z#z)[data-vx=bleu] table.abt tbody tr:last-child td.tdy{box-shadow:inset 2px 0 0 #f57c14,inset -2px 0 0 #f57c14,inset 0 -2px 0 #f57c14;border-radius:0 0 10px 10px}
+html:not(#z#z#z)[data-vx=bleu] table.abt td.tdy .abc:not(.wend){background:#ffe0bd}
 .abt td.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;padding:3px 6px 3px 4px}
 .abc{display:flex;height:22px;width:100%;border-radius:2px;background:var(--raised);overflow:hidden}
 .abc i{flex:1;min-width:0;overflow:hidden;display:grid;place-items:center;font:700 12px var(--body);font-style:normal;color:#fff}
@@ -4267,7 +4272,7 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{pos
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.423</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.424</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
