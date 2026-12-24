@@ -319,27 +319,46 @@
   // PDF-DEBUT
   // les polices du PDF ne connaissent que l'alphabet latin : apostrophes, flèches et émojis sont remplacés ou retirés
   const net = v => String(v == null ? '' : v).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/→/g, '->').replace(/…/g, '...').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/€/g, 'EUR').replace(/[^\n\x20-\x7E\xA0-\xFF]/g, '').trim();
-  function pdfDoc(J, items, arch) {
+  // aperçus : 3 photos par ligne avec leur légende, 9 au plus par GRID
+  const PH_W = 29, PH_H = 24, PH_L = 4, PH_MAX = 9;
+  const phHaut = n => n ? Math.ceil(Math.min(n, PH_MAX) / 3) * (PH_H + PH_L + 1) + (n > PH_MAX ? 4 : 0) + 2 : 0;
+  function pdfDoc(J, items, arch, files) {
     const doc = new J({orientation: 'landscape', unit: 'mm', format: 'a4'}), W = 297, M = 12;
     doc.setFont('helvetica', 'bold').setFontSize(18).text(arch ? 'GRID archivés' : 'Liste des GRID', M, 16);
     doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(100).text(items.length + ' GRID - édité le ' + jfr(today()), W - M, 16, {align: 'right'});
+    const vignette = (p, x, y) => {
+      const f = files[p.i];
+      doc.setDrawColor(210, 214, 220).rect(x, y, PH_W, PH_H);
+      try {
+        const data = 'data:image/jpeg;base64,' + f.thumb, i = doc.getImageProperties(data), k = Math.min((PH_W - 1) / i.width, (PH_H - 1) / i.height), w = i.width * k, h = i.height * k;
+        doc.addImage(data, 'JPEG', x + (PH_W - w) / 2, y + (PH_H - h) / 2, w, h);
+      } catch (e) { doc.setFontSize(7).setTextColor(150).text('Aperçu indisponible', x + PH_W / 2, y + PH_H / 2, {align: 'center'}); }
+      const c = net(p.c).replace(/\n/g, ' ');
+      if (c) { doc.setFont('helvetica', 'normal').setFontSize(7).setTextColor(90); const l = doc.splitTextToSize(c, PH_W); doc.text(l[0] + (l.length > 1 ? '...' : ''), x, y + PH_H + 3); }
+    };
     let y = 23;
     ETATS.forEach(([code, label]) => {
       const l = tri(items.filter(g => (ETATS.some(x => x[0] === g.etat) ? g.etat : 'afaire') === code));
       if (!l.length) return;
-      if (y > 180) { doc.addPage(); y = 14; }
+      if (y > 160) { doc.addPage(); y = 14; }
       const c = PDF_COUL[code];
       doc.setFillColor(c[0], c[1], c[2]).rect(M, y, W - 2 * M, 8, 'F');
       doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(255).text(label + ' (' + l.length + ')', M + 3, y + 5.5);
       doc.autoTable({
-        startY: y + 8, margin: {left: M, right: M, bottom: 14},
-        head: [['N° de GRID', 'Demande', 'Début', 'Fin prévue', 'Reste', 'Bordereaux', 'Photos']],
-        body: l.map(g => { const r = reste(g); return [net(g.numero), net(g.demande), jfr(g.debut), jfr(g.fin), code === 'termine' || r === null ? '-' : r < 0 ? 'Retard ' + (-r) + ' j' : r === 0 ? 'Jour J' : 'J-' + r, net((g.b || []).join('\n')), (g.p || []).length || '-']; }),
+        startY: y + 8, margin: {left: M, right: M, top: 14, bottom: 14}, rowPageBreak: 'avoid',
+        head: [['N° de GRID', 'Demande', 'Bordereaux', 'Photos']],
+        body: l.map(g => [net(g.numero), net(g.demande), net((g.b || []).join('\n')), (g.p || []).length ? '' : '-']),
         theme: 'grid',
         styles: {font: 'helvetica', fontSize: 9, cellPadding: 2, valign: 'top', overflow: 'linebreak', lineColor: [210, 214, 220]},
         headStyles: {fillColor: [240, 242, 245], textColor: 30, fontStyle: 'bold'},
-        columnStyles: {0: {cellWidth: 40, fontStyle: 'bold'}, 2: {cellWidth: 23}, 3: {cellWidth: 23}, 4: {cellWidth: 22}, 5: {cellWidth: 42}, 6: {cellWidth: 16, halign: 'center'}},
-        didParseCell: h => { if (h.section === 'body' && h.column.index === 4 && String(h.cell.raw).startsWith('Retard')) { h.cell.styles.textColor = [200, 30, 40]; h.cell.styles.fontStyle = 'bold'; } }
+        columnStyles: {0: {cellWidth: 40, fontStyle: 'bold'}, 2: {cellWidth: 40}, 3: {cellWidth: 95}},
+        didParseCell: h => { if (h.section === 'body' && h.column.index === 3) h.cell.styles.minCellHeight = phHaut((l[h.row.index].p || []).length); },
+        didDrawCell: h => {
+          if (h.section !== 'body' || h.column.index !== 3) return;
+          const p = l[h.row.index].p || [];
+          p.slice(0, PH_MAX).forEach((ph, i) => vignette(ph, h.cell.x + 2 + (i % 3) * (PH_W + 2), h.cell.y + 2 + Math.floor(i / 3) * (PH_H + PH_L + 1)));
+          if (p.length > PH_MAX) doc.setFontSize(7).setTextColor(90).text('+ ' + (p.length - PH_MAX) + ' autre(s) photo(s)', h.cell.x + 2, h.cell.y + h.cell.height - 2);
+        }
       });
       y = doc.lastAutoTable.finalY + 6;
     });
@@ -356,7 +375,12 @@
     if (!d.items.length) return toast('Aucun GRID à mettre dans le PDF');
     pdfEnCours = true;
     try {
-      const doc = pdfDoc(await pdfLib(), d.items, arch), nom = 'GRID' + (arch ? '-archives' : '') + '-' + today() + '.pdf';
+      // miniature absente de l'appareil : on va chercher la photo
+      const manque = [];
+      d.items.forEach(g => (g.p || []).slice(0, 9).forEach(p => { if (!(S.files[p.i] && S.files[p.i].thumb)) manque.push(p.i); }));
+      const files = Object.assign({}, S.files);
+      for (const id of manque) { try { const r = await api('grid_file_get', {id}); files[id] = {thumb: r.b64}; } catch (e) {} }
+      const doc = pdfDoc(await pdfLib(), d.items, arch, files), nom = 'GRID' + (arch ? '-archives' : '') + '-' + today() + '.pdf';
       // sur téléphone : la feuille de partage (Fichiers, e-mail, impression) ; sinon téléchargement direct
       if (typeof MOB !== 'undefined' && MOB.on && navigator.canShare) {
         const f = new File([doc.output('blob')], nom, {type: 'application/pdf'});
