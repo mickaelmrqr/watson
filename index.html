@@ -4278,7 +4278,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.426</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.427</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -9813,7 +9813,7 @@ function mobHome() {
 }
 
 // ---------- Listes
-function mobStepBtn(m, r) { if (m === 'CCTV' && cctvPerso()) return ''; return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape"><span class="mav">' + upic(dernQui(r), 26) + '</span>' + mi('step', 36) + '</button>'; }
+function mobStepBtn(m, r) { if (m === 'CCTV' && cctvPerso()) return ''; return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape"><span class="mav" data-dern="' + esc(dernQui(r)) + '" data-sz="26">' + upic(dernQui(r), 26) + '</span>' + mi('step', 36) + '</button>'; }
 const MOB_SKC = { FAIRE_RTO: '#f08a00', RTO_REMB: '#E5484D', A_FAIRE: '#f08a00', EN_COURS: '#2F6FDE', EN_ATTENTE: '#8a93a3', TERMINE: '#2fb36b', A_ARCHIVER: '#2fb36b', RESOLU: '#2fb36b' }, MOB_SKP = ['#8B5CF6', '#06b6d4', '#ec4899', '#d97706', '#6366f1', '#65a30d', '#0ea5a4', '#a16207', '#e11d48', '#0284c7'];
 function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_SKC[code]; let h = 0; for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return MOB_SKP[h % MOB_SKP.length]; }
 function mobRow(x) {
@@ -11955,8 +11955,13 @@ function dernQui(r) {
   const m = MOI && MOI[r.id]; if (m && ME && m > t) w = ME.email;
   return w.toLowerCase();
 }
-function dernAv(u, sz, cls) { return u ? '<span class="' + (cls || 'cav') + '" title="' + esc('Dernière action : ' + uName(u)) + '">' + upic(u, sz || 22).replace(/ title="[^"]*"/, '') + '</span>' : ''; }
+function dernAv(u, sz, cls) { return u ? '<span class="' + (cls || 'cav') + '" data-dern="' + esc(u) + '" data-sz="' + (sz || 22) + '" title="' + esc('Dernière action : ' + uName(u)) + '">' + upic(u, sz || 22).replace(/ title="[^"]*"/, '') + '</span>' : ''; }
 const avTop = r => dernAv(dernQui(r), 22, 'cav') || '<span class="cav"></span>';
+// la photo ou le nom peuvent arriver après le dessin des cases (ouverture de l'appli) : on les pose dès qu'ils sont là
+setInterval(() => { try { if (!ME) return; document.querySelectorAll('[data-dern]').forEach(x => {
+  const u = x.dataset.dern; if (!u) return; const ph = UPH(u), k = /^data:image\//.test(ph) ? 'p' + ph.length : 'i' + uIni(uName(u)); if (x.dataset.k === k) return;
+  x.dataset.k = k; x.innerHTML = upic(u, Number(x.dataset.sz) || 22).replace(/ title="[^"]*"/, ''); if (x.title) x.title = 'Dernière action : ' + uName(u);
+}); } catch (e) {} }, 1500);
 const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="cav">' + upic(r.etape_par, 22) + '</span>' : '';
 
 // ---------- aide : textes par page (PC / mobile), propres à l'agence
@@ -12846,7 +12851,7 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=13"></script>
+<script src="todolist.js?v=14"></script>
 <script src="grid.js?v=9"></script>
 <script src="galerie.js?v=2"></script>
 <script src="multi.js?v=3"></script>
