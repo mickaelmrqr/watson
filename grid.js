@@ -319,51 +319,105 @@
   // PDF-DEBUT
   // les polices du PDF ne connaissent que l'alphabet latin : apostrophes, flèches et émojis sont remplacés ou retirés
   const net = v => String(v == null ? '' : v).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/→/g, '->').replace(/…/g, '...').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/€/g, 'EUR').replace(/[^\n\x20-\x7E\xA0-\xFF]/g, '').trim();
-  // aperçus : 3 photos par ligne avec leur légende, 9 au plus par GRID
-  const PH_W = 29, PH_H = 24, PH_L = 4, PH_MAX = 9;
-  const phHaut = n => n ? Math.ceil(Math.min(n, PH_MAX) / 3) * (PH_H + PH_L + 1) + (n > PH_MAX ? 4 : 0) + 2 : 0;
+  // v4.423 : A4 en portrait, une fiche par GRID (jamais coupée si elle tient sur une page), 4 photos par ligne
+  const PH_MAX = 12;
+  const ENCRE = [24, 27, 34], GRIS = [107, 114, 128], TRAIT = [224, 228, 235], ORANGE = [255, 138, 31], BLANC = [255, 255, 255];
+  const teinte = c => c.map(v => Math.round(v + (255 - v) * .88));
   function pdfDoc(J, items, arch, files) {
-    const doc = new J({orientation: 'landscape', unit: 'mm', format: 'a4'}), W = 297, M = 12;
-    doc.setFont('helvetica', 'bold').setFontSize(18).text(arch ? 'GRID archivés' : 'Liste des GRID', M, 16);
-    doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(100).text(items.length + ' GRID - édité le ' + jfr(today()), W - M, 16, {align: 'right'});
-    const vignette = (p, x, y) => {
-      const f = files[p.i];
-      doc.setDrawColor(210, 214, 220).rect(x, y, PH_W, PH_H);
-      try {
-        const data = 'data:image/jpeg;base64,' + f.thumb, i = doc.getImageProperties(data), k = Math.min((PH_W - 1) / i.width, (PH_H - 1) / i.height), w = i.width * k, h = i.height * k;
-        doc.addImage(data, 'JPEG', x + (PH_W - w) / 2, y + (PH_H - h) / 2, w, h);
-      } catch (e) { doc.setFontSize(7).setTextColor(150).text('Aperçu indisponible', x + PH_W / 2, y + PH_H / 2, {align: 'center'}); }
-      const c = net(p.c).replace(/\n/g, ' ');
-      if (c) { doc.setFont('helvetica', 'normal').setFontSize(7).setTextColor(90); const l = doc.splitTextToSize(c, PH_W); doc.text(l[0] + (l.length > 1 ? '...' : ''), x, y + PH_H + 3); }
+    const doc = new J({orientation: 'portrait', unit: 'mm', format: 'a4'}), W = 210, H = 297, M = 12, L = W - 2 * M, HAUT = 19, BAS = H - 16;
+    const fond = c => doc.setFillColor(c[0], c[1], c[2]), trait = c => doc.setDrawColor(c[0], c[1], c[2]);
+    const police = (taille, gras, c, nom) => { const t = c || ENCRE; doc.setFont(nom || 'helvetica', gras ? 'bold' : 'normal').setFontSize(taille).setTextColor(t[0], t[1], t[2]); };
+    const titre = arch ? 'GRID archivés' : 'Liste des GRID', date = 'Édité le ' + jfr(today());
+    const etatDe = g => ETATS.some(x => x[0] === g.etat) ? g.etat : 'afaire';
+    const groupes = ETATS.map(([code, label]) => ({code, label, l: tri(items.filter(g => etatDe(g) === code))}));
+    // bandeau de titre
+    fond(ENCRE); doc.rect(0, 0, W, 34, 'F'); fond(ORANGE); doc.rect(0, 34, W, 1.4, 'F');
+    police(9, true, ORANGE); doc.text('WATSON', M, 12, {charSpace: 1.4});
+    police(23, true, BLANC); doc.text(titre, M, 25);
+    police(9, false, [190, 196, 208]); doc.text(date, W - M, 19, {align: 'right'});
+    police(13, true, BLANC); doc.text(items.length + ' GRID', W - M, 26, {align: 'right'});
+    // compteurs par étape
+    const tw = (L - 8) / 3;
+    groupes.forEach((g, i) => {
+      const x = M + i * (tw + 4), c = PDF_COUL[g.code];
+      fond(teinte(c)); doc.roundedRect(x, 41, tw, 17, 2.5, 2.5, 'F');
+      police(22, true, c); doc.text(String(g.l.length), x + 6, 52.5); const larg = doc.getTextWidth(String(g.l.length));
+      police(10, true); doc.text(g.label, x + 10 + larg, 51);
+    });
+    let y = 65;
+    const nouvellePage = () => {
+      doc.addPage();
+      police(10, true); doc.text(titre, M, 11); police(8, false, GRIS); doc.text(date, W - M, 11, {align: 'right'});
+      fond(ORANGE); doc.rect(M, 13.6, L, .6, 'F');
+      y = HAUT;
     };
-    let y = 23;
-    ETATS.forEach(([code, label]) => {
-      const l = tri(items.filter(g => (ETATS.some(x => x[0] === g.etat) ? g.etat : 'afaire') === code));
-      if (!l.length) return;
-      if (y > 160) { doc.addPage(); y = 14; }
+    const vignette = (p, x, yy, w, h) => {
+      fond([244, 245, 248]); trait(TRAIT); doc.setLineWidth(.3); doc.roundedRect(x, yy, w, h, 1.8, 1.8, 'FD');
+      try {
+        const data = 'data:image/jpeg;base64,' + files[p.i].thumb, i = doc.getImageProperties(data), k = Math.min((w - 2) / i.width, (h - 2) / i.height);
+        doc.addImage(data, 'JPEG', x + (w - i.width * k) / 2, yy + (h - i.height * k) / 2, i.width * k, i.height * k);
+      } catch (e) { police(7, false, GRIS); doc.text('Aperçu indisponible', x + w / 2, yy + h / 2, {align: 'center'}); }
+      const c = net(p.c).replace(/\n/g, ' ');
+      if (c) { police(7.5, false, GRIS); const l = doc.splitTextToSize(c, w - 3); doc.text(l[0] + (l.length > 1 ? '...' : ''), x + w / 2, yy + h + 3.6, {align: 'center'}); }
+    };
+    // le contenu d'une fiche, ligne par ligne : {h: hauteur, voir: dessin à la hauteur donnée}
+    const lignes = g => {
+      const r = [], x0 = M + 7, large = L - 12, vide = h => r.push({h, voir: () => {}});
+      const nb = (g.b || []).length, np = (g.p || []).length;
+      const meta = [nb ? nb + (nb > 1 ? ' bordereaux' : ' bordereau') : '', np ? np + (np > 1 ? ' photos' : ' photo') : ''].filter(Boolean).join('  ·  ');
+      police(12.5, true);
+      doc.splitTextToSize('GRID ' + net(g.numero).replace(/^GRID\s*/i, ''), large - 48).forEach((t, i) => r.push({h: 6.5, voir: yy => {
+        police(12.5, true); doc.text(t, x0, yy + 4.6);
+        if (!i && meta) { police(8, false, GRIS); doc.text(meta, W - M - 5, yy + 4.4, {align: 'right'}); }
+      }}));
+      if (net(g.demande)) { police(9.5); doc.splitTextToSize(net(g.demande), large).forEach(t => r.push({h: 4.4, voir: yy => { police(9.5, false, [60, 66, 80]); doc.text(t, x0, yy + 3.6); }})); }
+      if (nb) {
+        police(8.5, true, ENCRE, 'courier');
+        const rangs = [[]]; let pris = 0;
+        g.b.forEach(n => { const t = net(n), w = doc.getTextWidth(t) + 5; if (pris + w > large && pris) { rangs.push([]); pris = 0; } rangs[rangs.length - 1].push([t, pris, w]); pris += w + 2; });
+        vide(2);
+        rangs.forEach(rg => r.push({h: 6.6, voir: yy => rg.forEach(([t, dx, w]) => { fond([238, 240, 244]); doc.roundedRect(x0 + dx, yy, w, 5.4, 1.6, 1.6, 'F'); police(8.5, true, ENCRE, 'courier'); doc.text(t, x0 + dx + 2.5, yy + 3.8); })}));
+      }
+      if (np) {
+        const w = (large - 9) / 4, h = 31;
+        vide(2);
+        for (let i = 0; i < Math.min(np, PH_MAX); i += 4) { const rg = g.p.slice(i, Math.min(i + 4, PH_MAX)); r.push({h: h + 6, voir: yy => rg.forEach((p, j) => vignette(p, x0 + j * (w + 3), yy, w, h))}); }
+        if (np > PH_MAX) r.push({h: 4, voir: yy => { police(8, false, GRIS); doc.text('+ ' + (np - PH_MAX) + ' autre(s) photo(s)', x0, yy + 3); }});
+      }
+      return r;
+    };
+    groupes.forEach(({code, label, l}) => {
       const c = PDF_COUL[code];
-      doc.setFillColor(c[0], c[1], c[2]).rect(M, y, W - 2 * M, 8, 'F');
-      doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(255).text(label + ' (' + l.length + ')', M + 3, y + 5.5);
-      doc.autoTable({
-        startY: y + 8, margin: {left: M, right: M, top: 14, bottom: 14}, rowPageBreak: 'avoid',
-        head: [['N° de GRID', 'Demande', 'Bordereaux', 'Photos']],
-        body: l.map(g => [net(g.numero), net(g.demande), net((g.b || []).join('\n')), (g.p || []).length ? '' : '-']),
-        theme: 'grid',
-        styles: {font: 'helvetica', fontSize: 9, cellPadding: 2, valign: 'top', overflow: 'linebreak', lineColor: [210, 214, 220]},
-        headStyles: {fillColor: [240, 242, 245], textColor: 30, fontStyle: 'bold'},
-        columnStyles: {0: {cellWidth: 40, fontStyle: 'bold'}, 2: {cellWidth: 40}, 3: {cellWidth: 95}},
-        didParseCell: h => { if (h.section === 'body' && h.column.index === 3) h.cell.styles.minCellHeight = phHaut((l[h.row.index].p || []).length); },
-        didDrawCell: h => {
-          if (h.section !== 'body' || h.column.index !== 3) return;
-          const p = l[h.row.index].p || [];
-          p.slice(0, PH_MAX).forEach((ph, i) => vignette(ph, h.cell.x + 2 + (i % 3) * (PH_W + 2), h.cell.y + 2 + Math.floor(i / 3) * (PH_H + PH_L + 1)));
-          if (p.length > PH_MAX) doc.setFontSize(7).setTextColor(90).text('+ ' + (p.length - PH_MAX) + ' autre(s) photo(s)', h.cell.x + 2, h.cell.y + h.cell.height - 2);
+      l.forEach((g, n) => {
+        const r = lignes(g), total = r.reduce((a, x) => a + x.h, 0) + 7;
+        const entete = n ? 0 : 12;   // le titre de l'étape reste avec sa première fiche
+        if (y + entete + Math.min(total, BAS - HAUT - entete) > BAS) nouvellePage();
+        if (!n) {
+          police(10.5, true, BLANC); const t = label + '  ·  ' + l.length, pw = doc.getTextWidth(t) + 11;
+          fond(c); doc.roundedRect(M, y, pw, 7.6, 3.8, 3.8, 'F'); police(10.5, true, BLANC); doc.text(t, M + 5.5, y + 5.2);
+          trait(c); doc.setLineWidth(.5); doc.line(M + pw + 3, y + 3.8, W - M, y + 3.8);
+          y += 12;
+        }
+        let i = 0;
+        while (i < r.length) {
+          let h = 7, j = i;
+          while (j < r.length && y + h + r[j].h <= BAS) h += r[j++].h;
+          if (j === i) { nouvellePage(); continue; }
+          trait(TRAIT); doc.setLineWidth(.35); fond(BLANC); doc.roundedRect(M, y, L, h, 2.5, 2.5, 'FD');
+          fond(c); doc.roundedRect(M, y, 2.2, h, 1.1, 1.1, 'F');
+          let yy = y + 3.5;
+          for (; i < j; i++) { r[i].voir(yy); yy += r[i].h; }
+          y += h + 3.5;
+          if (i < r.length) nouvellePage();
         }
       });
-      y = doc.lastAutoTable.finalY + 6;
+      if (l.length) y += 2;
     });
-    const n = doc.internal.getNumberOfPages();
-    for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal').setFontSize(8).setTextColor(130).text('Page ' + i + ' / ' + n, W - M, 204, {align: 'right'}); }
+    const pages = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) {
+      doc.setPage(i); trait(TRAIT); doc.setLineWidth(.3); doc.line(M, H - 12, W - M, H - 12);
+      police(8, false, GRIS); doc.text('Watson  ·  GRID', M, H - 7.5); doc.text('Page ' + i + ' / ' + pages, W - M, H - 7.5, {align: 'right'});
+    }
     return doc;
   }
   // PDF-FIN
@@ -377,7 +431,7 @@
     try {
       // miniature absente de l'appareil : on va chercher la photo
       const manque = [];
-      d.items.forEach(g => (g.p || []).slice(0, 9).forEach(p => { if (!(S.files[p.i] && S.files[p.i].thumb)) manque.push(p.i); }));
+      d.items.forEach(g => (g.p || []).slice(0, 12).forEach(p => { if (!(S.files[p.i] && S.files[p.i].thumb)) manque.push(p.i); }));
       const files = Object.assign({}, S.files);
       for (const id of manque) { try { const r = await api('grid_file_get', {id}); files[id] = {thumb: r.b64}; } catch (e) {} }
       const doc = pdfDoc(await pdfLib(), d.items, arch, files), nom = 'GRID' + (arch ? '-archives' : '') + '-' + today() + '.pdf';
