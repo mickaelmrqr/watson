@@ -105,7 +105,7 @@
   // v4.400 : sur téléphone, photo et scan directement depuis la carte
   const rapide = g => !(typeof MOB !== 'undefined' && MOB.on) || !canW() || g.archive ? '' : '<div class="grdqa"><button type="button" data-gr="qphoto">' + IC.camera + 'Photo</button><button type="button" data-gr="qscan">' + IC.scan + 'Scanner</button></div>';
   const carte = g => '<div class="grdc" data-id="' + esc(g.id) + '" data-st="' + g.etat + '">' + compte(g) +
-    '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + jfr(g.debut) + ' → ' + jfr(g.fin) + '</span></div>' +
+    '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + jfr(g.debut) + ' → ' + jfr(g.fin) + '</span>' + (typeof dernAv === 'function' ? dernAv(dernQui(g), 22, 'grdav') : '') + '</div>' +
     (g.demande ? '<p title="' + esc(g.demande) + '">' + esc(g.demande) + '</p>' : '') +
     (g.b.length || g.p.length ? '<div class="grdcx">' + (g.p.length ? '<div class="gph">' + phCell(g, 4) + '</div>' : '') + (g.b.length ? '<div class="gwb">' + wbCell(g, 4) + '</div>' : '') + '</div>' : '') + '</div>' +
     '<div class="grdcs">' + etapes(g) + '<div class="grdabs">' + actions(g) + '</div></div>' + rapide(g) + '</div>';
@@ -547,7 +547,7 @@
     '.grdcd svg{width:30px;height:30px;stroke-width:2.6}',
     'html[data-theme=dark] .grdcd.gc7{color:#F5A93C}html[data-theme=dark] .grdcd.gc1{color:#FF7A7E}html[data-theme=dark] .grdcd.gcf{color:#4ACB8A}',
     '.grdcm{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px}',
-    '.grdct{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}',
+    '.grdct{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}', '.grdct .grdav{margin-left:auto;align-self:center;display:inline-flex;line-height:0}',
     R + '.grdnum{width:auto;border:0!important;background:none!important;box-shadow:none!important;padding:0;margin:0;min-height:0;font:800 18px var(--disp);color:var(--ink)!important;cursor:pointer;overflow-wrap:anywhere;text-align:left}',
     '.grddt{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-size:12.5px;white-space:nowrap}.grddt svg{width:14px;height:14px}',
     '.grdcm p{margin:0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',

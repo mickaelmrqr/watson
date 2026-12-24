@@ -4256,6 +4256,10 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{pos
 }
 @media(max-width:1000px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.abh h3{font-size:19px!important}}
 @media(max-width:900px){html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.pgbody{grid-column:1/-1;margin-right:0!important}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside{grid-column:1/-1;grid-row:4;justify-self:stretch;width:auto;flex-direction:row;flex-wrap:wrap}html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg>.accside>.accb{flex:1 1 230px}}
+/* v4.425 : photo de la dernière action sur les cases du Suivi Spark */
+.svda{display:inline-flex;flex:none;line-height:0}.svda img{pointer-events:none}
+html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{position:absolute;left:12px;bottom:10px}
+.svb-fin .svda{align-self:center}.svs-di>.svda{margin-left:auto}
 </style>
 </head>
 <body>
@@ -4272,7 +4276,7 @@ html:not(#z#z#z#z):not([data-mob="1"]) #main>.pg.accpg .tdlg .rmc .tdli .rmo{pos
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.424</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.425</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4608,13 +4612,25 @@ async function apiNet(action, p){
     catch (e) { if (!netErr(e) || n >= 40) { if (NETW) { NETW = false; try { setSync(); } catch (_) {} } throw e; } NETW = true; try { setSync(); } catch (_) {} await netPause(n); }
   }
 }
+// v4.425 : mes actions depuis l'ouverture, en attendant que le serveur les renvoie (dernière personne sur les cases)
+var MOI;
+function moiNote(a, p) {
+  const rien = () => {};
+  if (!p || !/^(step|save|comment_add|sec_contact|file_add|hp_spark|suivi_(save|state|raz|report|archive|maj|ordre|comment_add|file_add)|grid_(save|archive|file_add))$/.test(a)) return rien;
+  if (a === 'suivi_ordre' && p.pour === undefined) return rien;   // un simple rangement des cases ne compte pas
+  const id = a === 'grid_file_add' ? p.gid : (a === 'comment_add' || a === 'file_add') ? p.ref_id : p.id;
+  if (!id) return rien;
+  const M = MOI || (MOI = {}), avant = M[id]; M[id] = Date.now();
+  return () => { if (avant) M[id] = avant; else delete M[id]; };
+}
 async function api(action, p = {}) {
   if (action === 'profile_set' && p.data && p.data.prefs && window.tdlGuard) await window.tdlGuard(p.data.prefs);
   if (API_W.test(action)) { // un envoi de fichier, long, ne fait pas patienter les listes
     const f = /(file|cvt|gal)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f;
     if (!p.rid) p = Object.assign({}, p, {rid: obRid()}); obPut(action, p);   // v4.369 : identifiant d'envoi + copie gardée sur l'appareil
     WREG.set(p.rid, {a: action, p, t: Date.now()}); wqDraw();   // v4.370 : visible dans la pastille des envois
-    try { const d = await apiNet(action, p); obDel(p.rid); return d; } catch (e) { if (!netErr(e)) obDel(p.rid); throw e; } finally { WSEQ++; WFLY -= f; WREG.delete(p.rid); wqDraw(); } }
+    const moiAnnule = moiNote(action, p);
+    try { const d = await apiNet(action, p); obDel(p.rid); return d; } catch (e) { if (!netErr(e)) { obDel(p.rid); moiAnnule(); } throw e; } finally { WSEQ++; WFLY -= f; WREG.delete(p.rid); wqDraw(); } }
   if (!API_R.test(action)) { const d = await apiRaw(action, p); if (action === 'me') todoMask(d); return d; }
   for (let n = 0; ; n++) {
     const seq = WSEQ, busy = WFLY > 0, data = await apiRaw(action, p);
@@ -5312,9 +5328,9 @@ function navBadges(){
   const tete='<h4 class="svs-h"><b>Partenaires</b></h4>';
   const tab=tete+(G.length?`<div class="svs-l">${G.map(([n,l])=>`<div class="svs-g"><div class="svs-gh">${pastN(n||'?')}<b>${e(n||'Sans partenaire')}</b><small>${l.length}</small></div><div class="svs-gc">${l.slice().sort((a,b)=>rang(a)-rang(b)).map(puce).join('')}</div></div>`).join('')}</div>`:'<p class="svs-0">Aucun dossier en cours.</p>');
   const mx=3;
-  const dem=`<div class="svs-d${R.length?'':' vide'}"><button type="button" class="svs-dh" data-a="rep" title="Ouvrir la liste des dossiers remis à demain">${IC.clock}<span><b>Remis à demain</b><small>${R.length?e(jourR(R)):'Dépose une case ici pour la remettre à demain'}</small></span><strong>${R.length}</strong></button>${R.slice(0,mx).map(i=>`<button type="button" class="svs-di" data-o="${e(i.id)}" title="${e(infoB(i)+(i.reporte_motif?' ; motif : '+i.reporte_motif:''))}">${pastN(qui(i)[0]||colDe(colK(i)).nom)}<span><b>${e(titre(i))}</b><small>${e([(i.bordereaux||[])[0],(i.routes||[])[0]].filter(Boolean).join(', ')||'Suivi par '+colDe(colK(i)).nom)}</small></span></button>`).join('')}${R.length>mx?`<button type="button" class="svs-dp" data-a="rep">et ${R.length-mx} autre${R.length-mx>1?'s':''}</button>`:''}</div>`;
+  const dem=`<div class="svs-d${R.length?'':' vide'}"><button type="button" class="svs-dh" data-a="rep" title="Ouvrir la liste des dossiers remis à demain">${IC.clock}<span><b>Remis à demain</b><small>${R.length?e(jourR(R)):'Dépose une case ici pour la remettre à demain'}</small></span><strong>${R.length}</strong></button>${R.slice(0,mx).map(i=>`<button type="button" class="svs-di" data-o="${e(i.id)}" title="${e(infoB(i)+(i.reporte_motif?' ; motif : '+i.reporte_motif:''))}">${pastN(qui(i)[0]||colDe(colK(i)).nom)}<span><b>${e(titre(i))}</b><small>${e([(i.bordereaux||[])[0],(i.routes||[])[0]].filter(Boolean).join(', ')||'Suivi par '+colDe(colK(i)).nom)}</small></span>${svAv(i,20)}</button>`).join('')}${R.length>mx?`<button type="button" class="svs-dp" data-a="rep">et ${R.length-mx} autre${R.length-mx>1?'s':''}</button>`:''}</div>`;
   const B=S.items.filter(estBl).sort(tri);
-  const blo=`<div class="svs-d svs-bl${B.length?' vif':' vide'}"><button type="button" class="svs-dh" data-a="bl" title="Ouvrir la liste des dossiers bloqués">${sti('BLOQUE')}<span><b>Bloqués</b><small>${B.length?'À débloquer':'Dépose une case ici pour la bloquer'}</small></span><strong>${B.length}</strong></button>${B.slice(0,mx).map(i=>`<button type="button" class="svs-di" data-o="${e(i.id)}" draggable="${vx()&&canMaj(i)}" title="${e(infoB(i))}">${pastN(qui(i)[0]||colDe(colK(i)).nom)}<span><b>${e(titre(i))}</b><small>${e([(i.bordereaux||[])[0],(i.routes||[])[0]].filter(Boolean).join(', ')||'Suivi par '+colDe(colK(i)).nom)}</small></span></button>`).join('')}${B.length>mx?`<button type="button" class="svs-dp" data-a="bl">et ${B.length-mx} autre${B.length-mx>1?'s':''}</button>`:''}</div>`;
+  const blo=`<div class="svs-d svs-bl${B.length?' vif':' vide'}"><button type="button" class="svs-dh" data-a="bl" title="Ouvrir la liste des dossiers bloqués">${sti('BLOQUE')}<span><b>Bloqués</b><small>${B.length?'À débloquer':'Dépose une case ici pour la bloquer'}</small></span><strong>${B.length}</strong></button>${B.slice(0,mx).map(i=>`<button type="button" class="svs-di" data-o="${e(i.id)}" draggable="${vx()&&canMaj(i)}" title="${e(infoB(i))}">${pastN(qui(i)[0]||colDe(colK(i)).nom)}<span><b>${e(titre(i))}</b><small>${e([(i.bordereaux||[])[0],(i.routes||[])[0]].filter(Boolean).join(', ')||'Suivi par '+colDe(colK(i)).nom)}</small></span>${svAv(i,20)}</button>`).join('')}${B.length>mx?`<button type="button" class="svs-dp" data-a="bl">et ${B.length-mx} autre${B.length-mx>1?'s':''}</button>`:''}</div>`;
   const y=(o.querySelector('.svs-p')||{}).scrollTop||0;o.innerHTML=`<div class="svs-p">${tab}</div>${blo}${dem}`;if(y)o.querySelector('.svs-p').scrollTop=y}
  // onglets par personne (Verrière) : filtre mémorisé ; y déposer une case change le responsable
  function ongletsV(){
@@ -5339,7 +5355,7 @@ function navBadges(){
   const bt=bouton(i).replace('class="svb-next"',`class="svb-next vn e-${i.reporte&&!done(i)?'d':EK[SUITE[i.etat]]||'z'}"`);
   const ch=rts.length||d.length?`<span class="vc-c" title="${e([rts.join(' · '),d.join(', ')].filter(Boolean).join(' : '))}">${rts.length?`<b>${e(rts[0])}${rts.length>1?' +'+(rts.length-1):''}</b>`:''}${d.length?`<span>${e(d[0])}${d.length>1?' +'+(d.length-1):''}</span>`:''}</span>`:'';
   const cpt=c?`<span class="svb-cn c-${c.c}" title="Réponse Spark : ${c.r>0?dur(c.r)+' restantes':'délai de 4 h dépassé'}${c.run?'':' (en pause)'}"><b>${c.t}</b>${c.run?'':IC.pz}</span>`:'';
-  return `<article class="svb-c vc e-${EK[i.etat]}${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" data-own="${e(co.nom)}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="vc-i" title="${e(st[1])}">${sti(i.etat)}</span><div class="vc-g"><b class="svb-t" title="${e(tit)}">${e(tit)}</b>${bs.length||i.nc||i.nf?`<div class="vc-l">${bs.slice(0,1).map(bdc).join('')}${bs.length>1?`<span class="svb-x" title="${e(bs.join(' · '))}">+${bs.length-1}</span>`:''}${i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:''}${i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:''}</div>`:''}${ch||rl||cpt?`<div class="vc-l">${ch}${rl&&!cpt?`<span class="svb-rp" title="Réponse attendue : ${e(rl)}">${e(rl)}</span>`:''}${cpt}</div>`:''}</div><div class="vc-d"><i class="vq q${x%4}" title="Suivi par ${e(co.nom)}">${e(co.nom[0])}</i>${bt}</div></article>`}
+  return `<article class="svb-c vc e-${EK[i.etat]}${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" data-own="${e(co.nom)}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="vc-i" title="${e(st[1])}">${sti(i.etat)}</span>${svAv(i,20)}<div class="vc-g"><b class="svb-t" title="${e(tit)}">${e(tit)}</b>${bs.length||i.nc||i.nf?`<div class="vc-l">${bs.slice(0,1).map(bdc).join('')}${bs.length>1?`<span class="svb-x" title="${e(bs.join(' · '))}">+${bs.length-1}</span>`:''}${i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:''}${i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:''}</div>`:''}${ch||rl||cpt?`<div class="vc-l">${ch}${rl&&!cpt?`<span class="svb-rp" title="Réponse attendue : ${e(rl)}">${e(rl)}</span>`:''}${cpt}</div>`:''}</div><div class="vc-d"><i class="vq q${x%4}" title="Suivi par ${e(co.nom)}">${e(co.nom[0])}</i>${bt}</div></article>`}
  // bouton en bas à droite : étape suivante, puis « Archiver » une fois la réponse reçue
  function bouton(i){
   if(i.archive||String(i.id).startsWith('tmp_'))return '';
@@ -5357,11 +5373,12 @@ function navBadges(){
    +(i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:'')
    +(i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:'');
   const cpt=c?`<div class="svb-cn c-${c.c}" title="Réponse Spark : ${c.r>0?dur(c.r)+' restantes':'délai de 4 h dépassé'}${c.run?'':' (en pause)'}"><b>${c.t}</b>${c.run?'':IC.pz}</div>`:'';
-  return `<article class="svb-c${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" data-own="${e(colDe(colK(i)).nom)}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="svb-bande" title="${e(st[1])}">${sti(i.etat)}</span><div class="svb-r1"><b class="svb-t" title="${e(tit)}">${e(tit)}</b>${route}</div><div class="svb-r2"><div class="svb-g">${meta?`<div class="svb-m">${meta}</div>`:''}${bulle}</div><div class="svb-fin">${cpt}${bouton(i)}</div></div></article>`}
+  return `<article class="svb-c${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" data-own="${e(colDe(colK(i)).nom)}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="svb-bande" title="${e(st[1])}">${sti(i.etat)}</span><div class="svb-r1"><b class="svb-t" title="${e(tit)}">${e(tit)}</b>${route}</div><div class="svb-r2"><div class="svb-g">${meta?`<div class="svb-m">${meta}</div>`:''}${bulle}</div><div class="svb-fin">${cpt}${svAv(i,22)}${bouton(i)}</div></div></article>`}
  async function archiver(i){if(await ask('Archiver ?','« '+titre(i)+' » quitte le tableau et passe dans les archives.','Archiver'))await retirer(i,'arch','suivi_archive')}
  // v4.326 : qui a fait la dernière action (modification, étape, prise en charge, report, commentaire…)
- const LAST=[['modifie_le','modifie_par','Modification'],['etat_le','etat_par','Étape'],['prise_le','prise_par','Prise en charge'],['reporte_le','reporte_par','Remis à demain'],['compteur_le','compteur_par','Compteur'],['archive_le','archive_par','Archivage'],['valide_le','valide_par','Validation'],['cree_le','cree_par','Création']];
- function lastBy(i){let b=null;const add=(t,w,l)=>{const n=Date.parse(t);if(!n||!w||String(w).toLowerCase()==='auto'||!String(w).includes('@'))return;if(!b||n>Date.parse(b.t))b={t:t,w:String(w),l:l}};LAST.forEach(a=>add(i[a[0]],i[a[1]],a[2]));((S.pre[i.id]||{}).cm||[]).forEach(c=>add(c.le,c.par,'Commentaire'));return b}
+ const LAST=[['modifie_le','modifie_par','Modification'],['etat_le','etat_par','Étape'],['prise_le','prise_par','Prise en charge'],['reporte_le','reporte_par','Remis à demain'],['compteur_le','compteur_par','Compteur'],['archive_le','archive_par','Archivage'],['valide_le','valide_par','Validation'],['cree_le','cree_par','Création'],['dern_le','dern_par','Dernière action']];
+ function lastBy(i){let b=null;const add=(t,w,l)=>{const n=Date.parse(t);if(!n||!w||String(w).toLowerCase()==='auto'||!String(w).includes('@'))return;if(!b||n>Date.parse(b.t))b={t:t,w:String(w),l:l}};LAST.forEach(a=>add(i[a[0]],i[a[1]],a[2]));((S.pre[i.id]||{}).cm||[]).forEach(c=>add(c.le,c.par,'Commentaire'));const m=MOI&&MOI[i.id];if(m&&ME)add(new Date(m).toISOString(),ME.email,'Dernière action');return b}
+ const svAv=(i,sz)=>{const b=lastBy(i);return b?dernAv(b.w.toLowerCase(),sz,'svda'):''};   // v4.425 : photo de la dernière action sur la case
  function bar(){
   const h=S.host;if(!h)return;let ab=q('#svAbr');
   if(!ab){const pg=h.closest('.pg'),tabs=pg&&pg.querySelector('.pgtabs');if(tabs){tabs.classList.add('svtabs');ab=document.createElement('div');ab.className='abr';ab.id='svAbr';tabs.appendChild(ab)}}
@@ -7379,7 +7396,7 @@ function saveLocal(r, data, extra){
   if (r) { r = live(r); if (det && det.r && det.r.id === r.id) det.r = r; }
   // v4.404 : « Payé » décoché sur un HP « Payé - Mettre en livraison » : retour à « Scanné en HP »
   const unpaid = m === 'HP' && !!r && data.paye !== undefined && data.paye !== true && r.paye === true && r.etape === 'PAYE';
-  if (r) { if (H[r.id]) Object.keys(data).forEach(f => { if (String(r[f] ?? '') !== String(data[f] ?? '')) H[r.id].unshift({date_heure:now, utilisateur:ME.email, action:'modification', champ:f, ancienne_valeur:r[f] ?? '', nouvelle_valeur:data[f]}); }); const paid = m === 'HP' && data.paye === true && r.paye !== true; Object.assign(r, data, {modifie_le: now}); if (paid) Object.assign(r, {paye_le: data.paye_le || todayISO()}, r.etape === 'EN_ATTENTE' ? {etape:'PAYE', etape_par:ME.email, etape_le:now} : {});   /* v4.403 : « Payé - Mettre en livraison », comme le serveur */ if (unpaid) Object.assign(r, {etape:'EN_ATTENTE', etape_par:ME.email, etape_le:now}); syncOn(r); }
+  if (r) { if (H[r.id]) Object.keys(data).forEach(f => { if (String(r[f] ?? '') !== String(data[f] ?? '')) H[r.id].unshift({date_heure:now, utilisateur:ME.email, action:'modification', champ:f, ancienne_valeur:r[f] ?? '', nouvelle_valeur:data[f]}); }); const paid = m === 'HP' && data.paye === true && r.paye !== true; Object.assign(r, data, {modifie_le: now, dern_le: now, dern_par: ME.email}); if (paid) Object.assign(r, {paye_le: data.paye_le || todayISO()}, r.etape === 'EN_ATTENTE' ? {etape:'PAYE', etape_par:ME.email, etape_le:now} : {});   /* v4.403 : « Payé - Mettre en livraison », comme le serveur */ if (unpaid) Object.assign(r, {etape:'EN_ATTENTE', etape_par:ME.email, etape_le:now}); syncOn(r); }
   else {
     const row = Object.assign({id:'tmp_' + Date.now() + '_' + (saveLocal.n = (saveLocal.n || 0) + 1), cree_par:ME.email, cree_le:now, etape:(stepsOf(m, data).find(x => x.defaut === true) || stepsOf(m, data).find(x => x.code === 'A_FAIRE') || stepsOf(m, data)[0] || {}).code || '', etape_par:ME.email, etape_le:now, archive:false, _tmp:true}, data, extra && extra.files ? {fichiers: extra.files.map(f => ({id:'tmp', nom:f.name, taille:f.size}))} : {}, extra && extra.photos && extra.photos[0] ? {thumb: extra.photos[0].thumb} : {});
     if (m === 'HP' && row.paye === true) row.etape = 'PAYE';
@@ -9794,7 +9811,7 @@ function mobHome() {
 }
 
 // ---------- Listes
-function mobStepBtn(m, r) { if (m === 'CCTV' && cctvPerso()) return ''; return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape"><span class="mav">' + (r && r.etape_par && !String(r.id || '').startsWith('tmp_') ? upic(r.etape_par, 26) : '') + '</span>' + mi('step', 36) + '</button>'; }
+function mobStepBtn(m, r) { if (m === 'CCTV' && cctvPerso()) return ''; return '<button class="mse" data-a="rowstep" data-m="' + m + '" data-id="' + esc(r.id) + '" aria-label="Étape"><span class="mav">' + upic(dernQui(r), 26) + '</span>' + mi('step', 36) + '</button>'; }
 const MOB_SKC = { FAIRE_RTO: '#f08a00', RTO_REMB: '#E5484D', A_FAIRE: '#f08a00', EN_COURS: '#2F6FDE', EN_ATTENTE: '#8a93a3', TERMINE: '#2fb36b', A_ARCHIVER: '#2fb36b', RESOLU: '#2fb36b' }, MOB_SKP = ['#8B5CF6', '#06b6d4', '#ec4899', '#d97706', '#6366f1', '#65a30d', '#0ea5a4', '#a16207', '#e11d48', '#0284c7'];
 function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_SKC[code]; let h = 0; for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return MOB_SKP[h % MOB_SKP.length]; }
 function mobRow(x) {
@@ -11927,7 +11944,17 @@ const nBy = n => { try { const d = typeof n.detail === 'string' ? JSON.parse(n.d
 // v257 : photo (ou initiales) de la personne qui a mis la carte à son étape, dans la bande de couleur
 function rav(r){ return (r && r.etape_par && !String(r.id || '').startsWith('tmp_')) ? '<span class="rav" title="' + esc('Étape mise par ' + uName(r.etape_par)) + '">' + upic(r.etape_par, 22) + '</span>' : ''; }
 // v4.329 : photo (ou initiales) en haut à droite de la case, le bouton Étape juste dessous
-const avTop = r => (r && r.etape_par && !String(r.id || '').startsWith('tmp_') && String(r.etape_par).toLowerCase() !== 'auto') ? '<span class="cav" title="' + esc('Étape mise par ' + uName(r.etape_par)) + '">' + upic(r.etape_par, 22) + '</span>' : '<span class="cav"></span>';
+// v4.425 : c'est la personne qui a fait la DERNIÈRE action (étape, champ, commentaire, pièce jointe, contact), les automatismes ne comptent pas
+function dernQui(r) {
+  if (!r || String(r.id || '').startsWith('tmp_')) return '';
+  let w = '', t = -1;
+  [['dern_le', 'dern_par'], ['modifie_le', 'modifie_par'], ['etat_le', 'etat_par'], ['etape_le', 'etape_par'], ['prise_le', 'prise_par'], ['reporte_le', 'reporte_par'], ['compteur_le', 'compteur_par'], ['archive_le', 'archive_par'], ['valide_le', 'valide_par'], ['cree_le', 'cree_par']]
+    .forEach(([d, q]) => { const v = String(r[q] || ''), n = Date.parse(r[d]) || 0; if (v.includes('@') && n > t) { w = v; t = n; } });
+  const m = MOI && MOI[r.id]; if (m && ME && m > t) w = ME.email;
+  return w.toLowerCase();
+}
+function dernAv(u, sz, cls) { return u ? '<span class="' + (cls || 'cav') + '" title="' + esc('Dernière action : ' + uName(u)) + '">' + upic(u, sz || 22).replace(/ title="[^"]*"/, '') + '</span>' : ''; }
+const avTop = r => dernAv(dernQui(r), 22, 'cav') || '<span class="cav"></span>';
 const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="cav">' + upic(r.etape_par, 22) + '</span>' : '';
 
 // ---------- aide : textes par page (PC / mobile), propres à l'agence
@@ -12817,8 +12844,8 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=12"></script>
-<script src="grid.js?v=8"></script>
+<script src="todolist.js?v=13"></script>
+<script src="grid.js?v=9"></script>
 <script src="galerie.js?v=2"></script>
 <script src="multi.js?v=3"></script>
 </body>

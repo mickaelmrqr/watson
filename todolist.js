@@ -204,7 +204,9 @@
   }
   const rmI = k => { try { return k && window.rmIcons ? window.rmIcons.svg(k) : ''; } catch (e) { return ''; } };
   const delB = cls => '<button type="button"' + cls + ' title="Supprimer ce todo" aria-label="Supprimer ce todo">' + IC.trash + '</button>';
-  const card = (it, k) => { const ex = links(it, 'tdll') + wbs(it) + phs(it); return '<div class="rmi mv tdli" tabindex="0" draggable="true" data-id="' + esc(it.id) + '"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + (ex ? '<div class="tdle">' + ex + '</div>' : '') + '<small class="tdlr">' + recLabel(it) + '</small>' +
+  // v4.425 : ma photo sur chaque todo (la liste est personnelle)
+  const moiAv = () => { try { return ME && typeof upic === 'function' ? '<span class="tdlav" style="display:inline-flex;vertical-align:middle;margin-left:8px;line-height:0">' + upic(ME.email, 18) + '</span>' : ''; } catch (e) { return ''; } };
+  const card = (it, k) => { const ex = links(it, 'tdll') + wbs(it) + phs(it); return '<div class="rmi mv tdli" tabindex="0" draggable="true" data-id="' + esc(it.id) + '"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + (ex ? '<div class="tdle">' + ex + '</div>' : '') + '<small class="tdlr">' + recLabel(it) + moiAv() + '</small>' +
     '<span class="rmo"><button type="button" data-e="1" title="Modifier ce todo" aria-label="Modifier ce todo">' + IC.pencil + '</button>' + (k === 'done' ? (fini(it) ? delB(' class="tdld" data-d="1"') : '') : '<button type="button" data-p="top" title="Mettre en haut de la liste" aria-label="Mettre en haut de la liste">▲</button><button type="button" data-p="bot" title="Mettre en bas de la liste" aria-label="Mettre en bas de la liste">▼</button>') + '</span></div>'; };
   const viderB = L => L.some(fini) ? '<button type="button" class="tdlvd" data-t="vider" title="Supprimer tous les todo « Une fois » terminés">' + IC.trash + 'Tout supprimer</button>' : '';
   MOB_IC.mytodo = '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8.5 13 2.5 2.5 4.5-5"/>';
@@ -598,7 +600,7 @@
       '<div class="tdltabs">' + COLS.map(([k, l]) => '<button type="button" data-t="tab" data-v="' + k + '" data-st="' + k + '" class="' + (mtab === k ? 'on' : '') + '">' + l + ' <b>' + by(k).length + '</b></button>').join('') + '</div>' +
       '<button type="button" class="mnvb" data-t="new">' + mi('plus', 24) + '<span>Nouveau todo</span></button>' +
       (mtab === 'done' ? viderB(by('done')) : '') +
-      (by(mtab).map(it => '<div class="tdlc" data-st="' + mtab + '" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="see"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + '<small>' + recLabel(it) + '</small></button>' + links(it, 'tdll') + wbs(it) + phs(it) +
+      (by(mtab).map(it => '<div class="tdlc" data-st="' + mtab + '" data-id="' + esc(it.id) + '"><button type="button" class="tdlo" data-t="see"><b>' + rmI(it.ic) + esc(it.t) + '</b>' + (it.x ? '<span class="tdlx">' + esc(it.x) + '</span>' : '') + '<small>' + recLabel(it) + moiAv() + '</small></button>' + links(it, 'tdll') + wbs(it) + phs(it) +
         '<div class="tdlb">' + NEXT[mtab].map(n => '<button type="button" data-t="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('') + '<button type="button" class="ar" data-t="edit" aria-label="Modifier ce todo" title="Modifier">' + IC.pencil + '</button>' + (fini(it) ? delB(' class="ar tdld" data-t="del"') : '<button type="button" class="ar" data-t="top" aria-label="Haut de liste">▲</button><button type="button" class="ar" data-t="bot" aria-label="Bas de liste">▼</button>') + '</div></div>').join('') || '<p class="mmpty">' + EMPTY[mtab] + '</p>') + '</div>';
   };
   document.addEventListener('click', e => {
