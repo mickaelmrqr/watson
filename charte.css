@@ -1,5 +1,5 @@
 /* =====================================================================
-   CHARTE GRAPHIQUE DE WATSON (v4.430) : la règle commune à toutes les pages
+   CHARTE GRAPHIQUE DE WATSON (depuis la v4.430) : la règle commune à toutes les pages
    =====================================================================
    Ce fichier est le SEUL endroit où l'on règle les tailles de texte, les
    boutons, les cases en alerte, les têtes de colonnes et la bascule.
@@ -29,13 +29,13 @@
   --c-hov:#EEF4FA;
   --c-bleu:#1767C4; --c-bleuf:#E6F0FC;                /* valider, choisi */
   --c-rouge:#C62F28; --c-rougef:#FDECEB;              /* supprimer */
-  --c-orange:#A84E08; --c-vert:#137F50;
+  --c-orange:#A84E08; --c-vert:#137F50; --c-gris:#5F6B7C;
   --c-alo:#F08A1C; --c-alr:#D9352C;                   /* alertes : à faire, en retard */
   --c-omb:0 8px 16px -10px rgba(16,42,67,.4);          /* ombre sous une case */
   --c-fd:#fff;                                        /* fond des cases */
 }
 html[data-sx=mono]:not([data-vx]){--c-omb:0 0 0 0 transparent;--c-r:8px;--c-rt:10px;--c-bd:var(--bd3);--c-btn:var(--panel);--c-hov:var(--hov2);--c-fd:var(--panel)}
-html[data-theme=dark]{--c-bleu:#86B8FF;--c-bleuf:#1B2B42;--c-rouge:#FF8D85;--c-rougef:#3A1E1D;--c-orange:#FFAE55;--c-vert:#63D39C;--c-alo:#F39B3A;--c-alr:#F0554C}
+html[data-theme=dark]{--c-bleu:#86B8FF;--c-bleuf:#1B2B42;--c-rouge:#FF8D85;--c-rougef:#3A1E1D;--c-orange:#FFAE55;--c-vert:#63D39C;--c-gris:#A9B4C6;--c-alo:#F39B3A;--c-alr:#F0554C}
 html[data-mob="1"]{--c-txt:16px;--c-tit:18px;--c-page:22px;--c-h:44px;--c-r:12px;--c-rt:12px}
 
 /* ton des colonnes et des étapes : a orange, c bleu, r vert, b rouge, d violet, z gris */
@@ -140,6 +140,12 @@ html:not([data-vw=table]) .svb-r2{flex-wrap:wrap!important}html:not([data-vw=tab
 :is(.card:is(.al-warn,.alh,.etal,.al-late),.svb-c[data-st=A_FAIRE],.svb-c.late,.svb-c[data-st=BLOQUE],.grdc:is(.al-warn,.al-late),.mc:is(.mwarn,.mal,.mlate),.svs-bl)::after{
   content:""!important;display:block!important;position:absolute!important;inset:2px!important;box-sizing:border-box!important;width:auto!important;height:auto!important;border:0!important;border-radius:inherit!important;background:none!important;box-shadow:inset 0 0 9px 3px color-mix(in srgb,var(--al) 62%,transparent),0 0 5px 0 color-mix(in srgb,var(--al) 40%,transparent)!important;pointer-events:none!important;z-index:1!important;opacity:0}
 .svb-c,.grdc,.mc,.svs-bl{position:relative!important}
+/* la barre de gauche et l'icône suivent la couleur de l'alerte ; « en attente » est toujours gris */
+.card.st-wait{--at:var(--c-gris)}
+.card:is(.al-warn,.alh,.etal){--at:var(--c-orange)}
+.card.al-late{--at:var(--c-rouge)}
+.card:is(.st-wait,.al-warn,.alh,.etal,.al-late)::before{background:var(--at)!important}
+.card:is(.st-wait,.al-warn,.alh,.etal,.al-late) .rci,.card:is(.st-wait,.al-warn,.alh,.etal,.al-late) .rci svg{color:var(--at)!important;stroke:currentColor!important}
 /* GRID : le compte à rebours prend la même couleur que sa case */
 .grdc:not(.al-warn):not(.al-late){border:1px solid var(--line)!important}
 .grdcd.gcr{background:color-mix(in srgb,var(--c-alr) 14%,var(--c-fd))!important;color:var(--c-rouge)!important}
