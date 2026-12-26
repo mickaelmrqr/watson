@@ -338,10 +338,9 @@
 
   // ---------------------------------------------------------- v4.420 : liste en PDF, rangée par étape
   const PDF_COUL = {afaire: [138, 148, 166], encours: [240, 130, 20], termine: [40, 160, 95]};
-  const lib = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error('bibliothèque PDF non chargée')); }; document.head.appendChild(s); });
   async function pdfLib() {
-    if (!window.jspdf) await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-    if (!window.jspdf.jsPDF.API.autoTable) await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+    if (!window.jspdf) await chargeExt('jspdf');
+    if (!window.jspdf.jsPDF.API.autoTable) await chargeExt('table');
     return window.jspdf.jsPDF;
   }
   // PDF-DEBUT

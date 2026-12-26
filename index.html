@@ -436,7 +436,6 @@ tr:hover td{background:var(--hov)}
 .mod[data-m="CARTE"],.pg[data-m="CARTE"],.ht[data-m="CARTE"]{--mc:30,200,190!important}
 .mod[data-m="PR"],.pg[data-m="PR"],.ht[data-m="PR"]{--mc:22,110,64!important}
 .mod[data-m="DEBRIEF"],.pg[data-m="DEBRIEF"],.ht[data-m="DEBRIEF"]{--mc:255,138,31!important}
-.mod[data-m="ACTIONS"],.pg[data-m="ACTIONS"],.ht[data-m="ACTIONS"]{--mc:255,138,31!important} /* Suivi Actions en orange comme les autres liens du menu */
 .mod[data-m="LIBRARY"],.pg[data-m="LIBRARY"],.ht[data-m="LIBRARY"]{--mc:230,100,165!important}
 #seg .mod b,#seg .mod.on b{font-weight:400!important;font-size:calc(var(--fs)*.9);white-space:nowrap}html[data-navpos="l"] #app:not(.hide){grid-template-columns:200px minmax(0,1fr)!important}html[data-navpos="l"] #nav .mods>.mod{padding:5px 10px!important;gap:8px!important}html[data-navpos="l"] .mods{gap:4px!important}.ht h3{white-space:normal;overflow-wrap:anywhere;font-size:calc(var(--fs)*.95)}#seg .mod:hover b{font-weight:600!important}
 :root{--bt-bd:#3A4152;--bt-bdh:#AAB2C5;--bt-bg:#2A3040;--bt-ink:#E8ECF4;--bt-hov:#343B4E;--bt-pbg:#1E2B45;--bt-pbd:#4A94FF;--bt-pink:#DCE8FF}
@@ -4270,7 +4269,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.439</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.440</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4322,9 +4321,19 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
 <script src="config.js"></script>
 <script src="skeleton.js?v=2"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" integrity="sha384-BzBxP10ZE72aitqj5UMmUsbKFliP/DZqA8Wq+BNNhlIJDGoEd1tpkMYXOg9+n6sB" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 <script>
+// v4.440 (n 45) : bibliothèques extérieures, à jour et vérifiées par leur empreinte avant d'être exécutées
+const EXT = {
+  xlsx: ['https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js', 'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'],
+  jspdf: ['https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js', 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3'],
+  table: ['https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.9/dist/jspdf.plugin.autotable.min.js', 'sha384-A77YsHWitrPuAj8E0AuB033EXzymUxIajnWKPzrrzqFoYYSCEpFennDUjMG2R1L3'],
+  pdflib: ['https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI'],
+  leaflet: ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'],
+};
+const extP = {};
+function chargeExt(nom){ return extP[nom] || (extP[nom] = new Promise((ok, ko) => { const [u, i] = EXT[nom], sc = document.createElement('script'); sc.src = u; sc.integrity = i; sc.crossOrigin = 'anonymous'; sc.onload = () => ok(); sc.onerror = () => { delete extP[nom]; sc.remove(); ko(new Error('bibliothèque non chargée (connexion bloquée ?)')); }; document.head.appendChild(sc); })); }
 // ------------------------------------------------------------ Icônes
 const ic = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const IC = {
@@ -4451,7 +4460,6 @@ const FX = (() => {
   return {on, out, card};
 })();
 const GONE_MS = 1600;
-function fadeOut(o, done){ o._gone = Date.now(); setTimeout(() => { if (o._gone) done(); }, GONE_MS + 60); }
 const gcl = o => o && o._gone ? ' gone' : '';
 const gd = o => o && o._gone ? '--gd:-' + Math.min(GONE_MS, Date.now() - o._gone) + 'ms;' : '';
 const gst = o => o && o._gone ? 'style="' + gd(o) + '"' : '';
@@ -4832,6 +4840,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.440', '26/12/2026', 'Grand ménage : ancien code retiré, Excel et PDF mis à jour et contrôlés'],
   ['4.439', '26/12/2026', 'Bouton « Annuler » après un changement d’étape ou un archivage, choix des droits par menu, petits défauts corrigés'],
   ['4.438', '26/12/2026', 'Une alerte touchée ouvre son dossier, recherche avec tous les résultats, sélection multiple envoyée d’un coup, ouverture plus légère'],
   ['4.437', '26/12/2026', 'Rien n’est perdu : texte rendu si le serveur refuse, photos à renvoyer, question avant de fermer une saisie'],
@@ -5100,7 +5109,6 @@ function buildNav(){
   const order = navOrder(mods).filter(m => m !== 'DOCUMENTS' && m !== 'LIBRARY');
   const lbl = m => MODS[m] ? MODS[m].label : PGS[m].label;
   const inGrp = new Set();
-  const gtile = g => { const its = g.items.filter(m => m === 'CCTV+' ? (order.includes('CCTV') && ME.rights.CCTV === 'admin' && cctvDem()) : order.includes(m)); if (!its.length || (g.id === 'lsr' && !its.includes('SECURITY'))) return ''; its.forEach(m => inGrp.add(m)); return `<div class="gw" data-g="${g.id}"><button class="mod gb" data-g="${g.id}" aria-haspopup="true" aria-expanded="false"><span class="mi">${g.icon}</span><span><b>${g.label}</b><em class="gs"></em></span><i class="chv" aria-hidden="true"></i></button><div class="gm">${its.map(m => m === 'CCTV+' ? `<button class="mod gi" data-m="CCTV" data-new="1"><span class="mi">${IC.plus}</span><b>+ CCTV</b></button>` : `<button class="mod gi" data-m="${m}"><span class="mi">${IC[m]}</span><b>${esc(lbl(m))}</b>${PGS[m] ? '' : `<small id="cnt_${m}"></small>`}</button>`).join('')}</div></div>`; };
   const gh = '';
   const rest = (() => { const out = []; let done = false; const plus = cctvDem() ? `<button class="mod" data-m="CCTV" data-new="1" title="Faire une demande de CCTV" aria-label="Faire une demande de CCTV"><span class="mi">${IC.CCTVplus}</span><span><b>Demande CCTV</b></span></button>` : ''; order.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (done) return; done = true; if (secTabs()) out.push(`<button class="mod" data-m="SECURITY"><span class="mi">${IC.SECURITY}</span><span><b>Security</b></span></button>`); else if (lsrOk()) ['SECURITY', 'CCTV'].forEach(x => { if (ME.rights[x]) out.push(`<button class="mod" data-m="${x}"><span class="mi">${IC[x]}</span><span><b>${x === 'SECURITY' ? 'SCMS' : 'CCTV'}</b></span></button>`); }); if (!lsrOk()) out.push(plus); return; } out.push(tile(m)); }); if (!done && !lsrOk()) out.push(plus); return out.join(''); })();
   $('#nav').innerHTML = `<div class="mods" id="seg">${io('_home', 'Accueil', IC.home)}${window.tdlBtn ? window.tdlBtn() : ''}${gh}${rest}${window.grdBtn ? window.grdBtn() : ''}${mods.includes('LIBRARY') ? '<button class="mod" data-m="LIBRARY"><span class="mi">' + IC.LIBRARY + '</span><span><b>Bibliothèque</b></span></button>' : ''}${isAdmin() ? '<button class="mod" data-m="ADMIN"><span class="mi">' + IC.admin + '</span><span><b>Administration</b></span></button>' : ''}${window.rmOk && window.rmOk() ? '<button class="mod" data-m="ROADMAP"><span class="mi">' + ic('<circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v3"/><path d="M5 14v3"/><path d="M11 5h10"/><path d="M11 12h7"/><path d="M11 19h9"/>') + '</span><span><b>RoadMap</b></span></button>' : ''}</div>`;
@@ -5117,7 +5125,6 @@ function buildNav(){
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === navKey(todoOn() ? tdBoard : cur) && navOk(b)));
 }
 const moveInd = () => {};
-const entRts = r => { const rs = entR(r).filter(x => String(x.nom || '').trim()), pr = rs.filter(x => x.pu); return (pr.length ? pr : rs).map(x => String(x.nom).trim()); };
 const puRoute = (r, p) => { const v = String(p.route || '').trim(); if (v) return v; const rs = entR(r).filter(x => String(x.nom || '').trim()); return rs.length === 1 ? String(rs[0].nom).trim() : ''; };
 const entNR = r => { const c = ['di', 'lu', 'ma', 'me', 'je', 've', 'sa'][new Date().getDay()]; return r.reduce((n, x) => n + entP(x).filter(p => entJours(p.jours).includes(c) && !puRoute(x, p)).length, 0); };
 const entToday = r => { const c = ['di', 'lu', 'ma', 'me', 'je', 've', 'sa'][new Date().getDay()]; return r.reduce((n, x) => n + entP(x).filter(p => entJours(p.jours).includes(c)).length, 0); };
@@ -6381,12 +6388,6 @@ function lsrTile(){
   }
   return `<div class="ht" data-m="LSR" tabindex="0" role="button">${head}<div class="htn">${big}<small>${sub}</small></div><div class="hcs">${ch.join('') || '<span class="m">Rien à signaler</span>'}</div>${lists.join('')}</div>`;
 }
-function homeTiles(mods){
-  const t = []; let done = false;
-  mods.forEach(m => { if (m === 'SECURITY' || m === 'CCTV') { if (!done && lsrOk()) { done = true; t.push(lsrTile()); } return; } t.push(homeTile(m)); });
-  t.push(prTile());
-  return t;
-}
 function absTileInner(){
   const head = '<div class="hth"><span class="mi">' + IC.absreq + '</span><b>Absences</b></div>';
   const btn = '<div class="haf"><button class="s" data-abm="1">Voir le planning</button></div>';
@@ -6424,13 +6425,6 @@ function absTileInner(){
 }
 function absTile(){ return ME.rights.ABSENCES ? '<div class="ht nc" id="absTile" data-go="abs" style="--mc:47,179,107">' + absTileInner() + '</div>' : ''; }
 function drawAbsTile(){ const el = $('#absTile'); if (el) el.innerHTML = absTileInner(); }
-async function absTileInit(){
-  if (!ME.rights.ABSENCES || !$('#absTile')) return;
-  if (!ABS.rows || !ABS.g || Date.now() - ABS.t > 60000) { try { ABS.rows = await absLoad(); ABS.t = Date.now(); } catch (e) { return; } }
-  const el = $('#absTile'); if (!el) return;
-  if (!ABS.g || !ABS.g.length) { el.style.display = 'none'; return; }
-  drawAbsTile();
-}
 function closePlan(){ $('#mPlan').classList.remove('on'); $('#sPlan').innerHTML = ''; }
 function openAbsPlan(){ $('#sPlan').innerHTML = '<button class="ico sm" id="planX" title="Fermer" aria-label="Fermer">' + IC.close + '</button>' + absBox(); $('#planX').onclick = closePlan; $('#mPlan').classList.add('on'); absInit(); }
 $('#mPlan').addEventListener('mousedown', e => { if (e.target.id === 'mPlan') closePlan(); });
@@ -6452,37 +6446,7 @@ function frameMain(label){
     document.querySelectorAll('.card[data-id]').forEach(c => { const id = c.dataset.id; if (c.classList.contains('sync') || c.classList.contains('gone')) return; if (prevSync.has(id) || (hadTmp && !prev.has(id))) waveCard(id); });
     return r; }; }
 function vsel(b) { const w = b.parentNode; w.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); const h = document.getElementById(w.dataset.for); if (h) h.value = b.dataset.v; }
-function homeAlertTile(mods){
-  const secs = [];
-  const hs = mods.filter(m => m !== 'SECURITY' && m !== 'CCTV').map(m => homeTile(m)); hs.push(prTile());
-  hs.forEach(h => {
-    if (!h) return;
-    const w = document.createElement('div'); w.innerHTML = h; const ht = w.firstElementChild; if (!ht) return;
-    const n = ht.querySelector('.htn'); if (n) n.remove();
-    ht.querySelectorAll('.hcs .m').forEach(x => x.remove());
-    ht.querySelectorAll('.hcs .hc').forEach(c => { if (!c.classList.contains('u') && !c.classList.contains('w')) c.remove(); });
-    const cs = ht.querySelector('.hcs'); if (cs && !cs.children.length) cs.remove();
-    if (!ht.querySelector('.hcs') && !ht.querySelector('.hls')) return;
-    ht.classList.add('hsec'); secs.push(ht.outerHTML);
-  });
-  return '<div class="ht nc hal" data-go="abs" style="--mc:128,138,158">' + secs.join('') + '</div>';
-}
 let hCctvLoading = false;
-function lsrHomeTile(){
-  const tidy = h => { const w = document.createElement('div'); w.innerHTML = h; const ht = w.firstElementChild; if (!ht) return ''; const n = ht.querySelector('.htn'); if (n && !n.querySelector('.d3s')) n.remove(); ht.querySelectorAll('.hcs .m').forEach(x => x.remove()); ht.querySelectorAll('.hcs .hc').forEach(c => { if (!c.classList.contains('u') && !c.classList.contains('w')) c.remove(); }); const cs = ht.querySelector('.hcs'); if (cs && !cs.children.length) cs.remove(); const hh = ht.querySelector('.hth'); if (hh) hh.remove(); return ht.outerHTML; };
-  if (ME.rights.SECURITY) return tidy(lsrTile());
-  if (!ME.rights.CCTV) return '';
-  const head = '<div class="hth"><span class="mi">' + IC.CCTV + '</span><b>LSR</b></div>';
-  const rc = cache.CCTV;
-  if (!rc) {
-    if (!hCctvLoading) { hCctvLoading = true; api('list', {module: 'CCTV', archives: false}).then(l => { cache.CCTV = l; if (cur === '_home') renderHome(); }).catch(() => {}); }
-    return '<div class="ht nc hal" data-m="LSR">' + head + '<div class="htn"><span class="d3s"><i></i><i></i><i></i></span></div></div>';
-  }
-  const items = rc.filter(x => !x.archive);
-  const canNew = ['ecriture', 'admin'].includes(ME.rights.CCTV) && cctvDem();
-  const list = items.length ? '<div class="hls"><div class="hlt">CCTV demandées<span>· ' + items.length + '</span></div>' + items.slice(0, 6).map(x => '<button class="hli" data-m="CCTV" data-id="' + esc(x.id) + '"><span class="hn">' + esc(dossName('CCTV', x)) + '</span></button>').join('') + '</div>' : '';
-  return '<div class="ht nc hal" data-m="LSR">' + list + (canNew ? '<div class="haf"><button class="s nvb" id="hCctvNew">' + IC.plus + 'Demander une CCTV</button></div>' : '') + '</div>';
-}
 function renderHome(){
   cur = '_home'; closePop(); closeDet();
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === '_home'));
@@ -6811,9 +6775,8 @@ function localHits(q){
   }));
   const prH = [];
   if (ME.rights.PR && cache.PR) cache.PR.forEach(function (r) { if (prNorm([r.code_pr, r.code_relais, r.nom, r.adresse, r.route].join(' ')).includes(prNorm(q))) prH.push({kind:'row', module:'PR', id:r.id, title:String(r.nom || r.code_pr).toUpperCase(), sub:[r.code_pr, r.code_relais].filter(Boolean).join(' · '), archive:false}); });
-  // v4.326 : Suivi Spark (actifs et archives) et, pour l'administrateur, les Actions : tout le monde, sauf la Todo List personnelle de chacun
+  // v4.326 : Suivi Spark (actifs et archives) : tout le monde, sauf la Todo List personnelle de chacun
   let svH = []; try { svH = window.svSearch ? window.svSearch.hits(q) : []; } catch (e) {}
-  if (actOk() && ACT.items.length) ACT.items.forEach(a => { if (wFold([a.probleme, a.action, a.cloture, a.partenaire, (a.routes || []).join(' '), (a.bordereaux || []).join(' '), actType(a.type_id)].join(' ')).includes(fq)) svH.push({kind:'row', module:'ACTIONS', id:a.id, title:String(actType(a.type_id) || 'Sans type').toUpperCase(), sub:[(a.bordereaux || [])[0], (ACT_ST[a.statut] || ACT_ST.OUVERTE)[0]].filter(Boolean).join(' · '), archive:false, snip:[['Problème', a.probleme], ['Action', a.action], ['Clôture', a.cloture]].map(f => ({l:f[0], t:String(f[1] || '')})).find(f => wFold(f.t).includes(fq)) || null}); });
   return out.slice(0, 15 - Math.min(prH.length, 5) - Math.min(svH.length, 5)).concat(svH.slice(0, 5), prH.slice(0, 5));
 }
 // Utilisateurs dans la recherche : nom, téléphone et prochaine absence (selon ce que chacun a le droit de voir)
@@ -6882,9 +6845,8 @@ function pickUser(it){
 }
 let sBusy = false;
 function svSearchLoad(){
-  const done = () => { if (!sOn() || sQ.length < 2) return; const have = new Set(sItems.map(x => x.module + x.id)), add = localHits(sQ).filter(x => (x.module === 'SUIVI' || x.module === 'ACTIONS') && !have.has(x.module + x.id)); if (add.length) drawSug(sItems.filter(x => x.kind !== 'user' && x.kind !== 'driver').concat(add), sBusy); };
+  const done = () => { if (!sOn() || sQ.length < 2) return; const have = new Set(sItems.map(x => x.module + x.id)), add = localHits(sQ).filter(x => x.module === 'SUIVI' && !have.has(x.module + x.id)); if (add.length) drawSug(sItems.filter(x => x.kind !== 'user' && x.kind !== 'driver').concat(add), sBusy); };
   try { if (window.svSearch) window.svSearch.load().then(ok => { if (ok) done(); }, () => {}); } catch (e) {}
-  try { if (actOk()) actLoad().then(done, () => {}); } catch (e) {}
 }
 // v4.390 : en Verrière, le champ et ses résultats sont rangés dans le bandeau (on écrit directement dedans) ; ailleurs, dans la fenêtre
 const sIn = () => !!$('#sBox') && $('#sBox').contains($('#sq')), sOn = () => $('#mSearch').classList.contains('on') || (!!$('#sBox') && $('#sBox').classList.contains('on'));
@@ -7046,11 +7008,11 @@ function lockRow(x, i){
 }
 function drawSug0(items, loading, hint){
   sItems = items; sHl = -1; const box = $('#sug'); if (sIn()) $('#sBox').classList.toggle('vide', !!hint);   // v4.390 : pas de panneau tant qu'il n'y a pas 2 lettres
-  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'plus' ? `<button data-i="${i}" class="suplus"><b>Voir tous les résultats (${x.total})</b><small>Seuls les 15 plus récents sont affichés</small></button>` : x.kind === 'user' ? userRow(x, i) : x.kind === 'driver' ? drvRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : x.kind === 'grid' ? `<button data-i="${i}"><span class="si">${IC.GRID}</span><span class="st"><b>${esc(x.title)}</b><small>GRID${x.sub ? ' · ' + esc(x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip, sQ)}</button>` : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${x.module === 'SUIVI' ? 'Suivi Spark' : x.module === 'ACTIONS' ? 'Action' : (MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? skx('sug', 2) : '')
+  box.innerHTML = items.length ? items.map((x, i) => x.kind === 'plus' ? `<button data-i="${i}" class="suplus"><b>Voir tous les résultats (${x.total})</b><small>Seuls les 15 plus récents sont affichés</small></button>` : x.kind === 'user' ? userRow(x, i) : x.kind === 'driver' ? drvRow(x, i) : x.kind === 'locked' ? lockRow(x, i) : x.kind === 'grid' ? `<button data-i="${i}"><span class="si">${IC.GRID}</span><span class="st"><b>${esc(x.title)}</b><small>GRID${x.sub ? ' · ' + esc(x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip, sQ)}</button>` : `<button data-i="${i}"><span class="si">${IC[x.module]}</span><span class="st"><b>${esc(x.title || '—')}</b><small>${x.module === 'SUIVI' ? 'Suivi Spark' : (MODS[x.module] || {}).label || x.module}${x.sub ? ' · ' + esc(x.kind === 'hist' ? (HLAB[x.sub] || x.sub) : x.sub) : ''}${x.archive ? ' · archivé' : ''}</small></span>${snipHtml(x.snip || (x.kind === 'hist' ? null : localSnip(x, sQ)), sQ)}${x.kind === 'hist' ? `<span class="hs" title="Trouvé dans l'historique">${IC_HIST}${x.alive ? 'Historique' : 'Supprimé'}</span>` : ''}</button>`).join('') + (loading ? skx('sug', 2) : '')
     : `<div class="none">${hint ? 'Écris au moins 2 lettres : nom, bordereau, PID, remarque…' : loading ? skx('sug', 3) : 'Aucun résultat'}</div>`;
 }
 // v4.438 (n 30) : la fenêtre de tous les résultats
-const toutLab = x => x.kind === 'grid' ? 'GRID' : x.module === 'SUIVI' ? 'Suivi Spark' : x.module === 'ACTIONS' ? 'Action' : (MODS[x.module] || {}).label || x.module || '';
+const toutLab = x => x.kind === 'grid' ? 'GRID' : x.module === 'SUIVI' ? 'Suivi Spark' : (MODS[x.module] || {}).label || x.module || '';
 async function sTout(q){
   closeSearch();
   let m = document.getElementById('mTout');
@@ -7094,7 +7056,6 @@ async function pickSug(it){
   if (it.kind === 'grid') return window.grdGo(it.id);
   if (it.module === 'PR') return openPr(it.id);
   if (it.module === 'SUIVI') return window.svGo ? window.svGo(it.id, it.archive === true) : undefined;
-  if (it.module === 'ACTIONS') { if (actOk()) { ACT.open = it.id; PGT.ACTIONS = 'list'; openMod('ACTIONS'); } return; }
   if (it.ro) return it.module === 'CCTV' ? openCctvRO(it) : openScmsRO(it);
   if (it.kind === 'hist' && !it.alive) return openGhost(it);
   showArch = it.archive === true; await openMod(it.module);
@@ -8142,7 +8103,7 @@ function showMsgToasts(){
 }
 async function openNotif(n){
   setRead(n); closeDrawer();
-  if (n.module === 'ACTIONS') { if (actOk()) { ACT.open = n.ref_id || null; PGT.ACTIONS = 'list'; openMod('ACTIONS'); } return; }
+  if (n.module === 'ACTIONS') return;   // ancienne alerte « Suivi Actions » : la page n'existe plus
   if (n.module === 'GRID') { if (window.grdGo) window.grdGo(n.ref_id); return; }
   if (n.module === 'ADMIN') { if (isAdmin()) renderAdminPage(); return; } if (n.module === 'SUIVI' && n.ref_id) return window.svGo(n.ref_id); if (!n.module || !n.ref_id) { openDrawer(); return; }
   if (n.module === 'ABSENCES') {
@@ -8753,14 +8714,13 @@ async function renderAdminPage(){
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
     <section class="at" id="atR"><h3><span class="mi">${IC.gear}</span>Réglages</h3><div class="adt">${ADM_REG.map(([s, d, r, g, b]) => { const x = SECTIONS.find(y => y.id === s); return admTile('admR_' + s, IC[x.ic] || IC.gear, x.l, d, r, g, b); }).join('')}</div></section>
-    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svPartners ? admTile('admPart', IC.users, 'Partenaires', 'Utilisateurs partenaires du Suivi Spark', 40, 150, 170) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Suivi Actions : types et récidives', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
+    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svPartners ? admTile('admPart', IC.users, 'Partenaires', 'Utilisateurs partenaires du Suivi Spark', 40, 150, 170) : ''}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
   ADM_REG.forEach(([s]) => { $('#admR_' + s).onclick = () => { setSec = s; $('#mSet').classList.add('on'); renderAdmin(); }; });
   $('#admGrp').onclick = () => openGrp();
   if ($('#admAg')) $('#admAg').onclick = () => openAgences();
   if ($('#admPpl')) $('#admPpl').onclick = async () => { try { if (!ABS.rows || Date.now() - ABS.t > 60000) { ABS.rows = await wait(() => absLoad()); ABS.t = Date.now(); } openAbsMgr(); } catch (e) { toast(e.message); } };
   if ($('#admPart')) $('#admPart').onclick = () => window.svPartners();
-  if ($('#admActT')) $('#admActT').onclick = () => actTypesEdit();
   if ($('#admPr')) $('#admPr').onclick = () => openPrImport();
   $('#admUsr').onclick = () => openUsersPage();
   const after = async msg => {
@@ -9135,10 +9095,8 @@ const PGS = {
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
   DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog', 'PU loupés'], ord: [1, 0, 2], ics: [ic('<path d="M3 3v18h18"/><path d="M8 17v-4M12.5 17v-6M17 17v-3"/><path d="M7 8.5l4-3 3.5 2.5L20 4"/>'), ic('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'), ic('<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>')]},   // v4.392 : Perf dialog affiché en premier
-  ACTIONS: {label: 'Suivi Actions', tabs: null}
 };
 IC.pz = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
-IC.ACTIONS = ic('<path d="M4 4h16v16H4z"/><path d="m7.5 15 3-3.5 2.5 2 3.5-4.5"/><path d="M7.5 8h3"/>');
 IC.SUIVI = ic('<path d="M8.5 10 2 13.5V19l6.5 3.5L15 19v-5.5Z"/><path d="m2 13.5 6.5 3.5 6.5-3.5M8.5 17v5.5"/><path d="M13 1.5h8a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 21 9h-1v2.5L16.5 9H13a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 13 1.5Z"/><path d="M14.5 5.200h.01M17 5.200h.01M19.5 5.200h.01"/>');
 const PGT = {};
 IC.TODO = ic('<path d="m3 6 2 2 3-3"/><path d="m3 14 2 2 3-3"/><path d="M11 7h10M11 15h10M11 20h7"/>');
@@ -9149,7 +9107,6 @@ IC.DEBRIEF = ic('<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>');
 IC.PR = ic('<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>');
 MODS.PPWK = Object.assign({}, MODS.AWB, {label: 'PPWK', nv: 'dossier PPWK', title: r => r.titre, show: ['titre', 'categorie_id', 'remarque'], fields: MODS.AWB.fields.filter(f => f.k !== 'adresse' && f.k !== 'visibilite').flatMap(f => f.k === 'waybill' ? [f, {k: 'titre', l: 'Titre', t: 'text'}, {k: 'waybill_atr', l: 'Waybill envoi ATR', t: 'scan'}, {k: 'waybill_rt', l: 'Waybill RT', t: 'scan'}] : f.k === 'nom_client' ? [f, {k: 'categorie_id', l: 'Catégorie', t: 'cat', req: true}] : [f])});
 IC.PPWK = ic('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>');
-const NAV_HIDE = ['ACTIONS'];
 function navOrder(list) {
   const base = list.filter(m => !PGS[m] && m !== 'ENTREPRISES' && m !== 'RTO'), pg = Object.keys(PGS).filter(p => p !== 'SUIVI' && p !== 'TODO' && p !== 'CARTE' && p !== 'PR' && ME.rights[p]);
   { const ann = ['CARTE', 'ENTREPRISES', 'PR'].filter(m => ME.rights[m]), oi = pg.indexOf('OUTILS'); pg.splice(oi >= 0 ? oi + 1 : pg.length, 0, ...ann); }   // v4.286 : Entreprises puis Points relais, à la place d'« Annuaire »
@@ -9166,13 +9123,11 @@ function navOrder(list) {
   }
   // v259 : « Debrief » juste sous « Suivi Spark »
   { const di = base.indexOf('DEBRIEF'); if (di >= 0 && base.indexOf('SUIVI') >= 0) { base.splice(di, 1); base.splice(base.indexOf('SUIVI') + 1, 0, 'DEBRIEF'); } }
-  // v272 : « Suivi Actions » juste sous « Suivi Spark » (avant Debrief)
-  { const ai = base.indexOf('ACTIONS'); if (ai >= 0) { base.splice(ai, 1); const si = base.indexOf('SUIVI'), di = base.indexOf('DEBRIEF'); base.splice(si >= 0 ? si + 1 : di >= 0 ? di : base.length, 0, 'ACTIONS'); } }
   // v4.380 : « Debrief » juste sous « CCTV » (sinon sous « SCMS » ; sans ces deux pages, il reste sous Suivi Spark). SCMS et CCTV sont affichés ensemble, à la place du premier des deux
   { const di = base.indexOf('DEBRIEF'); if (di >= 0 && (base.includes('CCTV') || base.includes('SECURITY'))) { base.splice(di, 1); base.splice(base.findIndex(m => m === 'SECURITY' || m === 'CCTV') + 1, 0, 'DEBRIEF'); } }
   // v4.381 : « Outils » juste après « Points relais »
   { const oi = base.indexOf('OUTILS'); if (oi >= 0 && base.includes('PR')) { base.splice(oi, 1); base.splice(base.indexOf('PR') + 1, 0, 'OUTILS'); } }
-  return base.filter(m => !NAV_HIDE.includes(m));   // v4.330 : lien « Suivi Actions » caché pour l'instant (retirer 'ACTIONS' de NAV_HIDE pour le remettre)
+  return base;
 }
 IC.PIN = ic('<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>');
 const MAPS = {};
@@ -9192,9 +9147,8 @@ function loadLeaflet() {
   if (window.L) return Promise.resolve();
   if (loadLeaflet.p) return loadLeaflet.p;
   return loadLeaflet.p = new Promise((ok, ko) => {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(l);
-    const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload = ok;
-    sc.onerror = () => { loadLeaflet.p = null; ko(new Error('Carte indisponible (réseau)')); }; document.head.appendChild(sc);
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; l.integrity = 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H'; l.crossOrigin = 'anonymous'; document.head.appendChild(l);
+    chargeExt('leaflet').then(ok, () => { loadLeaflet.p = null; ko(new Error('Carte indisponible (réseau)')); });
   });
 }
 let DEP67 = null;
@@ -9465,7 +9419,7 @@ document.addEventListener('click', e => {
   $('#f_adresse').value = a.label; $('#f_geo').value = geoStr(a); $('#f_adresse_sg').innerHTML = '';
 });
 // ------------------------------------------------------------ Outils : conversion image vers PDF (tout reste dans le navigateur, rien n'est enregistré)
-function ensureOutils(){ try { if (ME && ME.rights) { if (ME.rights.PARAMETRES === 'admin') ME.rights.ACTIONS = 'lecture'; else delete ME.rights.ACTIONS; } } catch (e) {} try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; } catch (e) {} }
+function ensureOutils(){ try { if (ME && ME.rights) { delete ME.rights.ACTIONS; } } catch (e) {} try { if (ME && ME.rights && !ME.rights.OUTILS) ME.rights.OUTILS = 'lecture'; } catch (e) {} }
 const ITP = {items: [], lvl: 1, page: 'img', seq: 0, busy: 0, cur: null, host: null, name: '', drag: null, cov: {on: false, title: '', date: '', dateOn: true, text: ''}, ft: {on: false, text: '', num: true, tpos: 'l', npos: 'r', cover: false}};
 const ITP_LV = [{k: 'Faible', dim: 3000, q: 0.9}, {k: 'Moyenne', dim: 2000, q: 0.75}, {k: 'Forte', dim: 1280, q: 0.55}];
 const ITP_W = {'’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '–': 0x96, '—': 0x97, '€': 0x80, 'œ': 0x9c, 'Œ': 0x8c, '…': 0x85, '•': 0x95};
@@ -10026,7 +9980,6 @@ function mobMapLink(a) { return 'https://www.google.com/maps/search/?api=1&query
 function mobNorm(s) { return wFold(s); }
 
 function mobLogo() { const l = document.querySelector('header .logo'); if (!l) return ''; const c = l.cloneNode(true), a = c.querySelector('#agz'); if (a) a.remove(); [...c.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); const w = c.querySelector('.wlg'); return (w ? w.outerHTML : c.innerHTML) + '<span class="mlw">Watson</span>'; }
-function mobAgence() { const a = document.getElementById('agz'); return a ? a.textContent.trim() : ''; }
 // ---------- rendu général
 function mobEl() { let e = document.getElementById('mob'); if (!e) { e = document.createElement('div'); e.id = 'mob'; document.body.appendChild(e); } return e; }
 function mobHead(title, back) {
@@ -10882,7 +10835,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=285'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=286'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -10904,13 +10857,6 @@ function prBc(code, h, k, u) {
   return '<svg class="prbs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + x + ' 50" preserveAspectRatio="none" style="height:' + h + ';width:' + (x * k).toFixed(1) + u + '" shape-rendering="crispEdges" fill="#000"><rect width="' + x + '" height="50" fill="#fff"/>' + bars + '</svg>';
 }
 function prNorm(s) { return wFold(s); }
-function prTile() {
-  if (!ME.rights.PR) return '';
-  const head = '<div class="hth"><span class="mi">' + IC.PR + '</span><b>PR</b></div>';
-  if (!cache.PR) { prLoad().then(function () { if (cur === '_home') renderHome(); }); return '<div class="ht" data-m="PR" tabindex="0" role="button">' + head + '<div class="htn"><span class="d3s"><i></i><i></i><i></i></span></div></div>'; }
-  const n = cache.PR.length, nr = cache.PR.filter(function (r) { return !prRoute(r); }).length;
-  return '<div class="ht" data-m="PR" tabindex="0" role="button">' + head + '<div class="htn">' + n + '<small>point' + (n > 1 ? 's' : '') + ' relais</small></div><div class="hcs">' + (nr ? '<span class="hc w">Non affectés : <b>' + nr + '</b></span>' : '<span class="hc ok">Tous affectés</span>') + '</div></div>';
-}
 function prRoute(r) { return String(r.route || '').trim(); }
 async function prLoad(force) {
   if (cache.PR && !force) return;
@@ -12046,7 +11992,7 @@ function libSave(){
 // ------------------------------------------------------------ Daysheet : remplit le PDF modèle (daysheet.pdf) et lance l'impression
 const DS = {url: null};
 IC.print = ic('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>');
-const dsLib = () => new Promise((ok, ko) => { if (window.PDFLib) return ok(); const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; sc.onload = ok; sc.onerror = () => ko(new Error('Bibliothèque PDF indisponible (connexion ?)')); document.head.appendChild(sc); });
+const dsLib = () => window.PDFLib ? Promise.resolve() : chargeExt('pdflib').catch(() => { throw new Error('Bibliothèque PDF indisponible (connexion ?)'); });
 async function dsBuild(v){
   await dsLib();
   const modele = await resBuf('daysheet.pdf');
@@ -12278,7 +12224,6 @@ setInterval(() => { try { if (!ME) return; document.querySelectorAll('[data-dern
   const u = x.dataset.dern; if (!u) return; const ph = UPH(u), k = /^data:image\//.test(ph) ? 'p' + ph.length : 'i' + uIni(uName(u)); if (x.dataset.k === k) return;
   x.dataset.k = k; x.innerHTML = upic(u, Number(x.dataset.sz) || 22).replace(/ title="[^"]*"/, ''); if (x.title) x.title = 'Dernière action : ' + uName(u);
 }); } catch (e) {} }, 1500);
-const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="cav">' + upic(r.etape_par, 22) + '</span>' : '';
 
 // ---------- historique de l'accueil mobile (par appareil, 24 h)
 const JNK = { k: () => 'wjn:' + (ME && ME.email || '') };
@@ -12440,493 +12385,6 @@ mobSpeedDone = async function () {
 };
 window.addEventListener('beforeunload', e => { if (MQ.n > 0) { e.preventDefault(); e.returnValue = ''; } });
 
-// ---------- v257 : Actions (Debrief, administrateur) + résumé dans Suivi Spark
-const ACT = { items: [], types: [], partners: [], t: 0, f: { st: 'open', q: '', ps: [] }, open: null };
-const ACT_ST = { OUVERTE: ['Ouverte', '#ff8a1f'], SURVEILLANCE: ['En surveillance', '#3b82f6'], CLOTUREE: ['Clôturée', '#22a565'] };
-const actOk = () => !!(ME && ME.rights && ME.rights.PARAMETRES === 'admin');
-const actPart = () => !!(ME && ME.rights && ME.rights.PARTENAIRE && !actOk());
-async function actLoad(force) {
-  if (!force && ACT.t && Date.now() - ACT.t < 60000) return ACT;
-  const r = await api('act_list'); ACT.items = (r.items || []).map(actFmtFix).map(actSolFix); ACT.types = r.types || []; ACT.partners = r.partners || []; ACT.cfg = Object.assign({ jours: 90, seuil: 2 }, r.cfg || {}); ACT.t = Date.now(); return ACT;
-}
-const actType = id => (ACT.types.find(t => t.id === String(id)) || {}).libelle || '';
-const actPName = e => { const p = ACT.partners.find(x => x.email === String(e).toLowerCase()); return p ? (p.nom || p.email) : (e ? (typeof uName === 'function' ? uName(e) : e) : ''); };
-const actPFirst = e => { const n = String(actPName(e) || '').trim(); if (!n) return ''; if (n.includes('@')) { const w = n.split('@')[0].split(/[._-]+/)[0]; return w.charAt(0).toUpperCase() + w.slice(1); } return n.split(/\s+/)[0]; };
-// v272 : commentaire de clôture demandé au passage à « Clôturée » (fiche et case)
-function actAskClose(v) {
-  return new Promise(res => {
-    let ov = document.getElementById('actC'); if (!ov) { ov = document.createElement('div'); ov.id = 'actC'; ov.className = 'hlpov acov'; ov.style.zIndex = '960'; document.body.appendChild(ov); }
-    ov.innerHTML = '<div class="acbox sm" role="dialog" aria-modal="true" aria-label="Clôturer l’action"><div class="ach"><h3>Clôturer l’action</h3><button type="button" class="ico sm" data-x title="Annuler" aria-label="Annuler">' + IC.close + '</button></div><div class="acf">' +
-      '<label>Commentaire de clôture<textarea id="acCl" rows="5" placeholder="Ce qui a été fait, le résultat obtenu…">' + esc(v || '') + '</textarea></label><p class="acdim">Obligatoire pour clôturer.</p></div>' +
-      '<div class="acft"><span></span><button type="button" class="s" data-x>Annuler</button><button type="button" class="p" id="acClOk">Clôturer</button></div></div>';
-    const t = ov.querySelector('#acCl'), ok = ov.querySelector('#acClOk');
-    const end = r => { ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', k); res(r); };
-    const k = e => { if (e.key === 'Escape') { e.stopPropagation(); end(null); } };
-    const upd = () => { ok.disabled = !t.value.trim(); }; upd(); t.oninput = upd;
-    ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => end(null));
-    ok.onclick = () => { if (t.value.trim()) end(t.value.trim()); };
-    document.addEventListener('keydown', k, true); ov.classList.add('on'); setTimeout(() => { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 30);
-  });
-}
-const actDay = s => { const d = String(s || '').slice(0, 10); return /^\d{4}-\d\d-\d\d$/.test(d) ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(2, 4) : ''; };
-const actToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const actNum = v => (Math.round(Number(v) * 100) / 100).toLocaleString('fr-FR');
-// v269 : KPI en heure de la journée (minutes depuis minuit, affiché 8:45) ou en durée (minutes, affiché 1 h 30)
-const actHm = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m); return s + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); };
-const actDur = v => { const m = Math.round(Number(v)), s = m < 0 ? '−' : '', a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return s + (h ? h + ' h' + (r ? ' ' + String(r).padStart(2, '0') : '') : r + ' min'); };
-// v270 : le serveur ne garde pas « fmt » ; le type est porté par l'unité (hh:mm = heure, min = durée)
-// v274 : « Solution proposée » retirée (doublon avec « Action ») ; un texte existant est ajouté à la fin de l'action
-const actSolFix = a => { const so = String(a && a.solution || '').trim(); if (so) { const ac = String(a.action || '').trim(); a.action = (ac ? ac + '\n\n' : '') + 'Solution : ' + so; a.solution = ''; } return a; };
-const actFmtFix = a => { (a && a.kpis || []).forEach(k => { if (k && !k.fmt) { if (k.unite === 'hh:mm') k.fmt = 'heure'; else if (k.unite === 'min') k.fmt = 'duree'; } }); return a; };
-const actVal = (k, v) => k && k.fmt === 'heure' ? actHm(v) : k && k.fmt === 'duree' ? actDur(v) : actNum(v) + (k && k.unite ? ' ' + k.unite : '');
-// tendance d'un indicateur : comparaison des deux dernières valeurs (sens « bas » = plus bas c'est mieux)
-function actTrend(k) {
-  const p = (k && k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)); if (p.length < 2) return { c: 'n', a: '•', t: p.length ? 'Une seule valeur' : 'Pas encore de valeur', last: p.length ? p[p.length - 1] : null };
-  const a = p[p.length - 2].v, b = p[p.length - 1].v, d = b - a; if (Math.abs(d) < 1e-9) return { c: 'n', a: '→', t: 'Stable', last: p[p.length - 1] };
-  const good = k.sens === 'haut' ? d > 0 : d < 0; const tm = k.fmt === 'heure' || k.fmt === 'duree', pc = !tm && a ? Math.round(Math.abs(d) / Math.abs(a) * 100) : null;
-  return { c: good ? 'g' : 'b', a: d > 0 ? '↗' : '↘', t: (good ? 'En amélioration' : 'En dégradation') + (tm ? ' (' + (d > 0 ? '+' : '−') + actDur(Math.abs(d)) + ')' : pc !== null ? ' (' + (d > 0 ? '+' : '−') + pc + ' %)' : ''), last: p[p.length - 1] };
-}
-function actSpark(k, W, H, big) {
-  const p = (k && k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)); if (!p.length) return '<svg class="acsp" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '"></svg>';
-  const vs = p.map(x => x.v), mn = Math.min(...vs), mx = Math.max(...vs), pad = big ? 22 : 3, top = big ? 12 : 3, bot = big ? 20 : 3;
-  const X = i => p.length === 1 ? W / 2 : pad + i * (W - pad * 2) / (p.length - 1), Y = v => mx === mn ? (H - bot + top) / 2 : top + (mx - v) * (H - top - bot) / (mx - mn);
-  const tr = actTrend(k), col = tr.c === 'g' ? '#22a565' : tr.c === 'b' ? '#e5484d' : '#8a94a6';
-  let s = '<svg class="acsp' + (big ? ' big' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(k.nom || 'Indicateur') + '">';
-  if (big) { s += '<line x1="' + pad + '" y1="' + (H - bot) + '" x2="' + (W - pad) + '" y2="' + (H - bot) + '" stroke="currentColor" stroke-opacity=".18"/>'; }
-  s += '<polyline fill="none" stroke="' + col + '" stroke-width="' + (big ? 2.5 : 2) + '" stroke-linejoin="round" stroke-linecap="round" points="' + p.map((x, i) => X(i).toFixed(1) + ',' + Y(x.v).toFixed(1)).join(' ') + '"/>';
-  p.forEach((x, i) => { if (big || i === p.length - 1) s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.v).toFixed(1) + '" r="' + (big ? 3.5 : 2.5) + '" fill="' + col + '"/>'; });
-  if (big) {
-    const step = Math.max(1, Math.ceil(p.length / 6));
-    p.forEach((x, i) => { if (i % step === 0 || i === p.length - 1) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".6">' + actDay(x.d).slice(0, 5) + '</text><text x="' + X(i).toFixed(1) + '" y="' + (Y(x.v) - 7).toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="currentColor">' + esc(k.fmt ? actVal(k, x.v) : actNum(x.v)) + '</text>'; });
-  }
-  return s + '</svg>';
-}
-// v271 : grand graphique des KPI dans la fiche (axes, grille, valeurs, survol, résumé chiffré, objectif)
-const actTm = k => !!k && (k.fmt === 'heure' || k.fmt === 'duree');
-const actHasC = k => !!k && k.cible !== '' && k.cible != null && isFinite(Number(k.cible));
-// champ de saisie selon le type (heure : hh:mm ; durée : h + min ; nombre)
-function actInp(k, cls, v, lab) {
-  const has = v !== '' && v != null && isFinite(Number(v)), n = has ? Math.round(Number(v)) : 0;
-  if (k.fmt === 'heure') return '<input type="time" class="' + cls + '" aria-label="' + lab + '"' + (has ? ' value="' + String(Math.floor(n / 60) % 24).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0') + '"' : '') + '>';
-  if (k.fmt === 'duree') return '<span class="ackdu"><input type="number" min="0" step="1" class="' + cls + '" placeholder="0" aria-label="' + lab + ' (heures)"' + (has ? ' value="' + Math.floor(n / 60) + '"' : '') + '><i>h</i><input type="number" min="0" max="59" step="1" class="' + cls + 'm" placeholder="0" aria-label="' + lab + ' (minutes)"' + (has ? ' value="' + (n % 60) + '"' : '') + '><i>min</i></span>';
-  return '<input type="number" step="any" class="' + cls + '" placeholder="' + lab + '" aria-label="' + lab + '"' + (has ? ' value="' + esc(String(Number(v))) + '"' : '') + '>';
-}
-function actGet(k, el, cls) {
-  const i = el.querySelector('.' + cls); if (!i) return { empty: true }; const vv = i.value;
-  if (k.fmt === 'heure') { if (!vv) return { empty: true }; const m = /^(\d{1,2}):(\d{2})/.exec(vv); return m ? { ok: true, v: +m[1] * 60 + +m[2] } : { err: 'Heure invalide' }; }
-  if (k.fmt === 'duree') { const mm = (el.querySelector('.' + cls + 'm') || {}).value || ''; if (vv === '' && mm === '') return { empty: true }; const h = Number(vv || 0), mi = Number(mm || 0); return isFinite(h) && isFinite(mi) && h >= 0 && mi >= 0 ? { ok: true, v: Math.round(h * 60 + mi) } : { err: 'Durée invalide' }; }
-  if (vv === '') return { empty: true }; return isFinite(Number(vv)) ? { ok: true, v: Number(vv) } : { err: 'Valeur invalide' };
-}
-// écart signé (+15 min, −2 colis…)
-const actDiff = (k, d) => (d > 0 ? '+' : d < 0 ? '−' : '') + (actTm(k) ? actDur(Math.abs(d)) : actNum(Math.abs(d)) + (k.unite ? ' ' + k.unite : ''));
-const actBetter = (k, d) => d === 0 ? 'n' : (k.sens === 'haut' ? d > 0 : d < 0) ? 'g' : 'b';
-function actStats(k, sm) {   // sm (cases de la liste, v277) : sans Première, Dernière ni Objectif
-  const p = (k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)); if (!p.length) return '';
-  const vs = p.map(x => x.v), hi = k.sens === 'haut', f = p[0], l = p[p.length - 1];
-  const best = p.reduce((a, x) => (hi ? x.v > a.v : x.v < a.v) ? x : a, p[0]), worst = p.reduce((a, x) => (hi ? x.v < a.v : x.v > a.v) ? x : a, p[0]);
-  const avg = vs.reduce((a, v) => a + v, 0) / vs.length, ev = l.v - f.v, pc = !actTm(k) && f.v ? Math.round(Math.abs(ev) / Math.abs(f.v) * 100) : null;
-  const tile = (lab, val, sub, c) => '<div class="' + (c || '') + '"><span>' + lab + '</span><b>' + esc(val) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>';
-  let h = (sm ? '' : tile('Première', actVal(k, f.v), actDay(f.d)) + tile('Dernière', actVal(k, l.v), actDay(l.d))) + tile('Meilleure', actVal(k, best.v), actDay(best.d), 'g') + tile('Pire', actVal(k, worst.v), actDay(worst.d), 'b') +
-    tile('Moyenne', actVal(k, avg), p.length + ' valeur' + (p.length > 1 ? 's' : '')) +
-    tile('Depuis le début', p.length > 1 ? actDiff(k, ev) : '—', p.length > 1 && pc !== null ? (ev > 0 ? '+' : ev < 0 ? '−' : '') + pc + ' %' : '', p.length > 1 ? actBetter(k, ev) : '');
-  if (actHasC(k) && !sm) { const c = Number(k.cible), d = l.v - c, ok = hi ? l.v >= c : l.v <= c; h += tile('Objectif ' + actVal(k, c), ok ? 'Atteint' : 'Reste ' + actDiff(k, -d).replace(/^[+−]/, ''), ok ? (d ? 'Dépassé de ' + actDiff(k, d).replace(/^[+−]/, '') : 'Pile') : 'à gagner', ok ? 'g' : 'o'); }
-  return '<div class="ackst">' + h + '</div>';
-}
-// pas de graduation « rond »
-function actStep(k, span, n) {
-  if (actTm(k)) { const c = [1, 2, 5, 10, 15, 20, 30, 60, 120, 180, 240, 360, 720, 1440]; return c.find(x => span / x <= n) || 1440; }
-  const raw = span / n, e = Math.pow(10, Math.floor(Math.log10(raw || 1))), m = raw / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e;
-}
-function actChart(fig, k) {
-  const svg = fig.querySelector('svg'), tip = fig.querySelector('.acktip'); if (!svg) return;
-  const W = fig.clientWidth, H = fig.clientHeight; if (W < 40 || H < 40) return;
-  const p = (k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)), hasC = actHasC(k), c = hasC ? Number(k.cible) : 0, narrow = W < 420;
-  const yl = v => k.fmt === 'heure' ? actHm(v) : k.fmt === 'duree' ? actDur(v) : actNum(v);
-  let lo = Math.min(...p.map(x => x.v).concat(hasC ? [c] : [])), hi = Math.max(...p.map(x => x.v).concat(hasC ? [c] : []));
-  if (lo === hi) { const d = actTm(k) ? 30 : (Math.abs(lo) * .1 || 1); lo -= d; hi += d; }
-  const st = actStep(k, hi - lo, narrow ? 4 : 6); lo = Math.floor((lo - (hi - lo) * .06) / st) * st; hi = Math.ceil((hi + (hi - lo) * .06) / st) * st;
-  const pl = narrow ? 44 : 58, pr = 16, pt = 22, pb = 30, iw = W - pl - pr, ih = H - pt - pb;
-  const T = d => Date.parse(d + 'T12:00:00'), t0 = T(p[0].d), t1 = T(p[p.length - 1].d);
-  const X = d => t1 === t0 ? pl + iw / 2 : pl + (T(d) - t0) / (t1 - t0) * iw, Y = v => pt + (hi - v) / (hi - lo) * ih;
-  const col = { g: '#22a565', b: '#e5484d', n: '#8a94a6' };
-  let h = '<defs><linearGradient id="ackGr' + fig.dataset.fig + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8cff" stop-opacity=".22"/><stop offset="1" stop-color="#3a8cff" stop-opacity="0"/></linearGradient></defs>';
-  for (let v = lo; v <= hi + st / 2; v += st) { const y = Y(v).toFixed(1); h += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" class="gl"/><text x="' + (pl - 8) + '" y="' + y + '" text-anchor="end" dominant-baseline="middle" class="ax">' + esc(yl(v)) + '</text>'; }
-  const gap = narrow ? 46 : 56, xl = X(p[p.length - 1].d); let lx = -1e9;
-  p.forEach((x, i) => { const xx = X(x.d), last = i === p.length - 1; if (!last && (xx - lx < gap || xl - xx < gap)) return; if (last && xx - lx < 1) return; lx = xx; h += '<text x="' + xx.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="' + (xx > W - pr - 18 ? 'end' : xx < pl + 18 ? 'start' : 'middle') + '" class="ax">' + actDay(x.d).slice(0, 5) + '</text>'; });
-  if (p.length > 1) h += '<path d="M' + X(p[0].d).toFixed(1) + ',' + (pt + ih) + p.map(x => 'L' + X(x.d).toFixed(1) + ',' + Y(x.v).toFixed(1)).join('') + 'L' + X(p[p.length - 1].d).toFixed(1) + ',' + (pt + ih) + 'Z" fill="url(#ackGr' + fig.dataset.fig + ')"/>';
-  if (hasC) { const y = Y(c).toFixed(1); h += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" class="obj"/><text x="' + (pl + 8) + '" y="' + (Y(c) > pt + 16 ? Y(c) - 6 : Y(c) + 15).toFixed(1) + '" text-anchor="start" class="objt">Objectif ' + esc(yl(c)) + '</text>'; }
-  for (let i = 1; i < p.length; i++) h += '<line x1="' + X(p[i - 1].d).toFixed(1) + '" y1="' + Y(p[i - 1].v).toFixed(1) + '" x2="' + X(p[i].d).toFixed(1) + '" y2="' + Y(p[i].v).toFixed(1) + '" stroke="' + col[actBetter(k, p[i].v - p[i - 1].v)] + '" stroke-width="3" stroke-linecap="round"/>';
-  const lab = p.length <= Math.floor(iw / (narrow ? 44 : 54));
-  p.forEach((x, i) => {
-    const cx = X(x.d), cy = Y(x.v), cc = i ? col[actBetter(k, x.v - p[i - 1].v)] : col.n;
-    h += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="' + cc + '" stroke="var(--bg,#15181F)" stroke-width="2"/>';
-    if (lab || i === 0 || i === p.length - 1) { const up = cy - pt > 18; h += '<text x="' + cx.toFixed(1) + '" y="' + (up ? cy - 10 : cy + 18).toFixed(1) + '" text-anchor="' + (cx < pl + 20 ? 'start' : cx > W - pr - 20 ? 'end' : 'middle') + '" class="vl">' + esc(actVal(k, x.v)) + '</text>'; }
-  });
-  h += '<line class="gd" visibility="hidden" y1="' + pt + '" y2="' + (pt + ih) + '" x1="0" x2="0"/><rect x="' + pl + '" y="0" width="' + iw + '" height="' + H + '" fill="transparent" class="hz"/>';
-  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = h;
-  const gd = svg.querySelector('.gd'), hz = svg.querySelector('.hz');
-  const show = e => {
-    const r = svg.getBoundingClientRect(), mx = e.clientX - r.left; let bi = 0; p.forEach((x, i) => { if (Math.abs(X(x.d) - mx) < Math.abs(X(p[bi].d) - mx)) bi = i; });
-    const x = p[bi], cx = X(x.d), pv = bi ? p[bi - 1] : null; gd.setAttribute('x1', cx); gd.setAttribute('x2', cx); gd.setAttribute('visibility', 'visible');
-    const d = x.d.split('-');
-    tip.innerHTML = '<span>' + d[2] + '/' + d[1] + '/' + d[0] + '</span><b>' + esc(actVal(k, x.v)) + '</b>' +
-      (pv ? '<em class="' + actBetter(k, x.v - pv.v) + '">' + esc(actDiff(k, x.v - pv.v)) + ' vs ' + actDay(pv.d).slice(0, 5) + '</em>' : '<em class="n">Première valeur</em>') +
-      (hasC ? '<em class="' + ((k.sens === 'haut' ? x.v >= c : x.v <= c) ? 'g' : 'o') + '">' + ((k.sens === 'haut' ? x.v >= c : x.v <= c) ? 'Objectif atteint' : 'Objectif : ' + esc(actDiff(k, x.v - c))) + '</em>' : '');
-    tip.hidden = false; const tw = tip.offsetWidth; tip.style.left = Math.max(4, Math.min(W - tw - 4, cx - tw / 2)) + 'px'; tip.style.top = Math.max(4, Y(x.v) - tip.offsetHeight - 14) + 'px';
-  };
-  hz.onpointermove = show; hz.onpointerdown = show; hz.onpointerleave = () => { tip.hidden = true; gd.setAttribute('visibility', 'hidden'); };
-}
-const actKpiChip = k => { const t = actTrend(k); return '<span class="ackc ' + t.c + '" title="' + esc((k.nom || '') + ' · ' + t.t) + '">' + actSpark(k, 64, 22) + '<b>' + (t.last ? esc(actVal(k, t.last.v)) : '—') + '</b><i>' + t.a + '</i></span>'; };
-// tuile KPI de la case (v273 : détaillée — vrai petit graphique avec survol, dernières valeurs, moyenne, progression)
-function actKpiTile(k, i, aid) {
-  const p = (k.pts || []).slice().sort((a, b) => a.d.localeCompare(b.d)), t = actTrend(k);
-  if (!p.length) return '<div class="actl2"><div class="actlh"><b>' + esc(k.nom || 'Indicateur') + '</b>' + '<button type="button" class="acqb" data-kq="' + i + '" title="Ajouter une valeur à « ' + esc(k.nom || 'Indicateur') + ' »">' + IC.plus + 'Valeur</button>' + '</div><div class="acdim">Pas encore de valeur</div></div>';
-  const f = p[0], l = p[p.length - 1], ev = l.v - f.v, hi = k.sens === 'haut', pc = !actTm(k) && f.v && p.length > 1 ? Math.round(Math.abs(ev) / Math.abs(f.v) * 100) : null;
-  const avg = p.reduce((s2, x) => s2 + x.v, 0) / p.length;
-  const best = p.reduce((a, x) => (hi ? x.v > a.v : x.v < a.v) ? x : a, p[0]), worst = p.reduce((a, x) => (hi ? x.v < a.v : x.v > a.v) ? x : a, p[0]);
-  let obj = '';
-  if (actHasC(k)) {
-    const c = Number(k.cible), ok = hi ? l.v >= c : l.v <= c, span = c - f.v, pr = ok ? 100 : span ? Math.max(0, Math.min(100, Math.round((l.v - f.v) / span * 100))) : 0;
-    const dd = l.v - c, rest = ok ? (dd ? 'Objectif ' + esc(actVal(k, c)) + ' dépassé de ' + esc(actDiff(k, dd).replace(/^[+−]/, '')) : 'Objectif ' + esc(actVal(k, c)) + ' atteint') : 'Reste ' + esc(actDiff(k, c - l.v).replace(/^[+−]/, '')) + ' à gagner (objectif ' + esc(actVal(k, c)) + ')';
-    obj = '<div class="actlo"><div><span>Progression vers l’objectif · <b class="' + (ok ? 'g' : 'o') + '">' + rest + '</b></span><span class="' + (ok ? 'g' : 'o') + '">' + pr + ' % du chemin</span></div><i class="actlp"><i class="' + (ok ? 'g' : 'o') + '" style="width:' + pr + '%"></i></i></div>';
-  }
-  const last = p.slice(-5).reverse().map((x, j, arr) => { const pv = p[p.length - 2 - j], df = pv ? x.v - pv.v : null; return '<div><span>' + actDay(x.d).slice(0, 5) + '</span><b>' + esc(actVal(k, x.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(k, df)) + '">' + (df === null ? '' : esc(actDiff(k, df))) + '</em></div>'; }).join('');
-  return '<div class="actl2"><div class="actlh"><b title="' + esc(k.nom || '') + '">' + esc(k.nom || 'Indicateur') + '</b><span class="acdim">' + (hi ? (k.fmt === 'heure' ? 'plus tard' : k.fmt === 'duree' ? 'plus long' : 'plus haut') : (k.fmt === 'heure' ? 'plus tôt' : k.fmt === 'duree' ? 'plus court' : 'plus bas')) + ' = mieux</span><b class="actlv ' + t.c + '">' + esc(actVal(k, l.v)) + '<i>' + t.a + '</i></b>' + '<button type="button" class="acqb" data-kq="' + i + '" title="Ajouter une valeur à « ' + esc(k.nom || 'Indicateur') + ' »">' + IC.plus + 'Valeur</button>' + '</div>' + (p.length > 1 ? '<div class="actlt ' + t.c + '">' + t.a + ' ' + esc(t.t) + '</div>' : '') +
-    '<div class="actlb"><div class="ackfig actf" data-fig="L' + esc(aid) + '_' + i + '" data-aid="' + esc(aid) + '" data-ki="' + i + '"><svg role="img" aria-label="' + esc('Évolution : ' + (k.nom || 'indicateur')) + '"></svg><div class="acktip" hidden></div></div>' +
-    '<div class="actll"><span class="aclab3">Dernières valeurs</span>' + last + '</div></div>' +
-    '<div class="acksm">' + actStats(k, true) + '</div>' + obj + '</div>';
-}
-// v273 : récidives (même problème ; même partenaire + même problème ; même route) sur la période réglée en Administration
-const actCfg = () => ACT.cfg || { jours: 90, seuil: 2 };
-const actPer = () => actCfg().jours ? actCfg().jours + ' derniers jours' : 'depuis le début';
-const actInP = x => { const j = actCfg().jours; if (!j) return true; const t = Date.parse(x.cree_le || ''); return !isFinite(t) || t >= Date.now() - j * 864e5; };
-const actRecM = (k, v) => x => k === 't' ? x.type_id === v : k === 'pt' ? (x.type_id + '|' + x.partenaire) === v : (x.routes || []).includes(v);
-// groupes de récidive d'une action : [{k, v, lab, n}] (n = actions de la période, elle comprise)
-function actRecs(a, list) {
-  if (a.id && a.cree_le && !actInP(a)) return [];   // action plus ancienne que la période : pas de repère
-  const L = (list || ACT.items).filter(x => x.id === a.id || actInP(x)), out = [];
-  const add = (k, v, lab, tip) => { const n = L.filter(actRecM(k, v)).length + (a.id && L.some(x => x.id === a.id) ? 0 : 1); out.push({ k: k, v: v, lab: lab, tip: tip, n: n }); };
-  if (a.type_id) add('t', a.type_id, actType(a.type_id) || 'Problème', 'Même problème, tous partenaires');
-  if (a.type_id && a.partenaire) add('pt', a.type_id + '|' + a.partenaire, actPFirst(a.partenaire) + ' · ' + (actType(a.type_id) || 'Problème'), 'Même partenaire et même problème');
-  (a.routes || []).forEach(r => add('r', r, r, 'Même route, tous problèmes'));
-  return out;
-}
-const actRecAl = a => actRecs(a).some(g => g.n >= actCfg().seuil);
-function actRow(a) {
-  const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, cl = a.statut === 'CLOTUREE', G = actRecs(a), al = G.some(g => g.n >= actCfg().seuil), gr = k => G.filter(g => g.k === k && g.n >= 2);
-  const rb = (g, txt) => '<button type="button" class="acrb' + (g.n >= actCfg().seuil ? ' al' : '') + (g.k === 'r' ? ' rt' : '') + '" data-rk="' + g.k + '" data-rv="' + esc(g.v) + '" title="' + esc(g.tip + ' : ' + g.n + ' actions (' + actPer() + '). Clic = voir ces actions') + '">' + esc(txt) + '<em>×' + g.n + '</em></button>';
-  const txt = (lab, v, ph) => '<div class="acx"><span class="aclab3">' + lab + '</span>' + (String(v || '').trim() ? '<p>' + esc(v) + '</p>' : '<p class="acdim">' + (ph || '—') + '</p>') + '</div>';
-  const wb = b => '<span class="rc acbo"><a class="ref" href="' + wbUrl(b) + '" target="_blank" rel="noopener" title="Ouvrir dans ' + wbApp(b) + '">' + esc(b) + '</a><button type="button" class="cp sm" data-copy="' + esc(b) + '" title="Copier" aria-label="Copier ' + esc(b) + '">' + IC.copy + '</button></span>';
-  return '<div class="acc' + (al ? ' recal' : '') + '" data-act="' + esc(a.id) + '" style="--sc:' + st[1] + '"><div class="acband" title="' + esc(st[0]) + '"><span class="rci">' + ic(RT_IC[RT_CODE[a.statut]] || RT_IC.liste) + '</span></div><div class="acmain">' +
-    // v275 : en-tête dans la colonne de gauche — motif, routes dessous, bordereaux ; partenaire et date de création à droite de la colonne
-    '<div class="acbody' + ((a.kpis || []).length ? '' : ' nok') + '"><div class="acleft"><div class="ac1"><div class="ac1l"><div class="ac1t"><span class="acstp">' + esc(st[0]) + '</span><b class="actt">' + esc(actType(a.type_id) || 'Sans type') + '</b>' + gr('t').map(g => rb(g, 'Problème')).join('') + gr('pt').map(g => rb(g, actPFirst(a.partenaire) + ' + problème')).join('') + (al ? '<span class="acral" title="Seuil de récidive atteint (' + actCfg().seuil + ' sur ' + esc(actPer()) + ')">Récidive</span>' : '') + '</div>' +
-    ((a.routes || []).length ? '<div class="ac1r">' + a.routes.map(r => { const g = gr('r').find(x => x.v === r); return g ? rb(g, r) : '<span class="acrt">' + esc(r) + '</span>'; }).join('') + '</div>' : '') +
-    ((a.bordereaux || []).length ? '<div class="acbos">' + a.bordereaux.map(wb).join('') + '</div>' : '') + '</div>' +
-    '<span class="acpn">' + (a.partenaire ? '<b>' + esc(actPFirst(a.partenaire)) + '</b>' : '<b class="acdim">Sans partenaire</b>') + '<small title="Date de création">Créée le ' + actDay(a.cree_le || a.modifie_le) + '</small></span></div>' +
-    '<div class="ac3">' + txt('Problème identifié', a.probleme) + txt('Action', a.action) + txt('Commentaire de clôture', a.cloture, cl ? '—' : 'Pas encore clôturée') + '</div></div>' +
-    ((a.kpis || []).length ? '<div class="ack2">' + a.kpis.map((k, i) => actKpiTile(k, i, a.id)).join('') + '</div>' : '') + '</div>' +
-    '</div><div class="acside">' + Object.keys(ACT_ST).map(k => '<button type="button" class="acsb' + (a.statut === k ? ' on' : '') + '" data-st="' + k + '" style="--bc:' + ACT_ST[k][1] + '" title="' + (a.statut === k ? 'État actuel' : 'Passer en « ' + ACT_ST[k][0] + ' »') + '"' + (a.statut === k ? ' aria-pressed="true"' : '') + '><i></i>' + (k === 'SURVEILLANCE' ? 'Surveillance' : ACT_ST[k][0]) + '</button>').join('') +
-    '<span class="acsp2"></span><button type="button" class="acsb ed" data-ed="1" title="Modifier l’action">' + IC.pencil + 'Modifier</button></div></div>';
-}
-// changement d'état depuis la case (clôture : commentaire demandé)
-// v279 : ajout rapide d'une valeur à un KPI depuis la case (date, valeur, historique avec suppression) — enregistré tout de suite
-function actKpiQuick(a, ki, after) {
-  const k = a && (a.kpis || [])[ki]; if (!k) return;
-  let ov = document.getElementById('actQ'); if (!ov) { ov = document.createElement('div'); ov.id = 'actQ'; ov.className = 'hlpov acov'; ov.style.zIndex = '955'; document.body.appendChild(ov); }
-  let busy = false;
-  const save = async (pts, msg) => {
-    const bx = ov.querySelector('.acbox'), sv = document.createElement('div'); sv.className = 'acsv'; sv.innerHTML = '<div class="acsvb"><span class="acsvs" aria-hidden="true"></span><b>Enregistrement…</b></div>'; bx.appendChild(sv); busy = true;
-    const kpis = a.kpis.map((x, j) => j === ki ? Object.assign({}, x, { pts: pts }) : x);
-    try { await api('act_save', { data: Object.assign({}, a, { kpis: kpis }) }); a.kpis = kpis; a.modifie_le = new Date().toISOString(); busy = false; toast(msg); draw(); if (after) after(); actLoad(true).then(() => { if (after) after(); }).catch(() => {}); }
-    catch (e) { busy = false; sv.remove(); toast(e.message); }
-  };
-  const draw = () => {
-    const kk = a.kpis[ki], p = (kk.pts || []).slice().sort((x, y) => y.d.localeCompare(x.d));
-    ov.innerHTML = '<div class="acbox sm acq" role="dialog" aria-modal="true" aria-label="' + esc('Ajouter une valeur : ' + (kk.nom || 'Indicateur')) + '"><div class="ach"><h3>' + esc(kk.nom || 'Indicateur') + '</h3><button type="button" class="ico sm" data-x title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
-      '<div class="aclab2">Ajouter une valeur</div><div class="ackadd"><input type="date" class="ack-d" value="' + actToday() + '" aria-label="Date">' + actInp(kk, 'aq-v', '', 'Valeur') + '<button type="button" class="p" id="aqOk">' + IC.plus + 'Ajouter</button></div>' +
-      '<p class="acdim">Même date qu’une valeur existante = elle est remplacée.' + (actHasC(kk) ? ' Objectif : ' + esc(actVal(kk, kk.cible)) + '.' : '') + '</p>' +
-      '<div class="aclab2">Historique (' + p.length + ')</div><div class="ackl acql">' + (p.length ? p.map((x, j) => { const pv = p[j + 1], df = pv ? x.v - pv.v : null; return '<div><span>' + actDay(x.d) + '</span><b>' + esc(actVal(kk, x.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(kk, df)) + '">' + (df === null ? '' : esc(actDiff(kk, df))) + '</em><button type="button" data-qd="' + esc(x.d) + '" aria-label="Supprimer la valeur du ' + actDay(x.d) + '" title="Supprimer">✕</button></div>'; }).join('') : '<div class="acnoh">Aucune valeur</div>') + '</div></div></div>';
-    const close = () => { if (busy) return; ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', esck, true); };
-    const esck = e => { if (e.key === 'Escape' && ov.classList.contains('on')) { e.stopPropagation(); close(); } };
-    document.removeEventListener('keydown', ov._k || (() => {}), true); ov._k = esck; document.addEventListener('keydown', esck, true);
-    ov.querySelectorAll('[data-x]').forEach(b => b.onclick = close);
-    ov.onclick = e => { if (e.target === ov) close(); };
-    const add = () => { if (busy) return; const d = ov.querySelector('.ack-d').value; if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast('Date manquante'); const g = actGet(kk, ov.querySelector('.ackadd'), 'aq-v'); if (g.empty) return toast(kk.fmt === 'heure' ? 'Heure manquante' : kk.fmt === 'duree' ? 'Durée manquante' : 'Valeur manquante'); if (g.err) return toast(g.err);
-      save((kk.pts || []).filter(x => x.d !== d).concat([{ d: d, v: g.v }]), 'Valeur ajoutée'); };
-    ov.querySelector('#aqOk').onclick = add;
-    ov.querySelectorAll('.aq-v,.aq-vm').forEach(x => { x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; });
-    ov.querySelectorAll('[data-qd]').forEach(b => b.onclick = () => { if (busy) return; const d = b.dataset.qd; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Supprimer ?'; b.classList.add('sure'); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = '✕'; b.classList.remove('sure'); } }, 3000); return; } save((kk.pts || []).filter(x => x.d !== d), 'Valeur supprimée'); });
-    setTimeout(() => { const f = ov.querySelector('.aq-v'); if (f) f.focus(); }, 30);
-  };
-  draw(); ov.classList.add('on');
-}
-async function actSetState(a, stt, after) {
-  if (!a || a.statut === stt) return;
-  let cl = a.cloture || '';
-  if (stt === 'CLOTUREE') { const r = await actAskClose(cl); if (r === null) return; cl = r; }
-  const data = Object.assign({}, a, { statut: stt, cloture: cl });
-  const old = { statut: a.statut, cloture: a.cloture, modifie_le: a.modifie_le, cloture_le: a.cloture_le };   // v4.368 : affiché tout de suite, envoyé en fond
-  Object.assign(a, { statut: stt, cloture: cl, modifie_le: new Date().toISOString() }); if (stt === 'CLOTUREE' && !a.cloture_le) a.cloture_le = a.modifie_le; toast('Action « ' + ACT_ST[stt][0] + ' »'); if (after) after(); actSumDraw();
-  enqueue(() => api('act_save', { data: data }), () => { Object.assign(a, old); if (after) after(); actSumDraw(); }).then(() => { if (!pending) actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); });
-}
-async function actMount(box, openId) {
-  if (!actOk()) { box.innerHTML = '<p class="mpb">Réservé à l’administrateur.</p>'; return; }
-  box.innerHTML = '<div class="acw"><div class="acbar"><input type="search" id="acQ" placeholder="Rechercher…" title="Problème, action, route, bordereau, partenaire…" value="' + esc(ACT.f.q) + '">' +
-    '<div class="seg2" id="acSt">' + [['all', 'Toutes'], ['open', 'En cours'], ['CLOTUREE', 'Clôturées']].map(x => '<button data-v="' + x[0] + '" class="' + (ACT.f.st === x[0] ? 'on' : '') + '"' + (x[0] === 'open' ? ' title="Ouvertes et en surveillance"' : '') + '>' + x[1] + '</button>').join('') + '</div>' +
-    '<div class="acps" id="acP" role="group" aria-label="Partenaires"></div><button class="s nvb" id="acNew">' + IC.plus + 'Nouvelle action</button></div><div class="acrf" id="acRf" hidden></div><div id="acList" class="acl">' + skx('cards', 3) + '</div></div>';
-  if (!['all', 'open', 'CLOTUREE'].includes(ACT.f.st)) ACT.f.st = 'open'; if (!Array.isArray(ACT.f.ps)) ACT.f.ps = [];
-  const figs = () => { (ACT.rol || []).forEach(o => o.disconnect()); ACT.rol = []; box.querySelectorAll('#acList .ackfig').forEach(f => { const a = ACT.items.find(x => x.id === f.dataset.aid), k = a && (a.kpis || [])[+f.dataset.ki]; if (!k) return; const o = new ResizeObserver(() => actChart(f, k)); o.observe(f); ACT.rol.push(o); }); };
-  const draw = () => {
-    const rf = ACT.f.rec, rm = rf ? actRecM(rf.k, rf.v) : null;
-    const q = wFold(ACT.f.q.trim()), L = ACT.items.filter(a => (rf ? rm(a) && actInP(a) : (ACT.f.st === 'all' || (ACT.f.st === 'open' ? a.statut !== 'CLOTUREE' : a.statut === ACT.f.st)) && (!ACT.f.ps.length || ACT.f.ps.includes(a.partenaire))) &&
-      (!q || wFold([a.probleme, a.action, a.solution, a.cloture, actType(a.type_id), actPName(a.partenaire), (a.routes || []).join(' '), (a.bordereaux || []).join(' ')].join(' ')).includes(q)))
-      .sort((a, b) => String(b.modifie_le || b.cree_le).localeCompare(String(a.modifie_le || a.cree_le)));
-    const el = box.querySelector('#acList'); if (!el) return;
-    const fb = box.querySelector('#acRf'); if (fb) { fb.hidden = !rf; fb.innerHTML = rf ? '<span>Récidive : <b>' + esc(rf.lab) + '</b> · ' + L.length + ' action' + (L.length > 1 ? 's' : '') + ' sur ' + esc(actPer()) + ' (toutes, y compris clôturées)</span><button type="button" class="s" id="acRfX">' + IC.close + 'Retirer le filtre</button>' : ''; }
-    box.querySelectorAll('#acSt button, #acP button').forEach(b => b.disabled = !!rf);
-    el.innerHTML = L.length ? L.map(actRow).join('') : '<div class="acempty"><b>' + (ACT.items.length ? 'Aucune action pour ce filtre' : 'Suis tes premières actions ici') + '</b><span>Une action = un problème repéré (partenaire, routes, bordereaux), ce qui est fait, et des chiffres pour voir si ça s’améliore.</span></div>';
-    figs();
-  };
-  ACT.redraw = () => { ps(); draw(); };
-  const ps = () => { const s = box.querySelector('#acP'); if (!s) return; const used = [...new Set(ACT.items.map(a => a.partenaire).filter(Boolean))]; const all = [...new Set(ACT.partners.map(p => p.email).concat(used))].sort((x, y) => actPFirst(x).localeCompare(actPFirst(y), 'fr'));
-    ACT.f.ps = ACT.f.ps.filter(e => all.includes(e));
-    s.innerHTML = '<button type="button" class="acpp' + (ACT.f.ps.length ? '' : ' on') + '" data-pa="" aria-pressed="' + !ACT.f.ps.length + '">Tous</button>' + all.map(e => { const on = ACT.f.ps.includes(e); return '<button type="button" class="acpp' + (on ? ' on' : '') + '" data-pa="' + esc(e) + '" aria-pressed="' + on + '" title="' + esc(actPName(e)) + '"><i></i>' + esc(actPFirst(e)) + '</button>'; }).join(''); };
-  box.querySelector('#acQ').oninput = e => { ACT.f.q = e.target.value; draw(); };
-  box.querySelector('#acRf').onclick = e => { if (e.target.closest('#acRfX')) { ACT.f.rec = null; draw(); } };
-  box.querySelector('#acSt').onclick = e => { const b = e.target.closest('button'); if (!b) return; ACT.f.st = b.dataset.v; box.querySelectorAll('#acSt button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
-  box.querySelector('#acP').onclick = e => { const b = e.target.closest('[data-pa]'); if (!b) return; const v = b.dataset.pa; if (!v) ACT.f.ps = []; else ACT.f.ps = ACT.f.ps.includes(v) ? ACT.f.ps.filter(x => x !== v) : ACT.f.ps.concat([v]); ps(); draw(); };
-  box.querySelector('#acNew').onclick = () => actEdit(null, () => { ps(); draw(); });
-  box.querySelector('#acList').onclick = e => {
-    const cp = e.target.closest('[data-copy]'); if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast('Copié : ' + cp.dataset.copy), () => toast('Copie impossible')); } catch (x) {} return; }
-    if (e.target.closest('a') || e.target.closest('.ackfig')) return;
-    const rb = e.target.closest('[data-rk]'); if (rb) { const a = ACT.items.find(x => x.id === rb.closest('[data-act]').dataset.act), g = a && actRecs(a).find(x => x.k === rb.dataset.rk && x.v === rb.dataset.rv); if (g) actRecGo(g); return; }
-    const r = e.target.closest('[data-act]'); if (!r) return; const it = ACT.items.find(x => x.id === r.dataset.act);
-    const sb = e.target.closest('[data-st]'); if (sb) { actSetState(it, sb.dataset.st, () => { ps(); draw(); }); return; }
-    const kq = e.target.closest('[data-kq]'); if (kq) { actKpiQuick(it, +kq.dataset.kq, () => { ps(); draw(); }); return; }
-    if (e.target.closest('[data-ed]')) actEdit(r.dataset.act, () => { ps(); draw(); });   // v278 : seul « Modifier » ouvre la fiche
-  };
-  if (ACT.t) { ps(); draw(); }
-  try { if (ME.rights.ENTREPRISES && !cache.ENTREPRISES) api('ent_list').then(r => { cache.ENTREPRISES = r; }).catch(() => {}); } catch (e) {}
-  try { if (ME.rights.PR && !cache.PR) prLoad(); } catch (e) {}
-  try { await actLoad(true); } catch (e) { const el = box.querySelector('#acList'); if (el) el.innerHTML = '<p class="mpb">' + esc(e.message) + '</p>'; return; }
-  ps(); draw();
-  const oid = openId || ACT.open; ACT.open = null; if (oid && ACT.items.some(a => a.id === oid)) actEdit(oid, () => { ps(); draw(); });
-}
-// v259 : routes au même format que les entreprises, points relais et zones de la carte (majuscules, sans espace)
-const actRt = s => String(s || '').toUpperCase().replace(/\s+/g, '').trim();
-function actRoutes() {
-  const s = new Set();
-  const add = v => { const r = actRt(v); if (r && r.length <= 12) s.add(r); };
-  try { Object.keys(ZCOL).forEach(add); ZBIG.forEach(add); } catch (e) {}
-  try { (cache.ENTREPRISES || []).forEach(r => entR(r).forEach(x => add(x.nom))); } catch (e) {}
-  try { (cache.PR || []).forEach(r => add(prRoute(r))); } catch (e) {}
-  try { if (ACT.zr) Object.values(ACT.zr).forEach(add); } catch (e) {}
-  ACT.items.forEach(a => (a.routes || []).forEach(add));
-  return [...s].sort();
-}
-function actChips(id, arr, ph) {
-  const rt = id === 'aeR';
-  return '<div class="acchips" id="' + id + '">' + arr.map(v => '<span class="acchip">' + esc(v) + '<button type="button" data-rm="' + esc(v) + '" aria-label="Retirer ' + esc(v) + '">✕</button></span>').join('') + '<input placeholder="' + ph + '" autocomplete="off"' + (rt ? ' list="acRL" autocapitalize="characters" spellcheck="false"' : '') + '></div>' +
-    (rt ? '<datalist id="acRL">' + actRoutes().filter(r => !arr.includes(r)).map(r => '<option value="' + esc(r) + '">').join('') + '</datalist>' : '');
-}
-function actChipsBind(el, arr, redraw) {
-  const inp = el.querySelector('input'), rt = el.id === 'aeR';
-  if (rt) inp.addEventListener('input', e => { const p = inp.selectionStart; inp.value = inp.value.toUpperCase(); try { inp.setSelectionRange(p, p); } catch (x) {} if (e.inputType === 'insertReplacementText' || (!e.inputType && actRoutes().includes(actRt(inp.value)))) add(); });
-  const add = () => { inp.value.split(/[\s,;]+/).map(s => rt ? actRt(s) : s.trim()).filter(Boolean).forEach(v => { if (!arr.includes(v)) arr.push(v); }); inp.value = ''; redraw(); setTimeout(() => { const i2 = document.querySelector('#' + el.id + ' input'); if (i2) i2.focus(); }, 0); };
-  inp.onkeydown = e => { if (e.key === 'Enter' || e.key === ',' || e.key === ';') { e.preventDefault(); add(); } else if (e.key === 'Backspace' && !inp.value && arr.length) { arr.pop(); redraw(); } };
-  inp.onblur = () => { if (inp.value.trim()) add(); };
-  inp.onpaste = () => setTimeout(() => { if (/[\s,;]/.test(inp.value.trim())) add(); }, 0);
-  el.onclick = e => { const b = e.target.closest('[data-rm]'); if (b) { arr.splice(arr.indexOf(b.dataset.rm), 1); redraw(); } else inp.focus(); };
-}
-function actEdit(id, after) {
-  const src = id ? ACT.items.find(a => a.id === id) : null;
-  const a = JSON.parse(JSON.stringify(src || { statut: 'OUVERTE', routes: [], partenaire: '', type_id: '', probleme: '', bordereaux: [], action: '', kpis: [], solution: '', cloture: '', liens: [] }));
-  a.kpis = (a.kpis || []).map(k => Object.assign({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', fmt: '', cible: '', pts: [] }, k));
-  a.routes = [...new Set((a.routes || []).map(actRt).filter(Boolean))];
-  try { if (!ACT.zr && typeof ZD !== 'undefined' && ZD) ZD.then(z => { if (z) { ACT.zr = z.rc || {}; const dl = document.getElementById('acRL'); if (dl) { const cur = new Set([...dl.options].map(o => o.value)); actRoutes().forEach(r => { if (!cur.has(r)) dl.insertAdjacentHTML('beforeend', '<option value="' + esc(r) + '">'); }); } } }).catch(() => {}); } catch (e) {}
-  let ov = document.getElementById('actE'); if (!ov) { ov = document.createElement('div'); ov.id = 'actE'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
-  let dirty = false, saving = false; const types = ACT.types.filter(t => t.actif || t.id === a.type_id);
-  const close = force => { if (saving) return; if (dirty && !force && !confirm2()) return; (ACT.ro || []).forEach(o => o.disconnect()); ACT.ro = []; ov.classList.remove('on'); ov.innerHTML = ''; document.removeEventListener('keydown', esc2); };
-  const confirm2 = () => { const b = ov.querySelector('#acX'); if (b && b.dataset.sure) return true; if (b) { b.dataset.sure = '1'; b.textContent = 'Fermer sans enregistrer ?'; b.classList.add('warn'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Fermer'; b.classList.remove('warn'); } }, 3000); } return false; };
-  const esc2 = e => { if (e.key === 'Escape') close(); };
-  const kpiHtml = (k, i) => {
-    const t = actTrend(k), pts = k.pts.slice().sort((x, y) => x.d.localeCompare(y.d));
-    return '<div class="ackpi" data-k="' + i + '"><div class="ackh"><input class="ack-n" value="' + esc(k.nom) + '" placeholder="Nom (ex. Colis non livrés)" aria-label="Nom de l’indicateur"><select class="ack-f" aria-label="Type de valeur" title="' + (k.pts.length ? 'Retire les valeurs pour changer le type' : 'Type de valeur') + '"' + (k.pts.length ? ' disabled' : '') + '>' + [['', 'Nombre'], ['heure', 'Heure'], ['duree', 'Durée']].map(f => '<option value="' + f[0] + '"' + ((k.fmt || '') === f[0] ? ' selected' : '') + '>' + f[1] + '</option>').join('') + '</select>' +
-      (k.fmt ? '' : '<input class="ack-u" value="' + esc(k.unite) + '" placeholder="Unité" aria-label="Unité">') +
-      '<div class="seg2 ack-s" title="Quand ce chiffre baisse, est-ce bien ?"><button type="button" data-v="bas" class="' + (k.sens !== 'haut' ? 'on' : '') + '">' + (k.fmt === 'heure' ? 'Plus tôt' : k.fmt === 'duree' ? 'Plus court' : 'Plus bas') + ' = mieux</button><button type="button" data-v="haut" class="' + (k.sens === 'haut' ? 'on' : '') + '">' + (k.fmt === 'heure' ? 'Plus tard' : k.fmt === 'duree' ? 'Plus long' : 'Plus haut') + ' = mieux</button></div>' +
-      '<button type="button" class="ico sm ack-del" title="Supprimer l’indicateur" aria-label="Supprimer l’indicateur">' + IC.trash + '</button></div>' +
-      '<div class="ackb"><div class="ackg">' + (pts.length ? '<div class="ackfig" data-fig="' + i + '"><svg role="img" aria-label="' + esc('Évolution : ' + (k.nom || 'indicateur')) + '"></svg><div class="acktip" hidden></div></div>' : '<div class="acnog">Ajoute une première valeur pour voir la courbe.</div>') + '<div class="ackt ' + t.c + '"><i>' + t.a + '</i>' + esc(t.t) + '<span>Dernière évolution</span></div>' + actStats(k) + '</div>' +
-      '<div class="ackv"><div class="aclab2">Objectif</div><div class="ackobj">' + actInp(k, 'ack-c', k.cible, 'Objectif') + (actHasC(k) ? '<button type="button" class="ico sm ack-cx" title="Retirer l’objectif" aria-label="Retirer l’objectif">✕</button>' : '') + '</div>' +
-      '<div class="aclab2">Ajouter une valeur</div><div class="ackadd"><input type="date" class="ack-d" value="' + actToday() + '" aria-label="Date">' + actInp(k, 'ack-v', '', 'Valeur') + '<button type="button" class="s ack-a">' + IC.plus + 'Ajouter</button></div>' +
-      '<div class="aclab2">Historique</div><div class="ackl">' + (pts.length ? pts.slice().reverse().map((p, j, arr) => { const pv = arr[j + 1], df = pv ? p.v - pv.v : null; return '<div><span>' + actDay(p.d) + '</span><b>' + esc(actVal(k, p.v)) + '</b><em class="' + (df === null ? 'n' : actBetter(k, df)) + '">' + (df === null ? '' : esc(actDiff(k, df))) + '</em><button type="button" data-pd="' + esc(p.d) + '" aria-label="Retirer la valeur du ' + actDay(p.d) + '">✕</button></div>'; }).join('') : '<div class="acnoh">Aucune valeur</div>') + '</div></div></div></div>';
-  };
-  const prev = () => ACT.items.filter(x => x.id !== a.id && actInP(x) && ((a.type_id && x.type_id === a.type_id) || (a.routes || []).some(r => (x.routes || []).includes(r))));
-  const actPrevHtml = () => {
-    const pv = prev(); if (!pv.length) return '';
-    const G = actRecs(a).filter(g => g.n >= 2), al = G.some(g => g.n >= actCfg().seuil);
-    const tags = x => [a.type_id && x.type_id === a.type_id && a.partenaire && x.partenaire === a.partenaire ? 'Même partenaire et problème' : a.type_id && x.type_id === a.type_id ? 'Même problème' : '']
-      .concat((a.routes || []).filter(r => (x.routes || []).includes(r)).map(r => 'Route ' + r)).filter(Boolean);
-    return '<div class="acprev' + (al ? ' al' : '') + '"><b>Déjà vu sur ' + esc(actPer()) + ' : ' + G.map(g => esc(g.k === 'r' ? 'route ' + g.v : g.k === 't' ? 'même problème' : 'même partenaire et même problème') + ' <em>×' + g.n + '</em>').join(' · ') + '</b>' +
-      (al ? '<span class="acprl">Seuil de récidive atteint (' + actCfg().seuil + ')' + (src ? '' : ' : les administrateurs seront prévenus à l’enregistrement') + '.</span>' : '') +
-      '<span class="acdim">Coche les actions liées :</span>' + pv.sort((x, y) => String(y.cree_le).localeCompare(String(x.cree_le))).slice(0, 12).map(x => '<label><input type="checkbox" data-ln="' + esc(x.id) + '"' + ((a.liens || []).includes(x.id) ? ' checked' : '') + '><span>' + actDay(x.cree_le) + ' · ' + esc((ACT_ST[x.statut] || ACT_ST.OUVERTE)[0]) + ' · ' + esc(actType(x.type_id) || 'Sans type') + (x.partenaire ? ' · ' + esc(actPFirst(x.partenaire)) : '') + ' · ' + esc(String(x.probleme || '—').slice(0, 80)) + ' <small>' + tags(x).map(esc).join(', ') + '</small></span></label>').join('') + '</div>';
-  };
-  const draw = () => {
-    const plist = [...new Set(ACT.partners.map(p => p.email).concat(a.partenaire ? [a.partenaire] : []))];
-    ov.innerHTML = '<div class="acbox" role="dialog" aria-modal="true" aria-label="Action"><div class="ach"><h3>' + (src ? 'Action' : 'Nouvelle action') + '</h3>' +
-      '<div class="seg2" id="aeSt">' + Object.keys(ACT_ST).map(k => '<button type="button" data-v="' + k + '" class="' + (a.statut === k ? 'on' : '') + '" style="--sc:' + ACT_ST[k][1] + '">' + ACT_ST[k][0] + '</button>').join('') + '</div>' +
-      '<button type="button" class="ico sm" id="aeX0" title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
-      '<div class="acg2"><label>Partenaire<select id="aeP"><option value="">—</option>' + plist.map(e => '<option value="' + esc(e) + '"' + (a.partenaire === e ? ' selected' : '') + '>' + esc(actPName(e)) + '</option>').join('') + '</select></label>' +
-      '<label>Type de problème<select id="aeT"><option value="">—</option>' + types.map(t => '<option value="' + esc(t.id) + '"' + (a.type_id === t.id ? ' selected' : '') + '>' + esc(t.libelle) + '</option>').join('') + '</select>' + (types.length ? '' : '<small class="acdim">La liste se gère dans Administration › Types de problème.</small>') + '</label></div>' +
-      '<div class="acg2"><div><div class="aclab">Route(s)</div>' + actChips('aeR', a.routes, 'Ex. SXEA puis Entrée') + '</div><div><div class="aclab">Bordereaux</div>' + actChips('aeB', a.bordereaux, 'Colle ou saisis, puis Entrée') + '</div></div>' +
-      actPrevHtml() +
-      '<label>Problème identifié<textarea id="aePb" rows="3">' + esc(a.probleme) + '</textarea></label>' +
-      '<label>Action<textarea id="aeAc" rows="3">' + esc(a.action) + '</textarea></label>' +
-      '<div class="aclab">Chiffres à surveiller (KPI)</div><div id="aeK">' + a.kpis.map(kpiHtml).join('') + '</div><button type="button" class="s" id="aeKAdd">' + IC.plus + 'Ajouter un indicateur</button>' +
-      (a.statut === 'CLOTUREE' ? '<label>Commentaire de clôture<textarea id="aeCl" rows="3">' + esc(a.cloture) + '</textarea></label>' : (a.cloture ? '<input type="hidden" id="aeCl" value="' + esc(a.cloture) + '">' : '')) +
-      (src ? '<p class="acdim">Créée le ' + actDay(src.cree_le) + (src.cloture_le ? ' · clôturée le ' + actDay(src.cloture_le) : '') + (src.modifie_le ? ' · modifiée le ' + actDay(src.modifie_le) : '') + '</p>' : '') +
-      '</div><div class="acft">' + (src ? '<button type="button" class="s warn" id="aeDel">' + IC.trash + 'Supprimer</button>' : '') + '<span></span><button type="button" class="s" id="acX">Fermer</button><button type="button" class="p" id="aeOk">Enregistrer</button></div></div>';
-    bind();
-  };
-  const read = () => {
-    const v = s => { const e = ov.querySelector(s); return e ? e.value : ''; };
-    a.partenaire = v('#aeP'); a.type_id = v('#aeT'); a.probleme = v('#aePb'); a.action = v('#aeAc'); a.solution = ''; if (ov.querySelector('#aeCl')) a.cloture = v('#aeCl');
-    ov.querySelectorAll('.ackpi').forEach(el => { const k = a.kpis[+el.dataset.k]; if (!k) return; k.nom = el.querySelector('.ack-n').value; const u = el.querySelector('.ack-u'); if (u) k.unite = u.value; const g = actGet(k, el, 'ack-c'); if (g.ok) k.cible = g.v; else if (g.empty) k.cible = ''; });
-    ['#aeR', '#aeB'].forEach(s => { const i = ov.querySelector(s + ' input'); if (i && i.value.trim()) { const arr = s === '#aeR' ? a.routes : a.bordereaux; i.value.split(/[\s,;]+/).map(x => s === '#aeR' ? actRt(x) : x).filter(Boolean).forEach(x => { if (!arr.includes(x)) arr.push(x); }); i.value = ''; } });
-    a.liens = [...ov.querySelectorAll('[data-ln]')].filter(c => c.checked).map(c => c.dataset.ln).concat((a.liens || []).filter(x => !ov.querySelector('[data-ln="' + x + '"]')));
-  };
-  const redraw = () => { read(); const y = ov.querySelector('.acf') ? ov.querySelector('.acf').scrollTop : 0; draw(); const f = ov.querySelector('.acf'); if (f) f.scrollTop = y; };
-  const figs = () => { (ACT.ro || []).forEach(o => o.disconnect()); ACT.ro = []; ov.querySelectorAll('.ackfig').forEach(f => { const k = a.kpis[+f.dataset.fig]; if (!k) return; const o = new ResizeObserver(() => actChart(f, k)); o.observe(f); ACT.ro.push(o); }); };
-  const bind = () => {
-    figs();
-    ov.querySelector('#aeX0').onclick = () => close(); ov.querySelector('#acX').onclick = () => close();
-    ov.querySelector('.acf').addEventListener('input', () => { dirty = true; });
-    ov.querySelector('#aeSt').onclick = async e => { const b = e.target.closest('button'); if (!b || b.dataset.v === a.statut) return;
-      if (b.dataset.v === 'CLOTUREE') { read(); const r = await actAskClose(a.cloture); if (r === null) return; a.cloture = r; }
-      else read();
-      a.statut = b.dataset.v; dirty = true; redraw(); };
-    ov.querySelector('#aeP').onchange = () => { dirty = true; redraw(); }; ov.querySelector('#aeT').onchange = () => { dirty = true; redraw(); };
-    actChipsBind(ov.querySelector('#aeR'), a.routes, () => { dirty = true; redraw(); });
-    actChipsBind(ov.querySelector('#aeB'), a.bordereaux, () => { dirty = true; redraw(); });
-    ov.querySelector('#aeKAdd').onclick = () => { read(); a.kpis.push({ id: 'k' + Math.random().toString(36).slice(2, 7), nom: '', unite: '', sens: 'bas', fmt: '', cible: '', pts: [] }); dirty = true; draw(); const l = ov.querySelectorAll('.ack-n'); if (l.length) l[l.length - 1].focus(); };
-    ov.querySelectorAll('.ackpi').forEach(el => {
-      const k = a.kpis[+el.dataset.k];
-      el.querySelector('.ack-s').onclick = e => { const b = e.target.closest('button'); if (!b) return; k.sens = b.dataset.v; dirty = true; redraw(); };
-      el.querySelector('.ack-del').onclick = () => { read(); a.kpis.splice(+el.dataset.k, 1); dirty = true; draw(); };
-      el.querySelector('.ack-f').onchange = e => { if (k.pts.length) return; read(); k.fmt = e.target.value; k.cible = ''; if (k.fmt) k.unite = ''; dirty = true; redraw(); };
-      const addV = () => { const d = el.querySelector('.ack-d').value; if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast('Date manquante'); const g = actGet(k, el, 'ack-v'); if (g.empty) return toast(k.fmt === 'heure' ? 'Heure manquante' : k.fmt === 'duree' ? 'Durée manquante' : 'Valeur manquante'); if (g.err) return toast(g.err);
-        read(); k.pts = k.pts.filter(p => p.d !== d).concat([{ d: d, v: g.v }]); dirty = true; redraw(); };
-      el.querySelector('.ack-a').onclick = addV; el.querySelectorAll('.ack-v,.ack-vm').forEach(x => { x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addV(); } }; });
-      el.querySelectorAll('.ack-c,.ack-cm').forEach(x => { x.onchange = () => { const g = actGet(k, el, 'ack-c'); if (g.err) return toast(g.err); read(); dirty = true; redraw(); }; x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); x.blur(); } }; });
-      const cx = el.querySelector('.ack-cx'); if (cx) cx.onclick = () => { read(); k.cible = ''; dirty = true; redraw(); };
-      el.querySelector('.ackl').onclick = e => { const b = e.target.closest('[data-pd]'); if (!b) return; read(); k.pts = k.pts.filter(p => p.d !== b.dataset.pd); dirty = true; redraw(); };
-    });
-    ov.querySelector('#aeOk').onclick = async () => {
-      read(); if (!a.probleme.trim() && !a.action.trim()) return toast('Indique au moins le problème ou l’action');
-      if (a.statut === 'CLOTUREE' && !String(a.cloture || '').trim()) { const r = await actAskClose(''); if (r === null) return; a.cloture = r; }
-      const data = Object.assign({}, a, { kpis: a.kpis.filter(k => k.nom.trim() || k.pts.length).map(k => Object.assign({ id: k.id, nom: k.nom.trim() || 'Indicateur', unite: k.fmt === 'heure' ? 'hh:mm' : k.fmt === 'duree' ? 'min' : k.unite.trim(), sens: k.sens, pts: k.pts, cible: actHasC(k) ? Number(k.cible) : '' }, k.fmt ? { fmt: k.fmt } : {})) });
-      const bx = ov.querySelector('.acbox'), sv = document.createElement('div'); sv.className = 'acsv'; sv.setAttribute('role', 'status'); sv.innerHTML = '<div class="acsvb"><span class="acsvs" aria-hidden="true"></span><b>' + (src ? 'Enregistrement de l’action…' : 'Création de l’action…') + '</b><small>Ne ferme pas cette fenêtre</small></div>'; bx.appendChild(sv); saving = true;
-      try { const nid = await api('act_save', { data: data }); const now = new Date().toISOString(); data.id = data.id || nid; data.modifie_le = now; if (!src) { data.cree_le = now; data.cree_par = ME.email; ACT.items.unshift(data); } else Object.assign(src, data);
-        sv.classList.add('ok'); sv.querySelector('.acsvb').innerHTML = '<span class="acsvk" aria-hidden="true"></span><b>' + (src ? 'Action enregistrée' : 'Action créée') + '</b>'; await new Promise(r => setTimeout(r, 750));
-        saving = false; dirty = false; close(true); if (after) after(); actLoad(true).then(() => { if (after) after(); actSumDraw(); }).catch(() => {}); }
-      catch (e) { saving = false; sv.remove(); toast(e.message); }
-    };
-    const del = ov.querySelector('#aeDel'); if (del) del.onclick = async () => {
-      if (!del.dataset.sure) { del.dataset.sure = '1'; del.innerHTML = IC.trash + 'Confirmer la suppression'; setTimeout(() => { if (del.isConnected) { delete del.dataset.sure; del.innerHTML = IC.trash + 'Supprimer'; } }, 3000); return; }
-      { const gone = a, at = ACT.items.indexOf(a); ACT.items = ACT.items.filter(x => x.id !== a.id); dirty = false; close(true); toast('Action supprimée'); if (after) after(); actSumDraw();   // v4.368 : retirée tout de suite, supprimée en fond
-        enqueue(() => api('act_del', { id: gone.id }), () => { if (!ACT.items.includes(gone)) ACT.items.splice(Math.max(0, at), 0, gone); if (after) after(); actSumDraw(); }); }
-    };
-  };
-  draw(); ov.classList.add('on'); document.addEventListener('keydown', esc2);
-  if (!src) setTimeout(() => { const s = ov.querySelector('#aeP'); if (s) s.focus(); }, 30);
-}
-// Résumé dans Suivi Spark : bandeau repliable (admin) ; ligne en lecture pour le partenaire concerné
-function actSumDraw() {
-  const pg = document.querySelector('#main .pg[data-m="SUIVI"]'); if (!pg) return;
-  let el = pg.querySelector('#actSum');
-  const L = ACT.items.filter(a => a.statut !== 'CLOTUREE');
-  if (!L.length || actOk() || !actPart()) { if (el) el.remove(); return; }   // v273 : les administrateurs suivent tout dans « Suivi Actions »
-  if (!el) { el = document.createElement('details'); el.id = 'actSum'; el.className = 'acsum'; const b = pg.querySelector('.pgbody'); pg.insertBefore(el, b); try { el.open = localStorage.getItem('wactsum') !== '0'; } catch (e) { el.open = true; } el.addEventListener('toggle', () => { try { localStorage.setItem('wactsum', el.open ? '1' : '0'); } catch (e) {} }); }
-  const adm = actOk();
-  el.innerHTML = '<summary><b>' + (adm ? 'Actions en cours' : 'Actions en cours avec toi') + '</b><span>' + L.length + '</span></summary><div class="acsl">' + L.map(a => {
-    const st = ACT_ST[a.statut] || ACT_ST.OUVERTE, k = (a.kpis || [])[0];
-    return '<' + (adm ? 'button type="button" data-act="' + esc(a.id) + '"' : 'div') + ' class="acsr" style="--sc:' + st[1] + '"><span class="acst">' + st[0] + '</span><span class="acm"><b>' + esc(actType(a.type_id) || 'Action') + (adm && a.partenaire ? ' · ' + esc(actPName(a.partenaire)) : '') + '</b><span>' + esc(a.probleme || '') + (a.action ? ' → ' + esc(a.action) : '') + '</span></span>' + (k ? actKpiChip(k) : '') + '</' + (adm ? 'button' : 'div') + '>';
-  }).join('') + '</div>';
-  if (adm) el.querySelector('.acsl').onclick = e => { const r = e.target.closest('[data-act]'); if (!r) return; ACT.open = r.dataset.act; openMod('ACTIONS'); };
-}
-async function actSum() { if (!actOk() && !actPart()) return; try { await actLoad(); } catch (e) { return; } actSumDraw(); }
-// Types de problème (Administration)
-async function actTypesEdit() {
-  try { await wait(() => actLoad(true)); } catch (e) { return toast(e.message); }
-  const T = ACT.types.map(t => Object.assign({}, t)), C = Object.assign({}, actCfg());
-  let pend = -1;   // v280 : ligne en cours de suppression
-  const used = id => id ? ACT.items.filter(a => a.type_id === id).length : 0;
-  let ov = document.getElementById('actT'); if (!ov) { ov = document.createElement('div'); ov.id = 'actT'; ov.className = 'hlpov acov'; document.body.appendChild(ov); }
-  const draw = () => {
-    ov.innerHTML = '<div class="acbox sm" role="dialog" aria-modal="true" aria-label="Types de problème et récidives"><div class="ach"><h3>Types de problème et récidives</h3><button type="button" class="ico sm" data-x title="Fermer" aria-label="Fermer">' + IC.close + '</button></div><div class="acf">' +
-      '<p class="acdim">Liste proposée dans Suivi Actions. Décoché = plus proposé (reste sur les anciennes actions). La poubelle supprime le type ; s’il est utilisé, ses actions sont déplacées vers un autre type.</p><div class="actl">' +
-      T.map((t, i) => { const n = used(t.id), lw = String(t.libelle || '').trim().toLowerCase(), others = T.filter((x, j) => j !== i && x.id);
-        const def = (others.find(x => x.actif && String(x.libelle || '').trim().toLowerCase() === lw) || others.find(x => String(x.libelle || '').trim().toLowerCase() === lw) || {}).id || '';
-        return '<div class="actr' + (t.actif ? '' : ' off') + (pend === i ? ' del' : '') + '" data-i="' + i + '"><input value="' + esc(t.libelle) + '" aria-label="Libellé"><button type="button" class="ico sm" data-m="-1" aria-label="Monter"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ico sm" data-m="1" aria-label="Descendre"' + (i < T.length - 1 ? '' : ' disabled') + '>↓</button><label class="acsw"><input type="checkbox" data-on' + (t.actif ? ' checked' : '') + '>Proposé</label><button type="button" class="ico sm acdl" data-del title="Supprimer « ' + esc(t.libelle) + ' »' + (n ? ' (' + n + ' action' + (n > 1 ? 's' : '') + ')' : '') + '" aria-label="Supprimer">' + IC.trash + '</button></div>' +
-          (pend === i ? '<div class="actdel" data-i="' + i + '">' + (n ? '<span><b>' + n + ' action' + (n > 1 ? 's' : '') + '</b> utilise' + (n > 1 ? 'nt' : '') + ' ce type. Les déplacer vers :</span><select class="atTo" aria-label="Type de remplacement"><option value="">Choisir…</option>' + others.map(x => '<option value="' + esc(x.id) + '"' + (x.id === def ? ' selected' : '') + '>' + esc(x.libelle) + (x.actif ? '' : ' (non proposé)') + '</option>').join('') + '</select>' : '<span>Supprimer ce type ? Aucune action ne l’utilise.</span>') +
-            '<button type="button" class="p sm" data-dok>Supprimer</button><button type="button" class="s sm" data-dno>Annuler</button></div>' : ''); }).join('') +
-      '</div><div class="ackadd"><input id="atNew" placeholder="Nouveau type (ex. Retard de tournée)"><button type="button" class="s" id="atAdd">' + IC.plus + 'Ajouter</button></div>' +
-      '<div class="aclab">Récidives</div><div class="acg2 accfg"><label>Période (jours)<input type="number" id="atJ" min="0" max="3650" step="1" value="' + C.jours + '"><small class="acdim">0 = depuis le début</small></label><label>Seuil d’alerte (actions)<input type="number" id="atS" min="2" max="50" step="1" value="' + C.seuil + '"><small class="acdim">Case mise en avant + notification aux administrateurs</small></label></div></div>' +
-      '<div class="acft"><span></span><button type="button" class="s" data-x>Fermer</button><button type="button" class="p" id="atOk">Enregistrer</button></div></div>';
-    ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; });
-    const rd = () => { ov.querySelectorAll('.actr').forEach(r => { const t = T[+r.dataset.i]; t.libelle = r.querySelector('input').value; t.actif = r.querySelector('[data-on]').checked; }); const j = ov.querySelector('#atJ'), q = ov.querySelector('#atS'); if (j) C.jours = Math.max(0, Math.min(3650, Math.floor(Number(j.value) || 0))); if (q) C.seuil = Math.max(2, Math.min(50, Math.floor(Number(q.value) || 2))); };
-    ov.querySelectorAll('.actr [data-del]').forEach(b => b.onclick = () => { rd(); const i = +b.closest('.actr').dataset.i; if (!T[i].id) { T.splice(i, 1); pend = -1; return draw(); } pend = pend === i ? -1 : i; draw(); const d = ov.querySelector('.actdel'); if (d) d.scrollIntoView({ block: 'nearest' }); });
-    const dno = ov.querySelector('[data-dno]'); if (dno) dno.onclick = () => { rd(); pend = -1; draw(); };
-    const dok = ov.querySelector('[data-dok]'); if (dok) dok.onclick = async () => {
-      rd(); const i = pend, t = T[i], n = used(t.id), sel = ov.querySelector('.atTo'), to = sel ? sel.value : '';
-      if (n && !to) { sel.focus(); return toast('Choisis le type qui remplace « ' + t.libelle + ' »'); }
-      try { const r = await wait(() => api('act_type_del', { id: t.id, to: to })); ACT.items.forEach(a => { if (a.type_id === t.id) a.type_id = to; }); T.splice(i, 1); if (r && r.types) ACT.types = r.types; ACT.t = 0; pend = -1; draw();
-        toast('Type supprimé' + (r && r.moved ? ' · ' + r.moved + ' action' + (r.moved > 1 ? 's' : '') + ' déplacée' + (r.moved > 1 ? 's' : '') : '')); if (cur === 'ACTIONS' && ACT.redraw) ACT.redraw(); }
-      catch (e) { toast(e.message); } };
-    ov.querySelectorAll('.actr [data-m]').forEach(b => b.onclick = () => { rd(); const i = +b.closest('.actr').dataset.i, j = i + Number(b.dataset.m); [T[i], T[j]] = [T[j], T[i]]; draw(); });
-    const add = () => { rd(); const v = ov.querySelector('#atNew').value.trim(); if (!v) return; T.push({ id: '', libelle: v, actif: true }); draw(); ov.querySelector('#atNew').focus(); };
-    ov.querySelector('#atAdd').onclick = add; ov.querySelector('#atNew').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
-    ov.querySelector('#atOk').onclick = async () => { rd(); try { await wait(async () => { await api('act_types_set', { types: T.filter(t => t.libelle.trim()).map(t => ({ id: t.id, libelle: t.libelle.trim(), actif: t.actif })) }); const o = actCfg(); if (o.jours !== C.jours || o.seuil !== C.seuil) ACT.cfg = await api('act_cfg_set', { jours: C.jours, seuil: C.seuil }); }); ACT.t = 0; await actLoad(true); ov.classList.remove('on'); ov.innerHTML = ''; toast('Réglages enregistrés'); if (cur === 'ACTIONS') renderActions(); } catch (e) { toast(e.message); } };
-  };
-  draw(); ov.classList.add('on');
-}
-// v272 : « Suivi Actions » = page du menu (sous Suivi Spark) ; l'onglet Actions de Debrief est retiré
-// v273 : onglets Actions / Récidives
-function renderActions() {
-  if (!actOk()) return openMod('_home');
-  cur = 'ACTIONS'; closePop(); closeDet(); $('#bSet').classList.remove('on');
-  document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === 'ACTIONS')); try { moveInd(); } catch (e) {}
-  const k = PGT.ACTIONS === 'rec' ? 'rec' : 'list';
-  $('#main').innerHTML = '<div class="pg absb" data-m="ACTIONS"><div class="abh"><h3>Suivi Actions</h3></div><div class="pgtabs" role="tablist">' +
-    [['list', 'Actions', IC.ACTIONS], ['rec', 'Récidives', IC.tag]].map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" aria-selected="' + (x[0] === k) + '" data-ak2="' + x[0] + '">' + x[2] + x[1] + '</button>').join('') +
-    '</div><div class="pgbody" data-t="' + k + '"><div id="actBox"></div></div></div>';
-  document.querySelectorAll('#main .pgtab[data-ak2]').forEach(b => b.onclick = () => { PGT.ACTIONS = b.dataset.ak2; renderActions(); });
-  if (k === 'rec') actRecView(document.getElementById('actBox')); else actMount(document.getElementById('actBox'));
-}
-function actRecGo(g) { ACT.f.rec = { k: g.k, v: g.v, lab: g.lab + ' (' + (g.k === 't' ? 'même problème' : g.k === 'pt' ? 'même partenaire et même problème' : 'même route') + ')' }; ACT.f.q = ''; if (PGT.ACTIONS === 'rec' || cur !== 'ACTIONS') { PGT.ACTIONS = 'list'; if (cur !== 'ACTIONS') openMod('ACTIONS'); else renderActions(); } else if (ACT.redraw) { const q = document.getElementById('acQ'); if (q) q.value = ''; ACT.redraw(); } window.scrollTo(0, 0); }
-async function actRecView(box) {
-  box.innerHTML = skx('rows', 4);
-  try { await actLoad(true); } catch (e) { box.innerHTML = '<p class="mpb">' + esc(e.message) + '</p>'; return; }
-  const c = actCfg(), L = ACT.items.filter(actInP);
-  const grp = (k, keyf, labf) => { const m = {}; L.forEach(a => keyf(a).forEach(v => { (m[v] = m[v] || []).push(a); })); return Object.keys(m).map(v => { const xs = m[v].slice().sort((x, y) => String(y.cree_le).localeCompare(String(x.cree_le))); return { k: k, v: v, lab: labf(v, xs[0]), n: xs.length, open: xs.filter(x => x.statut !== 'CLOTUREE').length, last: xs[0].cree_le, all: ACT.items.filter(actRecM(k, v)).length }; }).filter(g => g.n >= 2).sort((x, y) => y.n - x.n || String(y.last).localeCompare(String(x.last))); };
-  const S = [
-    ['pt', 'Même partenaire et même problème', grp('pt', a => a.type_id && a.partenaire ? [a.type_id + '|' + a.partenaire] : [], (v, a) => actPFirst(a.partenaire) + ' · ' + (actType(a.type_id) || 'Problème'))],
-    ['t', 'Même problème (tous partenaires)', grp('t', a => a.type_id ? [a.type_id] : [], (v, a) => actType(a.type_id) || 'Problème')],
-    ['r', 'Même route (tous problèmes)', grp('r', a => a.routes || [], v => v)]
-  ];
-  const tot = S.reduce((n, x) => n + x[2].filter(g => g.n >= c.seuil).length, 0);
-  box.innerHTML = '<div class="acrv"><div class="acrvh"><div><b>' + tot + ' récidive' + (tot > 1 ? 's' : '') + ' au-dessus du seuil</b><span class="acdim">Sur ' + esc(actPer()) + ' · seuil d’alerte : ' + c.seuil + ' actions · les administrateurs sont prévenus à la création</span></div><button type="button" class="s" id="arCfg">' + IC.tag + 'Régler</button></div>' +
-    S.map(x => '<section class="acrs"><h4>' + x[1] + '<span>' + x[2].length + '</span></h4>' + (x[2].length ? '<div class="acrt2" role="table"><div class="acrr acrhd" role="row"><span>' + (x[0] === 'r' ? 'Route' : x[0] === 't' ? 'Problème' : 'Partenaire · problème') + '</span><span>Sur la période</span><span>En cours</span><span>Total</span><span>Dernière</span></div>' +
-      x[2].map(g => '<button type="button" class="acrr' + (g.n >= c.seuil ? ' al' : '') + '" role="row" data-rk="' + g.k + '" data-rv="' + esc(g.v) + '" data-rl="' + esc(g.lab) + '"><span><b>' + esc(g.lab) + '</b></span><span><em>×' + g.n + '</em><i class="acrbar"><i style="width:' + Math.min(100, Math.round(g.n / Math.max(c.seuil, x[2][0].n) * 100)) + '%"></i></i></span><span>' + g.open + '</span><span>' + g.all + '</span><span>' + actDay(g.last) + '</span></button>').join('') + '</div>' : '<p class="acdim acnone">Aucune récidive sur la période.</p>') + '</section>').join('') + '</div>';
-  box.querySelector('#arCfg').onclick = () => actTypesEdit().then(() => {});
-  box.querySelectorAll('.acrr[data-rk]').forEach(b => b.onclick = () => actRecGo({ k: b.dataset.rk, v: b.dataset.rv, lab: b.dataset.rl }));
-}
-{ const _rp = renderPg; renderPg = function (m) {
-    if (m === 'ACTIONS') return renderActions();
-    const r = _rp.apply(this, arguments);
-    if (m === 'SUIVI') actSum();
-    return r;
-  };
-}
 (function lgInit(){
   const box = document.querySelector('#busy .lgx'), W = document.getElementById('lgW'), H1 = document.getElementById('lgH1'), H2 = document.getElementById('lgH2'), St = document.getElementById('lgSt'), lg = document.getElementById('login');
   try { const q = document.getElementById('lgQc'), u = location.origin + location.pathname; if (q && window.QRCode) { new QRCode(q, {text: u, width: 224, height: 224, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.M}); q.title = u; } else if (q) document.getElementById('lgQ').classList.add('off'); } catch (e) { const g = document.getElementById('lgQ'); if (g) g.classList.add('off'); }
@@ -13046,10 +12504,10 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 })();
 </script>
 <script src="todolist.js?v=18"></script>
-<script src="grid.js?v=14"></script>
+<script src="grid.js?v=15"></script>
 <script src="galerie.js?v=3"></script>
 <script src="multi.js?v=5"></script>
-<script src="export.js?v=2"></script>
+<script src="export.js?v=3"></script>
 <script src="confort.js?v=1"></script>
 </body>
 </html>
