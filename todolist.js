@@ -113,7 +113,7 @@
         const ops = Q.slice(), m = await api('me'); keepSession(m);
         const base = norm(m.prefs && m.prefs.tdl), avant = photoIds(base); ops.forEach(o => apply(base, o));
         const apres = photoIds(base);
-        await apiRaw('profile_set', {data: {prefs: Object.assign({}, m.prefs, {tdl: base})}});
+        await apiRaw('profile_set', {data: {prefs_patch: {tdl: base}}});
         // Relecture : si le serveur n'a pas gardé la modification, on la renvoie
         const v = await api('me'); keepSession(v);
         const lu = norm(v.prefs && v.prefs.tdl), voulu = norm(v.prefs && v.prefs.tdl); ops.forEach(o => apply(voulu, o));
@@ -291,6 +291,11 @@
   function discard() { const f = V.f; if (V.mode === 'form' && f && f.up && f.up.length) { const u = f.up; f.up = []; dropFiles(u); } }   // photos envoyées pour un formulaire abandonné
   function close() { discard(); V.mode = ''; V.f = null; V.dirty = false; V.pick = false; V.q = {np: [], pend: ''}; sheet.dataset.vid = ''; modal.classList.remove('on'); }
   function back() { if (V.mode === 'form' && V.back) { discard(); V.mode = V.back; V.f = null; V.dirty = false; V.pick = false; return modalDraw(); } close(); }
+  // v4.436 : on demande avant de perdre un texte commencé
+  function quitter() {
+    if (V.mode === 'form' && V.dirty && typeof ask === 'function') return ask('Fermer sans enregistrer ?', 'Le texte saisi sera perdu.', 'Fermer').then(ok => { if (ok) back(); });
+    back();
+  }
   function edit(id, from) {
     const it = id && data().items.find(x => x.id === id);
     V.f = it ? Object.assign({}, it, {l: it.l.map(y => Object.assign({}, y)), j: it.j.slice(), b: it.b.slice(), p: it.p.map(y => Object.assign({}, y)), np: [], up: [], pend: '', place: ''})
@@ -571,8 +576,8 @@
     }
     const b = e.target.closest('[data-t]'); if (!b) return;
     const t = b.dataset.t, row = b.closest('.tdlrow'), id = row ? row.dataset.id : V.id;
-    if (t === 'x') return V.mode === 'form' ? back() : leave();
-    if (t === 'cancel') return back();
+    if (t === 'x') return V.mode === 'form' ? quitter() : leave();
+    if (t === 'cancel') return quitter();
     if (t === 'save') return save();
     if (t === 'new') return edit(null, 'list');
     if (t === 'edit') return edit(id, V.mode);
@@ -598,7 +603,7 @@
   modal.addEventListener('click', e => { if (e.target === modal && downOut && !(V.mode === 'form' && V.dirty) && !(V.mode === 'view' && V.q.np.length)) close(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !modal.classList.contains('on') || $('#mAsk').classList.contains('on') || $('#mScan').classList.contains('on') || $('#mPhoto').classList.contains('on')) return;
-    e.stopPropagation(); if (V.mode === 'view') leave(); else back();
+    e.stopPropagation(); if (V.mode === 'view') leave(); else quitter();
   }, true);
 
   // ---------------------------------------------------------- Téléphone : un onglet par colonne

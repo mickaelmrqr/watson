@@ -509,7 +509,7 @@ function newDay(rep){
 }
 newDay('');
 var rules={};
-function saveRules(ajout,retrait){ var snap=JSON.parse(JSON.stringify(rules)); var p={cle:'regles',valeur:snap,ajout:ajout||{},retrait:retrait||[]}; enqueue(function(){ return api('dbf_cfg_save',p); }, null, 'dbf'); if(mode==='day') saveDay(true); }
+function saveRules(ajout,retrait){ var snap=JSON.parse(JSON.stringify(rules)); var p={cle:'regles',valeur:snap,ajout:ajout||{},retrait:retrait||[]}; enqueue(function(){ return api('dbf_cfg_save',p); }, function(e){ if(typeof netErr==='function'&&netErr(e)) return; api('dbf_index').then(function(x){ if(x&&!x._same){ useIdx(x); render(); } },function(){}); }, 'dbf'); if(mode==='day') saveDay(true); }
 /* statut effectif : décision explicite > règle « toujours excuser » */
 function dec(a){
   var d=mode==='day'?(a.d&&!a.d.auto?a.d:{comment:a.d&&a.d.comment}):(store[keyOf(a)]||{});
@@ -1141,7 +1141,17 @@ function ppPeek(){ if(PP.d) return; try{ var x=window.lcPeek&&window.lcPeek('per
 function ppLoad(){ api('perf_plus').then(function(x){ if(PP.n||!x||!x.pul) return; if(x._same&&PP.d&&!PP.sale) return; ppUse(x); ppDraw(); },function(e){ if(PP.n) return; PP.err=e.message||'Chargement impossible'; ppDraw(); }); }
 function ppDraw(){ if(svBox&&svBox.isConnected) svDraw(); plDraw(); ppInDraw(); ppPgDraw(); if(PP.d&&tab==='set'&&host&&host.isConnected&&ppAdm()&&host.querySelector('[data-cib]:disabled')) render(); }
 /* envoi en arrière-plan : l'écran change tout de suite, puis tout est relu quand le dernier envoi est passé */
-function ppEnv(act,p,ok){ PP.n++; PP.sale=true; ppDraw(); Promise.resolve(enqueue(function(){ return api(act,p).then(function(){ if(ok) toast(ok); }); },null,'dbf')).finally(function(){ PP.n--; if(!PP.n) ppLoad(); }); }
+function ppEnv(act,p,ok){ PP.n++; PP.sale=true; ppDraw(); Promise.resolve(enqueue(function(){ return api(act,p).then(function(){ if(ok) toast(ok); }); },function(e){ if(typeof netErr==='function'&&netErr(e)) return; setTimeout(function(){ ppRouvre(act,p); },900); },'dbf')).finally(function(){ PP.n--; if(!PP.n) ppLoad(); }); }
+/* v4.436 : refusé par le serveur : le formulaire se rouvre avec le texte */
+function ppRouvre(act,p){
+  if(!PP.d||document.querySelector('.modal.on:not(#mErr)')) return;
+  var put=function(id,v){ var x=ppLay.querySelector('#'+id); if(x) x.value=v||''; }, a=function(l){ return l.some(function(x){return x.id===p.id;}); };
+  if(act==='pinfo_save'){ ppInfo(p.zone,a(PP.d.infos)?p.id:null); put('pi-x',p.t); put('pi-f',p.fin); var b=ppLay.querySelector('#pi-b [data-ic="'+(p.ic||'')+'"]'); if(b) b.click(); }
+  else if(act==='pul_save'){ ppPu(a(PP.d.pul)?p.id:null); put('pu-d',p.date); put('pu-c',p.client); put('pu-r',p.route); put('pu-p',p.part); put('pu-x',p.detail); }
+  else return;
+  var m=ppLay.querySelector('.modal.on'); if(m) m.dataset.saisie='1';
+  toast('Non enregistré : ton texte est dans le formulaire.');
+}
 var ppId=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);};
 var ppAdm=function(){return !!(window.ME&&ME.rights&&ME.rights.DEBRIEF==='admin');};
 var ppK=function(k){return PPK.filter(function(x){return x.k===k;})[0];};
@@ -1245,18 +1255,18 @@ function ppLayer(){
   if(ppLay) return; ppLay=document.createElement('div'); ppLay.id='dbfLayer2';
   ppLay.innerHTML=fen('overlayInfo',' id="pi-t">News','<div id="pi-b"></div>')+fen('overlayPu',' id="pu-t">PU loupé','<div id="pu-b"></div>');
   var ref=document.getElementById('mDet'); ref.parentNode.insertBefore(ppLay,ref);
-  ppLay.addEventListener('mousedown',function(e){ if(e.target.classList.contains('modal')) ppFerme(); });
+  ppLay.addEventListener('mousedown',function(e){ if(e.target.classList.contains('modal')&&!e.target.dataset.saisie) ppFerme(); });   // texte commencé : un clic à côté ne ferme pas
   ppLay.addEventListener('click',function(e){ var t=e.target.closest('button'); if(!t) return;
     if(t.hasAttribute('data-x')||t.id==='pp-no') return ppFerme();
     if(t.id==='pp-go') return ppF0&&ppF0.go();
     if(t.id==='pp-del'){ var f=ppF0; return f&&f.del&&f.del(); }
     var ic=t.getAttribute('data-ic'); if(ic!=null&&ppF0){ ppF0.ic=ic; ppLay.querySelectorAll('[data-ic]').forEach(function(x){var on=x.getAttribute('data-ic')===ic; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);}); } });
   ppLay.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&ppF0){ e.preventDefault(); ppF0.go(); } });
-  ppLay.addEventListener('input',function(e){ if(e.target.id==='pu-r') ppPart(); if(e.target.id==='pu-p') e.target.removeAttribute('data-auto'); });
+  ppLay.addEventListener('input',function(e){ var mm=e.target.closest('.modal'); if(mm) mm.dataset.saisie='1'; if(e.target.id==='pu-r') ppPart(); if(e.target.id==='pu-p') e.target.removeAttribute('data-auto'); });
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||e.cancelBubble||document.querySelector('#mAsk.on,#mDp.on')) return;
     if(ppLay.querySelector('.modal.on')){ e.stopPropagation(); ppFerme(); } },true);
 }
-function ppFerme(){ ppF0=null; if(!ppLay) return; ppLay.querySelectorAll('.modal').forEach(function(m){m.classList.remove('on');}); ppLay.querySelector('#pi-b').innerHTML=''; ppLay.querySelector('#pu-b').innerHTML=''; }
+function ppFerme(){ ppF0=null; if(!ppLay) return; ppLay.querySelectorAll('.modal').forEach(function(m){m.classList.remove('on'); delete m.dataset.saisie;}); ppLay.querySelector('#pi-b').innerHTML=''; ppLay.querySelector('#pu-b').innerHTML=''; }
 var ppBas=function(id){return '<div class="cma">'+(id?'<button type="button" class="s" id="pp-del">'+bi('trash')+'Supprimer</button>':'')+'<button type="button" class="s" id="pp-no">Annuler</button><button type="button" class="p" id="pp-go">Enregistrer</button></div>';};
 var ppVal=function(id){return ppLay.querySelector('#'+id).value.trim();};
 function ppManque(id,msg){ toast(msg); var x=ppLay.querySelector('#'+id); if(x) x.focus(); }
@@ -2331,8 +2341,10 @@ function flushDay(){
   // v4.436 : les décisions que je n'ai pas touchées sont reprises du serveur (un collègue travaille peut-être sur la même journée)
   var recu=false;
   var envoi=function(){ var rows=snaps.map(function(s){return toRow(s.r,s.d);}); return api('dbf_save',{date:date,rows:rows}).then(function(x){IDX=x.rows; fin(); if(recu) montre(date);}); };
-  if(snaps.length) enqueue(function(){ return api('dbf_day',{date:date}).then(function(lu){ recu=reprend(snaps,lu,ids,date); },function(){}).then(envoi); }, fin, 'dbf');
+  if(snaps.length) enqueue(function(){ return api('dbf_day',{date:date}).then(function(lu){ recu=reprend(snaps,lu,ids,date); },function(){}).then(envoi); }, function(e){ fin(); if(typeof netErr==='function'&&netErr(e)) return; revenir(date); }, 'dbf');
 }
+/* v4.436 : décision refusée : l'écran revient à ce que le serveur a vraiment gardé */
+function revenir(date){ if(mode!=='day'||dayDate!==date||document.querySelector('.modal.on:not(#mErr), #overlay.on')) return; openDay(date).then(function(){ toast('La décision n’a pas été enregistrée.'); }); }
 function manuel(x){ return !!(x&&((x.status&&!x.auto)||x.comment)); }
 function reprend(snaps,lu,ids,date){
   var srv={}, change=false; (lu||[]).forEach(function(r){ srv[r.route]=parseData(r); });

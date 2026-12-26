@@ -4254,7 +4254,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
-<link rel="stylesheet" href="charte.css?v=7">
+<link rel="stylesheet" href="charte.css?v=8">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4270,7 +4270,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.436</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.437</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4602,7 +4602,13 @@ async function obReplay(){
   const l = Object.keys(o).map(k => Object.assign({rid: k}, o[k])).filter(x => x.who === me && (x.ag || '') === ag && x.tab !== OB_TAB && !alive(x.tab)).sort((a, b) => a.t - b.t);
   if (!l.length) return;
   let n = 0;
-  for (const x of l) {
+  // v4.436 : une modification restée bloquée plus d'un jour n'est renvoyée qu'avec ton accord
+  const vieux = l.filter(x => Date.now() - x.t > 86400000 && Date.now() - x.t <= 7 * 86400000);
+  if (vieux.length && !(await ask('Envoyer d’anciennes modifications ?', vieux.length + (vieux.length > 1 ? ' modifications faites' : ' modification faite') + ' sur cet appareil depuis le ' + new Date(vieux[0].t).toLocaleDateString('fr-FR') + ' ne sont pas parties. Les envoyer peut remettre d’anciennes informations.', 'Envoyer'))) {
+    vieux.forEach(x => obDel(x.rid));
+  }
+  const gardes = obAll();
+  for (const x of l.filter(y => gardes[y.rid])) {
     if (Date.now() - x.t > 7 * 86400000) { obDel(x.rid); continue; }   // plus vieux qu'une semaine : abandonné
     try { pending++; setSync(); await apiRaw1(x.a, x.p); obDel(x.rid); n++; }
     catch (e) { if (netErr(e)) break; obDel(x.rid); }
@@ -4793,6 +4799,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.437', '26/12/2026', 'Rien n’est perdu : texte rendu si le serveur refuse, photos à renvoyer, question avant de fermer une saisie'],
   ['4.436', '26/12/2026', 'Saisies gardées : Speed Scan et Todo repris après fermeture, on n’efface plus la saisie d’un collègue, bouton Télécharger sans clignotement'],
   ['4.435', '26/12/2026', 'La case ouverte est éclairée et la fenêtre y retourne en se fermant, fiche version au survol, message de mise à jour, AWB en attente en bas'],
   ['4.434', '26/12/2026', 'Bouton Télécharger (PDF ou Excel), Debrief aligné à droite, pauses et tableau par route corrigés, commentaires modifiables, serveur plus fiable'],
@@ -4837,7 +4844,7 @@ function enqueue(task, onFail, key){
   key = key || (hintRec ? 'r:' + hintRec : ''); hintRec = null;
   if (pending === 0) SERR = [];
   pending++; failed = false; setSync();
-  const run = () => Promise.resolve().then(task).catch(e => { failed = true; syncErr(e); if (onFail) return onFail(); }).finally(() => { pending--; setSync(); });
+  const run = () => Promise.resolve().then(task).catch(e => { failed = true; syncErr(e); if (onFail) return onFail(e); }).finally(() => { pending--; setSync(); });
   let p;
   if (key) { p = Promise.allSettled([chain, CHAINS[key] || null]).then(run); CHAINS[key] = p; p.finally(() => { if (CHAINS[key] === p) delete CHAINS[key]; }); }
   else { p = Promise.allSettled([chain, ...Object.values(CHAINS)]).then(run); chain = p; }
@@ -4908,7 +4915,7 @@ function wvSync(){
 (function () { const go = () => { const m = document.getElementById('main'); if (!m) return; new MutationObserver(() => { if (document.documentElement.dataset.vw !== 'table' || wvQ) return; wvQ = requestAnimationFrame(() => { wvQ = 0; wvSync(); }); }).observe(m, {childList: true, subtree: true}); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
 
 function setLocal(k, v){ try { localStorage.setItem(k, String(v)); } catch (e) {} applyDisplay(); }
-function setDisplay(o){ ME.prefs = Object.assign({}, ME.prefs, o); applyDisplay(); enqueue(() => api('profile_set', {data:{prefs: ME.prefs}})); }
+function setDisplay(o){ ME.prefs = Object.assign({}, ME.prefs, o); applyDisplay(); enqueue(() => api('profile_set', {data:{prefs_patch: o}})); }
 
 // ------------------------------------------------------------ Connexion Google
 // Planning des absences : surbrillance de la colonne survolée
@@ -7512,13 +7519,42 @@ function saveLocal(r, data, extra){
     if (j0n) await api('hp_j0_set', {id: r.id, j0: j0n});
     if (unpaid) await api('step', {module:m, id: r.id, etape:'EN_ATTENTE'});
     if (!r && extra && newId) {
-      for (const f of (extra.files || [])) await api('file_add', {module:m, ref_id:newId, name:f.name, mime:f.mime, b64:f.b64});
-      for (const ph of (extra.photos || [])) await api('file_add', {module:m, ref_id:newId, name:ph.name, mime:ph.mime, b64:ph.b64, thumb_b64:ph.thumb});
+      await envoyerPieces([].concat((extra.files || []).map(f => ({module:m, ref_id:newId, name:f.name, mime:f.mime, b64:f.b64})), (extra.photos || []).map(ph => ({module:m, ref_id:newId, name:ph.name, mime:ph.mime, b64:ph.b64, thumb_b64:ph.thumb}))));
     }
     if (r) { delete H[r.id]; syncOff(r); if (det && det.r === r && !det.editing) renderDet(); }
     if (neuf && newId && typeof newId === 'string') { neuf.id = newId; delete neuf._tmp; }   // v4.413 : la case neuve est utilisable tout de suite
     if (pending === 1) { if (neuf && key() === k) drawCards(); refresh(true).catch(() => {}); } else if (key() === k) drawCards();
-  }, async () => { if (r) { syncOff(r); if (det && det.r === r && !det.editing) renderDet(); } try { await refresh(); } catch (e) {} });
+  }, async er => { if (r) { syncOff(r); if (det && det.r === r && !det.editing) renderDet(); } try { await refresh(); } catch (e) {} if (er && !netErr(er)) reprendreSaisie(m, r, data, extra); });
+}
+// v4.436 : les fichiers qui ne partent pas restent ici, avec un bouton Réessayer
+async function envoyerPieces(l) {
+  const reste = [];
+  for (const p of l) { p.rid = p.rid || obRid(); try { await api('file_add', p); } catch (e) { reste.push(p); } }
+  if (!reste.length) return;
+  let b = document.getElementById('wxPieces'); if (b) { reste.unshift(...(b._reste || [])); b.remove(); }
+  b = document.createElement('div'); b.id = 'wxPieces'; b.setAttribute('role', 'alert'); b._reste = reste;
+  b.innerHTML = '<span>' + reste.length + (reste.length > 1 ? ' fichiers non envoyés' : ' fichier non envoyé') + '</span><button type="button" class="p" data-q="o">Réessayer</button><button type="button" class="s" data-q="x">Abandonner</button>';
+  document.body.appendChild(b);
+  b.onclick = e => { const q = e.target.closest('[data-q]'); if (!q) return; b.remove();
+    if (q.dataset.q === 'o') enqueue(() => envoyerPieces(reste).then(() => { try { refresh(); } catch (x) {} })); else reste.forEach(p => obDel(p.rid)); };
+}
+// v4.436 : enregistrement refusé par le serveur : la fiche se rouvre avec le texte saisi, rien n'est perdu
+function reprendreSaisie(m, r, data, extra) {
+  try {
+    if (cur !== m || (typeof MOB !== 'undefined' && MOB.on) || document.querySelector('.modal.on:not(#mDet):not(#mErr)') || (det && det.editing)) return;
+    if (!Object.keys(data).some(k => typeof data[k] === 'string' && data[k])) return;   // simple bouton (urgent, payé…) : rien à retaper
+    const x = r ? rows.find(y => y.id === r.id) : null; if (r && !x) return;
+    openDetail(x, true);
+    if (!r) { det.etape = data.etape || det.etape; if (extra) det.staged = extra; renderDet(); }
+    Object.keys(data).forEach(k => {
+      const v = data[k], e = document.querySelector('#sDet #f_' + k); if (!e) return;
+      if (e.type === 'checkbox') e.checked = v === true;
+      else if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) e.value = k === 'contacter_client' ? (v === 'pas_besoin' ? 'pb' : v ? 'oui' : 'non') : v == null ? '' : v;
+      else e.querySelectorAll('input[type=checkbox]').forEach(i => { i.checked = String(v).split(' ; ').includes(i.value); });
+      if (e.tagName === 'TEXTAREA') e.dispatchEvent(new Event('input'));
+    });
+    toast('Non enregistré : ton texte est dans la fiche.');
+  } catch (e) {}
 }
 
 
@@ -8077,8 +8113,8 @@ function checkPC(){
 // v4.379 : heures de notification (prefs.nh = {on, a, b}) ; en dehors, rien sur le PC ni sur le téléphone (le serveur applique la même règle), tout reste dans la cloche
 const NHN = () => { const d = (ME && ME.prefs && ME.prefs.ds) || {}, h = (ME && ME.prefs && ME.prefs.nh) || {}, ok = v => /^\d\d:\d\d$/.test(v || ''); return {on: h.on === true, a: ok(h.a) ? h.a : ok(d.h1) ? d.h1 : '08:00', b: ok(h.b) ? h.b : ok(d.h4) ? d.h4 : '18:00'}; };
 const nhOk = (dt = new Date()) => { const h = NHN(); if (!h.on || h.a === h.b) return true; const m = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0'); return h.a < h.b ? m >= h.a && m < h.b : m >= h.a || m < h.b; };
-function setNh(o){ ME.prefs = Object.assign({}, ME.prefs, {nh: Object.assign(NHN(), o)}); enqueue(() => api('profile_set', {data:{prefs: ME.prefs}})); }
-function setPc(o){ ME.prefs = Object.assign({}, ME.prefs, {pc: Object.assign({}, PCN(), o)}); enqueue(() => api('profile_set', {data:{prefs: ME.prefs}})); }
+function setNh(o){ ME.prefs = Object.assign({}, ME.prefs, {nh: Object.assign(NHN(), o)}); const nh = ME.prefs.nh; enqueue(() => api('profile_set', {data:{prefs_patch: {nh}}})); }
+function setPc(o){ ME.prefs = Object.assign({}, ME.prefs, {pc: Object.assign({}, PCN(), o)}); const pc = ME.prefs.pc; enqueue(() => api('profile_set', {data:{prefs_patch: {pc}}})); }
 
 // ------------------------------------------------------------ Messagerie 1 à 1
 let MSG = {threads:null, w:null, conv:'', titre:'', list:[], ref:null, view:'list', draft:'', subj:''};
@@ -8643,7 +8679,7 @@ async function renderSec(){
     $('#pPhB').onclick = () => $('#pPhF').click();
     $('#pPhX').onclick = () => setPhoto('');
     $('#pPhF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await setPhoto(await smallPhoto(f)); } catch (x) { toast(x.message); } };
-    $('#pOk').onclick = async () => { try { const prefs = Object.assign({}, ME.prefs, {ds: {matricule: $('#pMat').value.trim(), activite: $('#pAct').value.trim(), interim: $('#pInt').value.trim(), h1: $('#pH1').value, h2: $('#pH2').value, h3: $('#pH3').value, h4: $('#pH4').value}}); await wait(() => api('profile_set', {data:{tel:$('#pTel').value, identifiant:$('#pId').value, mot_de_passe:$('#pPw').value, prefs}})); ME.prefs = prefs; $('#pPw').value = ''; PRO = null; CREDS = null; api('profile_get').then(x => PRO = x).catch(() => {}); api('my_creds').then(x => { CREDS = x; prepQR(); }).catch(() => {}); toast('Profil enregistré'); } catch (e) { toast(e.message); } };
+    $('#pOk').onclick = async () => { try { const prefs = Object.assign({}, ME.prefs, {ds: {matricule: $('#pMat').value.trim(), activite: $('#pAct').value.trim(), interim: $('#pInt').value.trim(), h1: $('#pH1').value, h2: $('#pH2').value, h3: $('#pH3').value, h4: $('#pH4').value}}); await wait(() => api('profile_set', {data:{tel:$('#pTel').value, identifiant:$('#pId').value, mot_de_passe:$('#pPw').value, prefs_patch: {ds: prefs.ds}}})); ME.prefs = Object.assign({}, ME.prefs, {ds: prefs.ds}); $('#pPw').value = ''; PRO = null; CREDS = null; api('profile_get').then(x => PRO = x).catch(() => {}); api('my_creds').then(x => { CREDS = x; prepQR(); }).catch(() => {}); toast('Profil enregistré'); } catch (e) { toast(e.message); } };
   } else if (setSec === 'aff') {
     const th = document.documentElement.dataset.theme || P.theme || 'dark', zp = clampZ(Math.round((Number(localStorage.getItem('wzoom')) || P.zoom || 1) * 100)), dnv = document.documentElement.dataset.ultra === '1' ? '2' : (document.documentElement.dataset.dense === '1' ? '1' : '0');
     const vxn = document.documentElement.dataset.vx || '', stn = vxn ? 'verre' : 'mono';
@@ -8697,7 +8733,7 @@ async function renderSec(){
       <div class="prow"><div><b>Alsace-Moselle</b><div class="m">Compte le Vendredi saint et le 26 décembre comme jours fériés (calcul des délais DOM).</div></div><div>${isAdmin() ? sw('rAls', ME.region_alsace) : '<span class="m">' + (ME.region_alsace ? 'Oui' : 'Non') + ' (réglé par l’administrateur)</span>'}</div></div>
       <div class="prow"><div><b>Fuseau horaire</b><div class="m">Utilisé pour afficher les dates et les heures.</div></div><select id="rTz">${(TZS.includes(tz) ? TZS : [tz].concat(TZS)).map(z => `<option ${z === tz ? 'selected' : ''}>${z}</option>`).join('')}</select></div>`;
     if ($('#rAls')) $('#rAls').onchange = async e => { try { await api('region_set', {alsace: e.target.checked}); ME.region_alsace = e.target.checked; toast('Enregistré'); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } };
-    $('#rTz').onchange = async e => { ME.prefs = Object.assign({}, ME.prefs, {tz: e.target.value}); try { await api('profile_set', {data:{prefs: ME.prefs}}); toast('Enregistré'); } catch (err) { toast(err.message); } };
+    $('#rTz').onchange = async e => { ME.prefs = Object.assign({}, ME.prefs, {tz: e.target.value}); try { await api('profile_set', {data:{prefs_patch: {tz: e.target.value}}}); toast('Enregistré'); } catch (err) { toast(err.message); } };
   } else if (setSec === 'rapports') {
     el.innerHTML = `<h3>Rapports automatiques</h3><p class="lead">Envoi régulier d'un récapitulatif.</p><div class="soon">Bientôt disponible.</div>`;
   } else if (setSec === 'suivi') {
@@ -10692,7 +10728,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=282'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=283'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -10798,7 +10834,8 @@ function prEdit(id) {
   d.innerHTML = '<div class="prbx"><h3>' + (r ? 'Modifier le point relais' : 'Nouveau point relais') + '</h3>' + f('code_pr', 'Code point relais') + f('code_relais', 'Code relais colis') + f('nom', 'Nom') + f('adresse', 'Adresse') + f('instructions', 'Instructions', 1) + f('route', 'Route') + '<div class="prbt">' + (r ? '<button class="s" id="pfDel">Supprimer</button>' : '') + '<span style="flex:1"></span><button class="s" id="pfNo">Annuler</button><button class="s" id="pfOk">Enregistrer</button></div></div>';
   document.body.appendChild(d);
   const close = function () { d.remove(); };
-  d.onclick = function (e) { if (e.target === d) close(); };
+  d.addEventListener('input', function () { d.dataset.saisie = '1'; });
+  d.onclick = function (e) { if (e.target === d && !d.dataset.saisie) close(); };
   $('#pfNo').onclick = close;
   $('#pfOk').onclick = async function () {
     const data = {};
@@ -11200,7 +11237,8 @@ function entAddDlg(r, k, idx) {
   document.body.appendChild(d);
   const q = s => d.querySelector(s), close = () => d.remove();
   const f0 = d.querySelector('input,select,textarea'); if (f0) setTimeout(() => f0.focus(), 30);
-  d.onclick = e => { if (e.target === d) close(); };
+  d.addEventListener('input', () => { d.dataset.saisie = '1'; });
+  d.onclick = e => { if (e.target === d && !d.dataset.saisie) close(); };
   q('#adNo').onclick = close;
   const ok = () => {
     const now = new Date().toISOString();
@@ -12844,7 +12882,7 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=17"></script>
+<script src="todolist.js?v=18"></script>
 <script src="grid.js?v=13"></script>
 <script src="galerie.js?v=3"></script>
 <script src="multi.js?v=3"></script>
