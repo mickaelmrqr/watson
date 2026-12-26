@@ -368,7 +368,7 @@ const CD = (() => {
         comment: (CPL[r.cp] || r.cp || '?') + ' · ' + (r.remark || 'sans motif') + (dem ? ' · Demande non suivie : ' + dem : '') + (hc ? ' · Hors créneau (' + hc + ')' : '') + (aj ? ' · À justifier' : '') });
     }
 
-    // 9. Pauses (onglet Route Status) : moins de H.pauseMin min de pause pour au moins 6 h de présence
+    // 9. Pauses (onglet Route Status) : moins de H.pauseMin min de pause, quelle que soit la durée de la tournée (v4.434)
     const H = Object.assign({ pauseMin: 29, ampMin: 360 }, opts.hor || {});
     const RS = data.RS || {};
     if (Object.keys(RS).length) {
@@ -385,7 +385,7 @@ const CD = (() => {
         const son = ev.find(x => x.e === 'Sign On'), t0 = son ? son.t : deps[0].t, t1 = ev[ev.length - 1].t, amp = t1 - t0;
         const d0 = deps[0].t, a1 = arrs.length ? arrs[arrs.length - 1].t : null, tour = a1 !== null ? a1 - d0 : null;
         const hor = (code, comment, detail) => add('HOR', { route, customer: '', address: '', bordereau: '', hwbs: [], ref: '', checkpoint: '', count: 1, xkey: code, comment, detail, tl, pause, amp, tour });
-        if (amp >= H.ampMin && pause < H.pauseMin) hor('PMIN', pause ? 'Pause de ' + pause + ' min' : 'Aucune pause déclarée', 'Moins de ' + H.pauseMin + ' min de pause pour ' + dur(amp) + ' de présence (' + hhmm(t0) + ' – ' + hhmm(t1) + ')' + (open !== null ? ' ; pause commencée à ' + hhmm(open) + ' et jamais fermée' : ''));
+        if (pause < H.pauseMin) hor('PMIN', pause ? 'Pause de ' + pause + ' min' : 'Aucune pause déclarée', 'Moins de ' + H.pauseMin + ' min de pause pour ' + dur(amp) + ' de présence (' + hhmm(t0) + ' – ' + hhmm(t1) + ')' + (open !== null ? ' ; pause commencée à ' + hhmm(open) + ' et jamais fermée' : ''));
       });
     }
 
@@ -902,7 +902,7 @@ function matrixModel(key){
   routes.sort(function(x,y){return x.localeCompare(y,undefined,{numeric:true});});
   var cnt={}, pau={}, seen={};
   anoms().forEach(function(a){
-    var rk=String(a.route||'').split(' / ')[0].trim(); if(routes.indexOf(rk)<0) return;
+    var rk=String(a.route||'').split(' / ')[0].trim(); if(routes.indexOf(rk)<0||dec(a).status==='excused') return;   // v4.434 : sans les excusées
     if(a.type==='DEX'){ var c=String(a.checkpoint||'?').toUpperCase(); seen[c]=1; (cnt[rk]=cnt[rk]||{})[c]=((cnt[rk]||{})[c]||0)+(a.count||1); }
     else if(a.type==='HOR'&&a.xkey==='PMIN') pau[rk]=(typeof a.pause==='number'?a.pause:0)+' min';
   });
@@ -2706,7 +2706,7 @@ function render(){
 }
 
 var HSEUILS={pauseMin:29};
-var HLAB=[['pauseMin','Pause trop courte : moins de (min), pour au moins 6 h de présence']];
+var HLAB=[['pauseMin','Pause trop courte : moins de (min)']];
 function horS(){ var o={}; Object.keys(HSEUILS).forEach(function(k){ o[k]=SET&&SET[k]>0?+SET[k]:HSEUILS[k]; }); if(o.pauseMin===30) o.pauseMin=29; return o; }
 function setView(){
   var h=ppSetHTML()+'<section class="zone panel"><div class="zh"><h2>Pauses</h2><div class="tb"><button type="button" class="s" id="sdef">Valeur de départ</button><button type="button" class="p" id="ssave">Enregistrer le seuil</button></div></div><div class="seuils">'+HLAB.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" min="1" step="1" data-seuil="'+s[0]+'" value="'+esc(horS()[s[0]])+'"></label>';}).join('')+'</div><div class="mu" style="margin-top:8px">S\'applique à la prochaine analyse des fichiers.</div></section>'+

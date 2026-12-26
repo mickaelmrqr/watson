@@ -4254,7 +4254,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
-<link rel="stylesheet" href="charte.css?v=4">
+<link rel="stylesheet" href="charte.css?v=5">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4270,7 +4270,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.433</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.434</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4579,7 +4579,7 @@ async function wait(fn, soft){ busy(true, soft); try { return await fn(); } fina
 const parSum = p => Object.keys(p || {}).map(k => { const v = p[k]; return typeof v === 'string' ? (v.length > 120 ? '' : k + ':' + v) : (typeof v === 'number' || typeof v === 'boolean' ? k + ':' + v : ''); }).filter(Boolean).join(' · ').slice(0, 300);
 // Une liste demandée avant (ou pendant) une modification peut revenir avec l'ancien état : on la redemande
 let WSEQ = 0, WFLY = 0;
-const API_W = /(_(add|set|save|del|delete|create|update|archive|unarchive|purge|import|sync|order|ordre|raz|maj|copy|clear|request|resolve|state|report|send|contact|main|spark)$)|^(save|step|archive|unarchive|perf_cible)$/;   // v4.370 : + ordre, raz, maj, copy, clear (une lecture partie pendant ces écritures est refaite)
+const API_W = /(_(add|edit|set|save|del|delete|create|update|archive|unarchive|purge|import|sync|order|ordre|raz|maj|copy|clear|request|resolve|state|report|send|contact|main|spark)$)|^(save|step|archive|unarchive|perf_cible)$/;   // v4.370 : + ordre, raz, maj, copy, clear (une lecture partie pendant ces écritures est refaite)
 const API_R = /^(batch|list|grid_list|perf_plus|dbf_index|dbf_day|suivi_list|abs_list|ent_list|lib_list|pr_list|notifs_list|suivi_comments|comments_list|history|rappel_list|files_list|abs_files_list|grp_all|users_list)$/;
 // v4.367 : un envoi qui échoue à cause du réseau (coupure, Wi-Fi, serveur Google indisponible) n'est plus perdu :
 // il est retenté tout seul (dès que le réseau revient, sinon de plus en plus espacé), et la pastille du bouton Recharger le montre
@@ -4719,13 +4719,22 @@ async function bSend(q){
     x.ok(d); // rien n'a changé : on garde la copie locale
   });
 }
-async function apiRaw1(action, p = {}) {
+async function apiRaw1(action, p = {}, encore) {
   let j;
+  // v4.434 (n 25) : 60 s au plus (3 min pour les fichiers et les imports). Un nouvel essai seulement si c'est sans risque : lecture, ou envoi identifié.
+  const long = /(_add|_import|_sync|_get|_maj)$/.test(action), ctl = new AbortController();
+  const minuteur = setTimeout(() => ctl.abort(), long ? 180000 : 60000);
   try {
-    const r = await fetch(WATSON.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    const r = await fetch(WATSON.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, signal: ctl.signal,
       body: JSON.stringify({token, action, agence: AGA || undefined, tab: OB_TAB, ...p})});
     j = await r.json();
-  } catch (e) { e.act = action; e.par = parSum(p); throw e; }
+  } catch (e) {
+    if (ctl.signal.aborted) {
+      if (!encore && (p.rid || API_R.test(action))) return apiRaw1(action, p, true);
+      e = new TypeError('network : le serveur ne répond pas');
+    }
+    e.act = action; e.par = parSum(p); throw e;
+  } finally { clearTimeout(minuteur); }
   if (!j.ok) { if (j.error === 'AUTH') { logout(); throw new Error('Session expirée'); } const er = new Error(j.error); er.act = action; er.par = parSum(p); throw er; }
   return j.data;
 }
@@ -4784,6 +4793,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.434', '26/12/2026', 'Bouton Télécharger (PDF ou Excel), Debrief aligné à droite, pauses et tableau par route corrigés, commentaires modifiables, serveur plus fiable'],
   ['4.433', '26/12/2026', 'Icône d’étape au-dessus de la ligne de couleur, archives par date, Perf Dialog en PDF, FSC sur 4 colonnes, onglets plus petits'],
   ['4.432', '26/12/2026', 'Suivi Spark : glisser vers « Remis à demain » et « Bloqués » réparé'],
   ['4.431', '26/12/2026', 'Perf Dialog mieux affiché sur grand écran'],
@@ -5479,6 +5489,10 @@ function navBadges(){
  window.svLive=async()=>{if(S.arch||S.F||!ME||!ME.rights||!ME.rights.SUIVI||(S.host&&S.host.querySelector('.drg')))return;const same=await load();if(!same&&window.svVu())draw()};
  setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;if((on&&Date.now()-Math.max(S.at||0,S.tent||0)<(sgNo?(window.pollDelai?window.pollDelai():20000):60000)-500)||(S.vol&&Date.now()-S.vol<30000))return;S.tent=S.vol=Date.now();load().then(same=>{if(!same)draw()}).catch(()=>{}).finally(()=>{S.vol=0})},2000);
  window.svRefresh=()=>{S.loaded=false;if(S.host&&S.host.isConnected)reload()};
+ // v4.434 : liste du Suivi Spark pour le bouton Télécharger
+ window.svListe=()=>{const C=(k,n,w,r)=>({k,n,w,r:r||'texte'});return {titre:'Suivi Spark'+(S.arch?' (archives)':''),
+  cols:[C('nom','Dossier',32,'titre'),C('etat','Étape',16,'meta'),C('qui','Colonne',14,'meta'),C('client','Client',28),C('wb','Bordereaux',34,'puce'),C('motif','Motif',24),C('routes','Routes',14),C('details','Détails',50),C('pour','Partenaires',24),C('cree','Créé le',12,'meta')],
+  lignes:()=>S.items.slice().sort(tri).map(i=>{const st=stl(isRp(i)?'REPORTE':i.etat);return {_g:colDe(colK(i)).nom,_c:st[2],nom:String(titre(i)),etat:st[1],qui:colDe(colK(i)).nom,client:i.nom_client||'',wb:(i.bordereaux||[]).join(' '),motif:i.motif||'',routes:(i.routes||[]).join(', '),details:i.details||'',pour:pnames(i),cree:i.cree_le?fdate(i.cree_le):''}}).sort((a,b)=>a.qui.localeCompare(b.qui,'fr'))}};
  async function move(id,to){const i=S.items.find(x=>x.id===id);if(!i||i.etat===to)return;if(!canStep(i)){toast('Déplacement impossible');return}
   const old=Object.assign({},i);i.etat=to;i.rang=Date.now();if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_state',{id,etat:to})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id)refD()}
@@ -7088,7 +7102,7 @@ function cmModal(o){
   return new Promise(res => {
     let m = document.getElementById('mCmt'); if (m) m.remove();
     m = document.createElement('div'); m.className = 'modal'; m.id = 'mCmt'; m.style.zIndex = '970';
-    m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="Nouveau commentaire" style="max-width:480px"><h3>Nouveau commentaire</h3>' + (o.sous ? '<p class="m" style="margin:4px 0 0">' + esc(o.sous) + '</p>' : '') + '<textarea id="mCmtT" rows="5" maxlength="1000" placeholder="' + esc(o.ph || 'Écris ton commentaire…') + '" style="width:100%;box-sizing:border-box;margin-top:12px;resize:vertical">' + esc(o.valeur || '') + '</textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="s" id="mCmtNo">Annuler</button><button type="button" class="p" id="mCmtOk">Enregistrer</button></div></div>';
+    m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="Commentaire" style="max-width:480px"><h3>' + esc(o.titre || 'Nouveau commentaire') + '</h3>' + (o.sous ? '<p class="m" style="margin:4px 0 0">' + esc(o.sous) + '</p>' : '') + '<textarea id="mCmtT" rows="5" maxlength="1000" placeholder="' + esc(o.ph || 'Écris ton commentaire…') + '" style="width:100%;box-sizing:border-box;margin-top:12px;resize:vertical">' + esc(o.valeur || '') + '</textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="s" id="mCmtNo">Annuler</button><button type="button" class="p" id="mCmtOk">Enregistrer</button></div></div>';
     document.body.appendChild(m);
     const t = m.querySelector('#mCmtT'), ok = m.querySelector('#mCmtOk');
     const fin = v => { document.removeEventListener('keydown', k, true); m.remove(); res(v); };
@@ -7534,17 +7548,24 @@ function fileBox(r){
     : staged.map((f, i) => `<div class="frow"><span class="fic" style="width:38px;height:38px;font-size:16px">${IC.DOCUMENTS}</span><div class="fi">${esc(f.name)}<small>${fsize(f.size)}</small></div><button class="ico sm warn" data-sdel="${i}" title="Retirer" aria-label="Retirer">${IC.close}</button></div>`).join('');
   return `<div class="xh">Fichiers${rows ? ` <small>${r ? (r.fichiers || []).length : staged.length}</small>` : ''}</div><div class="fbox" style="display:block;padding:4px 14px 12px">${rows || '<div class="m" style="margin:10px 0 0">Aucun fichier (8 Mo maximum par fichier).</div>'}${add}</div>`;
 }
+const DOC_SCMS = false;   // v4.434 : document « Découverte de contenu interdit » caché tant qu'il n'est pas prêt
 const CMMODS = ['AWB', 'PPWK', 'SPARK', 'DOM', 'HP', 'RTO', 'SECURITY', 'CCTV', 'FSC'];
 function cmtBlock(r){
   const l = CMT[r.id], w = canWrite() && !showArch;
   return `<div class="cmb"><div class="cmbh"><span>Commentaires${l && l.length ? ' · ' + l.length : ''}</span>${w ? `<button class="ico sm" id="cmNew" title="Ajouter un commentaire" aria-label="Ajouter un commentaire">${IC.cmplus}</button>` : ''}</div>
-    <div class="cml">${l === undefined ? skx('comments', 2) : l.length ? l.map(c => c._sync ? CMWAIT : `<div class="cmr"><div class="cmw"><b>${esc(who(c.par))}</b><small>${fdate(c.le, true)}</small></div><i class="cmv"></i><div class="cmx">${esc(c.texte)}</div>${ME.rights[cur] === 'admin' && !c._sync && !String(c.id).startsWith('tmp_') ? `<button class="ico sm warn" data-cdel="${esc(c.id)}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>` : ''}</div>`).join('') : '<div class="m">Aucun commentaire.</div>'}</div></div>`;
+    <div class="cml">${l === undefined ? skx('comments', 2) : l.length ? l.map(c => c._sync ? CMWAIT : `<div class="cmr"><div class="cmw"><b>${esc(who(c.par))}</b><small>${fdate(c.le, true)}</small></div><i class="cmv"></i><div class="cmx">${esc(c.texte)}</div>${w && String(c.par || '').toLowerCase() === ME.email && !c._sync && !String(c.id).startsWith('tmp_') ? `<button class="ico sm" data-cedit="${esc(c.id)}" title="Modifier mon commentaire" aria-label="Modifier mon commentaire">${IC.pencil}</button>` : ''}${(ME.rights[cur] === 'admin' || (w && String(c.par || '').toLowerCase() === ME.email)) && !c._sync && !String(c.id).startsWith('tmp_') ? `<button class="ico sm warn" data-cdel="${esc(c.id)}" title="Supprimer le commentaire" aria-label="Supprimer le commentaire">${IC.trash}</button>` : ''}</div>`).join('') : '<div class="m">Aucun commentaire.</div>'}</div></div>`;
 }
 async function delComment(r, cid){
   const before = CMT[r.id] || [], c = before.find(x => x.id === cid); if (!c) return;
   if (!(await ask('Supprimer ce commentaire ?', 'Il sera définitivement supprimé.', 'Supprimer'))) return;
   CMT[r.id] = before.filter(x => x !== c); drawX();
   enqueue(async () => { await api('comment_del', {id:cid}); }, () => { CMT[r.id] = before; if (det && det.r === r) drawX(); });
+}
+async function editComment(r, cid){
+  const c = (CMT[r.id] || []).find(x => x.id === cid); if (!c) return;
+  const texte = await cmModal({titre: 'Modifier le commentaire', sous: r.nom_client || r.nom_dest || r.reference || r.bordereau || '', valeur: c.texte}); if (!texte || texte === c.texte) return;
+  const avant = c.texte; c.texte = texte; drawX();
+  enqueue(async () => { await api('comment_edit', {id: cid, texte}); }, () => { c.texte = avant; if (det && det.r === r) drawX(); });
 }
 async function addComment(r, valeur){
   const m = cur;
@@ -7574,7 +7595,7 @@ const PHM = ['AWB', 'PPWK', 'DOM', 'HP', 'SPARK', 'FSC'];
 function extraBlocks(r, ed){
   const cm = CMMODS.includes(cur) && r && !ed ? cmtBlock(r) : '';
   if (cur === 'SECURITY' && r && !ed) return scmsLayout(r, cm);
-  if (cur === 'SECURITY') return (r && !ed ? contactBox(r) : '') + photosBlock(r) + (r && !ed ? `<div class="dph">${IC.DOCUMENTS}<div>Document « Découverte de contenu interdit »<small style="display:block">Bientôt disponible.</small></div></div>` : '') + cm;
+  if (cur === 'SECURITY') return (r && !ed ? contactBox(r) : '') + photosBlock(r) + (DOC_SCMS && r && !ed ? `<div class="dph">${IC.DOCUMENTS}<div>Document « Découverte de contenu interdit »<small style="display:block">Bientôt disponible.</small></div></div>` : '') + cm;
   if (cur === 'DOCUMENTS') return fileBox(r);
   if (cur === 'CCTV') return r && !ed ? '<div class="cctp">' + photosBlock(r) + '</div><div class="cctc">' + cm + '</div>' : photosBlock(r) + cm;
   if (PHM.includes(cur)) return photosBlock(r) + cm;   // v252 : photos des Todo et PPWK
@@ -7605,6 +7626,7 @@ function bindX(){
   const cd = $('#cmtD'); if (cd) cd.ontoggle = () => { if (det) det.cmtOpen = cd.open; };
   b.onclick = e => {
     if (e.target.closest('#cmNew')) return addComment(r);
+    const ce = e.target.closest('[data-cedit]'); if (ce) return editComment(r, ce.dataset.cedit);
     const cx = e.target.closest('[data-cdel]'); if (cx) return delComment(r, cx.dataset.cdel);
     const d = e.target.closest('[data-pdel]'); if (d) { e.stopPropagation(); return delPhoto(d.dataset.pdel); }
     const pm = e.target.closest('[data-pmain]'); if (pm) { e.stopPropagation(); return setMain(pm.dataset.pmain); }
@@ -8277,7 +8299,7 @@ $('#rvList').onclick = e => {
 // ------------------------------------------------------------ Paramètres
 const isAdmin = () => ME.rights.PARAMETRES === 'admin';
 const SECTIONS = [
-  {id:'aff', l:'Affichage', ic:'gear'}, {id:'profil', l:'Mon profil', ic:'users'}, {id:'notif', l:'Notifications', ic:'bell'}, {id:'region', l:'Région', ic:'globe'}, {id:'rapports', l:'Rapports automatiques', ic:'chart'},
+  {id:'aff', l:'Affichage', ic:'gear'}, {id:'profil', l:'Mon profil', ic:'users'}, {id:'notif', l:'Notifications', ic:'bell'}, {id:'region', l:'Région', ic:'globe'},   /* v4.434 : 'rapports' caché tant que rien n'est prêt */
   {id:'archi', l:'Archivage et suppression', ic:'archive', adm:1}, {id:'sec', l:'SCMS', ic:'SECURITY', adm:1}, {id:'dom', l:'Délais DOM', ic:'DOM', adm:1}, {id:'suivi', l:'Suivi Spark', ic:'bell', adm:1}, {id:'etal', l:'Alertes d\'étape PPWK', ic:'bell', adm:1}, {id:'trait', l:'Traitement quotidien', ic:'clock', adm:1},
   {id:'histo', l:'Historique', ic:'clock', adm:1}];
 const PLAB = {archivage_auto_dom_jours:'DOM — archivage automatique', archivage_auto_awb_jours:'AWB — archivage automatique', archivage_auto_spark_jours:'Spark à ouvrir — archivage automatique',
@@ -8652,9 +8674,9 @@ async function renderSec(){
   } else if (setSec === 'region') {
     const tz = P.tz || 'Europe/Paris';
     el.innerHTML = `<h3>Région</h3><p class="lead">Jours fériés et fuseau horaire.</p>
-      <div class="prow"><div><b>Alsace-Moselle</b><div class="m">Compte le Vendredi saint et le 26 décembre comme jours fériés (calcul des délais DOM).</div></div><div>${sw('rAls', ME.region_alsace)}</div></div>
+      <div class="prow"><div><b>Alsace-Moselle</b><div class="m">Compte le Vendredi saint et le 26 décembre comme jours fériés (calcul des délais DOM).</div></div><div>${isAdmin() ? sw('rAls', ME.region_alsace) : '<span class="m">' + (ME.region_alsace ? 'Oui' : 'Non') + ' (réglé par l’administrateur)</span>'}</div></div>
       <div class="prow"><div><b>Fuseau horaire</b><div class="m">Utilisé pour afficher les dates et les heures.</div></div><select id="rTz">${(TZS.includes(tz) ? TZS : [tz].concat(TZS)).map(z => `<option ${z === tz ? 'selected' : ''}>${z}</option>`).join('')}</select></div>`;
-    $('#rAls').onchange = async e => { try { await api('region_set', {alsace: e.target.checked}); ME.region_alsace = e.target.checked; toast('Enregistré'); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } };
+    if ($('#rAls')) $('#rAls').onchange = async e => { try { await api('region_set', {alsace: e.target.checked}); ME.region_alsace = e.target.checked; toast('Enregistré'); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } };
     $('#rTz').onchange = async e => { ME.prefs = Object.assign({}, ME.prefs, {tz: e.target.value}); try { await api('profile_set', {data:{prefs: ME.prefs}}); toast('Enregistré'); } catch (err) { toast(err.message); } };
   } else if (setSec === 'rapports') {
     el.innerHTML = `<h3>Rapports automatiques</h3><p class="lead">Envoi régulier d'un récapitulatif.</p><div class="soon">Bientôt disponible.</div>`;
@@ -10497,7 +10519,7 @@ function mobClick(e) {
   else if (a === 'phshare') mobPhShare();
   else if (a === 'params') mobOpenSet();
   else if (a === 'pc') mobSetPref('0');
-  else if (a === 'out') logout();
+  else if (a === 'out') envQuitter();
   else if (a === 'manual') { const i = document.getElementById('mobIn'), v = i ? i.value.trim() : ''; if (!v) return; i.value = ''; if (MOB.view === 'scan') mobScanCode(v); else if (MOB.view === 'speed') mobSpeedAdd(v); }
   else if (a === 'ftype') { MOB.form.type = d.v; const L = mobLast(d.v); if (d.v === 'ppwk') { const cs = mobCats(); MOB.form.cat = cs.some(c => String(c.id) === L) ? L : (cs[0] ? String(cs[0].id) : ''); } else { const ms = mobMods().filter(mobWr); MOB.form.mod = ms.includes(L) ? L : ms[0] || ''; } mobRender(); }
   else if (a === 'fcat') { mobFormRead(); if (MOB.form.type === 'ppwk') MOB.form.cat = d.v; else MOB.form.mod = d.v; mobRender(); }
@@ -10650,7 +10672,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=280'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=281'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -12797,8 +12819,9 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 })();
 </script>
 <script src="todolist.js?v=16"></script>
-<script src="grid.js?v=11"></script>
-<script src="galerie.js?v=2"></script>
+<script src="grid.js?v=12"></script>
+<script src="galerie.js?v=3"></script>
 <script src="multi.js?v=3"></script>
+<script src="export.js?v=1"></script>
 </body>
 </html>

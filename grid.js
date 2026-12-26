@@ -472,6 +472,7 @@
     if (id) edit(id);
   }
   window.grdBtn = () => ok() ? '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.GRID + '</span><span><b>GRID</b></span></button>' : '';
+  window.grdListe = () => { const d = L(); return d ? tri(d.items) : []; };
   window.grdOpen = () => {
     S.arch = false;
     $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><span id="grdArch"></span><button type="button" class="s" data-gr="pdf" title="Télécharger la liste en PDF">' + PDFIC + 'PDF</button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody" class="pgbody"></div></div>';

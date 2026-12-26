@@ -310,3 +310,11 @@ html:not([data-vw=table]) .scmsc:has(>.act .stp){min-height:104px!important}
 @media(prefers-reduced-motion:reduce){
 :is(.card:is(.al-warn,.alh,.etal,.al-late),.svb-c[data-st=A_FAIRE],.svb-c.late,.svb-c[data-st=BLOQUE],.grdc:is(.al-warn,.al-late),.mc:is(.mwarn,.mal,.mlate),.svs-bl)::after{animation:none;opacity:0}
 }
+
+/* ================= v4.434 : barre d'onglets avec boutons (Debrief, Suivi Spark) alignée à droite comme les autres pages ; menu « Télécharger » ================= */
+@layer charte{
+html[data-vx]:not([data-mob="1"]) #main .pg:has(>.pgtabs>.abr):not(:has(>.abh>.abr>*))>.pgtabs{grid-column:2/-1!important;padding-right:4px!important}
+#wxMenu{position:fixed;z-index:990;display:flex;flex-direction:column;gap:4px;min-width:150px;padding:6px;border-radius:14px;background:var(--tb,#fff)!important;border:1px solid var(--sb,#d9dde3)!important;box-shadow:0 10px 30px rgba(10,20,40,.22)}
+#wxMenu button{height:auto!important;min-height:36px!important;padding:8px 14px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--ink,#181b22)!important;font-size:var(--c-txt,14px)!important;font-weight:600!important;text-align:left;cursor:pointer}
+#wxMenu button:is(:hover,:focus-visible){background:rgba(127,140,160,.18)!important}
+}

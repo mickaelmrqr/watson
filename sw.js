@@ -1,10 +1,19 @@
 // Service worker minimal : rend l'appli installable et met en cache l'interface (pas les données)
-const C = 'watson-v261';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'charte.css?v=4', 'config.js', 'todolist.js?v=16', 'grid.js?v=11', 'skeleton.js?v=2', 'galerie.js?v=2', 'multi.js?v=3', 'icon-192.png']))); self.skipWaiting(); });
+const C = 'watson-v262';
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'charte.css?v=5', 'config.js', 'todolist.js?v=16', 'grid.js?v=12', 'export.js?v=1', 'skeleton.js?v=2', 'galerie.js?v=3', 'multi.js?v=3', 'icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== 'watson-push').map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request)));
+  const reseau = fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); } return r; });
+  e.waitUntil(reseau.catch(() => {}));
+  // v4.434 : au bout de 3 s sans réponse, la copie gardée s'affiche ; la nouvelle est rangée pour la fois suivante
+  e.respondWith(new Promise((ok, ko) => {
+    let fini = false;
+    const copie = () => caches.match(e.request);
+    const t = setTimeout(() => copie().then(c => { if (c && !fini) { fini = true; ok(c); } }), 3000);
+    reseau.then(r => { clearTimeout(t); if (fini) return; fini = true; if (r.ok) return ok(r); copie().then(c => ok(c || r)); },
+      err => { clearTimeout(t); if (fini) return; fini = true; copie().then(c => c ? ok(c) : ko(err)); });
+  }));
 });
 // Notification sur le mobile : elle arrive sans contenu ; on va chercher les envois et les alertes avec la clé de cet appareil
 self.addEventListener('push', e => e.waitUntil((async () => {

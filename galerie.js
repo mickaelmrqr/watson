@@ -106,7 +106,7 @@
     const avant = G.items ? new Set(G.items.map(x => x.id)) : null;
     r.items.forEach(x => { if (x.thumb !== undefined) { G.mini[x.id] = /^data:image\//.test(x.thumb) ? x.thumb : ''; delete x.thumb; } });
     G.items = r.items; G.lot = r.lot || null; G.ko = false;
-    return { neuves: avant ? r.items.filter(x => !avant.has(x.id)).length : 0, delai: r.items.some(x => G.mini[x.id] === undefined) ? 150 : G.lot ? 2000 : 5000 };
+    return { neuves: avant ? r.items.filter(x => !avant.has(x.id)).length : 0, delai: r.items.some(x => G.mini[x.id] === undefined) ? 150 : G.lot ? 2000 : 20000 };
   }
   async function supprimer(x, redessiner) {
     if (!(await ask('Supprimer cette photo ?', 'Elle disparaît de la galerie, sur le PC et sur le téléphone.', 'Supprimer'))) return;
@@ -223,7 +223,7 @@
     }
     clearTimeout(mt); mt = surGalerie() ? setTimeout(tickMob, delai) : null;
   }
-  const veilleMob = () => { if (!G.busy && (!mt || Date.now() - mvu > 6000)) { clearTimeout(mt); mt = setTimeout(tickMob, 0); } };
+  const veilleMob = () => { if (!G.busy && (!mt || Date.now() - mvu > 21000)) { clearTimeout(mt); mt = setTimeout(tickMob, 0); } };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && surGalerie()) tickMob(); });
 
   async function voirMob(x) {
