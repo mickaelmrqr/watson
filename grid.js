@@ -154,10 +154,17 @@
     const g = id ? find(id) : null;
     F = g ? {id: g.id, neuf: false, arch: g.archive, numero: g.numero, demande: g.demande, etat: g.etat, debut: g.debut, fin: g.fin, b: g.b.slice(), p: g.p.map(x => ({i: x.i, c: x.c})), out: [], np: [], dirty: false, cree_par: g.cree_par, cree_le: g.cree_le, pend: ''}
       : {id: newId(), neuf: true, arch: false, numero: '', demande: '', etat: 'afaire', debut: today(), fin: '', b: [], p: [], out: [], np: [], dirty: false, pend: ''};
+    if (g) F.depart = etatDe(F);
     fiche(); modal.classList.add('on'); sheet.scrollTop = 0;
     if (F.neuf && !(typeof MOB !== 'undefined' && MOB.on)) { const i = document.getElementById('grdN'); if (i) i.focus(); }
   }
   function close() { F = null; modal.classList.remove('on'); }
+  // v4.436 : valeurs connues du serveur, pour n'envoyer que ce qui change
+  function etatDe(f) {
+    const o = {numero: f.numero.trim(), demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b.slice(), leg: {}};
+    f.p.forEach(y => { o.leg[y.i] = y.c.trim(); });
+    return o;
+  }
   async function leave() {
     if (F && F.dirty && !await ask('Abandonner les modifications ?', 'Ce qui n’est pas enregistré sera perdu.', 'Abandonner')) return;
     close();
@@ -250,12 +257,24 @@
     const f = F;
     const manque = !f.numero.trim() ? ['grdN', 'Indique le numéro de GRID'] : !isDate(f.debut) ? ['grdA', 'Indique la date de début'] : !isDate(f.fin) ? ['grdF', 'Indique la date de fin prévue'] : f.fin < f.debut ? ['grdF', 'La date de fin est avant la date de début'] : null;
     if (manque) { toast(manque[1]); const e = document.getElementById(manque[0]); if (e) e.focus(); return; }
-    const p = {id: f.id, numero: f.numero.trim(), demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b};
-    if (!f.neuf) { p.legendes = {}; f.p.forEach(y => { p.legendes[y.i] = y.c.trim(); }); if (f.out.length) p.retirer = f.out; }
+    let p = {id: f.id, numero: f.numero.trim(), demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b};
+    const neuf = f.neuf, etat = etatDe(f);
+    if (!neuf) {
+      const d = f.depart || {b: [], leg: {}};
+      p = {id: f.id};
+      ['numero', 'demande', 'etat', 'debut', 'fin'].forEach(k => { if (etat[k] !== d[k]) p[k] = etat[k]; });
+      const plus = f.b.filter(x => !d.b.includes(x)), moins = d.b.filter(x => !f.b.includes(x));
+      if (plus.length) p.b_add = plus;
+      if (moins.length) p.b_rm = moins;
+      const leg = {}; Object.keys(etat.leg).forEach(i => { if (etat.leg[i] !== d.leg[i]) leg[i] = etat.leg[i]; });
+      if (Object.keys(leg).length) p.legendes = leg;
+      if (f.out.length) p.retirer = f.out;
+    }
+    const numero = f.numero.trim();
     saving = true;
     try {
       await wait(async () => {
-        await api('grid_save', p); f.neuf = false; f.out = [];
+        await api('grid_save', p); f.neuf = false; f.out = []; f.depart = etat;
         while (f.np.length) {
           const y = f.np[0], r = await api('grid_file_add', {gid: f.id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb, c: y.c.trim()});
           S.files[r.id] = {nom: r.nom, mime: r.mime, thumb: y.thumb};
@@ -265,7 +284,7 @@
     } catch (e) { saving = false; toast((f.neuf ? 'Non enregistré : ' : 'Photo non envoyée : ') + e.message); if (F === f && !f.neuf) { drawPh(); reload(); } return; }
     saving = false; f.dirty = false;
     if (F === f) close();
-    toast('GRID ' + p.numero + ' enregistré');
+    toast('GRID ' + numero + ' enregistré');
     reload();
   }
   async function supprimer() {

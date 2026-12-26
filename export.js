@@ -174,6 +174,19 @@
     return null;
   }
 
+  // la page a-t-elle un bouton ? (vrai aussi pendant qu'elle se charge : le bouton ne disparaît pas entre deux dessins)
+  function disponible(pg) {
+    if (!pg || typeof ME === 'undefined' || !ME || !ME.rights) return false;
+    const m = pg.dataset.m || '';
+    if (pg.id === 'tdPage') return true;
+    if (pg.id === 'secPage') return !!ME.rights.SECURITY;
+    if (pg.classList.contains('accpg')) return true;
+    if (m === 'GRID' || m === 'ENTREPRISES' || m === 'LIBRARY') return true;
+    if (m === 'SUIVI') return !!window.svListe;
+    if (m === 'PR') return !!pg.querySelector('#prBox');
+    return !!(typeof MODS !== 'undefined' && MODS[m] && pg.querySelector(':scope > #list'));
+  }
+
   // ---------------------------------------------------------- Excel : un tableau simple
   const X = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const lettre = i => (i >= 26 ? lettre(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + i % 26);
@@ -347,7 +360,7 @@
   function ouvre(btn) {
     if (menu) return ferme();
     const spec = source();
-    if (!spec) return;
+    if (!spec) return toast('Rien à télécharger pour le moment.');
     if (spec.note) toast(spec.note);
     menu = document.createElement('div');
     menu.id = 'wxMenu'; menu.setAttribute('role', 'menu');
@@ -366,10 +379,8 @@
   function place() {
     if (typeof MOB !== 'undefined' && MOB.on) return;
     const main = document.getElementById('main'), ancien = document.getElementById('wxBtn');
-    let spec = null;
-    try { spec = source(); } catch (e) {}
     const pg = main && main.querySelector('.pg');
-    if (!spec || !pg) { if (ancien) ancien.remove(); ferme(); return; }
+    if (!disponible(pg)) { if (ancien) ancien.remove(); ferme(); return; }
     let barre = pg.querySelector('#prBox .prtb') || pg.querySelector('#svAbr') || pg.querySelector(':scope > .abh > .abr') || pg.querySelector(':scope > .pgtabs > .abr');
     if (!barre) {
       const abh = pg.querySelector(':scope > .abh') || pg.querySelector('.abh');
@@ -390,10 +401,16 @@
     const nouveau = barre.querySelector('.nvb');
     if (bsc) barre.insertBefore(b, bsc); else if (nouveau && nouveau.parentNode === barre) barre.insertBefore(b, nouveau); else barre.appendChild(b);
   }
-  let t = 0;
-  const bientot = () => { if (!t) t = setTimeout(() => { t = 0; try { place(); } catch (e) {} }, 120); };
+  // replacé tout de suite après chaque redessin, avant l'affichage à l'écran (avec une sécurité contre les boucles)
+  let t = 0, n = 0, t0 = 0;
+  const bientot = () => { if (!t) t = setTimeout(() => { t = 0; try { place(); } catch (e) {} }, 200); };
+  const suivre = () => {
+    const now = Date.now(); if (now - t0 > 1000) { t0 = now; n = 0; }
+    if (++n > 60) return bientot();
+    try { place(); } catch (e) {}
+  };
   const main = document.getElementById('main');
-  if (main) new MutationObserver(bientot).observe(main, {childList: true, subtree: true});
+  if (main) new MutationObserver(suivre).observe(main, {childList: true, subtree: true});
   bientot();
 
   window.wxp = {source, classeur, pdfDoc, telecharger};

@@ -80,6 +80,17 @@
 
   // ---------------------------------------------------------- Enregistrement
   let Q = [], flushing = false, lastPull = 0;
+  // v4.436 : ce qui n'est pas encore parti reste sur l'appareil (appli fermée trop vite = repris à l'ouverture suivante)
+  const qCle = () => 'wtdlq:' + String(ME && ME.email || '').toLowerCase();
+  function qGarde() { try { if (!ME) return; if (Q.length) localStorage.setItem(qCle(), JSON.stringify(Q)); else localStorage.removeItem(qCle()); } catch (e) {} }
+  const qReprise = setInterval(() => {
+    try {
+      if (typeof ME === 'undefined' || !ME || typeof enqueue !== 'function') return;
+      clearInterval(qReprise);
+      const l = JSON.parse(localStorage.getItem(qCle()) || '[]').filter(o => o && o.k && Date.now() - (o.at || 0) < 7 * 86400000);
+      if (l.length) { Q.push(...l); wqTdl(); redraw(); send(); } else localStorage.removeItem(qCle());
+    } catch (e) {}
+  }, 1500);
   // v4.376 : la pastille des envois (en haut de page) compte aussi les modifications de la Todo List, jusqu'à ce que le serveur les ait gardées
   function wqTdl() {
     try {
@@ -109,14 +120,14 @@
         if (empreinte(voulu) !== empreinte(lu)) { if (++essais < 3) continue; throw new Error('La Todo List n’a pas été enregistrée, nouvel essai automatique'); }
         essais = 0;
         ME.prefs = Object.assign({}, ME.prefs, {tdl: lu}); remember();
-        Q.splice(0, ops.length); wqTdl();
+        Q.splice(0, ops.length); qGarde(); wqTdl();
         dropFiles([...avant].filter(i => !apres.has(i)));   // photos d'un todo supprimé, ou retirées d'un todo
         redraw();
       }
     } finally { flushing = false; wqTdl(); }
   }
   function send() { if (flushing || !Q.length) return; flushing = true; enqueue(flush, null, 'tdl'); }
-  function commit(...ops) { const t = Date.now(); ops.forEach(o => { if (!o.at) o.at = t; }); Q.push(...ops); wqTdl(); redraw(); send(); }
+  function commit(...ops) { const t = Date.now(); ops.forEach(o => { if (!o.at) o.at = t; }); Q.push(...ops); qGarde(); wqTdl(); redraw(); send(); }
   // Appelé avant tout autre enregistrement des préférences : on repart de la Todo List du serveur
   window.tdlGuard = async prefs => {
     if (!prefs) return;

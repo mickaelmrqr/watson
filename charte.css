@@ -372,3 +372,14 @@ html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on .mi>svg{animation:wxsel 
 }
 @keyframes wxsel{from{transform:scale(.55) rotate(-12deg)}}
 @media(prefers-reduced-motion:reduce){#seg .mod.on .mi>svg{animation:none!important}}
+
+/* v4.436 : A propos, le createur sous la version (une colonne de moins) */
+@layer charte {
+  #mAbout .sheet{width:min(840px,96vw)!important;max-width:min(840px,96vw)!important}
+  .wab{grid-template-columns:minmax(230px,1fr) minmax(0,2.1fr)!important}
+  .wabg .wabr{margin-top:18px!important;padding:16px 0 0!important;border-top:1px solid var(--line);align-items:center;text-align:center;gap:10px!important}
+  .wabg .wabr .wabl{text-align:left}
+  .wabg .wabr .wabl a{font-size:13px!important;white-space:nowrap}
+  .wabg{border-right:0!important;padding-right:14px!important}
+  @media(max-width:860px){.wab{grid-template-columns:minmax(0,1fr)!important}}
+}

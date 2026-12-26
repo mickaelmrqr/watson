@@ -509,7 +509,7 @@ function newDay(rep){
 }
 newDay('');
 var rules={};
-function saveRules(){ var snap=JSON.parse(JSON.stringify(rules)); enqueue(function(){ return api('dbf_cfg_save',{cle:'regles',valeur:snap}); }, null, 'dbf'); if(mode==='day') saveDay(true); }
+function saveRules(ajout,retrait){ var snap=JSON.parse(JSON.stringify(rules)); var p={cle:'regles',valeur:snap,ajout:ajout||{},retrait:retrait||[]}; enqueue(function(){ return api('dbf_cfg_save',p); }, null, 'dbf'); if(mode==='day') saveDay(true); }
 /* statut effectif : décision explicite > règle « toujours excuser » */
 function dec(a){
   var d=mode==='day'?(a.d&&!a.d.auto?a.d:{comment:a.d&&a.d.comment}):(store[keyOf(a)]||{});
@@ -2236,8 +2236,8 @@ function decide(a,status,action){
   var part=excuse&&!showExc[a.type];
   cur=null; $('#overlay').classList.remove('on');
   if(part) FX.out('mod',sel(a.id));
-  if(action==='rule'){ nmsOf(a).forEach(function(n){rules[a.type+'|'+CD.clean(n)]={type:a.type,name:n};}); commit(a,null); saveRules(); }
-  else if(action==='unrule'){ ruleKeys(a).forEach(function(k){delete rules[k];}); commit(a,null); saveRules(); }
+  if(action==='rule'){ var plus={}; nmsOf(a).forEach(function(n){var k=a.type+'|'+CD.clean(n); rules[k]=plus[k]={type:a.type,name:n};}); commit(a,null); saveRules(plus); }
+  else if(action==='unrule'){ var moins=ruleKeys(a); moins.forEach(function(k){delete rules[k];}); commit(a,null); saveRules(null,moins); }
   else commit(a,status);
   render();
   if(!part) fx('mod',a.id);
@@ -2322,14 +2322,36 @@ function saveDay(all){
 function flushDay(){
   var l=Object.keys(dirty); dirty={}; if(!l.length||mode!=='day') return;
   var date=dayDate, ids=Object.keys(dirtyIds);
-  var rows=l.filter(function(r){return daySt[r];}).map(function(r){
-    var d=daySt[r];
-    d.a=result.anomalies.filter(function(a){return a.r0===r;}).map(function(a){var o=JSON.parse(JSON.stringify(a)); delete o.id; delete o.r0; var x=dec(a); o.d={}; if(x.status)o.d.status=x.status; if(x.auto)o.d.auto=true; if(x.comment)o.d.comment=x.comment; return o;});
-    return toRow(r,d);
+  var snaps=l.filter(function(r){return daySt[r];}).map(function(r){
+    var d=daySt[r], ref=result.anomalies.filter(function(a){return a.r0===r;});
+    d.a=ref.map(function(a){var o=JSON.parse(JSON.stringify(a)); delete o.id; delete o.r0; var x=dec(a); o.d={}; if(x.status)o.d.status=x.status; if(x.auto)o.d.auto=true; if(x.comment)o.d.comment=x.comment; return o;});
+    return {r:r, d:Object.assign({},d,{a:d.a}), ref:ref};
   });
   var fin=function(){ ids.forEach(function(id){ delete dirtyIds[id]; var c=document.querySelector(sel(id)); if(c) c.classList.remove('sync'); }); };
-  if(rows.length) enqueue(function(){ return api('dbf_save',{date:date,rows:rows}).then(function(x){IDX=x.rows; fin();}); }, fin, 'dbf');
+  // v4.436 : les décisions que je n'ai pas touchées sont reprises du serveur (un collègue travaille peut-être sur la même journée)
+  var recu=false;
+  var envoi=function(){ var rows=snaps.map(function(s){return toRow(s.r,s.d);}); return api('dbf_save',{date:date,rows:rows}).then(function(x){IDX=x.rows; fin(); if(recu) montre(date);}); };
+  if(snaps.length) enqueue(function(){ return api('dbf_day',{date:date}).then(function(lu){ recu=reprend(snaps,lu,ids,date); },function(){}).then(envoi); }, fin, 'dbf');
 }
+function manuel(x){ return !!(x&&((x.status&&!x.auto)||x.comment)); }
+function reprend(snaps,lu,ids,date){
+  var srv={}, change=false; (lu||[]).forEach(function(r){ srv[r.route]=parseData(r); });
+  snaps.forEach(function(s){
+    var o=srv[s.r]; if(!o) return; var par={};
+    o.a.forEach(function(a){ (par[keyOf(a)]=par[keyOf(a)]||[]).push(a); });
+    s.d.a.forEach(function(a,i){
+      var x=par[keyOf(a)]&&par[keyOf(a)].shift(), loc=s.ref[i];
+      if(!x||ids.indexOf(loc.id)>=0) return;
+      var eux=x.d||{}; if(!manuel(eux)&&!manuel(a.d)) return;
+      if(JSON.stringify(eux)===JSON.stringify(a.d)) return;
+      a.d=JSON.parse(JSON.stringify(eux));
+      if(mode==='day'&&dayDate===date){ loc.d=JSON.parse(JSON.stringify(eux)); change=true; }
+    });
+  });
+  return change;
+}
+/* montre les décisions reçues, sans déranger une fenêtre ouverte */
+function montre(date){ if(mode==='day'&&dayDate===date&&!document.querySelector('.modal.on, #overlay.on')) render(); }
 async function delDay(){
   var d=dayDate; if(!d||!await ask('Supprimer la journée ?','Les chiffres et anomalies du '+fdate(d)+' seront définitivement effacés.','Supprimer')) return;
   var avant=IDX; dirty={}; dirtyIds={};
@@ -2839,7 +2861,7 @@ function build(){
     var m=t.closest('.modal'), id=t.id;
     if(t.hasAttribute('data-x')||id==='s-no'){ if(m.id==='overlay') closeModal(true); else m.classList.remove('on'); return; }
     if(id==='s-go'){doSave();return;}
-    var u=t.getAttribute('data-unrule'); if(u){ FX.out('del',t.closest('.rrow')); delete rules[u]; saveRules(); openRules(); render(); return; }
+    var u=t.getAttribute('data-unrule'); if(u){ FX.out('del',t.closest('.rrow')); delete rules[u]; saveRules(null,[u]); openRules(); render(); return; }
     if(!cur) return;
     var a=cur; lastA=a;
     if(id==='m-exc') decide(a,'excused');
