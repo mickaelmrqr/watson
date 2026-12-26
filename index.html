@@ -4294,7 +4294,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.428</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.429</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4404,6 +4404,8 @@ const FSCURL = 'http://fsc.avi-dc.dhl.com/app?translateUrl=true&reference=';
 const isFsc = v => /^\d{8}\.\d{6}$/.test(String(v == null ? '' : v).trim());
 const wbUrl = v => isFsc(v) ? FSCURL + encodeURIComponent(String(v).trim()) : SHERLOC + encodeURIComponent(v);
 const wbApp = v => isFsc(v) ? 'FSC' : 'Sherloc';
+// v4.429 : la référence d'une fiche FSC s'ouvre toujours dans FSC, même si elle n'a pas le format habituel ; copie juste à côté
+const fscLnk = v => v ? '<a class="ref" href="' + FSCURL + encodeURIComponent(String(v).trim()) + '" target="_blank" rel="noopener" title="Ouvrir dans FSC">' + esc(v) + '</a>' : '';
 const isoD = v => { if (!v) return ''; const t = String(v); if (/^\d{4}-\d\d-\d\d$/.test(t.slice(0, 10)) && t.length <= 10) return t; const d = new Date(v); return isNaN(d) ? t.slice(0, 10) : d.toLocaleDateString('sv-SE', {timeZone:'Europe/Paris'}); };
 const canHist = m => !!ME && (ME.rights[m] === 'admin' || ME.rights['HIST_' + m] === 'lecture');
 const fdateD = v => isoD(v).split('-').reverse().join('/');
@@ -6639,7 +6641,7 @@ function cardFsc(r){
   const rk = showArch ? 2 : tdRank('FSC', r), alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
   const acts = w && !showArch ? `<div class="act">${avTop(r)}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : `<div class="act" style="padding:0">${avTop(r)}</div>`;
   const cl = stLabel(r.etape, 'FSC');
-  return `<div class="card st-${kind} hascat fscc${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}"${w && !showArch && !tmp ? ' draggable="true"' : ''}>${rcatH(r, cl, esc(cl))}${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(ref || 'Sans référence')}">${esc(ref || 'Sans référence')}</div>${ref ? `<button class="cp sm" data-copy="${esc(ref)}" title="Copier la référence" aria-label="Copier la référence">${IC.copy}</button>` : ''}</div><div class="rstp">${esc(cl)}</div>
+  return `<div class="card st-${kind} hascat fscc${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}"${w && !showArch && !tmp ? ' draggable="true"' : ''}>${rcatH(r, cl, esc(cl))}${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1">${ref ? `<div class="refs solo"><span class="rc">${fscLnk(ref)}<button class="cp sm" data-copy="${esc(ref)}" title="Copier la référence" aria-label="Copier la référence">${IC.copy}</button></span></div>` : '<div class="name">Sans référence</div>'}</div><div class="rstp">${esc(cl)}</div>
     <div class="r2"><div class="refs">${r.bordereau ? lnkc(r.bordereau, 'Envoi') : ''}</div></div>${desc ? `<div class="m csub"><span class="crq">${esc(desc)}</span></div>` : ''}<div class="m">Créé le ${fdateD(r.cree_le)}</div><div class="rowb">${waitB(r)}${showArch ? '' : fscSuite(r)}</div>${acts}</div>`;
 }
 function card(r){
@@ -7204,7 +7206,7 @@ const catOn = (cat, k) => isImpCat(cat) ? k === 'titre' : k === 'titre' ? false 
 function viewCell(x, r){
   const v = r[x.k];
   if (x.t === 'addr') return v ? '<span class="adrow"><span class="adrv">' + esc(v) + '</span>' + mapBtn(v, r.geo, '', (MODS[cur] && MODS[cur].name) ? MODS[cur].name(r) : '') + '</span>' : '';
-  if (x.k === 'reference') return v ? esc(v) + `<button class="cp" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button>` : '';
+  if (x.k === 'reference') return v ? fscLnk(v) + `<button class="cp" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button>` : '';
   if (x.k === 'waybill' || x.k === 'bordereau' || WB2[x.k] || x.k === 'pid') return v ? link(v) + `<button class="cp" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button>` : '';
   if (x.t === 'bool') return v === true ? 'Oui' : 'Non';
   if (x.t === 'date') return fdateD(v);
