@@ -485,7 +485,8 @@ const CSS = "/* Debrief > Analyse : même habillage que le reste de Watson (vari
 var LS='watson.dbf.decisions'+(window.ME&&ME.agence&&ME.agence!=='ag0001'?'.'+ME.agence:'');
 var TG={ko:'u',ok:'ok',wn:'wn',nt:'',cp:'go'}, lastA=null, host=null, root=null, lhost=null, layer=null, mode='import', dayDate='', daySt={}, stash=null;
 var PRX={}, PRXF=null, PRPH={};
-var LIV=null, IDX=null, SET={}, idxBusy=false, tab='anom', headEl=null, saveT=null;
+var LIV=null, IDX=null, SET={}, idxBusy=false, tab='anom', headEl=null, saveT=null, TOUT=false, ANCIEN=0;   /* v4.438 : 3 mois à l'ouverture */
+function idxReq(){ return TOUT?{tout:true}:{}; }
 var $=function(s){ if(s.charAt(0)==='#'){ var p=s.split(' '), e=document.getElementById(p[0].slice(1))||root.querySelector(p[0])||(layer&&layer.querySelector(p[0])); return p.length>1&&e?e.querySelector(p.slice(1).join(' ')):e; } return root.querySelector(s)||(layer&&layer.querySelector(s)); };
 var libs={};
 function script(src){return libs[src]||(libs[src]=new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){delete libs[src];ko(new Error('bibliothèque non chargée (connexion bloquée ?)'));};document.head.appendChild(s);}));}
@@ -509,7 +510,7 @@ function newDay(rep){
 }
 newDay('');
 var rules={};
-function saveRules(ajout,retrait){ var snap=JSON.parse(JSON.stringify(rules)); var p={cle:'regles',valeur:snap,ajout:ajout||{},retrait:retrait||[]}; enqueue(function(){ return api('dbf_cfg_save',p); }, function(e){ if(typeof netErr==='function'&&netErr(e)) return; api('dbf_index').then(function(x){ if(x&&!x._same){ useIdx(x); render(); } },function(){}); }, 'dbf'); if(mode==='day') saveDay(true); }
+function saveRules(ajout,retrait){ var snap=JSON.parse(JSON.stringify(rules)); var p={cle:'regles',valeur:snap,ajout:ajout||{},retrait:retrait||[]}; enqueue(function(){ return api('dbf_cfg_save',p); }, function(e){ if(typeof netErr==='function'&&netErr(e)) return; api('dbf_index',idxReq()).then(function(x){ if(x&&!x._same){ useIdx(x); render(); } },function(){}); }, 'dbf'); if(mode==='day') saveDay(true); }
 /* statut effectif : décision explicite > règle « toujours excuser » */
 function dec(a){
   var d=mode==='day'?(a.d&&!a.d.auto?a.d:{comment:a.d&&a.d.comment}):(store[keyOf(a)]||{});
@@ -1113,7 +1114,7 @@ function pdHTML(rows){
 }
 function svLoad(){
   svErr=''; svDraw(); pdLoad(); ppLoad();
-  api('dbf_index').then(function(x){ if(x&&x._same&&IDX!==null) return; useIdx(x); svDraw(); ppPgDraw(); },function(e){ if(IDX===null){ svErr=e.message||'Chargement impossible'; svDraw(); } });
+  api('dbf_index',idxReq()).then(function(x){ if(x&&x._same&&IDX!==null) return; useIdx(x); svDraw(); ppPgDraw(); },function(e){ if(IDX===null){ svErr=e.message||'Chargement impossible'; svDraw(); } });
 }
 function suivi(box){
   css(); closeAll(); ppFerme(); plBox=null; ppHead(box,'perf'); ppPeek();
@@ -1325,7 +1326,7 @@ function pul(box){
   plBox.innerHTML='<div class="pp-b"><div id="plR"></div><input type="search" id="plQ" placeholder="Chercher un client, une route, un partenaire" aria-label="Chercher dans les PU loupés" autocomplete="off"></div><div id="plT"></div>';
   plBox.addEventListener('click',ppClic); plBox.querySelector('#plQ').addEventListener('input',function(e){ PP.q=e.target.value; plDraw(); });
   ppHead(box,'pul'); ppPeek(); plDraw(); ppLoad();
-  if(IDX===null){ var pk=null; try{ pk=window.lcPeek&&window.lcPeek('dbf_index',{}); }catch(e){} if(pk&&pk.rows) useIdx(pk); else api('dbf_index').then(useIdx,function(){}); }
+  if(IDX===null){ var pk=null; try{ pk=window.lcPeek&&window.lcPeek('dbf_index',{}); }catch(e){} if(pk&&pk.rows) useIdx(pk); else api('dbf_index',idxReq()).then(useIdx,function(){}); }
 }
 /* ---------- Analyse : saisie des % du jour (enregistrée dès qu'on quitte la case) ---------- */
 function ppInDef(){ if(mode==='day'&&dayDate) return dayDate; if(result) return repIso(); var s=savedDates(); return s.length?s[s.length-1]:todayIso(); }
@@ -2287,7 +2288,7 @@ async function doSave(){
   try{
     var old={}; (await api('dbf_day',{date:date})).forEach(function(r){old[r.route]=parseData(r);});
     var rows=Object.keys(by).map(function(r){return toRow(r,old[r]?merge(old[r],by[r]):by[r]);});
-    IDX=(await api('dbf_save',{date:date,rows:rows})).rows;
+    IDX=(await api('dbf_save',{date:date,rows:rows,tout:TOUT})).rows;
     await openDay(date);
     patiente(false); render(); toast('Journée du '+fdate(date)+' enregistrée'); FX.on('add',CUBES);
   }catch(e){ patiente(false); render(); syncErr(e); }
@@ -2340,7 +2341,7 @@ function flushDay(){
   var fin=function(){ ids.forEach(function(id){ delete dirtyIds[id]; var c=document.querySelector(sel(id)); if(c) c.classList.remove('sync'); }); };
   // v4.436 : les décisions que je n'ai pas touchées sont reprises du serveur (un collègue travaille peut-être sur la même journée)
   var recu=false;
-  var envoi=function(){ var rows=snaps.map(function(s){return toRow(s.r,s.d);}); return api('dbf_save',{date:date,rows:rows}).then(function(x){IDX=x.rows; fin(); if(recu) montre(date);}); };
+  var envoi=function(){ var rows=snaps.map(function(s){return toRow(s.r,s.d);}); return api('dbf_save',{date:date,rows:rows,tout:TOUT}).then(function(x){IDX=x.rows; fin(); if(recu) montre(date);}); };
   if(snaps.length) enqueue(function(){ return api('dbf_day',{date:date}).then(function(lu){ recu=reprend(snaps,lu,ids,date); },function(){}).then(envoi); }, function(e){ fin(); if(typeof netErr==='function'&&netErr(e)) return; revenir(date); }, 'dbf');
 }
 /* v4.436 : décision refusée : l'écran revient à ce que le serveur a vraiment gardé */
@@ -2368,7 +2369,7 @@ async function delDay(){
   var d=dayDate; if(!d||!await ask('Supprimer la journée ?','Les chiffres et anomalies du '+fdate(d)+' seront définitivement effacés.','Supprimer')) return;
   var avant=IDX; dirty={}; dirtyIds={};
   FX.out('del',CUBES); leaveDay(); IDX=IDX.filter(function(r){return r.date!==d;}); render();
-  enqueue(function(){ return api('dbf_del',{date:d}).then(function(x){IDX=x.rows; render(); toast('Journée supprimée');}); }, function(){ IDX=avant; render(); }, 'dbf');
+  enqueue(function(){ return api('dbf_del',{date:d,tout:TOUT}).then(function(x){IDX=x.rows; render(); toast('Journée supprimée');}); }, function(){ IDX=avant; render(); }, 'dbf');
 }
 async function resetImport(){
   if(!await ask('Remettre à zéro ?','Les fichiers chargés et les décisions non enregistrées seront effacés de cet écran.','Remettre à zéro')) return;
@@ -2698,7 +2699,7 @@ function calDraw(){
     var cls=(has?'has ':'')+(mode==='day'&&iso===dayDate?'on ':'')+(iso===today?'td ':'')+((off+k-1)%7>4?'we':'');
     cells.push('<button type="button" class="'+cls.trim()+'"'+(has?' data-cal="'+iso+'" aria-label="'+esc(jour(iso))+', journée enregistrée"':' disabled')+'>'+k+'</button>');
   }
-  var avant=dates.some(function(d){return d.slice(0,7)<mois;}), apres=dates.some(function(d){return d.slice(0,7)>mois;})||mois<today.slice(0,7);
+  var avant=ANCIEN>0||dates.some(function(d){return d.slice(0,7)<mois;}), apres=dates.some(function(d){return d.slice(0,7)>mois;})||mois<today.slice(0,7);
   var nb=dates.filter(function(d){return d.slice(0,7)===mois;}).length;
   $('#c-body').innerHTML='<div class="cal-head"><button type="button" class="s" data-cm="-1" aria-label="Mois précédent"'+(avant?'':' disabled')+'>‹</button><b>'+esc(new Date(calY,calM,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))+'</b><button type="button" class="s" data-cm="1" aria-label="Mois suivant"'+(apres?'':' disabled')+'>›</button></div>'+
     '<div class="dpg">'+['L','M','M','J','V','S','D'].map(function(j){return '<b>'+j+'</b>';}).join('')+cells.join('')+'</div>'+
@@ -2865,7 +2866,7 @@ function build(){
     if(t.id==='g-pick'){ $('#g-file').click(); return; }
     var jj=t.getAttribute('data-cal'); if(jj){ calPick(jj); return; }
     if(t.id==='c-new'){ calPick(''); return; }
-    var cm=t.getAttribute('data-cm'); if(cm){ calM+=+cm; if(calM<0){calM=11; calY--;} if(calM>11){calM=0; calY++;} calDraw(); return; }
+    var cm=t.getAttribute('data-cm'); if(cm){ var av=+cm<0&&ANCIEN>0&&!savedDates().some(function(z){return z.slice(0,7)<calY+'-'+String(calM+1).padStart(2,'0');}); calM+=+cm; if(calM<0){calM=11; calY--;} if(calM>11){calM=0; calY++;} calDraw(); if(av){ TOUT=true; toast('Chargement des journées plus anciennes…'); api('dbf_index',idxReq()).then(function(x){ useIdx(x); calDraw(); },function(e){ TOUT=false; toast(e.message||'Chargement impossible'); }); } return; }
     var gr=t.getAttribute('data-gr'); if(gr){ geoVu[gr]=!geoVu[gr]; geoRender(); return; }
     if(prxClick(t)) return;
     if(t.id==='sst-ok'){ sstLast(); return; }
@@ -2886,10 +2887,10 @@ function build(){
   });
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||e.cancelBubble||!layer.querySelector('.modal.on')||document.querySelector('#mAsk.on,#mDp.on')) return; e.stopPropagation(); if($('#overlay').classList.contains('on')){ closeModal(true); if($('#overlayGeo').classList.contains('on')) return; } closeAll(); },true);
 }
-function useIdx(x){ IDX=x.rows||[]; SET=(x.cfg&&x.cfg.seuils)||{}; twSync(); rules=(x.cfg&&x.cfg.regles)||{}; PRX=(x.cfg&&x.cfg.prexc)||{}; if(x.cfg&&x.cfg.livreurs) setLiv(x.cfg.livreurs); }
+function useIdx(x){ IDX=x.rows||[]; ANCIEN=x.ancien||0; SET=(x.cfg&&x.cfg.seuils)||{}; twSync(); rules=(x.cfg&&x.cfg.regles)||{}; PRX=(x.cfg&&x.cfg.prexc)||{}; if(x.cfg&&x.cfg.livreurs) setLiv(x.cfg.livreurs); }
 function loadIndex(){
   if(idxBusy) return; idxBusy=true; render();   /* v4.326 : écran squelette à la place du voile d'attente */
-  api('dbf_index').then(function(x){ useIdx(x); idxBusy=false; render(); },function(e){ idxBusy=false; render(); toast(e.message||'Chargement impossible'); });
+  api('dbf_index',idxReq()).then(function(x){ useIdx(x); idxBusy=false; render(); },function(e){ idxBusy=false; render(); toast(e.message||'Chargement impossible'); });
 }
 function mount(box){
   if(!host) build();
@@ -2897,7 +2898,7 @@ function mount(box){
   closeAll(); ppFerme(); svBox=plBox=null; tab=ppSetGo?'set':'anom'; ppSetGo=false; menuOn=false; headBox(box); ppPeek(); ppLoad();
   /* v4.299 : à la première ouverture, on affiche tout de suite la copie locale du poste, puis la version du serveur si elle a changé */
   if(IDX===null){ var pk=null; try{ pk=window.lcPeek&&window.lcPeek('dbf_index',{}); }catch(e){} if(pk&&pk.rows) useIdx(pk); }
-  if(IDX===null) loadIndex(); else { render(); api('dbf_index').then(function(x){ if(x&&x._same) return; useIdx(x); if(!layer||!layer.querySelector('.modal.on')) render(); }).catch(function(){}); }
+  if(IDX===null) loadIndex(); else { render(); api('dbf_index',idxReq()).then(function(x){ if(x&&x._same) return; useIdx(x); if(!layer||!layer.querySelector('.modal.on')) render(); }).catch(function(){}); }
 }
 function leave(){ ppFerme(); ppPgFerme(); if(layer){ if(mode==='day') flushDay(); closeAll(); } }
 return {mount:mount, suivi:suivi, pul:pul, leave:leave, _:{addFiles:function(l){addFiles(l);}, entries:function(list){list.forEach(function(x){x.id=++uid;files.push(x);}); tab='anom'; run();}, collect:collect, stats:stats, merge:merge}};

@@ -139,8 +139,9 @@
     if (m === 'FSC' && code === 'ENVOYE' && !(bd = await fscBordereau('', n))) return;   // un seul bordereau pour toute la sélection
     quit();
     focusMod(m);
-    let done = 0;
-    ids.forEach(id => { const r = (cache[m] || []).find(x => String(x.id) === id); if (!r) return; focusMod(m); doStep(r, code, true, bd || undefined); done++; });   // l'un après l'autre
+    let done = 0; const coll = [];
+    ids.forEach(id => { const r = (cache[m] || []).find(x => String(x.id) === id); if (!r) return; focusMod(m); doStep(r, code, true, bd || undefined, coll); done++; });
+    if (coll.length) envoiLot(m, coll);   // v4.438 : un seul envoi pour la sélection
     if (phone()) { mobRender(); mobOk(done + ' dossier' + pl(done) + ' modifié' + pl(done)); chain.then(() => mobRender()); }
     else toast(done + ' dossier' + pl(done) + ' → ' + lab);
   }
@@ -158,14 +159,11 @@
     };
     if (phone()) { L.forEach(r => { const el = document.querySelector('#mob .mc[data-id="' + CSS.escape(String(r.id)) + '"]'); if (el) el.classList.add('mout'); }); setTimeout(out, 280); }
     else { L.forEach(r => FX.out(fx, FX.card(r.id))); out(); }
-    L.forEach(r => {
-      hintRec = null;
-      enqueue(() => api(action, {module: m, id: r.id}), () => {
-        if (!(cache[cle] || []).some(x => x.id === r.id)) cache[cle] = [r].concat(cache[cle] || []);
-        if (key() === cle) rows = cache[cle];
-        redraw();
-      });
-    });
+    envoiLot(m, L.map(r => ({op: {a: action, id: r.id}, rate: () => {
+      if (!(cache[cle] || []).some(x => x.id === r.id)) cache[cle] = [r].concat(cache[cle] || []);
+      if (key() === cle) rows = cache[cle];
+      redraw();
+    }})));
     if (action !== 'delete_request') { delete cache[action === 'archive' ? m + '_a' : m]; }   // l'autre liste sera relue
   }
   async function doArch() {

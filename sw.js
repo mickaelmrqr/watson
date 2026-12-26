@@ -1,6 +1,6 @@
 // Service worker minimal : rend l'appli installable et met en cache l'interface (pas les données)
-const C = 'watson-v265';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'charte.css?v=8', 'config.js', 'todolist.js?v=18', 'grid.js?v=13', 'export.js?v=2', 'confort.js?v=1', 'skeleton.js?v=2', 'galerie.js?v=3', 'multi.js?v=3', 'icon-192.png']))); self.skipWaiting(); });
+const C = 'watson-v266';
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'charte.css?v=9', 'config.js', 'todolist.js?v=18', 'grid.js?v=13', 'export.js?v=2', 'confort.js?v=1', 'skeleton.js?v=2', 'galerie.js?v=3', 'multi.js?v=4', 'icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== 'watson-push').map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
@@ -51,6 +51,6 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(l => {
     const w = l.find(x => x.url.startsWith(self.registration.scope));
     if (w) { w.postMessage(d.envoi ? {envoi: true} : {alerte: true, module: d.module || '', ref: d.ref || ''}); return w.focus(); }
-    return self.clients.openWindow(d.envoi ? './?envoi=1' : './');
+    return self.clients.openWindow(d.envoi ? './?envoi=1' : d.module ? './#n=' + encodeURIComponent(JSON.stringify([d.module, d.ref || ''])) : './');   // v4.438 (n 19)
   }));
 });
