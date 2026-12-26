@@ -4279,6 +4279,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
+<link rel="stylesheet" href="charte.css?v=1">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4294,10 +4295,10 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.429</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.430</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
-<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
+<div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
   <h2>Connexion</h2><p>Connecte-toi avec ton compte Google.</p><div id="gbtn" style="display:inline-block;margin-top:8px"></div><p id="lerr"></p>
   <div class="lgq" id="lgQ"><div class="lgqc" id="lgQc"></div><div class="lgqt"><b>Watson sur ton mobile</b><small>Scanne ce code avec l’appareil photo du téléphone pour ouvrir l’appli.</small></div></div></div>
 <div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
@@ -4404,7 +4405,7 @@ const FSCURL = 'http://fsc.avi-dc.dhl.com/app?translateUrl=true&reference=';
 const isFsc = v => /^\d{8}\.\d{6}$/.test(String(v == null ? '' : v).trim());
 const wbUrl = v => isFsc(v) ? FSCURL + encodeURIComponent(String(v).trim()) : SHERLOC + encodeURIComponent(v);
 const wbApp = v => isFsc(v) ? 'FSC' : 'Sherloc';
-// v4.429 : la référence d'une fiche FSC s'ouvre toujours dans FSC, même si elle n'a pas le format habituel ; copie juste à côté
+// v4.430 : la référence d'une fiche FSC s'ouvre toujours dans FSC, même si elle n'a pas le format habituel ; copie juste à côté
 const fscLnk = v => v ? '<a class="ref" href="' + FSCURL + encodeURIComponent(String(v).trim()) + '" target="_blank" rel="noopener" title="Ouvrir dans FSC">' + esc(v) + '</a>' : '';
 const isoD = v => { if (!v) return ''; const t = String(v); if (/^\d{4}-\d\d-\d\d$/.test(t.slice(0, 10)) && t.length <= 10) return t; const d = new Date(v); return isNaN(d) ? t.slice(0, 10) : d.toLocaleDateString('sv-SE', {timeZone:'Europe/Paris'}); };
 const canHist = m => !!ME && (ME.rights[m] === 'admin' || ME.rights['HIST_' + m] === 'lecture');
@@ -5260,7 +5261,7 @@ function navBadges(){
     if (ed) { form(); if (!open) $('#rmT').focus(); }
     const a = get();
     const rmY = [...host.querySelectorAll('.rmls')].map(x => x.scrollTop);
-    host.innerHTML = '<div class="rmtop"><button class="s nvb" id="rmNew">' + IC.plus + 'Nouvelle tâche</button></div><div class="rmg">' + ST.map(s => { const L = a.filter(x => x.st === s[0]); return '<section class="rmc" data-st="' + s[0] + '"><div class="rmh">' + s[1] + ' <small>' + L.length + '</small></div><div class="rmls">' + (L.map((x, i) => '<div class="rmi' + (s[0] !== 'done' ? ' mv' : '') + '" tabindex="0" role="button" draggable="true" data-id="' + esc(x.id) + '"><b>' + rmIc(x.ic) + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (s[0] !== 'done' ? '<i class="rmo"><button type="button" data-mv="-1" title="Monter" aria-label="Monter"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-mv="1" title="Descendre" aria-label="Descendre"' + (i < L.length - 1 ? '' : ' disabled') + '>▼</button></i>' : '') + '</div>').join('') || '<div class="rme">Rien ici</div>') + '</div></section>'; }).join('') + '</div>';
+    host.innerHTML = '<div class="rmtop"><button class="s nvb" id="rmNew">' + IC.plus + 'Nouvelle tâche</button></div><div class="rmg">' + ST.map(s => { const L = a.filter(x => x.st === s[0]); return '<section class="rmc" data-st="' + s[0] + '"><div class="rmh tete e-' + ({wait: 'z', todo: 'a', doing: 'c', done: 'r'}[s[0]] || 'c') + '">' + tete({wait: 'p', todo: 'l', doing: 'c', done: 'r'}[s[0]] || 'c', L.length, s[1]) + '</div><div class="rmls">' + (L.map((x, i) => '<div class="rmi' + (s[0] !== 'done' ? ' mv' : '') + '" tabindex="0" role="button" draggable="true" data-id="' + esc(x.id) + '"><b>' + rmIc(x.ic) + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (s[0] !== 'done' ? '<i class="rmo"><button type="button" data-mv="-1" title="Monter" aria-label="Monter"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-mv="1" title="Descendre" aria-label="Descendre"' + (i < L.length - 1 ? '' : ' disabled') + '>▼</button></i>' : '') + '</div>').join('') || '<div class="rme">Rien ici</div>') + '</div></section>'; }).join('') + '</div>';
     host.querySelectorAll('.rmls').forEach((x, i) => { x.scrollTop = rmY[i] || 0; });
     $('#rmNew').onclick = () => { ed = {id: Date.now().toString(36), t: '', d: '', st: 'wait'}; ask = null; draw(); };
     host.querySelectorAll('.rmi').forEach(b => b.onclick = e => { const m = e.target.closest('[data-mv]'); if (m) return move(b.dataset.id, Number(m.dataset.mv)); if (e.target.closest('.rmo')) return; ed = Object.assign({}, a.find(x => x.id === b.dataset.id)); ask = null; draw(); });
@@ -5376,14 +5377,14 @@ function navBadges(){
  function etapesV(L){
   const t=tabV(),l=t==='all'?L:L.filter(i=>colK(i)===t);
   const F=sansBl()?FLOW.filter(k=>k!=='BLOQUE'):FLOW;
-  return `<div class="svb vxb${F.length===3?' v3':''}">${F.map(k=>{const x=l.filter(i=>i.etat===k),s=stl(k);return `<section class="svb-col vk e-${EK[k]}" data-col="${k}" aria-label="${s[1]}"><div class="svb-h">${sti(k)}<strong>${x.length}</strong><b>${s[1]}</b><span class="vk-b" aria-hidden="true">${F.map(y=>`<i class="e-${EK[y]}${y===k?' on':''}"></i>`).join('')}</span></div><div class="svb-l">${x.map(i=>card(i)).join('')||'<p class="svb-0">Aucun dossier</p>'}</div></section>`}).join('')}</div>`}
+  return `<div class="svb vxb${F.length===3?' v3':''}">${F.map(k=>{const x=l.filter(i=>i.etat===k),s=stl(k);return `<section class="svb-col vk e-${EK[k]}" data-col="${k}" aria-label="${s[1]}"><div class="svb-h tete e-${EK[k]}">${tete(sti(k),x.length,s[1])}</div><div class="svb-l">${x.map(i=>card(i)).join('')||'<p class="svb-0">Aucun dossier</p>'}</div></section>`}).join('')}</div>`}
  // case du style Verrière : icône de l'étape (trait en couleur), titre, bordereau, route et partenaire, responsable, bouton rond « étape suivante »
  function carteV(i,fen){
   const st=stl(i.etat),c=cnt(i),rl=repL(i),bs=i.bordereaux||[],tit=titre(i),dr=!S.arch&&!fen&&canMaj(i),d=qui(i),rts=i.routes||[],co=colDe(colK(i)),x=Math.max(0,cols().findIndex(y=>y.k===co.k));
   const bt=bouton(i).replace('class="svb-next"',`class="svb-next vn e-${i.reporte&&!done(i)?'d':EK[SUITE[i.etat]]||'z'}"`);
   const ch=rts.length||d.length?`<span class="vc-c" title="${e([rts.join(' · '),d.join(', ')].filter(Boolean).join(' : '))}">${rts.length?`<b>${e(rts[0])}${rts.length>1?' +'+(rts.length-1):''}</b>`:''}${d.length?`<span>${e(d[0])}${d.length>1?' +'+(d.length-1):''}</span>`:''}</span>`:'';
   const cpt=c?`<span class="svb-cn c-${c.c}" title="Réponse Spark : ${c.r>0?dur(c.r)+' restantes':'délai de 4 h dépassé'}${c.run?'':' (en pause)'}"><b>${c.t}</b>${c.run?'':IC.pz}</span>`:'';
-  return `<article class="svb-c vc e-${EK[i.etat]}${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" data-own="${e(co.nom)}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="vc-i" title="${e(st[1])}">${sti(i.etat)}</span>${svAv(i,20)}<div class="vc-g"><b class="svb-t" title="${e(tit)}">${e(tit)}</b>${bs.length||i.nc||i.nf?`<div class="vc-l">${bs.slice(0,1).map(bdc).join('')}${bs.length>1?`<span class="svb-x" title="${e(bs.join(' · '))}">+${bs.length-1}</span>`:''}${i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:''}${i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:''}</div>`:''}${ch||rl||cpt?`<div class="vc-l">${ch}${rl&&!cpt?`<span class="svb-rp" title="Réponse attendue : ${e(rl)}">${e(rl)}</span>`:''}${cpt}</div>`:''}</div><div class="vc-d"><i class="vq q${x%4}" title="Suivi par ${e(co.nom)}">${e(co.nom[0])}</i>${bt}</div></article>`}
+  return `<article class="svb-c vc e-${EK[i.etat]}${c&&c.c==='r'?' late':''}" data-id="${e(i.id)}" data-st="${i.etat}" data-own="${e(co.nom)}" style="--sc:${st[2]}" draggable="${dr}" tabindex="0" aria-label="${e(st[1]+' : '+tit)}"${i.reporte?` title="Remis à demain${i.reporte_motif?' : '+e(i.reporte_motif):''}"`:''}><span class="vc-i" title="${e(st[1])}">${sti(i.etat)}</span>${svAv(i,20)}<div class="vc-g"><b class="svb-t" title="${e(tit)}">${e(tit)}</b>${bs.length||i.nc||i.nf?`<div class="vc-l">${bs.slice(0,1).map(bdc).join('')}${bs.length>1?`<span class="svb-x" title="${e(bs.join(' · '))}">+${bs.length-1}</span>`:''}${i.nc?`<span class="svb-ic" title="Commentaires : ${i.nc}">${I_CM}${i.nc}</span>`:''}${i.nf?`<span class="svb-ic" title="Pièces jointes : ${i.nf}">${I_PJ}${i.nf}</span>`:''}</div>`:''}${ch||rl||cpt?`<div class="vc-l">${ch}${rl&&!cpt?`<span class="svb-rp" title="Réponse attendue : ${e(rl)}">${e(rl)}</span>`:''}${cpt}</div>`:''}${bt?`<div class="vc-f">${bt}</div>`:''}</div><div class="vc-d"><i class="vq q${x%4}" title="Suivi par ${e(co.nom)}">${e(co.nom[0])}</i></div></article>`}
  // bouton en bas à droite : étape suivante, puis « Archiver » une fois la réponse reçue
  function bouton(i){
   if(i.archive||String(i.id).startsWith('tmp_'))return '';
@@ -5413,8 +5414,8 @@ function navBadges(){
   if(!ab)return;
   const nrp=S.items.filter(isRp).length;   // v4.327 : « Remis à demain » devient un bouton (la zone de la colonne 1 disparaît)
   const leg=!S.arch&&isP()?'<span class="svb-leg">'+FLOW.map((k,n)=>{const t=stl(k);return (n===1||n===2?'<u aria-hidden="true">→</u>':n===3?'<u class="sep" aria-hidden="true"></u>':'')+`<i style="--c:${t[2]}">${sti(k)}${t[1]}</i>`}).join('')+'</span>':'';
-  ab.innerHTML=leg+(!S.arch&&isP()?`<button class="s" data-a="rep" id="svRepB" title="Suivis remis à demain (on peut y déposer une case)">${IC.clock}Remis à demain${nrp?`<span class="svrn">${nrp}</span>`:''}</button>`:'')+(adm()?`<button class="s" data-a="arch">${S.arch?IC.unarchive+'Voir les actifs':IC.archive+(vx()?'Archives':'Voir les archives')}</button>`:'')+(canW()&&!S.arch?`<button class="s nvb" data-a="new">${IC.plus}Nouveau</button>`:'');
-  ab.onclick=ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k==='new')openForm();else if(k==='rep')openRep();else if(k==='arch'){S.arch=!S.arch;closeRep();if(vite(S.arch))draw();else{S.items=[];bar();S.host.innerHTML=skx('board',3,2)}reload()}};
+  ab.innerHTML=leg+(!S.arch&&isP()?`<button class="s" data-a="rep" id="svRepB" title="Suivis remis à demain (on peut y déposer une case)">${IC.clock}Remis à demain${nrp?`<span class="svrn">${nrp}</span>`:''}</button>`:'')+(adm()?bascule(S.arch).replace(/data-arch=/g,'data-a="arch" data-arch='):'')+(canW()&&!S.arch?`<button class="s nvb" data-a="new">${IC.plus}Nouveau</button>`:'');
+  ab.onclick=ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k==='new')openForm();else if(k==='rep')openRep();else if(k==='arch'){if((a.dataset.arch==='1')===S.arch)return;S.arch=!S.arch;closeRep();if(vite(S.arch))draw();else{S.items=[];bar();S.host.innerHTML=skx('board',3,2)}reload()}};
   ab.ondragover=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.add('ov')};
   ab.ondragleave=ev=>{const b=ev.target.closest('#svRepB');if(b&&!b.contains(ev.relatedTarget))b.classList.remove('ov')};
   ab.ondrop=ev=>{const b=ev.target.closest('#svRepB');if(!b)return;ev.preventDefault();b.classList.remove('ov');const id=ev.dataTransfer.getData('text/plain');if(id){if(isP())toast('Un partenaire ne peut pas remettre à demain');else report(id,false)}};
@@ -5441,7 +5442,7 @@ function navBadges(){
   const L=S.arch?S.items.slice().sort((a,b)=>String(b.archive_le).localeCompare(String(a.archive_le))):S.items.filter(i=>!isRp(i)).sort(tri);
   const keep=[...h.querySelectorAll('.svb-col')].map(x=>[x.dataset.col,x.querySelector('.svb-l').scrollTop]);
   somme();ongletsV();
-  h.innerHTML=enV()?etapesV(L):(S.arch?'<p class="m svnote">Archives</p>':'')+`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k&&!(sansBl()&&i.etat==='BLOQUE'));return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h"><b>${e(co.nom)}</b>${co.moi?'<i>(moi)</i>':''}<small>${l.length}</small></div><div class="svb-l">${pile(l)||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
+  h.innerHTML=enV()?etapesV(L):`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k&&!(sansBl()&&i.etat==='BLOQUE'));return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h tete e-c">${tete(IC.user||IC.users,l.length,co.nom+(co.moi?' (moi)':''))}</div><div class="svb-l">${pile(l)||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
   keep.forEach(([k,y])=>{const x=h.querySelector('.svb-col[data-col="'+k+'"] .svb-l');if(x)x.scrollTop=y});
   drawRep();
   if(!h._sv){h._sv=1;
@@ -5665,7 +5666,7 @@ function navBadges(){
   if(S.pending)return S.pending.then(()=>ok()?draw():load().then(draw)).catch(fail);
   return load().then(draw).catch(fail)};
  window.svHome=function(){$('#main').innerHTML='<div class="pg absb" data-m="SUIVI"><div class="abh"><h3>Suivi Spark</h3><div class="abr" id="svAbr"></div></div><div class="pgbody" id="svHost"></div></div>';window.svInit(q('#svHost'))};
- window.svApi={canW:canW,last:lastBy,names:pnames,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep,cols:cols,colK:colK,colNom:i=>colDe(colK(i)).nom,tri:tri,cnt:cnt,rep:repL,titre:titre,who:qui,canArch:canArch,archiver:id=>{const i=S.items.find(x=>x.id===id);return i?archiver(i):Promise.resolve()}};
+ window.svApi={avec:i=>{if(!S.items.some(x=>x.id===i.id))S.items=S.items.concat(i)},canW:canW,last:lastBy,names:pnames,open:openDetail,move:move,refD:refD,load:load,items:()=>S.items,loaded:()=>S.loaded,can:canStep,cols:cols,colK:colK,colNom:i=>colDe(colK(i)).nom,tri:tri,cnt:cnt,rep:repL,titre:titre,who:qui,canArch:canArch,archiver:id=>{const i=S.items.find(x=>x.id===id);return i?archiver(i):Promise.resolve()}};
  window.svGo=async function(id,arch){if(isP())renderHome();else openMod('SUIVI');const sl=ms=>new Promise(r=>setTimeout(r,ms));
   // v4.326 : fiche archivée (trouvée par la recherche) : on attend les actifs, puis on passe en « Archives »
   if(arch){for(let k=0;k<40&&!(S.host&&S.host.isConnected&&S.loaded&&!S.loadedArch);k++)await sl(200);S.arch=true;if(vite(true)&&S.items.some(x=>x.id===id)){draw();openDetail(id);load().then(same=>{if(!same)draw()}).catch(()=>{});return}try{await load();draw()}catch(x){toast(x.message);return}}
@@ -5849,6 +5850,15 @@ async function todoRefresh(quiet){
   const ms = tdBoard !== 'PPWK' && v === 'act' ? [...new Set(TD_MODS.filter(m => ME.rights[m]).concat(tdMods()))] : tdMods();
   await Promise.all(ms.map(m => tdFetch(m, v).then(ch => { if (quiet && ch === false) return; tdDraw(); drawTiles(); }).catch(() => {})));
 }
+// v4.430 : les mêmes éléments sur toutes les pages (règles et couleurs : charte.css)
+// bascule « Actifs / Archives » : bascule(true) dessine, basculeOn(élément, état, action) réagit seulement si l'on change de côté
+const bascule = (arch, id) => '<div class="bsc" role="group" aria-label="Dossiers affichés"' + (id ? ' id="' + id + '"' : '') + '>' + [['0', 'Actifs'], ['1', 'Archives']].map(([k, l]) => '<button type="button" data-arch="' + k + '" class="' + ((k === '1') === !!arch ? 'on' : '') + '" aria-pressed="' + ((k === '1') === !!arch) + '">' + l + '</button>').join('') + '</div>';
+const basculeOn = (el, arch, fn) => { if (el) el.onclick = e => { const b = e.target.closest('[data-arch]'); if (b && (b.dataset.arch === '1') !== !!arch) fn(b.dataset.arch === '1'); }; };
+// tête de colonne : icône, nombre, nom, puis les petits boutons ; ton = a (orange), c (bleu), r (vert), b (rouge), d (violet), z (gris)
+const TETE_IC = {c: ic('<circle cx="4.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19.5" cy="12" r="1.2"/>'), a: ic('<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4M12 17v.2"/>'), r: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), z: ic('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>'), l: ic('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>'), f: ic('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'), p: ic('<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>')};
+const tete = (icone, n, nom, idn) => '<span class="tci" aria-hidden="true">' + (TETE_IC[icone] || icone || '') + '</span><small' + (idn ? ' id="' + idn + '"' : '') + '>' + (n === undefined || n === null ? '' : n) + '</small><b>' + esc(nom) + '</b>';
+Object.assign(window, {bascule, basculeOn, tete});
+const tdTon = c => c.part === 'al' ? ['a', 'a'] : c.part === 'ok' ? ['r', 'r'] : c.part === 'arch' ? ['z', 'z'] : c.step ? [{A_FAIRE: 'a', EN_ATTENTE: 'z', METTRE_DS: 'd', CLAIMED: 'c'}[c.step] || 'c', c.step === 'EN_ATTENTE' ? 'p' : c.step === 'A_FAIRE' ? 'l' : stepIc(c.step)] : c.cat ? ['c', 'f'] : ['c', 'c'];
 // Affiche la page ; `want` = le type sur lequel on travaille (menu, notification, recherche…), 'VIEW' = la page en cours
 async function renderTodo(want){
   if (want !== 'VIEW') tdBoard = boardOf(want) || 'TODO';
@@ -5857,10 +5867,10 @@ async function renderTodo(want){
   const f = tdBoard;
   cur = f; rows = cache[key()] || [];
   const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && tdView !== 'arch';
-  const title = (tdBoard === 'PPWK' ? 'PPWK' : MODS[tdBoard].label) + (tdView === 'arch' ? ' · Archives' : '');
-  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="tdArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().filter(c => c.duo !== 'b').length}">${tdCols().map(c => {
+  const title = tdBoard === 'PPWK' ? 'PPWK' : MODS[tdBoard].label;
+  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr">${bascule(showArch, 'tdArch')}${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().filter(c => c.duo !== 'b').length}">${tdCols().map(c => {
     const nv = c.cat ? 'dossier « ' + c.label + ' »' : (MODS[c.m].nv || MODS[c.m].label);
-    return `${c.duo === 'a' ? '<div class="tdduo">' : ''}<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" data-wp="${c.part || ''}" data-step="${c.step || ''}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && !c.noNew && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>${c.duo === 'b' ? '</div>' : ''}`; }).join('')}</div></div>`;
+    return `${c.duo === 'a' ? '<div class="tdduo">' : ''}<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" data-wp="${c.part || ''}" data-step="${c.step || ''}" style="--c:${c.color}"><div class="tdch tete e-${tdTon(c)[0]}">${tete(tdTon(c)[1], '', c.label, 'tdn_' + c.id)}<span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && !c.noNew && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>${c.duo === 'b' ? '</div>' : ''}`; }).join('')}</div></div>`;
   const box = $('#main .tdp');
   box.querySelectorAll('.tdc').forEach(c => c.addEventListener('click', () => focusMod(c.dataset.m), true));
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
@@ -5869,7 +5879,7 @@ async function renderTodo(want){
   if (tdBoard === 'FSC' && tdView !== 'arch') fscDnD(box);
   box.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { focusMod(b.dataset.new); tdNewCat = b.dataset.cat; openDetail(null, true); tdNewCat = ''; });
   box.querySelectorAll('[data-advice]').forEach(b => b.onclick = () => { tdAdvice = !tdAdvice; box.querySelector('.tdadv').classList.toggle('hide', !tdAdvice); });
-  $('#tdArch').onclick = () => { showArch = !showArch; renderTodo('VIEW'); };
+  basculeOn($('#tdArch'), showArch, a => { showArch = a; renderTodo('VIEW'); });
   if ($('#bAdd')) $('#bAdd').onclick = () => newHere().catch(e => toast(e.message));
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === tdBoard && !b.dataset.new));
   tdDraw();
@@ -6239,23 +6249,23 @@ async function renderLsrPage(want){
   const onglets = secTabs() && surPc();
   const nomPage = onglets ? 'Security' : perso ? 'Mes demandes CCTV' : m === 'CCTV' ? 'CCTV' : 'SCMS';
   focusMod(m);
-  if (!cache[key()]) { $('#main').innerHTML = skx('page', nomPage + (showArch ? ' · Archives' : ''), m, 6); try { cache[key()] = await api('list', {module: m, archives: showArch}); } catch (e) { return toast(e.message); } }   // v4.366 : squelette animé au lieu de l'attente
+  if (!cache[key()]) { $('#main').innerHTML = skx('page', nomPage, m, 6); try { cache[key()] = await api('list', {module: m, archives: showArch}); } catch (e) { return toast(e.message); } }   // v4.366 : squelette animé au lieu de l'attente
   if (!lsrPage || seq !== secSeq) return;
   archWarm([m]);
   focusMod(m);
   const canNew = ['ecriture', 'admin'].includes(ME.rights[m]) && (m !== 'CCTV' || cctvDem()) && !showArch;
   const color = '#ee4650', nv = m === 'CCTV' ? 'Demander une CCTV' : 'Nouveau';
   const cols = showArch ? [['arch', 'Archives', color]] : perso ? [['o', 'En cours', color], ['ok', 'Terminées', TD_PARTS[2][2]]] : TD_PARTS.map(([p, l, c]) => [p, l, c || color]);
-  const title = nomPage + (showArch ? ' · Archives' : '');
+  const title = nomPage;
   const tabsH = onglets ? `<div class="pgtabs" role="tablist">${[['SECURITY', 'SCMS'], ['CCTV', 'CCTV']].map(([k, l]) => `<button type="button" class="pgtab${k === m ? ' on' : ''}" role="tab" aria-selected="${k === m}" data-sec="${k}">${IC[k]}<span>${l}</span><small data-secn="${k}"></small></button>`).join('')}</div>` : '';
-  $('#main').innerHTML = `<div class="pg absb" data-m="${m}" id="secPage"><div class="abh"><h3>${title}</h3><div class="abr">${perso ? '' : `<button class="s" id="secArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>`}${canNew ? `<button class="s nvb" id="secNew">${IC.plus}${nv}</button>` : ''}</div></div>${tabsH}<div class="tdp" style="--tdn:${cols.length}">${cols.map(([p, l, c]) => `<section class="tdc" data-m="${m}" data-part="${p}" data-wp="${p}" style="--c:${c}"><div class="tdch"><b>${l}</b><small></small><span style="flex:1"></span>${canNew && p === 'o' ? `<button class="ico sm" data-new="${m}" title="${nv}" aria-label="${nv}">${IC.plus}</button>` : ''}</div><div class="tdl" id="list_${m}_${p}"></div></section>`).join('')}</div></div>`;
+  $('#main').innerHTML = `<div class="pg absb" data-m="${m}" id="secPage"><div class="abh"><h3>${title}</h3><div class="abr">${perso ? '' : bascule(showArch, 'secArch')}${canNew ? `<button class="s nvb" id="secNew">${IC.plus}${nv}</button>` : ''}</div></div>${tabsH}<div class="tdp" style="--tdn:${cols.length}">${cols.map(([p, l, c]) => `<section class="tdc" data-m="${m}" data-part="${p}" data-wp="${p}" style="--c:${c}"><div class="tdch tete e-${p === 'al' ? 'a' : p === 'ok' ? 'r' : p === 'arch' ? 'z' : 'c'}">${tete(p === 'al' ? 'a' : p === 'ok' ? 'r' : p === 'arch' ? 'z' : 'c', '', l)}<span style="flex:1"></span>${canNew && p === 'o' ? `<button class="ico sm" data-new="${m}" title="${nv}" aria-label="${nv}">${IC.plus}</button>` : ''}</div><div class="tdl" id="list_${m}_${p}"></div></section>`).join('')}</div></div>`;
   const box = $('#secPage');
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
   box.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { if (b.dataset.sec !== m) { showArch = false; openMod(b.dataset.sec); } });
   if (onglets) { const o = m === 'CCTV' ? 'SECURITY' : 'CCTV'; if (!cache[o]) api('list', {module: o, archives: false}).then(l => { cache[o] = l; if (secOn()) secDraw(); drawTiles(); navBadges(); }).catch(() => {}); }   // le compteur de l'autre onglet
   const add = () => { focusMod(m); openDetail(null, true); };
   box.querySelectorAll('[data-new], #secNew').forEach(b => b.onclick = add);
-  if ($('#secArch')) $('#secArch').onclick = () => { showArch = !showArch; openMod(m); };
+  basculeOn($('#secArch'), showArch, a => { showArch = a; openMod(m); });
   secDraw(); drawTiles();
   const k = key();
   api('list', {module: m, archives: showArch}).then(fresh => { if (pending > 0 || !lsrPage || seq !== secSeq) return; cache[k] = fresh; focusMod(m); relinkDet(); drawCards(); }).catch(() => {});
@@ -6531,10 +6541,10 @@ function renderList(){ if (todoOn() && boardOf(cur)) return renderTodo(cur); if 
   const steps = stepsOf(cur);
   $('#main').innerHTML = `<div class="pg absb" data-m="${cur}"><div class="abh"><h3>${(MODS[cur] && MODS[cur].label) || cur}</h3><div class="abr"></div></div>${cur === 'DOM' ? '<div class="advice"><span class="ai" title="Conseil">' + IC.bulb + '</span><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>' : ''}<div class="bar">
     <span style="flex:1"></span>
-    ${cur === 'DOCUMENTS' || (cur === 'CCTV' && ME.rights.CCTV !== 'admin') ? '' : `<button class="s" id="bArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>`}
+    ${cur === 'DOCUMENTS' || (cur === 'CCTV' && ME.rights.CCTV !== 'admin') ? '' : bascule(showArch, 'bArch')}
     ${canWrite() && !showArch && (cur !== 'CCTV' || cctvDem()) ? `<button class="s nvb" id="bNew">${IC.plus}Nouveau</button>` : ''}</div><div class="grid" id="list"></div></div>`;
   frameBar();
-  if ($('#bArch')) $('#bArch').onclick = () => { showArch = !showArch; openMod(cur); };
+  basculeOn($('#bArch'), showArch, a => { showArch = a; openMod(cur); });
   if ($('#bNew')) $('#bNew').onclick = () => openDetail(null, true);
   $('#list').onclick = onListClick;
   drawCards();
@@ -6542,7 +6552,7 @@ function renderList(){ if (todoOn() && boardOf(cur)) return renderTodo(cur); if 
 function frameBar(){
   const bar = document.querySelector('#main .pg > .bar'), abr = document.querySelector('#main .pg > .abh .abr');
   if (!bar || !abr) return;
-  bar.querySelectorAll('button').forEach(b => abr.appendChild(b));
+  bar.querySelectorAll('.bsc,button').forEach(b => { if (!b.parentElement.closest('.bsc')) abr.appendChild(b); });
   bar.remove();
 }
 function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c => { if (c.classList.contains('fscc') || c.querySelector('.cvis') || c.querySelector('.cvi') || c.querySelector('.dvis')) return; const r = (rows || []).find(x => x.id === c.dataset.id); if (!r || !r.visibilite) return; const p = r.visibilite === 'prive'; const a = c.querySelector('.act'); if (a && a.querySelector('.cvi')) return; const s = document.createElement('span'); s.className = (a ? 'cvi ' : 'cvis ') + (p ? 'pv' : 'sh'); s.dataset.tip = p ? 'Privé' : 'Partagé'; s.setAttribute('aria-label', p ? 'Privé' : 'Partagé'); s.innerHTML = p ? IC.lock : IC.users; if (a) { a.style.padding = ''; a.prepend(s); } else c.appendChild(s); }); } catch (e) {} try { if (window.selSync) selSync(); } catch (e) {} }
@@ -6615,14 +6625,16 @@ const RT_CODE={A_FAIRE:'liste',OUVERTE:'liste',EN_COURS:'points',TERMINE:'ok',RE
 const stIc=(code,m)=>ic(RT_IC[m==='HP'&&code==='EN_ATTENTE'?'scan':RT_CODE[code]]||RT_IC.points);
 const rcatH=(r,cl,html)=>'<div class="rcat" title="'+esc(cl)+'"><span class="rci">'+stIc(r.etape,cur)+'</span><span class="rcl">'+html+'</span></div>';
 const motifTxt = r => [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? String(r.motif_libre) : ''].filter(Boolean).join(' · ');
+// v4.430 : bulle « contact » d'un SCMS (PC et téléphone) ; le texte complet est dans l'infobulle
+const scmsBulle = r => { const b = (c, t, l, i) => '<span class="cb ' + c + '" title="' + t + '">' + (i || IC.phone) + l + '</span>';
+  return ctcPB(r) && !r.contact_fait_le ? b('stop', 'Pas besoin de contacter le client', 'Pas besoin') : r.contact_fait_le && (ctcPB(r) || r.contacter_client === true) ? b('done', 'Client contacté', 'Contacté') : r.contacter_client !== true ? b('stop no', 'Ne surtout pas contacter le client', 'Ne pas contacter', IC.stop) : b('todo', 'Client à contacter', 'À contacter'); };
 function cardSec(r){
   const kind = kindOf(r), tmp = r._tmp === true, w = canWrite(), mt = motifTxt(r);
-  const cbub = ctcPB(r) && !r.contact_fait_le ? `<span class="cb stop" title="Pas besoin de contacter le client">${IC.phone}Pas besoin de contacter</span>` : (ctcPB(r) && r.contact_fait_le) ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : r.contacter_client !== true ? `<span class="cb stop no" title="Ne surtout pas contacter le client">${IC.stop}Ne pas contacter le client</span>`
-    : r.contact_fait_le ? `<span class="cb done" title="Client contacté">${IC.phone}Client contacté</span>` : `<span class="cb todo" title="Client à contacter">${IC.phone}Client à contacter</span>`;
-  const acts = w && !showArch ? `<div class="act">${avTop(r)}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : `<div class="act" style="padding:0">${avTop(r)}</div>`;
+  const cbub = scmsBulle(r);
+  const acts = w && !showArch ? `<div class="act">${avTop(r)}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>${cbub}</div>` : `<div class="act" style="padding:0">${avTop(r)}${cbub}</div>`;
   const rk = showArch ? 2 : secRank('SECURITY', r), alc = rk === 0 ? ' al-late' : rk === 1 ? ' al-warn' : '';
-  return `<div class="card st-${kind} hascat ${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}">${rcatH(r, stLabel(r.etape), esc(stLabel(r.etape)))}${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div><div class="rstp">${esc(stLabel(r.etape))}</div>
-    <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div><div class="m" style="margin-top:2px">Découvert le ${fdateD(r.date_decouverte)}</div><div class="rowb">${cbub}${waitB(r)}</div>${acts}</div>`;
+  return `<div class="card st-${kind} hascat scmsc ${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}">${rcatH(r, stLabel(r.etape), esc(stLabel(r.etape)))}${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(mt)}">${esc(mt) || 'SCMS'}</div></div>
+    <div class="r2"><div class="refs">${lnkc(r.waybill)}</div></div>${waitB(r) ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 const lnkc = (v, label) => v ? `<span class="rc">${link(v, label)}<button class="cp sm" data-copy="${esc(v)}" title="Copier" aria-label="Copier">${IC.copy}</button></span>` : '';
 const stLabR = r => (isAwb(cur) || cur === 'SPARK' || cur === 'RTO') && r.etape === 'EN_COURS' && r.etape_par ? (cur === 'AWB' ? 'En cours' : 'En cours par ' + who(r.etape_par)) : (isAwb(cur) && r.etape === 'EN_ATTENTE' && r.etape_par ? 'Mis en attente par ' + who(r.etape_par) : stLabel(r.etape, cur, cur === 'PPWK' ? r.categorie_id : ''));
@@ -7036,11 +7048,11 @@ function hpVersSpark(r){
     () => { cache[k] = before; if (cur === 'HP' && !showArch) rows = before; redraw(); });
 }
 async function doArchive(r, archive){
-  if (archive && !(await ask('Archiver cet élément ?', 'Il quittera la liste active. Tu pourras le retrouver dans « Voir les archives ».', 'Archiver'))) return;
+  if (archive && !(await ask('Archiver cet élément ?', 'Il quittera la liste active. Tu pourras le retrouver dans « Archives ».', 'Archiver'))) return;
   const m = cur, k = key(), before = cache[k] || rows;
   if (det && det.r && det.r.id === r.id) closeDet();
   FX.out('arch', FX.card(r.id));
-  rows = before.filter(x => x.id !== r.id); cache[k] = rows; drawCards();
+  rows = before.filter(x => x.id !== r.id); cache[k] = rows; drawCards(); if (typeof MOB !== 'undefined' && MOB.on && MOB.arc) mobRender();
   enqueue(() => api(archive ? 'archive' : 'unarchive', {module:m, id:r.id}), () => { cache[k] = before; if (key() === k) { rows = before; drawCards(); } else tdDraw(); });
 }
 // Fenêtre de confirmation
@@ -9794,7 +9806,26 @@ function mobRender() {
   const nv = e.querySelector('.mvid'); if (ov && nv) { nv.replaceWith(ov); try { const pv = ov.querySelector('video'); if (pv && pv.paused) pv.play(); } catch (x) {} }
   const b = e.querySelector('.mbody'); if (b && same) b.scrollTop = keep; mobAfter();
 }
-function mobGo(v, o) { mobCamStop(); mobSheetClose(); Object.assign(MOB, o || {}); MOB.view = v; mobRender(); }
+function mobGo(v, o) { mobCamStop(); mobSheetClose(); if (v !== MOB.view || (o && 'tm' in o && o.tm !== MOB.tm)) MOB.arc = false; Object.assign(MOB, o || {}); MOB.view = v; mobRender(); }
+// v4.430 : archives sur téléphone (consultation, et « Désarchiver » dans la fiche)
+const mobBsc = () => '<div class="mbsc">' + bascule(MOB.arc).replace(/data-arch=/g, 'data-a="arc" data-arch=') + '</div>';
+const mobArcMod = () => MOB.view === 'ppwk' ? 'PPWK' : MOB.view === 'mod' ? MOB.lm : MOB.view === 'suivi' ? 'SUIVI' : MOB.tm;
+async function mobArcSet(on) {
+  const m = mobArcMod(), sv = m === 'SUIVI';
+  MOB.arc = on; mobRender();
+  if (!on) {   // un dossier désarchivé doit réapparaître tout de suite dans les actifs
+    if (sv) mobSuiviLoad(); else api('list', {module: m, archives: false}).then(l => { if (Array.isArray(l) && !l._same) { cache[m] = l; if (MOB.on && !MOB.arc) mobRender(); } }).catch(() => {});
+    return;
+  }
+  try { if (sv) { const r = await api('suivi_list', {archives: true}); if (r && r.items) MOB.svA = r.items; } else { const l = await api('list', {module: m, archives: true}); if (Array.isArray(l)) cache[m + '_a'] = l; } }
+  catch (e) { toast(e.message); if (sv) MOB.svA = MOB.svA || []; else cache[m + '_a'] = cache[m + '_a'] || []; }
+  if (MOB.arc && mobArcMod() === m) mobRender();
+}
+function mobArcList(m) {
+  const L = m === 'SUIVI' ? MOB.svA : cache[m + '_a']; if (!L) return skx('cards', 4);
+  const q = MOB.view === 'mod' ? mobNorm(MOB.q) : '', l = L.filter(r => !q || mobNorm([r.waybill, mobName(m, r), r.demande].join(' ')).includes(q)).sort((a, b) => String(b.archive_le || '').localeCompare(String(a.archive_le || ''))).slice(0, 80);
+  return l.length ? l.map(r => m === 'SUIVI' ? mobSvCard(r) : mobRow({m: m, r: r})).join('') : '<p class="mmpty">Aucune archive.</p>';
+}
 function mobAfter() {
   const v = MOB.view;
   if (v === 'scan' && !MOB.form && !MOB.cam) mobCamStart(c => mobScanCode(c)); else if (v === 'live' && !MOB.cam) mobCamStart(c => mobLiveCode(c)); else if (v === 'speed') mobCamKeep();
@@ -9826,15 +9857,17 @@ const MOB_SKC = { FAIRE_RTO: '#f08a00', RTO_REMB: '#E5484D', A_FAIRE: '#f08a00',
 function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_SKC[code]; let h = 0; for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return MOB_SKP[h % MOB_SKP.length]; }
 function mobRow(x) {
   const m = x.m, r = x.r, wb = m === 'FSC' ? (r.reference && r.description ? String(r.description).split('\n')[0] : 'Créé le ' + fdateD(r.cree_le)) : (r.waybill || r.pid || ''), fin = mobFinal(m, r);
-  const rk = r.archive !== true && !fin ? tdRank(m, r) : 2;
+  const rk = r.archive === true || fin ? 2 : m === 'CCTV' || m === 'SECURITY' ? secRank(m, r) : m === 'PPWK' ? (r.etape === 'A_FAIRE' ? 1 : 2) : tdRank(m, r);   // v4.430 : mêmes alertes que sur PC, sur toutes les listes
   const hsp = m === 'HP' && hpSpOk(r), fnx = m === 'FSC' ? fscSuite(r, 'fnxm') : '';
   const dem = m === 'CCTV' ? String(r.demande || '').trim() : '';   // v4.412 : titre = texte de la demande
-  return '<div class="mc' + (hsp || fnx ? ' mcsp' : '') + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b' + (dem ? ' style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:16px"' : '') + '>' + esc(dem || mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span></button>' + mobStepBtn(m, r) + (hsp ? hpSpBtn(r, 'hpspm') : '') + fnx + '</div>';
+  return '<div class="mc' + (m === 'SECURITY' ? ' mscms' : '') + (hsp || fnx ? ' mcsp' : '') + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b' + (dem ? ' style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal"' : '') + '>' + esc(dem || mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span>' + (m === 'SECURITY' ? '' : '<span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span>') + '</button>' + (m === 'SECURITY' ? scmsBulle(r) : '') + (r.archive === true ? '<span class="mse mav" data-dern="' + esc(dernQui(r)) + '" data-sz="26">' + upic(dernQui(r), 26) + '</span>' : mobStepBtn(m, r)) + (hsp ? hpSpBtn(r, 'hpspm') : '') + fnx + '</div>';
 }
 function mobGroups(m, items) {
   const g = {}, ord = []; items.forEach(r => { const k = mobStepLab(m, r); if (!g[k]) { g[k] = []; ord.push(k); } g[k].push(r); });
-  return ord.map(k => '<h3 class="mgh">' + esc(k) + '<i>' + g[k].length + '</i></h3>' + g[k].map(r => mobRow({ m: m, r: r })).join('')).join('');
+  return ord.map(k => mobTete(k, g[k].length, ...(g[k][0].etape === 'A_FAIRE' ? ['a', 'l'] : mobFinal(m, g[k][0]) ? ['r', 'r'] : g[k][0].etape === 'EN_ATTENTE' ? ['z', 'p'] : ['c', 'c'])) + g[k].map(r => mobRow({ m: m, r: r })).join('')).join('');
 }
+// v4.430 : titre d'un groupe sur téléphone = tête de colonne du PC (tons : voir tete)
+const mobTete = (nom, n, ton, icone) => '<h3 class="mgh tete e-' + ton + '">' + tete(icone, n, nom) + '</h3>';
 // v4.381 : bouton « Nouveau » des pages mobiles, partout pareil ; sur AWB, HP, DOM, Spark à ouvrir et PPWK, il ouvre le scan déjà réglé sur la page (MOB.pre)
 const mobNewB = (a, k, lab) => '<button type="button" class="mnvb" data-a="' + a + '"' + (k ? ' data-k="' + esc(k) + '"' : '') + '>' + mi('plus', 24) + '<span>' + esc(lab) + '</span></button>';
 // v4.418 : « Nouveau FSC » ouvre la même fiche que sur PC (référence, description, photos)
@@ -9858,21 +9891,21 @@ function mobList(kind) {
       return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Dossiers</h2><div class="mtg">' + tiles + '</div></div>';
     }
     const m = MOB.tm, open = mobSort(m, mobOpenRows(m)), done = (cache[m] || []).filter(r => r.archive !== true && mobFinal(m, r)).sort((a, b) => String(b.etape_le || '').localeCompare(String(a.etape_le || '')));
-    const sec = (t, c, l) => l.length ? '<h3 class="mgh ' + c + '">' + t + '<i>' + l.length + '</i></h3>' + l.map(r => mobRow({ m: m, r: r })).join('') : '';
-    const body = m === 'FSC' ? FSC_COLS.map(([code]) => sec(code === 'EN_ATTENTE' ? 'En attente' : esc(stLabel(code, 'FSC')), code === 'EN_ATTENTE' ? '' : 'o', open.filter(r => r.etape === code || (code === 'A_FAIRE' && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || String(a.cree_le).localeCompare(String(b.cree_le))))).join('') + sec('Terminés', 'g', done) : sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
-    return mobHead(MOB_LAB[m], true) + '<div class="mbody">' + (mobWr(m) ? mobNewB('mnew', m, 'Nouveau ' + (MOB_LAB[m] || m)) : '') + (body || '<p class="mmpty">Aucun dossier.</p>') + '</div>';
+    const sec = (t, c, l) => l.length ? mobTete(t, l.length, ...(Array.isArray(c) ? c : {r: ['b', 'a'], o: ['a', 'l'], g: ['r', 'r']}[c] || ['c', 'c'])) + l.map(r => mobRow({ m: m, r: r })).join('') : '';
+    const body = m === 'FSC' ? FSC_COLS.map(([code]) => sec(code === 'EN_ATTENTE' ? 'En attente' : stLabel(code, 'FSC'), tdTon({step: code}), open.filter(r => r.etape === code || (code === 'A_FAIRE' && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || String(a.cree_le).localeCompare(String(b.cree_le))))).join('') + sec('Terminés', 'g', done) : sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
+    return mobHead(MOB_LAB[m], true) + '<div class="mbody">' + (mobWr(m) ? mobNewB('mnew', m, 'Nouveau ' + (MOB_LAB[m] || m)) : '') + mobBsc() + (MOB.arc ? mobArcList(m) : body || '<p class="mmpty">Aucun dossier.</p>') + '</div>';
   }
   const all = mobPpwkRows(), cats = mobCats().filter(c => all.some(x => String(x.r.categorie_id) === String(c.id)));
   if (!MOB.cat || !cats.some(c => String(c.id) === String(MOB.cat))) MOB.cat = cats[0] ? cats[0].id : '';
   const chips = cats.map(c => '<button data-a="chip" data-k="' + esc(c.id) + '" class="' + (String(MOB.cat) === String(c.id) ? 'mon' : '') + '">' + esc(c.libelle) + '<i>' + all.filter(x => String(x.r.categorie_id) === String(c.id)).length + '</i></button>').join('');
   const rows = all.filter(x => String(x.r.categorie_id) === String(MOB.cat)).map(x => x.r);
-  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Mes PPWK</h2>' + (mobWr('PPWK') ? mobNewB('mnew', 'PPWK', 'Nouveau PPWK') : '') + (chips ? '<div class="mchips">' + chips + '</div>' : '') + (rows.length ? mobGroups('PPWK', mobSort('PPWK', rows)) : '<p class="mmpty">Aucun PPWK en cours.</p>') + '</div>' + '';
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Mes PPWK</h2>' + (mobWr('PPWK') ? mobNewB('mnew', 'PPWK', 'Nouveau PPWK') : '') + mobBsc() + (MOB.arc ? mobArcList('PPWK') + '</div>' : (chips ? '<div class="mchips">' + chips + '</div>' : '') + (rows.length ? mobGroups('PPWK', mobSort('PPWK', rows)) : '<p class="mmpty">Aucun PPWK en cours.</p>') + '</div>');
 }
 // liste générique CCTV / SCMS
 function mobModList() {
   const m = MOB.lm, q = mobNorm(MOB.q), L = (cache[m] || []).filter(r => r.archive !== true && (!q || mobNorm([r.waybill, mobName(m, r), r.demande, r.motif_cb].join(' ')).includes(q)));
   const rows = L.slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le))).slice(0, 80);
-  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody">' + (m === 'SECURITY' && mobScmsAdm() ? mobNewB('scmsnew', '', 'Nouveau SCMS') : m === 'CCTV' && cctvDem() ? mobNewB('cctvnew', '', 'Demande de CCTV') : '') + '<div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.loading ? skx('cards', 4) : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
+  return mobHead(m === 'CCTV' ? 'CCTV' : 'SCMS', true) + '<div class="mbody">' + (m === 'SECURITY' && mobScmsAdm() ? mobNewB('scmsnew', '', 'Nouveau SCMS') : m === 'CCTV' && cctvDem() ? mobNewB('cctvnew', '', 'Demande de CCTV') : '') + (m === 'CCTV' && cctvPerso() ? '' : mobBsc()) + '<div class="msr">' + mi('search', 29) + '<input id="mobQ" value="' + esc(MOB.q) + '" placeholder="Rechercher…" autocomplete="off"></div><div id="mobRes">' + (MOB.arc ? mobArcList(m) : MOB.loading ? skx('cards', 4) : (rows.length ? rows.map(r => mobRow({ m: m, r: r })).join('') : '<p class="mmpty">Aucun résultat.</p>')) + '</div></div>';
 }
 async function mobOpenMod(m) {
   MOB.lm = m; MOB.q = ''; MOB.back = 'home'; MOB.loading = !cache[m]; mobGo('mod');
@@ -10284,7 +10317,7 @@ function mobBack() {
   if (v === 'scan' && MOB.form) { if (MOB.form.type) MOB.form.type = ''; else MOB.form = null; return mobRender(); }
   if (v === 'speed' && MOB.speed && !MOB.speed.done && MOB.speed.step > 0) { if (MOB.busy) return; MOB.speed.step = 0; MOB.speed.codes = []; mobCamStop(); return mobRender(); }
   if (v === 'detail' || v === 'gen') return mobGo(MOB.back || 'todo');
-  if (v === 'todo' && MOB.tm) { MOB.tm = ''; return mobRender(); }
+  if (v === 'todo' && MOB.tm) { MOB.tm = ''; MOB.arc = false; return mobRender(); }
   if (['mod', 'carte', 'lib', 'ent', 'pr'].includes(v)) return mobGo('more');
   if (v === 'photos') { if (MOB.phBusy) return; return mobGo('more'); }
   if (v === 'gal') { if (window.galMobBusy && window.galMobBusy()) return; return mobGo('more'); }
@@ -10315,20 +10348,20 @@ function mobSvCard(i) {
   let act = '';
   if (!i.archive && !String(i.id).startsWith('tmp_')) {
     if (i.etat === 'TERMINE') act = api_ && svApi.canArch(i) ? '<button class="msv-next" style="--nc:#8b93a7" data-a="svarch" data-id="' + esc(i.id) + '">' + mi('check', 16) + '<span>Archiver</span></button>' : '';
-    else if (t && mobSvCan(i)) act = '<button class="msv-next" style="--nc:' + t[3] + '" data-a="svset" data-c="' + nx + '" data-id="' + esc(i.id) + '" aria-label="Passer à l\'étape ' + esc(t[2]) + '">' + mi(t[4], 16) + '<span>' + esc(t[2]) + '</span><i>›</i></button>';
+    else if (t && mobSvCan(i)) act = '<button class="msv-next" style="--nc:' + t[3] + '" data-a="svset" data-c="' + nx + '" data-id="' + esc(i.id) + '" aria-label="Passer à l\'étape ' + esc(t[2]) + '">' + mi(t[4], 16) + '<span>' + esc(t[2]) + '</span></button>';
   }
   const cpt = c ? '<em class="msv-cn c-' + c.c + '">' + esc(c.t) + '</em>' : '';
   const qui_ = d.length ? '<i class="msv-who">' + esc(d[0]) + (d.length > 1 ? ' +' + (d.length - 1) : '') + '</i>' : '';
-  return '<div class="mc msv2' + (c && c.c === 'r' ? ' mlate' : c && c.c === 'o' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + (rt ? '<em class="msv-rt">' + esc(rt) + '</em>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '</button><div class="msv-fin">' + qui_ + '<span class="msv-st" style="color:' + st[3] + '" aria-label="' + esc(st[2]) + '">' + mi(st[4], qui_ ? 18 : 15) + (qui_ ? '' : esc(st[2])) + '</span>' + av + cpt + act + '</div></div>';
+  return '<div class="mc msv2' + (i.archive ? '' : (c && c.c === 'r') || i.etat === 'BLOQUE' ? ' mlate' : (c && c.c === 'o') || i.etat === 'A_FAIRE' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + (rt ? '<em class="msv-rt">' + esc(rt) + '</em>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '</button><div class="msv-fin">' + qui_ + '<span class="msv-st" style="color:' + st[3] + '" aria-label="' + esc(st[2]) + '">' + mi(st[4], qui_ ? 18 : 15) + (qui_ ? '' : esc(st[2])) + '</span>' + av + cpt + act + '</div></div>';
 }
 function mobSuivi() {
   const items = (MOB.sv || []).filter(i => !i.archive);
   // v4.350 : comme sur ordinateur, une liste par personne (Robert, Jana, Mika), rangée par étape puis priorité
-  const g = items.length && window.svApi ? svApi.cols().map(co => { const a = items.filter(i => svApi.colK(i) === co.k).sort(svApi.tri); return '<h3 class="mgh">' + esc(co.nom) + (co.moi ? ' (moi)' : '') + '<i>' + a.length + '</i></h3>' + a.map((i, n) => (n && a[n - 1].etat === 'A_FAIRE' && i.etat !== 'A_FAIRE' ? '<div class="msvsep" aria-hidden="true"></div>' : '') + mobSvCard(i)).join(''); }).join('') : '';
-  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2><div class="msbs top">' + mobSvBubbles() + '</div>' + (window.svApi && svApi.canW() ? mobNewB('svnew', '', 'Nouveau suivi') : '') + (g || (MOB.sv ? '<p class="mmpty">Aucun suivi.</p>' : skx('cards', 3))) + '</div>';
+  const g = items.length && window.svApi ? svApi.cols().map(co => { const a = items.filter(i => svApi.colK(i) === co.k).sort(svApi.tri); return mobTete(co.nom + (co.moi ? ' (moi)' : ''), a.length, 'c', IC.users) + a.map((i, n) => (n && a[n - 1].etat === 'A_FAIRE' && i.etat !== 'A_FAIRE' ? '<div class="msvsep" aria-hidden="true"></div>' : '') + mobSvCard(i)).join(''); }).join('') : '';
+  return mobHead('', false) + '<div class="mbody"><h2 class="mpt">Suivi Spark</h2>' + (MOB.arc ? '' : '<div class="msbs top">' + mobSvBubbles() + '</div>') + (window.svApi && svApi.canW() ? mobNewB('svnew', '', 'Nouveau suivi') : '') + (isAdmin() ? mobBsc() : '') + (MOB.arc ? mobArcList('SUIVI') : g || (MOB.sv ? '<p class="mmpty">Aucun suivi.</p>' : skx('cards', 3))) + '</div>';
 }
 function mobSvSheet(id) {
-  const i = (MOB.sv || []).find(x => String(x.id) === String(id)); if (!i) return; const can = mobSvCan(i);
+  const i = (MOB.sv || []).concat(MOB.svA || []).find(x => String(x.id) === String(id)); if (!i) return; const can = !i.archive && mobSvCan(i);
   let s = document.getElementById('mobSheet'); if (!s) { s = document.createElement('div'); s.id = 'mobSheet'; s.onclick = mobClick; document.body.appendChild(s); }
   const row = (l, v) => v ? '<div class="mdr"><span>' + l + '</span><b>' + v + '</b></div>' : '';
   const bs = (i.bordereaux || []).map(b => '<a href="' + wbUrl(b) + '" target="_blank" rel="noopener">' + esc(b) + '</a>').join(' · ');
@@ -10346,13 +10379,14 @@ async function mobSvSet(id, to) {
   MOB.svAt = Date.now(); mobRender();
 }
 function mobSvOpen(id) {
-  MOB.svCur = id; mobSheetClose(); svApi.open(id);
-  clearInterval(MOB.svPoll); MOB.svPoll = setInterval(() => { const m = document.getElementById('svM'); if (!m || !m.classList.contains('on')) { clearInterval(MOB.svPoll); MOB.svAt = 0; mobSuiviLoad(); } }, 700);
+  const ar = MOB.arc && (MOB.svA || []).find(x => String(x.id) === String(id));
+  MOB.svCur = id; mobSheetClose(); if (ar) svApi.avec(ar); svApi.open(id);
+  clearInterval(MOB.svPoll); MOB.svPoll = setInterval(() => { const m = document.getElementById('svM'); if (!m || !m.classList.contains('on')) { clearInterval(MOB.svPoll); MOB.svAt = 0; mobSuiviLoad(); if (MOB.arc && MOB.view === 'suivi') mobArcSet(true); } }, 700);
 }
 function mobProbs(f) { const sel = f.pb || []; return '<div class="mlab">Problèmes</div><div class="mcats">' + (ME.problemes_spark || []).map(p => '<button data-a="fprob" data-v="' + esc(p) + '" class="' + (sel.includes(p) ? 'mon' : '') + '">' + esc(p) + '</button>').join('') + '</div>'; }
 function mobWok(f) { return '<button class="mtgl' + (f.wok ? ' mon' : '') + '" data-a="fwok">' + mi('check', 26) + '<span>Wrong OK</span></button>'; }
-function mobOpenDet(m, id) { const r = mobFind(m, id); if (!r) return; MOB.dm = m; MOB.did = id; cur = m; mobSheetClose(); openDetail(r); }
-(function () { const c0 = closeDet; closeDet = function () { c0.apply(this, arguments); if (MOB.on) { try { mobRender(); } catch (e) {} } }; })();
+function mobOpenDet(m, id) { const act = mobFind(m, id), r = act || (cache[m + '_a'] || []).find(x => String(x.id) === String(id)); if (!r) return; if (!act) { showArch = true; rows = cache[m + '_a']; MOB.arcD = true; } MOB.dm = m; MOB.did = id; cur = m; mobSheetClose(); openDetail(r); }
+(function () { const c0 = closeDet; closeDet = function () { c0.apply(this, arguments); if (MOB.arcD) { MOB.arcD = false; showArch = false; } if (MOB.on) { try { mobRender(); } catch (e) {} } }; })();
 document.addEventListener('click', e => { if (!MOB.on) return; const b = e.target.closest('#svS [data-a="steps"], #sDet [data-a="stepmenu"], #sDet [data-step]'); if (!b) return; if (b.closest('#svS')) { e.stopPropagation(); e.preventDefault(); mobSvSheet(MOB.svCur); return; } if (!det || !det.r) return; e.stopPropagation(); e.preventDefault(); mobStepSheet(cur, det.r.id); }, true);
 function mobHomeNots() {
   const it = (NOT.items || []).slice().sort((a, b) => String(b.cree_le).localeCompare(String(a.cree_le)));
@@ -10392,7 +10426,8 @@ function mobClick(e) {
   const b = e.target.closest('[data-a]');
   if (!b) { const sx = e.target.closest('.mxr'); if (sx) { const r = mobFind(sx.dataset.m, sx.dataset.id); if (r) { mobCamStop(); mobOpenDet(sx.dataset.m, sx.dataset.id); } else if (sx.dataset.m === 'CCTV') openCctvRO({ id: sx.dataset.id }); } return; }
   const a = b.dataset.a, d = b.dataset;
-  if (a === 'ttype') { MOB.tm = d.k; return mobRender(); }
+  if (a === 'ttype') { MOB.tm = d.k; MOB.arc = false; return mobRender(); }
+  if (a === 'arc') { if ((d.arch === '1') !== !!MOB.arc) mobArcSet(d.arch === '1'); return; }
   if (a === 'tab') { MOB.pre = null; if (d.v === 'todo') MOB.tm = ''; if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
   else if (a === 'mnew') mobNewGo(d.k);
   else if (a === 'svnew') Promise.resolve(window.svNew()).catch(e => toast(e.message));
@@ -10464,7 +10499,7 @@ function mobClick(e) {
 }
 document.addEventListener('input', e => {
   if (!MOB.on) return; const i = e.target; if (!i || !i.id) return;
-  if (i.id === 'mobQ') { MOB.q = i.value; const r = $m('#mobRes'); if (!r) return; const v = MOB.view; r.innerHTML = v === 'mod' ? mobModRows() : v === 'lib' ? mobLibRows() : v === 'ent' ? mobEntRows() : v === 'pr' ? mobPrRows() : r.innerHTML; }
+  if (i.id === 'mobQ') { MOB.q = i.value; const r = $m('#mobRes'); if (!r) return; const v = MOB.view; r.innerHTML = v === 'mod' ? (MOB.arc ? mobArcList(MOB.lm) : mobModRows()) : v === 'lib' ? mobLibRows() : v === 'ent' ? mobEntRows() : v === 'pr' ? mobPrRows() : r.innerHTML; }
 });
 document.addEventListener('focusin', e => { if (!MOB.on || !e.target || e.target.id !== 'mobIn') return; clearTimeout(MOB.manT); mobCamStop(); const vb = document.querySelector('#mob .mvid'); if (vb) vb.classList.add('mvoff'); });
 document.addEventListener('focusout', e => { if (!MOB.on || !e.target || e.target.id !== 'mobIn') return; clearTimeout(MOB.manT); MOB.manT = setTimeout(() => { if (!MOB.on || document.activeElement && document.activeElement.id === 'mobIn') return; const vb = document.querySelector('#mob .mvid'); if (vb) vb.classList.remove('mvoff'); if (['scan', 'speed'].includes(MOB.view) && !MOB.cam) mobAfter(); }, 250); });
@@ -10586,7 +10621,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=277'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=278'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -12862,8 +12897,8 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=14"></script>
-<script src="grid.js?v=9"></script>
+<script src="todolist.js?v=15"></script>
+<script src="grid.js?v=10"></script>
 <script src="galerie.js?v=2"></script>
 <script src="multi.js?v=3"></script>
 </body>

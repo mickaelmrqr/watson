@@ -261,7 +261,7 @@
     const keep = [...h.querySelectorAll('.rmls')].map(x => x.scrollTop), foc = h.contains(document.activeElement) && document.activeElement.closest('.tdli');
     const fid = foc ? foc.dataset.id : '';
     const jour = $('#tdlDay'); if (jour) jour.textContent = dayTitle();   // v4.415 : pas de date sur l'Accueil
-    h.innerHTML = '<div class="rmg tdlg">' + COLS.map(([k, l]) => { const L = vis.filter(x => state(x, day) === k); return '<section class="rmc" data-st="' + k + '"><div class="rmh">' + l + ' <small>' + L.length + '</small>' + (k === 'done' ? viderB(L) : '') + '</div><div class="rmls">' + (L.map(x => card(x, k)).join('') || '<p class="tdlv">' + EMPTY[k] + '</p>') + '</div></section>'; }).join('') + '</div>';
+    h.innerHTML = '<div class="rmg tdlg">' + COLS.map(([k, l]) => { const L = vis.filter(x => state(x, day) === k); return '<section class="rmc" data-st="' + k + '"><div class="rmh tete e-' + {todo: 'a', doing: 'c', done: 'r'}[k] + '">' + tete({todo: 'l', doing: 'c', done: 'r'}[k], L.length, l) + (k === 'done' ? viderB(L) : '') + '</div><div class="rmls">' + (L.map(x => card(x, k)).join('') || '<p class="tdlv">' + EMPTY[k] + '</p>') + '</div></section>'; }).join('') + '</div>';
     h.querySelectorAll('.rmls').forEach((x, i) => { x.scrollTop = keep[i] || 0; });
     if (fid) { const c = h.querySelector('.tdli[data-id="' + CSS.escape(fid) + '"]'); if (c) c.focus({preventScroll: true}); }
   }

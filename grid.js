@@ -71,6 +71,8 @@
     draw();
   }
   async function reload() { const a = S.arch ? 1 : 0; if (busyL[a]) await busyL[a]; return load(S.arch); }
+  // v4.430 : même bascule « Actifs / Archives » que sur les autres pages
+  const basc = () => bascule(S.arch).replace(/data-arch=/g, 'data-gr="toggle" data-arch=');
   const videMsg = () => S.arch ? 'Aucun GRID archivé' : 'Aucun GRID pour le moment';
   // message seul (vide, chargement, erreur) : toujours dans une carte
   const vide = (titre, plus) => '<div class="grdvide"><span class="grdvi">' + IC.GRID + '</span><b>' + titre + '</b>' + (plus || '') + '</div>';
@@ -81,7 +83,7 @@
     const box = document.getElementById('grdBody'); if (!box || cur !== PAGE) return;
     copie(S.arch ? 1 : 0);
     const d = L(), b = document.getElementById('grdArch');
-    if (b) b.innerHTML = S.arch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives' + (S.data[0] && S.data[0].archives ? ' <b>' + S.data[0].archives + '</b>' : '');
+    if (b) b.innerHTML = basc();
     if (!d) { box.innerHTML = attente(); return; }
     const l = tri(d.items);
     box.innerHTML = l.length ? l.map(carte).join('') : videListe();
@@ -93,7 +95,7 @@
   const etapes = g => '<ol class="grdstep" aria-label="État : ' + ETATS[rang(g)][1] + '">' + ETATS.map(([v, l], i) => '<li class="' + (i < rang(g) ? 'fait' : i === rang(g) ? 'ici' : '') + '"><i>' + (i < rang(g) || (i === rang(g) && v === 'termine') ? IC.check : '') + '</i><span>' + l + '</span></li>').join('') + '</ol>';
   const CAL = ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>');
   const PLAY = ic('<path d="M7 4.5v15l12-7.5z"/>'), RETOUR = ic('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>');
-  const bouton = (g, gr, cls, icone, txt) => '<button type="button" class="grdab ' + cls + '" data-gr="' + gr + '" title="' + txt + '" aria-label="' + txt + ' (GRID ' + esc(g.numero) + ')"' + (S.busyE[g.id] ? ' disabled' : '') + '>' + icone + '</button>';
+  const bouton = (g, gr, cls, icone, txt) => '<button type="button" class="grdab ' + cls + '" data-gr="' + gr + '" title="' + txt + '" aria-label="' + txt + ' (GRID ' + esc(g.numero) + ')"' + (S.busyE[g.id] ? ' disabled' : '') + '>' + icone + (gr === 'prev' ? '' : '<span>' + txt + '</span>') + '</button>';
   // à droite de la carte : l'étape suivante en grand, le retour en petit
   function actions(g) {
     if (!canW()) return '';
@@ -104,7 +106,9 @@
   }
   // v4.400 : sur téléphone, photo et scan directement depuis la carte
   const rapide = g => !(typeof MOB !== 'undefined' && MOB.on) || !canW() || g.archive ? '' : '<div class="grdqa"><button type="button" data-gr="qphoto">' + IC.camera + 'Photo</button><button type="button" data-gr="qscan">' + IC.scan + 'Scanner</button></div>';
-  const carte = g => '<div class="grdc" data-id="' + esc(g.id) + '" data-st="' + g.etat + '">' + compte(g) +
+  // case en alerte : orange à J-1 et au Jour J, rouge en retard (voir charte.css)
+  const alerte = g => { const r = g.etat === 'termine' || g.archive ? null : reste(g); return r === null ? '' : r < 0 ? ' al-late' : r <= 1 ? ' al-warn' : ''; };
+  const carte = g => '<div class="grdc' + alerte(g) + '" data-id="' + esc(g.id) + '" data-st="' + g.etat + '">' + compte(g) +
     '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + jfr(g.debut) + ' → ' + jfr(g.fin) + '</span>' + (typeof dernAv === 'function' ? dernAv(dernQui(g), 22, 'grdav') : '') + '</div>' +
     (g.demande ? '<p title="' + esc(g.demande) + '">' + esc(g.demande) + '</p>' : '') +
     (g.b.length || g.p.length ? '<div class="grdcx">' + (g.p.length ? '<div class="gph">' + phCell(g, 4) + '</div>' : '') + (g.b.length ? '<div class="gwb">' + wbCell(g, 4) + '</div>' : '') + '</div>' : '') + '</div>' +
@@ -183,7 +187,7 @@
       '<span></span>' +
       (!F.neuf && canW() && F.arch ? '<button type="button" class="s" data-t="unarch">' + IC.unarchive + 'Désarchiver</button>' : '') +
       (!F.neuf && canW() && !F.arch && find(F.id) && find(F.id).etat === 'termine' ? '<button type="button" class="s" data-t="arch">' + IC.archive + 'Archiver</button>' : '') +
-      '<button type="button" class="s" data-t="x">' + (r ? 'Fermer' : 'Annuler') + '</button>' + (r ? '' : '<button type="button" class="s nvb" data-t="save">Enregistrer</button>') + '</div>';
+      '<button type="button" class="s" data-t="x">' + (r ? 'Fermer' : 'Annuler') + '</button>' + (r ? '' : '<button type="button" class="p" data-t="save">Enregistrer</button>') + '</div>';
   }
   function read() {
     if (!F) return;
@@ -462,13 +466,13 @@
     if (t === 'unarch') return archiver(id, false);
     if (t === 'ph') return showPh(b.dataset.ph);
     if (t === 'qphoto' || t === 'qscan') { edit(id); if (!F) return; return t === 'qphoto' ? document.getElementById('grdFC').click() : scan(); }
-    if (t === 'toggle') { S.arch = !S.arch; draw(); return load(S.arch); }
+    if (t === 'toggle') { if ((b.dataset.arch === '1') === !!S.arch) return; S.arch = !S.arch; draw(); return load(S.arch); }
     if (id) edit(id);
   }
   window.grdBtn = () => ok() ? '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.GRID + '</span><span><b>GRID</b></span></button>' : '';
   window.grdOpen = () => {
     S.arch = false;
-    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><button type="button" class="s" id="grdArch" data-gr="toggle"></button><button type="button" class="s" data-gr="pdf" title="Télécharger la liste en PDF">' + PDFIC + 'PDF</button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody" class="pgbody"></div></div>';
+    $('#main').innerHTML = '<div class="pg absb" data-m="' + PAGE + '"><div class="abh"><h3>GRID</h3><span id="grdArch"></span><button type="button" class="s" data-gr="pdf" title="Télécharger la liste en PDF">' + PDFIC + 'PDF</button>' + (canW() ? '<button type="button" class="s nvb" data-gr="new">' + IC.plus + 'Nouveau GRID</button>' : '') + '</div><div id="grdBody" class="pgbody"></div></div>';
     const pg = $('#main .pg');
     pg.addEventListener('click', onClick);
     draw(); load(false);
@@ -523,8 +527,8 @@
     const d = L();
     if (!d && !S.err) load(S.arch);
     const l = d ? tri(d.items) : [];
-    return mobHead('', false) + '<div class="mbody grdmob"><div class="mptr"><h2 class="mpt">GRID</h2><button type="button" class="mall mdk" data-gr="toggle">' + (S.arch ? 'Actifs' : 'Archives') + '</button><button type="button" class="mall mdk" data-gr="pdf">PDF</button></div>' +
-      (canW() && !S.arch ? '<button type="button" class="mnvb" data-gr="new">' + mi('plus', 24) + '<span>Nouveau GRID</span></button>' : '') +
+    return mobHead('', false) + '<div class="mbody grdmob"><div class="mptr"><h2 class="mpt">GRID</h2><button type="button" class="mall mdk" data-gr="pdf">PDF</button></div>' +
+      (canW() && !S.arch ? '<button type="button" class="mnvb" data-gr="new">' + mi('plus', 24) + '<span>Nouveau GRID</span></button>' : '') + '<div class="mbsc">' + basc() + '</div>' +
       (!d ? attente() : !l.length ? videListe() : l.map(carte).join('')) + '</div>';
   };
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#mob .grdmob')) onClick(e); });
@@ -536,7 +540,6 @@
   const B = 'html:root:root :is(#grdBody,#mob) ';
   st.textContent = [
     '.mod[data-m="GRID"],.pg[data-m="GRID"],.ht[data-m="GRID"]{--mc:20,170,160}',
-    '#grdArch b{margin-left:4px}',
     '.pg[data-m="GRID"]{display:flex;flex-direction:column;min-height:0}.pg[data-m="GRID"] #grdBody{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto;padding-bottom:8px}',
     '.grdc{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;border:1px solid var(--line);border-left:6px solid #8A94A6;border-radius:16px;background:var(--panel);padding:14px 16px;cursor:pointer;box-shadow:0 1px 3px rgba(10,25,50,.08);transition:box-shadow .15s,transform .15s}',
     '.grdc:hover{box-shadow:0 8px 22px rgba(10,25,50,.16);transform:translateY(-1px)}',
@@ -566,8 +569,6 @@
     B + '.grdab{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:0;padding:0;margin:0;border-radius:50%;border:0!important;cursor:pointer;box-shadow:0 2px 6px rgba(10,25,50,.18)!important;transition:transform .12s,filter .12s}',
     B + '.grdab svg{width:22px;height:22px;margin:0;stroke-width:2.4}',
     B + '.grdab:hover{transform:scale(1.08);filter:brightness(1.08)}' + B + '.grdab:disabled{opacity:.5;cursor:wait;transform:none}',
-    B + '.grdab.gbgo{background:#2F6FDE!important;color:#fff!important}' + B + '.grdab.gbok{background:#22A565!important;color:#fff!important}',
-    B + '.grdab.gbarc{background:#41526B!important;color:#fff!important}',
     B + '.grdab.gbret{width:36px;height:36px;background:rgba(128,138,158,.16)!important;color:var(--mut)!important;box-shadow:none!important}' + B + '.grdab.gbret svg{width:17px;height:17px}',
     R + '.grdplus{width:auto;border:0!important;background:none!important;box-shadow:none!important;padding:0 4px;margin:0;min-height:0;color:var(--mut)!important;font:600 12px var(--disp);cursor:pointer}',
     '.gph{white-space:nowrap}',

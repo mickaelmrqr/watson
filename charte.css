@@ -1,0 +1,220 @@
+/* =====================================================================
+   CHARTE GRAPHIQUE DE WATSON (v4.430) : la règle commune à toutes les pages
+   =====================================================================
+   Ce fichier est le SEUL endroit où l'on règle les tailles de texte, les
+   boutons, les cases en alerte, les têtes de colonnes et la bascule.
+   Une nouvelle page n'a rien à définir : elle reprend ces classes.
+
+   1. TEXTE      14 partout, 16 pour les titres, 20 pour le titre de la page
+                 (téléphone : 16, 18 et 22).
+   2. BOUTONS    tous clairs. Seul « Nouveau » (.nvb, .mnvb) a un fond foncé.
+                 valider (.p) = bleu, supprimer (.dng) = rouge,
+                 choisi (.on) = fond bleu très clair.
+   3. ALERTES    contour + fond très clair + vagues vers l'intérieur.
+                 orange (.al-warn) = à faire, rouge (.al-late) = en retard.
+   4. COLONNES   tête .tete e-a|c|r|b|d|z : icône, nombre, nom.
+   5. ARCHIVES   bascule .bsc « Actifs | Archives » à côté de « Nouveau ».
+
+   Pourquoi « @layer » + « !important » : dans une couche, un !important passe
+   devant tous les autres styles de l'application, même les plus précis. Les
+   règles ci-dessous restent donc courtes et s'appliquent à coup sûr.
+   Document du projet : claude/charte_graphique.md
+   ===================================================================== */
+
+/* ---------- Valeurs (à changer ici, nulle part ailleurs) ---------- */
+:root{
+  --c-txt:14px; --c-tit:16px; --c-page:20px;          /* tailles */
+  --c-h:34px; --c-r:999px; --c-rt:14px;               /* hauteur et arrondi des boutons, arrondi des têtes */
+  --c-btn:#fff; --c-btx:var(--ink); --c-bd:#B7C8DA;   /* bouton : fond, texte, contour */
+  --c-hov:#EEF4FA;
+  --c-bleu:#1767C4; --c-bleuf:#E6F0FC;                /* valider, choisi */
+  --c-rouge:#C62F28; --c-rougef:#FDECEB;              /* supprimer */
+  --c-orange:#A84E08; --c-vert:#137F50;
+  --c-alo:#F08A1C; --c-alr:#D9352C;                   /* alertes : à faire, en retard */
+  --c-omb:0 8px 16px -10px rgba(16,42,67,.4);          /* ombre sous une case */
+  --c-fd:#fff;                                        /* fond des cases */
+}
+html[data-sx=mono]:not([data-vx]){--c-omb:0 0 0 0 transparent;--c-r:8px;--c-rt:10px;--c-bd:var(--bd3);--c-btn:var(--panel);--c-hov:var(--hov2);--c-fd:var(--panel)}
+html[data-theme=dark]{--c-bleu:#86B8FF;--c-bleuf:#1B2B42;--c-rouge:#FF8D85;--c-rougef:#3A1E1D;--c-orange:#FFAE55;--c-vert:#63D39C;--c-alo:#F39B3A;--c-alr:#F0554C}
+html[data-mob="1"]{--c-txt:16px;--c-tit:18px;--c-page:22px;--c-h:44px;--c-r:12px;--c-rt:12px}
+
+/* ton des colonnes et des étapes : a orange, c bleu, r vert, b rouge, d violet, z gris */
+.e-d{--e:#7C4FE0;--ei:#fff;--et:#6B3FD0;--ep:#E9E1FB;--eb:#C9B8F3}
+.e-z{--e:#5F6B7C;--ei:#fff;--et:#51607A;--ep:#E4E9F0;--eb:#C3CDDA}
+html[data-theme=dark] :is(.tete,.e-a,.e-c,.e-r,.e-b,.e-d,.e-z){--ep:color-mix(in srgb,var(--et) 20%,var(--c-fd));--eb:color-mix(in srgb,var(--et) 45%,var(--c-fd))}
+html[data-theme=dark] .e-d{--et:#B99CFF}
+html[data-theme=dark] .e-z{--et:#A9B4C6}
+
+/* vagues : un anneau part du contour, glisse vers l'intérieur et s'efface, puis une courte pause.
+   Seules la taille et la transparence bougent, par petits pas (le mouvement fait 8 pixels) : l'ordinateur ne force pas */
+@keyframes c-onde{0%{opacity:0;transform:none;animation-timing-function:steps(5)}10%{opacity:.85;transform:scale(.995,.98);animation-timing-function:steps(16)}58%,100%{opacity:0;transform:scale(.955,.76)}}
+
+@media screen{
+@layer charte{
+
+/* ================= 1. TEXTE ================= */
+/* Hors charte (.horsch) : initiales dans les ronds, bulles de compteur, connexion, carte, page jaune, aperçus de mail et de PDF */
+:where(body *:not(svg,svg *,.upc,.vq,.vq *,.svs-i,.nbub,.bub,.bub *,.logo,.logo *,#login,#login *,#wsp *,#busy *,.leaflet-container *,#ppPage,#ppPage *,.horsch,.horsch *,.dbf-off,.dbf-off *)){font-size:var(--c-txt)!important}
+/* titres */
+:where(h1,h2,h3,h4,h5,.tt h3,.sh h3,.rsec,.rsec *,.xh,.zh h2 *,summary,
+  .card .name,.card .name *,.svb-t,.grdnum,.refs.solo .ref,.tdli .tdt,.tete>b,.svs-h b,.svs-dh b,.pp-kt b,.pp-zh b,
+  .accbt b,.tddh,.tdsub,.acempty b,.prn,.pgtab,.pgtab>span,.drop strong,.mcb>b,.msvt>b,.tdlc .tdlo>b):where(:not(#login *,#wsp *,#ppPage *,.leaflet-container *,.horsch *,.dbf-off *)){font-size:var(--c-tit)!important}
+/* titre de la page et chiffres clés */
+:where(.abh>h3,.abh>h3 *,.mpt,.mht){font-size:var(--c-page)!important}
+:where(.tete>small,.svs-dh strong,.grdcd b,.pp-kv):where(:not(#login *,#wsp *,#ppPage *,.leaflet-container *,.horsch *,.dbf-off *)){font-size:var(--c-page)!important}
+:where(.abh>h3 small){font-size:var(--c-txt)!important}
+:where(.abh>h3){line-height:1.2!important;letter-spacing:-.01em!important}
+
+/* ================= 2. BOUTONS ================= */
+:is(button,a,label).s,:is(button,a).p,.fnb,.hpsp,.svb-next,.grdab,.grdqa button,.vb,.mgo,.mok,.mall,.msv-next,.svs-c,.mchips>button,.tdltabs>button,.tdlb>button,.acpp,.prch,.dhlb,.bsc>button,.seg2>button,.epd>button,.svf-seg>button,.grds>button,.tdls>button,.cch,.arcb{
+  background:var(--c-btn)!important;color:var(--c-btx)!important;border:1px solid var(--c-bd)!important;border-radius:var(--c-r)!important;
+  box-shadow:none!important;text-shadow:none!important;font-weight:600!important;letter-spacing:0!important;filter:none!important}
+:is(button,a,label).s:hover,:is(button,a).p:hover,.fnb:hover,.hpsp:hover,.svb-next:hover,.grdab:hover,.svs-c:hover,.seg2>button:hover,.bsc>button:hover{background:var(--c-hov)!important;transform:none!important}
+:is(.abh,.abr,.dpf-h,.dbf,.sheet,.foot,.lbar,.prtb,.acbar) :is(button,a,label):is(.s,.p){min-height:var(--c-h)!important;height:auto!important;padding:5px 14px!important}
+/* valider : bleu ; supprimer : rouge */
+:is(button,a).p,.s.go:not(.stp),.s.ok,.mok,.mgo{color:var(--c-bleu)!important;border-color:var(--c-bleu)!important}
+:is(button,a):is(.dng,.warn,.dg),button#pp-del,button.grdsup.grdsup,#askOk.dng{color:var(--c-rouge)!important;border-color:var(--c-rouge)!important}
+:is(button,a):is(.dng,.warn,.dg):hover{background:var(--c-rougef)!important}
+/* choisi : onglet, filtre, bascule */
+:is(.s,.seg2>button,.bsc>button,.acpp,.prch,.epd>button,.svf-seg>button,.grds>button,.tdls>button,.cch,.mchips>button,.tdltabs>button,footer .ico):is(.on,.mon,[aria-pressed=true]){background:var(--c-bleuf)!important;color:var(--c-bleu)!important;border-color:var(--c-bleu)!important}
+/* l'icône suit la couleur du texte de son bouton */
+:is(.s,.seg2>button,.cch):is(.on,[aria-pressed=true]) svg{color:inherit!important;stroke:currentColor!important}
+.pp-ig,.rmig{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}
+.pp-ig>button.on,.rmic.on{background:var(--c-bleuf)!important;border-color:var(--c-bleu)!important;color:var(--c-bleu)!important;box-shadow:none!important}
+/* choix d'une étape dans une fiche : la couleur de l'étape en contour */
+.svf-st>button{border:1px solid color-mix(in srgb,var(--c) 45%,var(--c-bd))!important}
+.svf-st>button svg{color:var(--c)!important}
+.svf-st>button.on{background:color-mix(in srgb,var(--c) 12%,var(--c-btn))!important;border:1.5px solid var(--c)!important;color:var(--c-btx)!important}
+.arcb svg{color:var(--c-vert)!important;stroke:currentColor!important}
+:is(button,a):is(.s,.p):not(.stp,.card *,.mc *,.svb-c *){min-height:32px!important}
+/* le seul fond foncé */
+:is(.nvb,.mnvb):is(button,a){background:#0E2A44!important;color:#fff!important;border-color:#0E2A44!important}
+:is(.nvb,.mnvb):is(button,a) *{color:#fff!important}
+:is(.nvb,.mnvb):is(button,a):hover{background:#1B4167!important}
+html[data-theme=dark] :is(.nvb,.mnvb):is(button,a){background:#F2F5FA!important;color:#0E1A2A!important;border-color:#F2F5FA!important}
+html[data-theme=dark] :is(.nvb,.mnvb):is(button,a) *{color:#0E1A2A!important}
+/* tuiles de l'accueil et bandeaux d'information : clairs eux aussi */
+.accb{background:var(--c-fd)!important;color:var(--ink)!important;border:1px solid var(--c-bd)!important;border-radius:18px!important;box-shadow:none!important}
+.accb:hover{background:var(--c-hov)!important}
+.accb :is(b,svg,svg *){color:var(--c-btx)!important}
+.accb .accbi{background:var(--c-bleuf)!important}
+.accb .accbi svg{color:var(--c-bleu)!important;stroke:currentColor!important}
+.accb small{color:var(--mut)!important}
+.gal-warn{border:1.5px solid var(--c-alo)!important;background:color-mix(in srgb,var(--c-alo) 7%,var(--c-fd))!important;color:var(--ink)!important}
+.nvb svg{width:18px!important;height:18px!important}
+.abh{gap:8px!important}
+button:disabled{opacity:.5!important}
+/* onglets d'une page : même bouton clair, celui qui est ouvert prolonge la page */
+html[data-vx]:not([data-mob="1"]) .pgtabs .pgtab:not(.on){background:rgba(255,255,255,.82)!important;color:var(--c-btx)!important;border:1px solid transparent!important;box-shadow:none!important}
+html[data-vx]:not([data-mob="1"]) .pgtabs .pgtab:not(.on):hover{background:#fff!important}
+html[data-vx]:not([data-mob="1"]) .pgtabs .pgtab:not(.on) :is(span,small,svg){color:inherit!important}
+.pgtabs .pgtab.on{color:var(--c-bleu)!important}
+html[data-vx]:not([data-mob="1"]) .mzb .seg2>button.on{background:var(--pan)!important;border:0!important;border-radius:22px 22px 0 0!important;font-size:var(--c-tit)!important}
+html[data-vx]:not([data-mob="1"]) .mzb .seg2>button:not(.on){background:rgba(255,255,255,.82)!important;border-color:transparent!important;font-size:var(--c-tit)!important}
+/* menu de gauche : la page ouverte est claire elle aussi */
+html:not([data-mob="1"]) #seg>.mod.on{background:var(--c-bleuf)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-bleu) 45%,transparent)!important}
+html:not([data-mob="1"]) #seg>.mod.on :is(b:not(.nbub),.mi,.mi svg,.mi svg *){color:var(--c-bleu)!important}
+
+/* boutons d'étape dans les cases : clairs, avec le nom, contour et icône à la couleur de l'étape */
+.fnb,.hpsp,.svb-next,.grdab,.msv-next{--n:var(--fb,var(--nc,var(--c-bleu)));display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:auto!important;height:30px!important;min-height:30px!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important;overflow:hidden!important;margin:0!important;padding:0 12px!important;border-color:var(--n)!important;color:var(--c-btx)!important;white-space:nowrap!important}
+:is(.fnb,.hpsp,.svb-next,.grdab,.msv-next)>span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;opacity:1!important;color:inherit!important;font-weight:600!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+:is(.fnb,.hpsp,.svb-next,.grdab,.msv-next) svg{width:16px!important;height:16px!important;margin:0!important;flex:none!important;color:var(--n)!important;stroke:currentColor!important}
+.svb-next.e-c,.grdab.gbgo{--n:var(--c-bleu)}
+.svb-next.e-r,.grdab.gbok,.hpsp:not(.fnb){--n:var(--c-vert)}
+.svb-next.e-a{--n:var(--c-orange)}
+.svb-next>i{display:none!important}
+html:not([data-vw=table]) .svb-r2{flex-wrap:wrap!important}html:not([data-vw=table]) .svb-fin{max-width:100%!important;min-width:0!important;margin-left:auto!important;flex-wrap:wrap!important;justify-content:flex-end!important}
+.grdab.gbarc,.svb-next.e-z{--n:var(--mut)}
+.fnx{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important}
+.card>.hpsp{margin-top:6px!important;justify-self:start!important}
+/* sous-traitants du Suivi Spark : fond clair, le contour garde la couleur de l'étape */
+.svs-c{border-color:var(--e)!important;border-width:1.5px!important}
+.grdab.gbret{width:30px!important;min-width:30px!important;max-width:none!important;padding:0!important;border-color:var(--c-bd)!important;--n:var(--mut)}
+
+/* ================= 3. CASES EN ALERTE ================= */
+.card:is(.al-warn,.alh,.etal),.svb-c[data-st=A_FAIRE],.grdc.al-warn,.mc:is(.mwarn,.mal){--al:var(--c-alo)}
+.card.al-late,.svb-c.late,.svb-c[data-st=BLOQUE],.grdc.al-late,.mc.mlate,.svs-bl{--al:var(--c-alr)}
+:is(.card:is(.al-warn,.alh,.etal,.al-late),.svb-c[data-st=A_FAIRE],.svb-c.late,.svb-c[data-st=BLOQUE],.grdc:is(.al-warn,.al-late),.mc:is(.mwarn,.mal,.mlate),.svs-bl){
+  border:1.5px solid var(--al)!important;background:color-mix(in srgb,var(--al) 7%,var(--c-fd))!important;outline:0!important;animation:none!important;
+  box-shadow:inset 0 0 12px 1px color-mix(in srgb,var(--al) 22%,transparent),var(--c-omb)!important}
+:is(.card:is(.al-warn,.alh,.etal,.al-late),.svb-c[data-st=A_FAIRE],.svb-c.late,.svb-c[data-st=BLOQUE],.grdc:is(.al-warn,.al-late),.mc:is(.mwarn,.mal,.mlate),.svs-bl)::after{
+  content:""!important;display:block!important;position:absolute!important;inset:2px!important;box-sizing:border-box!important;width:auto!important;height:auto!important;border:0!important;border-radius:inherit!important;background:none!important;box-shadow:inset 0 0 9px 3px color-mix(in srgb,var(--al) 62%,transparent),0 0 5px 0 color-mix(in srgb,var(--al) 40%,transparent)!important;pointer-events:none!important;z-index:1!important;opacity:0}
+.svb-c,.grdc,.mc,.svs-bl{position:relative!important}
+/* GRID : le compte à rebours prend la même couleur que sa case */
+.grdc:not(.al-warn):not(.al-late){border:1px solid var(--line)!important}
+.grdcd.gcr{background:color-mix(in srgb,var(--c-alr) 14%,var(--c-fd))!important;color:var(--c-rouge)!important}
+.grdcd:is(.gc1,.gc7){background:color-mix(in srgb,var(--c-alo) 16%,var(--c-fd))!important;color:var(--c-orange)!important}
+
+/* Suivi Spark, à droite : « Bloqués » suit la règle des alertes, « Remis à demain » reste neutre */
+.svs-d:not(.svs-bl){background:var(--c-fd)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.svs-bl.vide{--al:var(--line);background:var(--c-fd)!important}
+.svs-bl.vide::after{animation:none!important}
+.svs-d :is(.svs-dh,.svs-dp,b,strong){color:var(--ink)!important}
+.svs-d .svs-dh svg{color:var(--mut)!important;stroke:currentColor!important}
+.svs-d small{color:var(--mut)!important}
+.svs-d .svs-di{background:color-mix(in srgb,var(--mut) 9%,var(--c-fd))!important;color:var(--ink)!important}
+.svs-bl.vif :is(.svs-dh svg,.svs-dh strong){color:var(--c-alr)!important}
+
+/* ================= 4. TÊTES DE COLONNES ================= */
+.tete{justify-content:flex-start!important;flex:none!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:8px!important;height:42px!important;min-height:42px!important;margin:0 0 10px!important;padding:0 6px 0 14px!important;border:0!important;border-radius:var(--c-rt)!important;
+  background:linear-gradient(120deg,var(--c-fd) 8%,var(--ep) 78%)!important;box-shadow:inset 0 0 0 1.5px var(--eb)!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important}
+.vk>.tete,html[data-vw=table] .tete{margin:0!important}
+.tete>.tci{display:grid!important;place-items:center!important;flex:none!important;color:var(--et)!important}
+.tete>.tci svg{width:18px!important;height:18px!important;margin:0!important;color:inherit!important;stroke:currentColor!important;stroke-width:2.4!important}
+.tete>small{margin:0!important;padding:0!important;border:0!important;background:none!important;color:var(--et)!important;font-weight:700!important;line-height:1!important;font-variant-numeric:tabular-nums!important}
+.tete>small:empty{display:none!important}
+.tete>b{color:var(--ink)!important;font-weight:600!important;line-height:1.2!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+
+/* ================= 5. BASCULE ACTIFS / ARCHIVES ================= */
+.bsc{display:inline-flex!important;flex:none!important;align-items:center!important;gap:2px!important;padding:3px!important;border:1px solid var(--c-bd)!important;border-radius:var(--c-r)!important;background:var(--c-btn)!important;box-sizing:border-box!important}
+.bsc>button{appearance:none;width:auto!important;margin:0!important;height:30px!important;min-height:0!important;padding:0 14px!important;border-color:transparent!important;background:none!important;color:var(--mut)!important;cursor:pointer!important}
+.bsc>button.on{background:var(--c-bleuf)!important;color:var(--c-bleu)!important;border-color:transparent!important}
+.mbsc{margin:0 0 12px!important}
+.mbsc .bsc{display:flex!important;width:100%!important}
+.mbsc .bsc>button{flex:1 1 0!important;height:40px!important}
+
+/* ================= Téléphone ================= */
+.mnvb{border-radius:var(--c-r)!important}
+html[data-mob="1"] .tete{margin:16px 0 8px!important}
+html[data-mob="1"] :is(.fnb,.hpsp,.svb-next,.grdab,.msv-next){height:38px!important;min-height:38px!important}
+html[data-mob="1"] .grdab.gbret{width:38px!important;min-width:38px!important}
+.mall{min-height:40px!important;padding:0 16px!important}
+/* SCMS : la bulle « contact » passe à droite, sous le bouton étape */
+.mc.mscms{padding-bottom:44px!important}
+.mc.mscms>.cb{position:absolute!important;right:10px!important;bottom:8px!important;width:max-content!important;margin:0!important}
+/* GRID : la frise des étapes prend toute la largeur de la case */
+.grdmob .grdcs{flex-wrap:wrap!important;gap:10px!important}
+.grdmob .grdstep{flex:1 1 100%!important}
+.grdmob .grdstep li{flex:1 1 0!important;width:auto!important}
+.grdmob .grdstep li+li::before{width:calc(100% - 26px)!important;right:calc(50% + 13px)!important}
+.grdmob .grdabs{flex:1 1 100%!important}
+
+/* ================= Fenêtres : titre centré sur les boutons, sous-titres de la couleur du texte ================= */
+.sh{align-items:center!important}
+.sheet :is(h3,h4){color:var(--ink)!important}
+
+/* ================= Petites fenêtres : on serre sans rien couper ================= */
+html:not([data-vw=table]):not([data-mob="1"]) :is(.vc-f,.fnx){margin-right:-34px!important}
+@media(max-width:1300px){
+  html:not([data-mob="1"]) .bsc>button{padding:0 9px!important}
+  html:not([data-mob="1"]) #svVT .pgtab .vq{display:none!important}
+  html:not([data-mob="1"]) #svVT .pgtab{padding-left:12px!important;padding-right:12px!important}
+  html:not([data-mob="1"]):not([data-vw=table]) .fscc>.act{margin-top:24px!important}
+  html:not([data-mob="1"]) :is(.fnb,.hpsp,.svb-next,.grdab):not(.gbret){padding:0 9px!important;gap:5px!important}
+}
+
+/* ================= SCMS : bulle « contact » sous le bouton étape ================= */
+html:not([data-vw=table]) .scmsc>.act{display:grid!important;justify-items:end!important;gap:5px!important;grid-auto-flow:row!important}
+html:not([data-vw=table]) .scmsc>.act{width:max-content!important;max-width:60%!important}
+.scmsc>.act .cb{grid-column:1/-1!important;justify-self:end!important;margin:0!important;display:inline-flex!important;align-items:center!important;gap:5px!important;width:max-content!important;max-width:none!important;min-width:0!important;white-space:nowrap!important;overflow:visible!important}
+html[data-vw=table] .scmsc>.act{grid-column:5/-1!important;justify-content:flex-end!important}html[data-vw=table] .scmsc>.act .cb{order:-1!important;margin-right:auto!important}
+html:not([data-vw=table]) .scmsc{min-height:92px!important}
+}
+}
+/* les vagues restent hors de la couche */
+@media screen{
+:is(.card:is(.al-warn,.alh,.etal,.al-late),.svb-c[data-st=A_FAIRE],.svb-c.late,.svb-c[data-st=BLOQUE],.grdc:is(.al-warn,.al-late),.mc:is(.mwarn,.mal,.mlate),.svs-bl)::after{animation:c-onde 3.4s infinite}
+}
+@media(prefers-reduced-motion:reduce){
+:is(.card:is(.al-warn,.alh,.etal,.al-late),.svb-c[data-st=A_FAIRE],.svb-c.late,.svb-c[data-st=BLOQUE],.grdc:is(.al-warn,.al-late),.mc:is(.mwarn,.mal,.mlate),.svs-bl)::after{animation:none;opacity:0}
+}
