@@ -40,13 +40,6 @@ html:root:root:root:root button.hpsp.hpspd{align-self:flex-start;min-height:38px
 html:root:root:root:root .mc.mcsp{flex-wrap:wrap!important;max-height:none!important}
 html:root:root:root:root .mc button.hpsp.hpspm{flex:0 0 calc(100% - 20px);min-height:40px!important;margin:0 10px 8px!important;font-size:15px!important}
 /* v4.428 : FSC, deux étapes l'une sous l'autre dans la 3e colonne, et bouton « étape suivante » */
-.tdduo{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0;min-height:0}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdduo{border-left:1px solid var(--line)!important;gap:0!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdduo+.tdc{border-left:1px solid var(--line)!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdduo>.tdc+.tdc{border-left:0!important;border-top:1px solid var(--line)!important;padding-top:10px!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .tdduo{display:contents!important}
-html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .tdduo{border:0!important;gap:12px!important}
-html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .tdduo+.tdc,html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .tdduo>.tdc{border:0!important;padding:0!important}
 html:root:root .card.fscc.st-wait{opacity:1!important;filter:none!important}
 .fnx{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;min-width:0;margin-top:6px}
 html:root:root:root:root button.hpsp.fnb{background:var(--fb)!important;margin:0!important;flex:1 1 auto;min-width:0;white-space:nowrap}
@@ -811,7 +804,7 @@ html[data-theme=light] .cbox.no .ct b{color:#C62828}
 .cmbh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font:700 var(--fs) var(--disp)}
 .cmi.cmn{flex-direction:column;align-items:stretch}.cmn textarea{resize:vertical;min-height:84px}.cma{display:flex;justify-content:flex-end;gap:8px}
 #verBtn{cursor:pointer;transition:background .18s,border-color .18s}#verBtn:hover{background:rgba(255,90,42,.28);border-color:rgba(255,90,42,.9)}
-#mAbout .sheet{max-width:600px}.wab{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;padding:8px 0 14px}.wabg{text-align:center;padding:4px 22px 4px 4px;border-right:1px solid var(--line)}.wabg .wlg{margin:0 auto 12px}.wab h3{font:700 26px/1.1 var(--disp);letter-spacing:1.5px;margin:0 0 8px}.wab .wabv{display:inline-block;font:500 13px var(--disp);letter-spacing:.4px;color:#ffb8a0;border:1px solid rgba(255,90,42,.55);background:rgba(255,90,42,.12);border-radius:8px;padding:2px 10px}html[data-theme=light] .wab .wabv{color:#B23C14}.wab .wabd{color:var(--mut);font-size:13px;margin-top:10px}.wabr{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:4px 4px 4px 24px;min-width:0}.wabr p{margin:0;color:var(--mut)}.wabr p b{display:block;color:var(--hi);font:700 20px var(--disp);margin-top:2px}.wabl{display:flex;align-items:center;gap:10px}.wabl>svg{width:18px;height:18px;flex:none;color:var(--mut)}.wabl a{color:var(--hi);text-decoration:none}.wabl a:hover{text-decoration:underline}.wab a.wabm{color:#6db3ff}html[data-theme=light] .wab a.wabm{color:#1D5FC4}@media(max-width:560px){.wab{grid-template-columns:1fr}.wabg{border-right:0;border-bottom:1px solid var(--line);padding:4px 4px 16px}.wabr{padding:16px 4px 0;align-items:center;text-align:center}}
+#mAbout .sheet{max-width:min(1060px,96vw)}.wab{display:grid;grid-template-columns:minmax(190px,1fr) minmax(230px,1.2fr) minmax(0,2.5fr);align-items:stretch;padding:8px 0 14px}.wabg{text-align:center;padding:4px 22px 4px 4px;border-right:1px solid var(--line)}.wabg .wlg{margin:0 auto 12px}.wab h3{font:700 26px/1.1 var(--disp);letter-spacing:1.5px;margin:0 0 8px}.wab .wabv{display:inline-block;font:500 13px var(--disp);letter-spacing:.4px;color:#ffb8a0;border:1px solid rgba(255,90,42,.55);background:rgba(255,90,42,.12);border-radius:8px;padding:2px 10px}html[data-theme=light] .wab .wabv{color:#B23C14}.wab .wabd{color:var(--mut);font-size:13px;margin-top:10px}.wabr{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:4px 4px 4px 24px;min-width:0}.wabr p{margin:0;color:var(--mut)}.wabr p b{display:block;color:var(--hi);font:700 20px var(--disp);margin-top:2px}.wabl{display:flex;align-items:center;gap:10px}.wabl>svg{width:18px;height:18px;flex:none;color:var(--mut)}.wabl a{color:var(--hi);text-decoration:none}.wabl a:hover{text-decoration:underline}.wab a.wabm{color:#6db3ff}html[data-theme=light] .wab a.wabm{color:#1D5FC4}@media(max-width:560px){.wab{grid-template-columns:1fr}.wabg{border-right:0;border-bottom:1px solid var(--line);padding:4px 4px 16px}.wabr{padding:16px 4px 0;align-items:center;text-align:center}}
 .epbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 6px}
 .epd{display:flex;gap:4px;flex-wrap:wrap}.epd button{border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:999px;padding:3px 11px;font-size:var(--fs);cursor:pointer}
 .epd button.on{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -2593,20 +2586,12 @@ html[data-theme=light] .upc{background:#c9d3e6;color:#22304a}
 .mem button:hover,.mem button:focus-visible{background:rgba(128,138,158,.14)}
 .mem button .i{width:18px;height:18px}.mem button.warn{color:#ff6b5a}
 /* icône d'aide et fenêtre d'aide */
-.hlpb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#3a8cff;cursor:pointer;flex:none;margin-left:8px;padding:0}
-.hlpb .i{width:20px;height:20px}.hlpb:hover{background:#3a8cff;color:#fff;border-color:#3a8cff}
-.hlpb.fx{position:absolute;top:2px;right:4px;z-index:30;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.hlpb.mob{position:absolute;right:12px;z-index:60;margin:0;width:40px;height:40px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.hlpb.mob .i{width:24px;height:24px}
 .hlpov{position:fixed;inset:0;z-index:900;display:none;place-items:center;padding:16px;background:rgba(6,10,20,.55)}
 .hlpov.on{display:grid}
-.hlpbox{width:min(640px,100%);max-height:min(80vh,760px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
-.hlpbox.mob{width:100%;max-height:86vh;border-radius:14px}
 .hlph{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .hlph b{flex:1;font-size:16px}.hlpi{color:#3a8cff;display:inline-grid}.hlpi .i{width:22px;height:22px}
 .hlph .s .i{width:16px;height:16px;margin-right:6px}
 .hlpc{padding:16px 18px;overflow-y:auto;line-height:1.55;font-size:16px}
-.hlpbox.mob .hlpc{font-size:16px}
 .hlpc h3{font-size:1.2em;margin:.6em 0 .35em}.hlpc h4{font-size:1.05em;margin:.6em 0 .3em}.hlpc h3:first-child,.hlpc h4:first-child,.hlpc p:first-child{margin-top:0}
 .hlpc p{margin:.4em 0}.hlpc ul,.hlpc ol{margin:.4em 0;padding-left:1.4em}.hlpc li{margin:.2em 0}
 .hlpc blockquote{margin:.6em 0;padding:10px 14px;border-left:4px solid #3a8cff;border-radius:0;background:rgba(58,140,255,.1)}
@@ -2733,9 +2718,6 @@ body:has(#login:not(.hide)) #busy .lgx{display:flex}
 /* ===== v255 ===== */
 /* mobile : « Mes identifiants » au milieu du bandeau, aide à droite */
 #mob .mh.mhc .mhn{position:absolute;left:50%;top:env(safe-area-inset-top);bottom:0;margin:auto 0 auto -24px}
-#mob .mh .hlpb.mob{position:static;flex:none;margin:0 -8px 0 auto;width:46px;height:46px;border:0;background:transparent;color:#fff;box-shadow:none}
-#mob .mh .hlpb.mob .i{width:30px;height:30px}
-#mob .mh .hlpb.mob:active{background:rgba(255,255,255,.14)}
 #mob .mh:not(.mhc) .mhn{margin-right:0}
 /* PC : Messagerie sous la photo de profil, enveloppe retirée du bandeau, logo retiré du bandeau bas */
 html body header #bMsg:not(:has(.badge)){display:none!important}
@@ -2752,7 +2734,6 @@ html body header #bMsg:not(:has(.badge)){display:none!important}
 html body header #bMsg:has(.badge) svg,#mob .mh .mhm svg{animation:wMsgShk 4s ease-in-out infinite;transform-origin:50% 20%}
 html body header #bBell:has(.badge) svg{animation:wMsgShk 4s ease-in-out -2s infinite;transform-origin:50% 8%}
 #mob .mh .mhm{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;margin-left:auto;border:0;background:transparent;color:inherit;padding:0}
-#mob .mh .mhm+.hlpb.mob,#mob .mh .mhm~.hlpb.mob{margin-left:0}
 #mob .mh .mhm .badge{top:3px;right:1px}
 @media (prefers-reduced-motion:reduce){html body header #bMsg:has(.badge) svg,html body header #bBell:has(.badge) svg,#mob .mh .mhm svg{animation:none}}
 #foot .fl > .wlg{display:none!important}
@@ -3509,9 +3490,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.p,.s.go,button.go:not(.stp)){background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;font-weight:600!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.p,.s.go,button.go:not(.stp)):not(:disabled):hover{opacity:.88}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.p,.s.go,button.go:not(.stp)) svg{stroke:currentColor!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.ico,.cp,.hlpb){border-radius:6px!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .hlpb{color:var(--mut)!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .hlpb:hover{color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.ico,.cp){border-radius:6px!important}
 /* --- onglets (pastilles compactes, actif en bleu pâle) --- */
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] :is(.pgtab,.seg2>button,.vb){border-radius:6px!important;box-shadow:none!important;font-weight:500!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .pgtab{background:transparent!important;border-color:transparent!important;color:var(--mut)!important}
@@ -3596,7 +3575,7 @@ html[data-sx=mono][data-style=sobre][data-theme=light] header,html[data-sx=mono]
 /* ===== Mobile ===== */
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob{background:var(--bg)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mh{background:var(--panel)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mh :is(button,.mht,.mlw,.mag,.hlpb.mob){color:var(--ink)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mh :is(button,.mht,.mlw,.mag){color:var(--ink)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mh .mhp{background:var(--ac)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mnav{background:var(--panel)!important;border-top:1px solid var(--line)!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] #mob .mnav button{color:var(--mut)!important}
@@ -4152,10 +4131,6 @@ html:not(#z#z#z)[data-vx][data-mob="1"] #mob .mnvb{background:rgba(255,255,255,.
 html:not(#z#z#z)[data-vx][data-mob="1"] #mob :is(.mgh,.mgh i,.mst0){color:var(--ink)!important}
 html:not(#z#z#z)[data-vx][data-mob="1"] #mob :is(.mh,.mnav){background:color-mix(in srgb,#fff 82%,transparent)!important;border-color:var(--sb)!important}
 @media screen{
-html:not(#z#z#z)[data-vx]:not([data-mob="1"]) .pg:has(>.pgtabs)>.abh>.hlpb{grid-column:3;grid-row:1;justify-self:end;align-self:center;margin:0 4px 9px 0!important}
-html:not(#z#z#z)[data-vx]:not([data-mob="1"]) .pg[data-m=SUIVI]:has(>#svVT)>.abh>.hlpb{grid-row:2!important}
-html:not(#z#z#z)[data-vx]:not([data-mob="1"]) .pg:has(>.pgtabs)>.abh:has(>.hlpb)>.abr{padding-right:40px}
-html:not(#z#z#z)[data-vx]:not([data-mob="1"]) .abh>.hlpb{color:var(--ink)!important}
 html:not(#z#z#z)[data-vx]:not([data-mob="1"]) .home>h2{padding-left:4px!important;margin-bottom:12px!important}
 html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .hbtns>.ht{border:1px solid transparent!important;border-radius:20px!important;background:#fff!important;box-shadow:0 14px 24px -22px rgba(var(--sh),.95)!important}
 html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .hbtns>.ht:hover{border-color:var(--bd3)!important}
@@ -4279,7 +4254,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
-<link rel="stylesheet" href="charte.css?v=3">
+<link rel="stylesheet" href="charte.css?v=4">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4295,7 +4270,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.432</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.433</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4567,15 +4542,16 @@ MODS.FSC = { label: 'FSC', name: r => r.reference || '', show: [], title: fscTit
     {k:'bordereau',l:'Bordereau d’envoi',t:'scan'},
     {k:'_photos',l:'Photos',t:'photos'}] };
 const FSC_AL = ['A_FAIRE', 'CLAIMED', 'METTRE_DS'];   // étapes en alerte : orange le jour même, rouge dès le jour ouvré suivant ; « En attente » n'en a pas et n'est pas compté dans la bulle
-// v4.428 : À créer | En attente | Mettre en DS au-dessus de Claimed (même colonne) | Terminés
-const FSC_COLS = [['A_FAIRE', '#00aabe'], ['EN_ATTENTE', '#8a93a3'], ['METTRE_DS', '#9668f0', 'a'], ['CLAIMED', '#3a8cff', 'b']];
+// v4.433 : À créer | En attente | Mettre en DS | Claimed ; une fiche terminée (DS ou Envoyé) part tout de suite aux archives
+const FSC_COLS = [['A_FAIRE', '#00aabe'], ['EN_ATTENTE', '#8a93a3'], ['METTRE_DS', '#9668f0'], ['CLAIMED', '#3a8cff']];
+const FSC_FIN = {DS_FAIT: 'METTRE_DS', ENVOYE: 'CLAIMED'};   // étape finale : colonne d'où elle vient (et où elle revient si on la désarchive)
 // Bouton « étape suivante » : depuis « En attente » on choisit entre les deux, puis le bouton termine la fiche
 const FSC_SUITE = {A_FAIRE: ['EN_ATTENTE'], EN_ATTENTE: ['METTRE_DS', 'CLAIMED'], METTRE_DS: ['DS_FAIT'], CLAIMED: ['ENVOYE']};
 const FSC_BC = {EN_ATTENTE: '#5f6b7c', METTRE_DS: '#7c4fe0', CLAIMED: '#2467d1'};
 function fscSuite(r, cls){
   if (!r || r.archive === true || r.suppr_par || String(r.id || '').startsWith('tmp_') || !['ecriture', 'admin'].includes(ME.rights.FSC)) return '';
   const st = stepsOf('FSC', r), l = (FSC_SUITE[r.etape] || []).filter(c => st.some(x => x.code === c));
-  return l.length ? '<div class="fnx' + (cls ? ' ' + cls : '') + '">' + l.map(c => { const n = stLabel(c, 'FSC'), fin = !FSC_BC[c]; return '<button type="button" class="hpsp fnb" style="--fb:' + (FSC_BC[c] || '#23804f') + '" data-a="fscnext" data-id="' + esc(r.id) + '" data-c="' + c + '" title="Passer à l’étape « ' + esc(n) + ' »">' + (fin ? IC.check : stepIc(c)) + '<span>' + (fin ? 'Terminer' : esc(n)) + '</span></button>'; }).join('') + '</div>' : '';
+  return l.length ? '<div class="fnx' + (cls ? ' ' + cls : '') + '">' + l.map(c => { const n = stLabel(c, 'FSC'), fin = !FSC_BC[c]; return '<button type="button" class="hpsp fnb" style="--fb:' + (FSC_BC[c] || '#23804f') + '" data-a="fscnext" data-id="' + esc(r.id) + '" data-c="' + c + '" title="Passer à l’étape « ' + esc(n) + ' »">' + (fin ? IC.check : stepIc(c, 'FSC')) + '<span>' + (fin ? 'Terminer' : esc(n)) + '</span></button>'; }).join('') + '</div>' : '';
 }
 const STEP_KIND = {CLAIMED:'go',METTRE_DS:'go',ENVOYE:'ok',DS_FAIT:'ok',PAYE:'go',EN_ATTENTE:'wait',OUVRIR_SPARK:'go',EN_COURS:'go',ATTENTE_CLIENT:'go',ATTENTE_COMMERCIAL:'go',SCMS_CREE:'go',RRS_RELANCE:'go',TERMINE:'ok',A_ARCHIVER:'ok',RTO_FAIT:'ok',INSTRUCTION_APPLIQUEE:'ok',RESOLU:'ok'};
 const $ = s => document.querySelector(s);
@@ -4805,10 +4781,24 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
   if (isNaN(d) || Math.abs(Date.now() - d) < 3000) return '18 décembre 2026';   // pas d'en-tête (aperçu local) : date de secours
   return d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 })();
+// v4.433 : « Dernières mises à jour » de la fenêtre À propos.
+// À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
+const MAJ = [
+  ['4.433', '26/12/2026', 'Icône d’étape au-dessus de la ligne de couleur, archives par date, Perf Dialog en PDF, FSC sur 4 colonnes, onglets plus petits'],
+  ['4.432', '26/12/2026', 'Suivi Spark : glisser vers « Remis à demain » et « Bloqués » réparé'],
+  ['4.431', '26/12/2026', 'Perf Dialog mieux affiché sur grand écran'],
+  ['4.430', '26/12/2026', 'Même style sur toutes les pages, bascule Actifs / Archives'],
+  ['4.429', '26/12/2026', 'FSC : référence cliquable et icône pour la copier'],
+  ['4.428', '26/12/2026', 'FSC : une seule référence, toujours partagée, étape « En attente »'],
+  ['4.427', '24/12/2026', 'Photos visibles sur les cases dès leur arrivée'],
+  ['4.426', '24/12/2026', 'Initiales rondes et photo plus nette dans la Todo List'],
+  ['4.425', '24/12/2026', 'Photo ou initiales de la dernière personne sur chaque case'],
+  ['4.424', '24/12/2026', 'Absences : le jour en cours bien visible']
+];
 function closeAbout(){ $('#mAbout').classList.remove('on'); }
 function showAbout(){
   const ver = (($('footer .ver') || {}).textContent || '').trim();
-  $('#sAbout').innerHTML = `<div class="wab"><div class="wabg"><span class="wlg" style="--lw:104px" role="img" aria-label="Watson"></span><h3>WATSON</h3><div class="wabv">${esc(ver)}</div><div class="wabd">Mise à jour du ${esc(APP_DATE)}</div></div><div class="wabr"><p>Application créée par<b>Mickael Marquaire</b></p><div class="wabl">${IC.mail}<a class="wabm" href="mailto:${ADMIN_MAIL}?subject=Watson">Cliquez ici pour m’envoyer un mail</a></div></div></div><div class="cma"><button class="s" id="abC">Fermer</button></div>`;
+  $('#sAbout').innerHTML = `<div class="wab"><div class="wabg"><span class="wlg" style="--lw:104px" role="img" aria-label="Watson"></span><h3>WATSON</h3><div class="wabv">${esc(ver)}</div><div class="wabd">Mise à jour du ${esc(APP_DATE)}</div></div><div class="wabr"><p>Application créée par<b>Mickael Marquaire</b></p><div class="wabl">${IC.mail}<a class="wabm" href="mailto:${ADMIN_MAIL}?subject=Watson">Cliquez ici pour m’envoyer un mail</a></div></div><div class="wabj"><h4>Dernières mises à jour</h4><ol>${MAJ.slice(0, 10).map(x => `<li><b>v${x[0]}</b><small>${x[1].slice(0, 5)}</small><span>${esc(x[2])}</span></li>`).join('')}</ol></div></div><div class="cma"><button class="s" id="abC">Fermer</button></div>`;
   $('#abC').onclick = closeAbout;
   $('#mAbout').classList.add('on');
 }
@@ -5261,7 +5251,7 @@ function navBadges(){
     if (ed) { form(); if (!open) $('#rmT').focus(); }
     const a = get();
     const rmY = [...host.querySelectorAll('.rmls')].map(x => x.scrollTop);
-    host.innerHTML = '<div class="rmtop"><button class="s nvb" id="rmNew">' + IC.plus + 'Nouvelle tâche</button></div><div class="rmg">' + ST.map(s => { const L = a.filter(x => x.st === s[0]); return '<section class="rmc" data-st="' + s[0] + '"><div class="rmh tete e-' + ({wait: 'z', todo: 'a', doing: 'c', done: 'r'}[s[0]] || 'c') + '">' + tete({wait: 'p', todo: 'l', doing: 'c', done: 'r'}[s[0]] || 'c', L.length, s[1]) + '</div><div class="rmls">' + (L.map((x, i) => '<div class="rmi' + (s[0] !== 'done' ? ' mv' : '') + '" tabindex="0" role="button" draggable="true" data-id="' + esc(x.id) + '"><b>' + rmIc(x.ic) + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (s[0] !== 'done' ? '<i class="rmo"><button type="button" data-mv="-1" title="Monter" aria-label="Monter"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-mv="1" title="Descendre" aria-label="Descendre"' + (i < L.length - 1 ? '' : ' disabled') + '>▼</button></i>' : '') + '</div>').join('') || '<div class="rme">Rien ici</div>') + '</div></section>'; }).join('') + '</div>';
+    host.innerHTML = '<div class="rmtop"><button class="s nvb" id="rmNew">' + IC.plus + 'Nouvelle tâche</button></div><div class="rmg">' + ST.map(s => { const L = a.filter(x => x.st === s[0]); return '<section class="rmc" data-st="' + s[0] + '"><div class="rmh tete e-' + ({wait: 'z', todo: 'a', doing: 'c', done: 'r'}[s[0]] || 'c') + '">' + tete({wait: 'p', todo: 'l', doing: 'c', done: 'r'}[s[0]] || 'c', L.length, s[1]) + '</div><div class="rmls">' + (L.map((x, i) => '<div class="rmi rl-' + {wait: 'z', todo: 'a', doing: 'c', done: 'r'}[s[0]] + (s[0] !== 'done' ? ' mv' : '') + '" tabindex="0" role="button" draggable="true" data-id="' + esc(x.id) + '"><span class="rail" title="' + s[1] + '">' + stIc({wait: 'EN_ATTENTE', todo: 'A_FAIRE', doing: 'EN_COURS', done: 'TERMINE'}[s[0]]) + '</span><b>' + rmIc(x.ic) + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (s[0] !== 'done' ? '<i class="rmo"><button type="button" data-mv="-1" title="Monter" aria-label="Monter"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-mv="1" title="Descendre" aria-label="Descendre"' + (i < L.length - 1 ? '' : ' disabled') + '>▼</button></i>' : '') + '</div>').join('') || '<div class="rme">Rien ici</div>') + '</div></section>'; }).join('') + '</div>';
     host.querySelectorAll('.rmls').forEach((x, i) => { x.scrollTop = rmY[i] || 0; });
     $('#rmNew').onclick = () => { ed = {id: Date.now().toString(36), t: '', d: '', st: 'wait'}; ask = null; draw(); };
     host.querySelectorAll('.rmi').forEach(b => b.onclick = e => { const m = e.target.closest('[data-mv]'); if (m) return move(b.dataset.id, Number(m.dataset.mv)); if (e.target.closest('.rmo')) return; ed = Object.assign({}, a.find(x => x.id === b.dataset.id)); ask = null; draw(); });
@@ -5377,7 +5367,7 @@ function navBadges(){
  function etapesV(L){
   const t=tabV(),l=t==='all'?L:L.filter(i=>colK(i)===t);
   const F=sansBl()?FLOW.filter(k=>k!=='BLOQUE'):FLOW;
-  return `<div class="svb vxb${F.length===3?' v3':''}">${F.map(k=>{const x=l.filter(i=>i.etat===k),s=stl(k);return `<section class="svb-col vk e-${EK[k]}" data-col="${k}" aria-label="${s[1]}"><div class="svb-h tete e-${EK[k]}">${tete(sti(k),x.length,s[1])}</div><div class="svb-l">${x.map(i=>card(i)).join('')||'<p class="svb-0">Aucun dossier</p>'}</div></section>`}).join('')}</div>`}
+  return `<div class="svb vxb${F.length===3?' v3':''}">${F.map(k=>{const x=l.filter(i=>i.etat===k),s=stl(k);return `<section class="svb-col vk e-${EK[k]}" data-col="${k}" aria-label="${s[1]}"><div class="svb-h tete e-${EK[k]}">${tete(sti(k),x.length,s[1])}</div><div class="svb-l">${(S.arch?arcListe(x,i=>card(i)):x.map(i=>card(i)).join(''))||'<p class="svb-0">Aucun dossier</p>'}</div></section>`}).join('')}</div>`}
  // case du style Verrière : icône de l'étape (trait en couleur), titre, bordereau, route et partenaire, responsable, bouton rond « étape suivante »
  function carteV(i,fen){
   const st=stl(i.etat),c=cnt(i),rl=repL(i),bs=i.bordereaux||[],tit=titre(i),dr=!S.arch&&!fen&&canMaj(i),d=qui(i),rts=i.routes||[],co=colDe(colK(i)),x=Math.max(0,cols().findIndex(y=>y.k===co.k));
@@ -5432,14 +5422,14 @@ function navBadges(){
  function closeRep(){const o=q('#svRM');if(o)o.classList.remove('on')}
  // v4.351 : « À faire » en haut, un trait, les autres dossiers ouverts, puis « Réponse reçue » calé en bas
  function pile(l){
-  if(S.arch)return l.map(i=>card(i)).join('');
+  if(S.arch)return arcListe(l,i=>card(i));
   const af=l.filter(i=>i.etat==='A_FAIRE'),mi_=l.filter(i=>i.etat!=='A_FAIRE'&&i.etat!=='TERMINE'),fin=l.filter(i=>i.etat==='TERMINE');
   return af.map(i=>card(i)).join('')+(af.length&&mi_.length?'<div class="svb-sep" aria-hidden="true"></div>':'')+mi_.map(i=>card(i)).join('')+(fin.length?'<div class="svb-pousse" aria-hidden="true"></div>'+fin.map(i=>card(i)).join(''):'')}
  function draw(){
   repMaj();badge();
   const h=S.host;if(!h||!h.isConnected)return;
   bar();
-  const L=S.arch?S.items.slice().sort((a,b)=>String(b.archive_le).localeCompare(String(a.archive_le))):S.items.filter(i=>!isRp(i)).sort(tri);
+  const L=S.arch?arcTri(S.items):S.items.filter(i=>!isRp(i)).sort(tri);
   const keep=[...h.querySelectorAll('.svb-col')].map(x=>[x.dataset.col,x.querySelector('.svb-l').scrollTop]);
   somme();ongletsV();
   h.innerHTML=enV()?etapesV(L):`<div class="svb">${cols().map(co=>{const l=L.filter(i=>colK(i)===co.k&&!(sansBl()&&i.etat==='BLOQUE'));return `<section class="svb-col${co.moi?' moi':''}" data-col="${co.k}"><div class="svb-h tete e-c">${tete(IC.user||IC.users,l.length,co.nom+(co.moi?' (moi)':''))}</div><div class="svb-l">${pile(l)||`<p class="svb-0">${S.arch?'Aucune archive':'Aucun dossier'}</p>`}</div></section>`}).join('')}</div>`;
@@ -5746,8 +5736,8 @@ const tdCols = (b = tdBoard) => {
   if (b === 'PPWK') return ME.rights.PPWK ? catsFor('PPWK').map(c => ({id: 'PPWK_' + c.id, m: 'PPWK', cat: c.id, label: c.libelle, color: '#a66a3e'})) : [];
   if (!COL_MODS.includes(b) || !ME.rights[b]) return [];
   if (tdView === 'arch') return [{id: b + '_arch', m: b, part: 'arch', label: 'Archives', color: TD_COL[b]}];
-  // v4.418 : FSC, une colonne par étape en cours puis les terminés ; duo a / b : deux étapes l'une sous l'autre dans la même colonne
-  if (b === 'FSC') return FSC_COLS.map(([step, color, duo], i) => ({id: 'FSC_' + step, m: 'FSC', part: 'o', step: step, duo: duo || '', noNew: i > 0, label: step === 'EN_ATTENTE' ? 'En attente' : stLabel(step, 'FSC'), color: color})).concat({id: 'FSC_ok', m: 'FSC', part: 'ok', label: 'Terminés', color: '#2fb36b'});
+  // FSC : une colonne par étape en cours
+  if (b === 'FSC') return FSC_COLS.map(([step, color], i) => ({id: 'FSC_' + step, m: 'FSC', part: 'o', step: step, noNew: i > 0, label: step === 'EN_ATTENTE' ? 'En attente' : stLabel(step, 'FSC'), color: color}));
   return TD_PARTS.map(([part, label, color]) => ({id: b + '_' + part, m: b, part: part, label: label, color: color || TD_COL[b]}));
 };
 const tdMods = () => [...new Set(tdCols().map(c => c.m))];
@@ -5795,13 +5785,13 @@ function tdList(col){
   const all = cache[tdKey(col.m)]; if (!all) return null;
   const m = col.m, l = col.cat ? all.filter(r => r.categorie_id === col.cat) : all.slice();
   const date = (r, k) => String(r[k] || '');
-  if (tdView === 'arch') return {act: l.sort((a, b) => date(b, 'archive_le').localeCompare(date(a, 'archive_le'))), done: []};
+  if (tdView === 'arch') return {act: arcTri(l), done: []};
   const ord = {}; stepsOf(m).forEach((x, i) => ord[x.code] = x.code === 'EN_ATTENTE' ? 50 : i);
   const open = l.filter(r => kindOfM(m, r) !== 'ok'), done = l.filter(r => kindOfM(m, r) === 'ok').sort((a, b) => date(b, 'etape_le').localeCompare(date(a, 'etape_le')));
   const byStep = (a, b) => (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || date(b, 'cree_le').localeCompare(date(a, 'cree_le'));
   if (col.part === 'ok') return {act: done, done: []};
   // FSC : les plus en retard en haut ; une étape inconnue reste visible dans la première colonne
-  if (col.step) return {act: open.filter(r => r.etape === col.step || (!col.noNew && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || date(a, 'cree_le').localeCompare(date(b, 'cree_le'))), done: []};
+  if (col.step) return {act: open.filter(r => r.etape === col.step || (!col.noNew && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || date(a, 'cree_le').localeCompare(date(b, 'cree_le'))).concat(done.filter(r => (FSC_FIN[r.etape] || 'CLAIMED') === col.step)), done: []};   // une fiche terminée pas encore archivée reste visible en bas de sa colonne
   if (col.part === 'al') return {act: open.filter(r => tdRank(m, r) < 2).sort((a, b) => tdRank(m, a) - tdRank(m, b) || date(a, 'cree_le').localeCompare(date(b, 'cree_le'))), done: []};
   if (col.part === 'o') return {act: open.filter(r => tdRank(m, r) === 2).sort(byStep), done: []};
   return {act: open.sort(byStep), done: done};
@@ -5814,6 +5804,7 @@ function tdCol(col){
   let h = '';
   if (l === null) h = skx('stack', 3);
   else if (!l.act.length && !l.done.length) h = '<div class="empty">Rien ici.</div>';
+  else if (tdView === 'arch') h = arcListe(l.act, card);
   else if (col.part === 'al') h = [[0, 'Retards', 'r'], [1, 'À faire', 'o']].map(([k, t, c]) => { const x = l.act.filter(r => tdRank(col.m, r) === k); return x.length ? `<div class="tdsub ${c}">${t} · ${x.length}</div>` + x.map(card).join('') : ''; }).join('');
   else h = l.act.map(card).join('') + (l.done.length ? `<div class="tddn"><div class="tddh">Terminés · ${l.done.length}</div>${l.done.map(card).join('')}</div>` : '');
   list.innerHTML = h;
@@ -5860,11 +5851,24 @@ document.addEventListener('dragenter', e => {
 // bascule « Actifs / Archives » : bascule(true) dessine, basculeOn(élément, état, action) réagit seulement si l'on change de côté
 const bascule = (arch, id) => '<div class="bsc" role="group" aria-label="Dossiers affichés"' + (id ? ' id="' + id + '"' : '') + '>' + [['0', 'Actifs'], ['1', 'Archives']].map(([k, l]) => '<button type="button" data-arch="' + k + '" class="' + ((k === '1') === !!arch ? 'on' : '') + '" aria-pressed="' + ((k === '1') === !!arch) + '">' + l + '</button>').join('') + '</div>';
 const basculeOn = (el, arch, fn) => { if (el) el.onclick = e => { const b = e.target.closest('[data-arch]'); if (b && (b.dataset.arch === '1') !== !!arch) fn(b.dataset.arch === '1'); }; };
+// v4.433 : archives, la même présentation partout. arcTri = la plus récente en haut ; arcListe = une ligne par jour
+// sur les 10 derniers jours (aujourd'hui compris), puis une ligne par mois. fn dessine une case.
+const arcDate = r => String((r && (r.archive_le || r.etape_le || r.modifie_le || r.cree_le)) || '');
+const arcTri = l => l.slice().sort((a, b) => arcDate(b).localeCompare(arcDate(a)));
+const arcNom = d => {
+  const j = d ? isoD(d) : '', n = j ? dayDiff(j) : null; if (n === null || isNaN(n)) return ['', 'Sans date'];
+  const [y, m, k] = j.split('-').map(Number), D = new Date(y, m - 1, k, 12), M = s => s.charAt(0).toUpperCase() + s.slice(1);
+  if (n > -10) return [j, n >= 0 ? 'Aujourd’hui' : n === -1 ? 'Hier' : M(D.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}))];
+  return [j.slice(0, 7), M(D.toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'}))];
+};
+const arcListe = (l, fn) => { const g = []; arcTri(l).forEach(r => { const [k, t] = arcNom(arcDate(r)), d = g[g.length - 1]; if (d && d.k === k) d.l.push(r); else g.push({k: k, t: t, l: [r]}); });
+  return g.map(x => '<div class="arcs" role="heading" aria-level="4"><b>' + x.t + '</b><small>' + x.l.length + '</small></div>' + x.l.map(r => fn(r)).join('')).join(''); };
+Object.assign(window, {arcListe, arcTri});
 // tête de colonne : icône, nombre, nom, puis les petits boutons ; ton = a (orange), c (bleu), r (vert), b (rouge), d (violet), z (gris)
 const TETE_IC = {c: ic('<circle cx="4.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19.5" cy="12" r="1.2"/>'), a: ic('<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4M12 17v.2"/>'), r: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), z: ic('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>'), l: ic('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>'), f: ic('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'), p: ic('<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>')};
 const tete = (icone, n, nom, idn) => '<span class="tci" aria-hidden="true">' + (TETE_IC[icone] || icone || '') + '</span><small' + (idn ? ' id="' + idn + '"' : '') + '>' + (n === undefined || n === null ? '' : n) + '</small><b>' + esc(nom) + '</b>';
 Object.assign(window, {bascule, basculeOn, tete});
-const tdTon = c => c.part === 'al' ? ['a', 'a'] : c.part === 'ok' ? ['r', 'r'] : c.part === 'arch' ? ['z', 'z'] : c.step ? [{A_FAIRE: 'a', EN_ATTENTE: 'z', METTRE_DS: 'd', CLAIMED: 'c'}[c.step] || 'c', c.step === 'EN_ATTENTE' ? 'p' : c.step === 'A_FAIRE' ? 'l' : stepIc(c.step)] : c.cat ? ['c', 'f'] : ['c', 'c'];
+const tdTon = c => c.part === 'al' ? ['a', 'a'] : c.part === 'ok' ? ['r', 'r'] : c.part === 'arch' ? ['z', 'z'] : c.step ? [{A_FAIRE: 'a', EN_ATTENTE: 'z', METTRE_DS: 'd', CLAIMED: 'c'}[c.step] || 'c', c.step === 'EN_ATTENTE' ? 'c' : c.step === 'A_FAIRE' ? 'l' : stepIc(c.step, 'FSC')] : c.cat ? ['c', 'f'] : ['c', 'c'];
 // Affiche la page ; `want` = le type sur lequel on travaille (menu, notification, recherche…), 'VIEW' = la page en cours
 async function renderTodo(want){
   if (want !== 'VIEW') tdBoard = boardOf(want) || 'TODO';
@@ -5874,9 +5878,9 @@ async function renderTodo(want){
   cur = f; rows = cache[key()] || [];
   const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && tdView !== 'arch';
   const title = tdBoard === 'PPWK' ? 'PPWK' : MODS[tdBoard].label;
-  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr">${bascule(showArch, 'tdArch')}${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().filter(c => c.duo !== 'b').length}">${tdCols().map(c => {
+  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr">${bascule(showArch, 'tdArch')}${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
     const nv = c.cat ? 'dossier « ' + c.label + ' »' : (MODS[c.m].nv || MODS[c.m].label);
-    return `${c.duo === 'a' ? '<div class="tdduo">' : ''}<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" data-wp="${c.part || ''}" data-step="${c.step || ''}" style="--c:${c.color}"><div class="tdch tete e-${tdTon(c)[0]}">${tete(tdTon(c)[1], '', c.label, 'tdn_' + c.id)}<span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && !c.noNew && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>${c.duo === 'b' ? '</div>' : ''}`; }).join('')}</div></div>`;
+    return `<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" data-wp="${c.part || ''}" data-step="${c.step || ''}" style="--c:${c.color}"><div class="tdch tete e-${tdTon(c)[0]}">${tete(tdTon(c)[1], '', c.label, 'tdn_' + c.id)}<span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && !c.noNew && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
   const box = $('#main .tdp');
   box.querySelectorAll('.tdc').forEach(c => c.addEventListener('click', () => focusMod(c.dataset.m), true));
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
@@ -5944,11 +5948,10 @@ function fscDnD(box){
     const moved = id; id = null;
     focusMod('FSC');
     const r = rows.find(x => String(x.id) === moved);
-    // « Terminés » : DS si la fiche était à mettre en DS, sinon Envoyé (le bordereau est alors demandé)
-    const code = s.dataset.step || (r && r.etape === 'METTRE_DS' ? 'DS_FAIT' : 'ENVOYE');
-    if (!r || r.etape === code || !stepsOf('FSC', r).some(x => x.code === code)) return;
+    const code = s.dataset.step;
+    if (!r || !code || r.etape === code || !stepsOf('FSC', r).some(x => x.code === code)) return;
     doStep(r, code);
-    if (code !== 'ENVOYE') toast('Étape : ' + stLabel(code, 'FSC'));
+    toast('Étape : ' + stLabel(code, 'FSC'));
   });
 }
 // Compteurs du menu « Todo » : rouge = à faire, bleu = en cours
@@ -6198,9 +6201,9 @@ const surPc = () => !MOB.on && !mobWanted();   // jamais sur téléphone, même 
 const accOn = () => !!ME && !ME.rights.PARTENAIRE && surPc();
 const navKey = m => m === 'MYTODO' && !ME.rights.PARTENAIRE ? '_home' : m === 'CCTV' && secTabs() ? 'SECURITY' : m;   // ligne du menu à allumer
 const secAl = m => m === 'CCTV' && ME.rights.CCTV !== 'admin' ? 0 : (cache[m] || []).filter(x => secRank(m, x) < 2).length;
-let accTab = 'todo';
+let accTab = 'abs';   // v4.433 : Absences en premier, ouvert par défaut
 function accPaint(tab, actions, body) {
-  const tabs = [['todo', 'Todo List', IC.TODO]].concat(ME.rights.ABSENCES ? [['abs', 'Absences', IC.absreq]] : []);
+  const tabs = (ME.rights.ABSENCES ? [['abs', 'Absences', IC.absreq]] : []).concat([['todo', 'Todo List', IC.TODO]]);
   const box = (id, ic, t, s, cl) => `<button type="button" class="accb ${cl}" id="${id}"><span class="accbi">${ic}</span><span class="accbt"><b>${t}</b><small>${s}</small></span></button>`;
   $('#main').innerHTML = `<div class="pg absb accpg" data-m="${tab === 'abs' ? '_home' : 'MYTODO'}"><div class="abh"><h3>Bonjour ${esc(ME.prenom || '')}</h3><div class="abr">${actions}</div></div><div class="pgtabs" role="tablist">${tabs.map(([k, l, ic]) => `<button type="button" class="pgtab${k === tab ? ' on' : ''}" role="tab" aria-selected="${k === tab}" data-acc="${k}">${ic}<span>${l}</span>${k === 'todo' ? '<small id="accTdN"></small>' : ''}</button>`).join('')}</div><div class="pgbody">${body}</div><aside class="accside">${box('dsBtn', IC.print, 'Faire ma daysheet', 'Ta feuille du jour à imprimer', 'ds')}${box('abBtn', IC.absreq, 'Demande d’absence', 'Poser un congé ou une absence', 'ab')}</aside></div>`;
   $('#main').querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { if (b.dataset.acc !== tab) openMod('_home', b.dataset.acc); });
@@ -6231,7 +6234,7 @@ function secDraw(){
   const open = rows.filter(r => kindOfM(m, r) !== 'ok');
   pg.querySelectorAll('.tdc').forEach(c => {
     const part = c.dataset.part, list = c.querySelector('.tdl');
-    const l = part === 'arch' ? rows.slice().sort((a, b) => date(b, 'archive_le').localeCompare(date(a, 'archive_le')))
+    const l = part === 'arch' ? arcTri(rows)
       : part === 'ok' ? rows.filter(r => kindOfM(m, r) === 'ok').sort((a, b) => date(b, 'etape_le').localeCompare(date(a, 'etape_le')))
       : part === 'al' ? open.filter(r => secRank(m, r) < 2).sort((a, b) => secRank(m, a) - secRank(m, b) || date(a, 'cree_le').localeCompare(date(b, 'cree_le')))
       : open.filter(r => (m === 'CCTV' && cctvPerso()) || secRank(m, r) === 2).sort((a, b) => (ord[a.etape] ?? 99) - (ord[b.etape] ?? 99) || date(b, 'cree_le').localeCompare(date(a, 'cree_le')));
@@ -6239,7 +6242,7 @@ function secDraw(){
     if (loading) h = '<div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div>';
     else if (!l.length) h = '<div class="empty">Rien ici.</div>';
     else if (part === 'al') h = (m === 'SECURITY' ? [[0, 'SCMS à créer', 'r'], [1, 'À suivre', 'o']] : [[0, 'Retards', 'r'], [1, 'À faire', 'o']]).map(([k, t, cl]) => { const x = l.filter(r => secRank(m, r) === k); return x.length ? `<div class="tdsub ${cl}">${t} · ${x.length}</div>` + x.map(card).join('') : ''; }).join('');
-    else h = l.map(card).join('');
+    else h = part === 'arch' ? arcListe(l, card) : l.map(card).join('');
     list.innerHTML = h;
     c.querySelector('.tdch small').textContent = loading ? '' : l.length;
   });
@@ -6493,7 +6496,7 @@ $('#bRef').onclick = () => {
 sdot(); setSync();
 
 // ------------------------------------------------------------ Liste
-async function openMod(m, onglet){ if (m === '_home') { accTab = onglet === 'abs' && ME.rights.ABSENCES ? 'abs' : 'todo'; if (accOn()) { closeDet(); if (accTab === 'todo' && window.tdlOpen) m = 'MYTODO'; } } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
+async function openMod(m, onglet){ if (m === '_home') { accTab = onglet !== 'todo' && ME.rights.ABSENCES ? 'abs' : 'todo'; if (accOn()) { closeDet(); if (accTab === 'todo' && window.tdlOpen) m = 'MYTODO'; } } if (window.DBFOK && m !== 'DEBRIEF') DBF.leave(); if ($('#mBib') && $('#mBib').classList.contains('on')) bibClose(); if (m === 'LSR') m = ME.rights.SECURITY ? 'SECURITY' : 'CCTV'; lsrPage = false; if ($('#bLib')) $('#bLib').classList.toggle('on', m === 'LIBRARY');
   cur = m; closePop();
   const isTd = !!boardOf(m);
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === (isTd ? boardOf(m) : navKey(m)) && navOk(b)));
@@ -6577,7 +6580,7 @@ function drawCards0(){
   if (done.length) {
     list.classList.add('gcol');
     list.innerHTML = `<div class="gact">${out.filter(r => !done.includes(r)).map(card).join('')}</div><div class="tddn gdn"><div class="tddh">Terminés · ${done.length}</div>${done.map(card).join('')}</div>`;
-  } else list.innerHTML = out.map(card).join('') || '<div class="empty">Rien ici pour le moment.</div>';
+  } else list.innerHTML = (showArch ? arcListe(out, card) : out.map(card).join('')) || '<div class="empty">Rien ici pour le moment.</div>';
   drawTiles();
 }
 function val(r, k){
@@ -6596,6 +6599,8 @@ const kindOf = r => {
 const stLabel = (code, m = cur, cat) => { const s = (cat ? ME.etapes.find(e => e.module === m && e.code === code && String(e.categorie_id || '') === String(cat)) : null) || ME.etapes.find(e => e.module === m && e.code === code); return s ? s.libelle_etat : code; };   // v4.316 : libellé propre à la catégorie PPWK
 // v4.396 : icônes des étapes, à la place du texte vertical à gauche des cases
 const RT_IC={
+ colisbarre:'<path d="M8.8 4.8L12 3l8 4.5v8.5M17.7 17.8L12 21l-8-4.5v-9l2.2-1.25"/><path d="M14.5 10.6L20 7.5M12 12v9M12 12L4 7.5M16 5.25l-4.35 2.45M3 3l18 18"/>',
+ loupeok:'<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6M7 10l2 2 4-4"/>',
  liste:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
  points:'<circle cx="4.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19.5" cy="12" r="1.2"/>',
  ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -6626,9 +6631,12 @@ const RT_IC={
 };
 const RT_CODE={A_FAIRE:'liste',OUVERTE:'liste',EN_COURS:'points',TERMINE:'ok',RESOLU:'okc',RTO_FAIT:'okc',INSTRUCTION_APPLIQUEE:'okc',REPONSE_APPLIQUEE:'okc',CLOTUREE:'ok',SURVEILLANCE:'oeil',
  EN_ATTENTE:'pause',BLOQUE:'bloque',DECOUVERT:'loupe',SCMS_CREE:'doc',RRS_RELANCE:'cloche',EXPORT:'avion',LIVRAISON:'camion',REP_LIVRAISON:'camion',INSTRUCTION_LIVRAISON:'camion',
- DS:'depot',REP_DS:'depot',FAIRE_HO:'mains',FAIRE_RTO:'retour',REP_FAIRE_RTO:'retour',NEW_AWB_POS:'code',REMB_DOUANES:'euro',RTO_REMB:'euro',PAYE:'euro',OUVRIR_SPARK:'eclair',
- ATTENTE_CLIENT:'personne',ATTENTE_COMMERCIAL:'mallette',ATTENTE_REPONSE:'sablier',REPONSE_RECUE:'bulle',ATR_SIGNE:'stylo',ATR_ENVOYE:'avion',CLAIMED:'stylo',ENVOYE:'avion',METTRE_DS:'depot',DS_FAIT:'okc',VU_COMPTA:'oeil',IMPRIME:'imprimante',RANGER_ETAGERE:'etagere'};
-const stIc=(code,m)=>ic(RT_IC[m==='HP'&&code==='EN_ATTENTE'?'scan':RT_CODE[code]]||RT_IC.points);
+ DS:'colisbarre',REP_DS:'colisbarre',FAIRE_HO:'mains',FAIRE_RTO:'retour',REP_FAIRE_RTO:'retour',NEW_AWB_POS:'code',REMB_DOUANES:'euro',RTO_REMB:'euro',PAYE:'euro',OUVRIR_SPARK:'eclair',
+ ATTENTE_CLIENT:'personne',ATTENTE_COMMERCIAL:'mallette',ATTENTE_REPONSE:'sablier',REPONSE_RECUE:'bulle',ATR_SIGNE:'stylo',ATR_ENVOYE:'avion',CLAIMED:'loupeok',ENVOYE:'avion',METTRE_DS:'colisbarre',DS_FAIT:'colisbarre',VU_COMPTA:'oeil',IMPRIME:'imprimante',RANGER_ETAGERE:'etagere'};
+// v4.433 : toute étape « DS » ou « destruction » porte le colis barré, même une étape ajoutée dans les réglages ; FSC « En attente » = 3 points
+const DSL={src:null,c:{}};
+function estDS(code,m){ const l=ME&&ME.etapes; if(!l) return false; if(DSL.src!==l){ DSL.src=l; DSL.c={}; l.forEach(e=>{ if(/(^|[^a-zà-ÿ0-9])DS([^a-zà-ÿ0-9]|$)/i.test(e.libelle_etat||'')||/destruction|détruire/i.test(e.libelle_etat||'')) DSL.c[e.module+'|'+e.code]=1; }); } return !!DSL.c[m+'|'+code]; }
+const stIc=(code,m)=>ic(RT_IC[m==='HP'&&code==='EN_ATTENTE'?'scan':m==='FSC'&&code==='EN_ATTENTE'?'points':estDS(code,m)?'colisbarre':RT_CODE[code]]||RT_IC.points);
 const rcatH=(r,cl,html)=>'<div class="rcat" title="'+esc(cl)+'"><span class="rci">'+stIc(r.etape,cur)+'</span><span class="rcl">'+html+'</span></div>';
 const motifTxt = r => [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? String(r.motif_libre) : ''].filter(Boolean).join(' · ');
 // v4.430 : bulle « contact » d'un SCMS (PC et téléphone) ; le texte complet est dans l'infobulle
@@ -7035,12 +7043,25 @@ function doStep(r, code, lot, bd){   // lot : sélection multiple, les envois pa
   const ev = {date_heure:new Date().toISOString(), utilisateur:ME.email, action:'etape', ancienne_valeur:old.etape, nouvelle_valeur:code};
   Object.assign(r, {etape:code, etape_par:ME.email, etape_le:ev.date_heure}, bd ? {bordereau: bd} : {});
   if (H[r.id]) H[r.id].unshift(ev);
+  if (m === 'FSC' && FSC_FIN[code] && !showArch) return fscRange(r, old, ev, code, bd, lot);
   syncOn(r);
   drawCards(); if (det && det.r === r) { renderDet(); } if (bandR === r) drawBand();
   FX.on('mod', FX.card(r.id));
   if (lot) hintRec = null;
   enqueue(async () => { await api('step', Object.assign({module:m, id:r.id, etape:code}, bd ? {bordereau: bd} : {})); syncOff(r); if (key() === k || todoOn()) { drawCards(); waveCard(r.id); } if (det && det.r === r) renderDet(); },
     () => { syncOff(r); Object.assign(r, old); if (H[r.id]) H[r.id] = H[r.id].filter(x => x !== ev); if (key() === k || todoOn()) drawCards(); if (det && det.r === r) renderDet(); });
+}
+// v4.433 : une fiche FSC terminée quitte la liste et part aux archives (le serveur note l'étape et l'archivage d'un seul coup)
+function fscRange(r, old, ev, code, bd, lot){
+  const enlever = () => { cache.FSC = (cache.FSC || []).filter(x => x.id !== r.id); if (cur === 'FSC' && !showArch) rows = cache.FSC; };
+  Object.assign(r, {archive: true, archive_par: ME.email, archive_le: ev.date_heure});
+  if (det && det.r && det.r.id === r.id) closeDet(); if (bandR === r) closePop();
+  if (lot) hintRec = null;
+  FX.out('arch', FX.card(r.id));
+  enlever(); drawCards(); drawTiles();
+  if (!lot) toast('Fiche terminée, rangée dans les archives');
+  enqueue(async () => { await api('step', Object.assign({module: 'FSC', id: r.id, etape: code}, bd ? {bordereau: bd} : {})); delete cache.FSC_a; },
+    () => { Object.assign(r, old, {archive: false, archive_par: '', archive_le: ''}); if (H[r.id]) H[r.id] = H[r.id].filter(x => x !== ev); if (!(cache.FSC || []).some(x => x.id === r.id)) (cache.FSC = cache.FSC || []).push(r); if (cur === 'FSC' && !showArch) rows = cache.FSC; drawCards(); drawTiles(); });
 }
 // HP « J+3 - Ouvrir Spark » : le dossier quitte la liste et apparaît dans « Spark à ouvrir »
 function hpVersSpark(r){
@@ -7119,7 +7140,7 @@ const STEP_IC2 = {
   REPONSE_RECUE: ic('<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>'),
   EXPORT: ic('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
   LIVRAISON: ic('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'),
-  DS: ic('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'),
+  DS: ic(RT_IC.colisbarre),
   FAIRE_RTO: ic('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
   NEW_AWB_POS: ic('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/>'),
   REMB_DOUANES: ic('<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>'),
@@ -7128,8 +7149,8 @@ const STEP_IC2 = {
   VU_COMPTA: ic('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>')
 };
 ['FAIRE_HO', 'REP_FAIRE_RTO'].forEach(k => { STEP_IC2[k] = STEP_IC2.FAIRE_RTO; }); ['REP_LIVRAISON', 'INSTRUCTION_LIVRAISON'].forEach(k => { STEP_IC2[k] = STEP_IC2.LIVRAISON; }); STEP_IC2.REP_DS = STEP_IC2.DS; STEP_IC2.PAYE = STEP_IC2.RTO_REMB = STEP_IC2.REMB_DOUANES;
-STEP_IC2.CLAIMED = IC.pencil; STEP_IC2.ENVOYE = IC.send; STEP_IC2.METTRE_DS = STEP_IC2.DS; STEP_IC2.DS_FAIT = STEP_IC.RTO_FAIT;
-function stepIc(code) { return STEP_IC[code] || STEP_IC2[code] || ic('<circle cx="12" cy="12" r="4"/>'); }
+STEP_IC2.CLAIMED = ic(RT_IC.loupeok); STEP_IC2.ENVOYE = IC.send; STEP_IC2.METTRE_DS = STEP_IC2.DS_FAIT = STEP_IC2.DS;
+function stepIc(code, m = cur) { if (m === 'FSC' && code === 'EN_ATTENTE') return ic(RT_IC.points); if (estDS(code, m)) return STEP_IC2.DS; return STEP_IC[code] || STEP_IC2[code] || ic('<circle cx="12" cy="12" r="4"/>'); }
 function drawBand(){
   const r = bandR; if (!r) return;
   const st = stepsOf(cur, r), ci = st.findIndex(s => s.code === r.etape), M = MODS[cur];
@@ -7740,7 +7761,7 @@ function fscBordereau(valeur, n){
   return new Promise(res => {
     let m = document.getElementById('mBd'); if (m) m.remove();
     m = document.createElement('div'); m.className = 'modal'; m.id = 'mBd'; m.style.zIndex = '970';
-    m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="Bordereau d’envoi" style="max-width:440px"><h3>Bordereau d’envoi</h3><p class="m" style="margin:4px 0 0">' + (n > 1 ? 'Le même bordereau sera noté sur les ' + n + ' fiches.' : 'Nécessaire pour passer à « Envoyé ».') + '</p><div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input id="fscBd" autocomplete="off" placeholder="Numéro du bordereau" style="flex:1;min-width:0" value="' + esc(valeur || '') + '"><button type="button" class="ico sm" id="fscBdS" title="Scanner" aria-label="Scanner">' + IC.scan + '</button></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button type="button" class="s" id="fscBdNo">Annuler</button><button type="button" class="s go" id="fscBdOk">Envoyé</button></div></div>';
+    m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="Bordereau d’envoi" style="max-width:440px"><h3>Bordereau d’envoi</h3><p class="m" style="margin:4px 0 0">' + (n > 1 ? 'Le même bordereau sera noté sur les ' + n + ' fiches.' : 'Nécessaire pour terminer la fiche. Elle passe ensuite dans les archives.') + '</p><div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input id="fscBd" autocomplete="off" placeholder="Numéro du bordereau" style="flex:1;min-width:0" value="' + esc(valeur || '') + '"><button type="button" class="ico sm" id="fscBdS" title="Scanner" aria-label="Scanner">' + IC.scan + '</button></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button type="button" class="s" id="fscBdNo">Annuler</button><button type="button" class="s go" id="fscBdOk">Envoyé</button></div></div>';
     document.body.appendChild(m);
     const i = m.querySelector('#fscBd'), ok = m.querySelector('#fscBdOk');
     const fin = v => { document.removeEventListener('keydown', k, true); stopScan(); m.remove(); res(v); };
@@ -8501,7 +8522,7 @@ async function renderAdminPage(){
       <div class="acts"><button class="s" id="admArch" ${ADM && (totA + rmN) ? '' : 'disabled'}>${IC.archive}Archiver ce qui doit l'être</button>
       <button class="s warn" id="admPurge" ${totS ? '' : 'disabled'}>${IC.trash}Supprimer les archives de plus de ${dj} jours</button></div></section>
     <section class="at" id="atR"><h3><span class="mi">${IC.gear}</span>Réglages</h3><div class="adt">${ADM_REG.map(([s, d, r, g, b]) => { const x = SECTIONS.find(y => y.id === s); return admTile('admR_' + s, IC[x.ic] || IC.gear, x.l, d, r, g, b); }).join('')}</div></section>
-    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${admTile('admAide', IC.help, 'Aide', 'Textes d’aide de chaque page', 22, 150, 110)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svPartners ? admTile('admPart', IC.users, 'Partenaires', 'Utilisateurs partenaires du Suivi Spark', 40, 150, 170) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Suivi Actions : types et récidives', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
+    <section class="at" id="atB"><h3><span class="mi">${IC.users}</span>Gestion</h3><div class="adt">${admTile('admUsr', IC.users, 'Utilisateurs', 'Comptes et droits d’accès', 47, 111, 222)}${ME.rights.PARAMETRES === 'admin' ? admTile('admAg', IC.home, 'Agences', 'Liste des codes agence', 214, 120, 30) : ''}${admTile('admGrp', IC.gear, 'Groupes', 'Qui voit les absences de qui', 126, 87, 214)}${ME.rights.ABSENCES === 'admin' ? admTile('admPpl', IC.absreq, 'Personnes des absences', 'Calendrier : noms, comptes, ordre', 47, 163, 107) : ''}${ME.rights.SUIVI && window.svPartners ? admTile('admPart', IC.users, 'Partenaires', 'Utilisateurs partenaires du Suivi Spark', 40, 150, 170) : ''}${admTile('admActT', IC.tag, 'Types de problème', 'Suivi Actions : types et récidives', 196, 120, 20)}${prAdm() ? admTile('admPr', IC.PR, 'Points relais', 'Mettre à jour la liste', 214, 69, 98) : ''}</div></section></div></div>`;
   $('#admX').onclick = closeAdm;
   ADM_REG.forEach(([s]) => { $('#admR_' + s).onclick = () => { setSec = s; $('#mSet').classList.add('on'); renderAdmin(); }; });
   $('#admGrp').onclick = () => openGrp();
@@ -8511,7 +8532,6 @@ async function renderAdminPage(){
   if ($('#admActT')) $('#admActT').onclick = () => actTypesEdit();
   if ($('#admPr')) $('#admPr').onclick = () => openPrImport();
   $('#admUsr').onclick = () => openUsersPage();
-  $('#admAide').onclick = () => helpEditor();
   const after = async msg => {
     Object.keys(cache).forEach(k => delete cache[k]);
     ADM = null; ADMP = null; toast(msg); preload(Object.keys(MODS).filter(m => ME.rights[m])); await renderAdminPage();
@@ -8738,8 +8758,7 @@ async function renderUsers(el){
     ['ABSENCES', 'Abs.', ['', 'lecture', 'admin'], 'Absences. L : voir · A : gérer'],
     ['PR', 'PR', ['', 'lecture', 'admin'], 'Points relais. L : voir · A : importer et modifier'],
     ['DOCUMENTS', 'Biblio', ['', 'admin'], 'Bibliothèque. Vide : utilisation normale · A : gère tous les documents'],
-    ['GRID', 'GRID', ['', 'ecriture'], 'Page GRID : voir, ajouter et modifier les GRID, recevoir les alertes des siens'],
-    ['AIDE', 'Aide', ['', 'ecriture'], 'Aide : peut modifier les textes d’aide des pages']];
+    ['GRID', 'GRID', ['', 'ecriture'], 'Page GRID : voir, ajouter et modifier les GRID, recevoir les alertes des siens']];
   const LEVEL = {lecture: 1, ecriture: 2, admin: 3};
   const LVL = {'': '', lecture: 'L', ecriture: 'É', admin: 'A'}, LCL = {'': 'n', lecture: 'l', ecriture: 'e', admin: 'a'};
   const hiLv = (a, b) => ((LEVEL[a] || 0) >= (LEVEL[b] || 0) ? a : b) || '';
@@ -8888,7 +8907,7 @@ const PGS = {
   OUTILS: {label: 'Outils', tabs: null},
   PR: {label: 'Points relais', tabs: null},
   SUIVI: {label: 'Suivi Spark', tabs: null},
-  DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog', 'PU loupés'], ord: [1, 0, 2]},   // v4.392 : Perf dialog affiché en premier
+  DEBRIEF: {label: 'Debrief', tabs: ['Analyse', 'Perf dialog', 'PU loupés'], ord: [1, 0, 2], ics: [ic('<path d="M3 3v18h18"/><path d="M8 17v-4M12.5 17v-6M17 17v-3"/><path d="M7 8.5l4-3 3.5 2.5L20 4"/>'), ic('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'), ic('<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>')]},   // v4.392 : Perf dialog affiché en premier
   ACTIONS: {label: 'Suivi Actions', tabs: null}
 };
 IC.pz = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
@@ -9120,13 +9139,15 @@ async function zonesLayer(map, S) {
   if (bar) bar.querySelectorAll('[data-vz]').forEach(b => { b.onclick = () => { if (S.vw !== b.dataset.vz) vue(b.dataset.vz); }; });
   vue(S.vw || '13');
 }
+// petite camionnette, et grande caisse avec son hayon baissé à l'arrière
+const CAM_IC = {13: ic('<path d="M4.3 17H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h10l4 4.5 3.6 1a1.5 1.5 0 0 1 1.1 1.45V16a1 1 0 0 1-1 1h-1M8.7 17h6.6"/><path d="M12 7v4.5h5"/><circle cx="6.5" cy="17.3" r="2"/><circle cx="17.5" cy="17.3" r="2"/>'), 20: ic('<path d="M7.2 17.5H5.5V3.5H15.5v14h-4"/><path d="M15.5 8.5h3.7l2.8 4v5h-1.3"/><path d="M5.5 14.5v5.5H1"/><circle cx="9.3" cy="18" r="1.9"/><circle cx="18.6" cy="18" r="1.9"/>')};
 // Carte : plan à gauche, à droite l'adresse, le résultat de la recherche et la route (opt.search = champ de recherche, opt.slot = emplacement)
 function mapUI(root, opt) {
   const S = {mk: null, map: null, dead: false};
   if (MAPS[opt.slot]) { MAPS[opt.slot].dead = true; try { if (MAPS[opt.slot].map) MAPS[opt.slot].map.remove(); } catch (e) {} }
   MAPS[opt.slot] = S;
   if (opt.search) { try { S.vw = localStorage.getItem('wcv') === '20' ? '20' : '13'; } catch (e) { S.vw = '13'; } }
-  root.innerHTML = (opt.search ? '<div class="mzb"><div class="seg2" role="group" aria-label="Carte affichée">' + ['13', '20'].map(v => '<button type="button" data-vz="' + v + '" class="' + (S.vw === v ? 'on' : '') + '" aria-pressed="' + (S.vw === v) + '">Carte ' + v + 'm3</button>').join('') + '</div><div class="mze" hidden></div></div>' : '') + '<div class="mpg"><div class="mpl"><div class="cm mpm"></div></div><div class="mpr">' + (opt.search ? '<div class="cbar"><input class="mq" type="search" placeholder="Adresse, entreprise, compte, route…" autocomplete="off"><button type="button" class="mgo">Rechercher</button><button type="button" class="cclr mclr" title="Effacer la recherche et les résultats">Effacer</button></div><div class="cres mres"></div>' : '') + '<div class="mpi"></div></div></div>';
+  root.innerHTML = (opt.search ? '<div class="mzb"><div class="seg2" role="group" aria-label="Carte affichée">' + ['13', '20'].map(v => '<button type="button" data-vz="' + v + '" class="' + (S.vw === v ? 'on' : '') + '" aria-pressed="' + (S.vw === v) + '">' + CAM_IC[v] + '<span>Carte ' + v + 'm3</span></button>').join('') + '</div><div class="mze" hidden></div></div>' : '') + '<div class="mpg"><div class="mpl"><div class="cm mpm"></div></div><div class="mpr">' + (opt.search ? '<div class="cbar"><input class="mq" type="search" placeholder="Adresse, entreprise, compte, route…" autocomplete="off"><button type="button" class="mgo">Rechercher</button><button type="button" class="cclr mclr" title="Effacer la recherche et les résultats">Effacer</button></div><div class="cres mres"></div>' : '') + '<div class="mpi"></div></div></div>';
   S.bar = root.querySelector('.mzb');
   const q = root.querySelector('.mq'), res = root.querySelector('.mres'), info = root.querySelector('.mpi');
   const blk = (t, h) => '<div class="mpb"><small>' + t + '</small>' + h + '</div>';
@@ -9829,8 +9850,8 @@ async function mobArcSet(on) {
 }
 function mobArcList(m) {
   const L = m === 'SUIVI' ? MOB.svA : cache[m + '_a']; if (!L) return skx('cards', 4);
-  const q = MOB.view === 'mod' ? mobNorm(MOB.q) : '', l = L.filter(r => !q || mobNorm([r.waybill, mobName(m, r), r.demande].join(' ')).includes(q)).sort((a, b) => String(b.archive_le || '').localeCompare(String(a.archive_le || ''))).slice(0, 80);
-  return l.length ? l.map(r => m === 'SUIVI' ? mobSvCard(r) : mobRow({m: m, r: r})).join('') : '<p class="mmpty">Aucune archive.</p>';
+  const q = MOB.view === 'mod' ? mobNorm(MOB.q) : '', l = L.filter(r => !q || mobNorm([r.waybill, mobName(m, r), r.demande].join(' ')).includes(q));
+  return l.length ? arcListe(arcTri(l).slice(0, 80), r => m === 'SUIVI' ? mobSvCard(r) : mobRow({m: m, r: r})) : '<p class="mmpty">Aucune archive.</p>';
 }
 function mobAfter() {
   const v = MOB.view;
@@ -9866,7 +9887,7 @@ function mobRow(x) {
   const rk = r.archive === true || fin ? 2 : m === 'CCTV' || m === 'SECURITY' ? secRank(m, r) : m === 'PPWK' ? (r.etape === 'A_FAIRE' ? 1 : 2) : tdRank(m, r);   // v4.430 : mêmes alertes que sur PC, sur toutes les listes
   const hsp = m === 'HP' && hpSpOk(r), fnx = m === 'FSC' ? fscSuite(r, 'fnxm') : '';
   const dem = m === 'CCTV' ? String(r.demande || '').trim() : '';   // v4.412 : titre = texte de la demande
-  return '<div class="mc' + (m === 'SECURITY' ? ' mscms' : '') + (hsp || fnx ? ' mcsp' : '') + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b' + (dem ? ' style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal"' : '') + '>' + esc(dem || mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span>' + (m === 'SECURITY' ? '' : '<span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span>') + '</button>' + (m === 'SECURITY' ? scmsBulle(r) : '') + (r.archive === true ? '<span class="mse mav" data-dern="' + esc(dernQui(r)) + '" data-sz="26">' + upic(dernQui(r), 26) + '</span>' : mobStepBtn(m, r)) + (hsp ? hpSpBtn(r, 'hpspm') : '') + fnx + '</div>';
+  return '<div class="mc rl-' + (r.etape === 'A_FAIRE' ? 'a' : fin ? 'r' : r.etape === 'EN_ATTENTE' ? 'z' : 'c') + (m === 'SECURITY' ? ' mscms' : '') + (hsp || fnx ? ' mcsp' : '') + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><span class="rail">' + stIc(r.etape, m) + '</span><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b' + (dem ? ' style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal"' : '') + '>' + esc(dem || mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span>' + (m === 'SECURITY' ? '' : '<span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span>') + '</button>' + (m === 'SECURITY' ? scmsBulle(r) : '') + (r.archive === true ? '<span class="mse mav" data-dern="' + esc(dernQui(r)) + '" data-sz="26">' + upic(dernQui(r), 26) + '</span>' : mobStepBtn(m, r)) + (hsp ? hpSpBtn(r, 'hpspm') : '') + fnx + '</div>';
 }
 function mobGroups(m, items) {
   const g = {}, ord = []; items.forEach(r => { const k = mobStepLab(m, r); if (!g[k]) { g[k] = []; ord.push(k); } g[k].push(r); });
@@ -9898,7 +9919,7 @@ function mobList(kind) {
     }
     const m = MOB.tm, open = mobSort(m, mobOpenRows(m)), done = (cache[m] || []).filter(r => r.archive !== true && mobFinal(m, r)).sort((a, b) => String(b.etape_le || '').localeCompare(String(a.etape_le || '')));
     const sec = (t, c, l) => l.length ? mobTete(t, l.length, ...(Array.isArray(c) ? c : {r: ['b', 'a'], o: ['a', 'l'], g: ['r', 'r']}[c] || ['c', 'c'])) + l.map(r => mobRow({ m: m, r: r })).join('') : '';
-    const body = m === 'FSC' ? FSC_COLS.map(([code]) => sec(code === 'EN_ATTENTE' ? 'En attente' : stLabel(code, 'FSC'), tdTon({step: code}), open.filter(r => r.etape === code || (code === 'A_FAIRE' && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || String(a.cree_le).localeCompare(String(b.cree_le))))).join('') + sec('Terminés', 'g', done) : sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
+    const body = m === 'FSC' ? FSC_COLS.map(([code]) => sec(code === 'EN_ATTENTE' ? 'En attente' : stLabel(code, 'FSC'), tdTon({step: code}), open.filter(r => r.etape === code || (code === 'A_FAIRE' && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || String(a.cree_le).localeCompare(String(b.cree_le))).concat(done.filter(r => (FSC_FIN[r.etape] || 'CLAIMED') === code)))).join('') : sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
     return mobHead(MOB_LAB[m], true) + '<div class="mbody">' + (mobWr(m) ? mobNewB('mnew', m, 'Nouveau ' + (MOB_LAB[m] || m)) : '') + mobBsc() + (MOB.arc ? mobArcList(m) : body || '<p class="mmpty">Aucun dossier.</p>') + '</div>';
   }
   const all = mobPpwkRows(), cats = mobCats().filter(c => all.some(x => String(x.r.categorie_id) === String(c.id)));
@@ -9953,7 +9974,9 @@ async function mobStep(m, r, code) {
   if (m === 'HP' && code === 'PAYE') { r.paye = true; r.paye_le = r.paye_le || todayISO(); }
   if (bd) r.bordereau = bd;
   r.etape = code; r.etape_par = ME.email; r.etape_le = new Date().toISOString(); r.alerte_le = ''; if (H[r.id]) H[r.id].unshift({ action: 'etape', nouvelle_valeur: code, utilisateur: ME.email, date_heure: r.etape_le });
-  MOB.flash = r.id; mobRender(); mobOk(mobStepLab(m, r)); try { if (det && det.r && String(det.r.id) === String(r.id)) renderDet(); } catch (e) {}
+  const range = m === 'FSC' && FSC_FIN[code] && r.archive !== true;   // v4.433 : FSC terminé = archivé tout de suite
+  if (range) { Object.assign(prev, {archive: false, archive_par: '', archive_le: ''}); Object.assign(r, {archive: true, archive_par: ME.email, archive_le: r.etape_le}); delete cache.FSC_a; }
+  MOB.flash = r.id; mobRender(); mobOk(range ? 'Terminé, archivé' : mobStepLab(m, r)); try { if (det && det.r && String(det.r.id) === String(r.id)) renderDet(); } catch (e) {}
   try { await api('step', Object.assign({ module: m, id: r.id, etape: code }, bd ? { bordereau: bd } : {})); if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); } } catch (e) { Object.assign(r, prev); toast(e.message); MOB.flash = r.id; }
   mobRender();
 }
@@ -10358,7 +10381,7 @@ function mobSvCard(i) {
   }
   const cpt = c ? '<em class="msv-cn c-' + c.c + '">' + esc(c.t) + '</em>' : '';
   const qui_ = d.length ? '<i class="msv-who">' + esc(d[0]) + (d.length > 1 ? ' +' + (d.length - 1) : '') + '</i>' : '';
-  return '<div class="mc msv2' + (i.archive ? '' : (c && c.c === 'r') || i.etat === 'BLOQUE' ? ' mlate' : (c && c.c === 'o') || i.etat === 'A_FAIRE' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + (rt ? '<em class="msv-rt">' + esc(rt) + '</em>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '</button><div class="msv-fin">' + qui_ + '<span class="msv-st" style="color:' + st[3] + '" aria-label="' + esc(st[2]) + '">' + mi(st[4], qui_ ? 18 : 15) + (qui_ ? '' : esc(st[2])) + '</span>' + av + cpt + act + '</div></div>';
+  return '<div class="mc msv2 rl-' + ({A_FAIRE: 'a', BLOQUE: 'b', TERMINE: 'r'}[i.etat] || 'c') + (i.archive ? '' : (c && c.c === 'r') || i.etat === 'BLOQUE' ? ' mlate' : (c && c.c === 'o') || i.etat === 'A_FAIRE' ? ' mwarn' : '') + '" style="--sk:' + st[3] + '" data-id="' + esc(i.id) + '"><span class="rail">' + mi(st[4], 22) + '</span><button class="mcb" data-a="svcard" data-id="' + esc(i.id) + '"><span class="msvt"><b>' + esc(tit) + '</b>' + (rt ? '<em class="msv-rt">' + esc(rt) + '</em>' : '') + '</span>' + (cli ? '<span class="mw">' + esc(cli) + '</span>' : '') + (refs ? '<span class="mw">' + esc(refs) + '</span>' : '') + (att ? '<span class="mw">' + esc(att) + '</span>' : '') + '</button><div class="msv-fin">' + qui_ + '<span class="msv-st" style="color:' + st[3] + '" aria-label="' + esc(st[2]) + '">' + (qui_ ? '' : esc(st[2])) + '</span>' + av + cpt + act + '</div></div>';
 }
 function mobSuivi() {
   const items = (MOB.sv || []).filter(i => !i.archive);
@@ -10608,7 +10631,7 @@ function renderPg(m) {
   if (m === 'OUTILS' && PGT[m] === undefined && !ME.rights.CARTE) PGT[m] = 1;
   if (m === 'DEBRIEF' && (PGT[m] === undefined || (!PGT[m] && !dbfW()))) PGT[m] = 1;   // v253 : Analyse réservée à Écriture / Admin ; v4.392 : ouvert sur Perf dialog
   const p = PGS[m], t = PGT[m] || 0;
-  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + (p.ord || p.tabs.map((x, i) => i)).map(i => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + p.tabs[i] + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : t === 3 ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
+  $('#main').innerHTML = '<div class="pg absb" data-m="' + m + '"><div class="abh"><h3>' + p.label + '</h3>' + (m === 'SUIVI' ? '<div class="abr" id="svAbr"></div>' : '') + '</div>' + (p.tabs ? '<div class="pgtabs" role="tablist">' + (p.ord || p.tabs.map((x, i) => i)).map(i => '<button class="pgtab' + (i === t ? ' on' : '') + '" role="tab" data-i="' + i + '">' + (p.ics ? p.ics[i] + '<span>' + p.tabs[i] + '</span>' : p.tabs[i]) + '</button>').join('') + '</div>' : '') + '<div class="pgbody" data-t="' + t + '">' + (m === 'OUTILS' ? (t === 0 ? (ME.rights.CARTE ? '<div class="cbox" id="cBox"></div>' : '<p class="itpn">Tu n’as pas accès à la carte.</p>') : (t === 2 ? '<div id="envTool"></div>' : t === 3 ? '<div id="mrgBox"></div>' : '<div id="itpBox"></div>')) : m === 'CARTE' ? '<div class="cbox" id="cBox"></div>' : m === 'PR' ? '<div id="prBox"></div>' : '') + '</div></div>';
   if (m === 'DEBRIEF' && !dbfW()) { const b0 = document.querySelector('#main .pgtab[data-i="0"]'); if (b0) b0.remove(); }
   document.querySelectorAll('#main .pgtab').forEach(b => b.onclick = () => { PGT[m] = +b.dataset.i; renderPg(m); });
   if (m === 'CARTE') carteInit();
@@ -10627,7 +10650,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=279'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=280'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -11974,7 +11997,6 @@ IC.edit2 = ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 
 
 // ---------- droits
 const cctvDem = () => !!(ME && ME.rights && (ME.rights.CCTV_DEM || ME.rights.CCTV === 'admin'));
-const helpCan = () => !!(ME && ME.rights && ME.rights.PARAMETRES === 'admin');   // v255 : textes d'aide modifiables seulement depuis Administration
 const svOk = () => !!(ME && ME.rights && ME.rights.SUIVI && (ME.rights.UNDELS || ME.rights.PARTENAIRE));
 const dbfW = () => !!(ME && ME.rights && ['ecriture', 'admin'].includes(ME.rights.DEBRIEF));
 
@@ -12015,133 +12037,6 @@ setInterval(() => { try { if (!ME) return; document.querySelectorAll('[data-dern
   x.dataset.k = k; x.innerHTML = upic(u, Number(x.dataset.sz) || 22).replace(/ title="[^"]*"/, ''); if (x.title) x.title = 'Dernière action : ' + uName(u);
 }); } catch (e) {} }, 1500);
 const ecAv = r => (r && r.etape === 'EN_COURS' && r.etape_par) ? '<span class="cav">' + upic(r.etape_par, 22) + '</span>' : '';
-
-// ---------- aide : textes par page (PC / mobile), propres à l'agence
-const HELP = { d: {}, t: 0 };
-const HELP_PC = [['_home', 'Accueil'], ['AWB', 'AWB'], ['HP', 'HP'], ['DOM', 'DOM'], ['SPARK', 'Spark à ouvrir'], ['PPWK', 'PPWK'], ['SUIVI', 'Suivi Spark'], ['LSR', 'SCMS'], ['CCTV', 'CCTV'], ['LIBRARY', 'Bibliothèque'], ['OUTILS', 'Outils'], ['ANNUAIRE', 'Annuaire'], ['DEBRIEF', 'Debrief'], ['ROADMAP', 'RoadMap'], ['ADMIN', 'Administration']];
-const HELP_MOB = [['home', 'Accueil'], ['todo', 'Dossiers'], ['ppwk', 'Mes PPWK'], ['suivi', 'Suivi Spark'], ['detail', "Fiche d'un dossier"], ['scan', 'Scan'], ['speed', 'Speed Scan'], ['live', 'Live Scan'], ['more', 'Plus'], ['cctv', 'CCTV'], ['scms', 'SCMS'], ['carte', 'Carte'], ['lib', 'Bibliothèque'], ['ent', 'Entreprises'], ['pr', 'Points relais'], ['photos', 'Photos → PDF'], ['notifs', 'Notifications']];
-const helpKeyLS = () => 'whelp:' + (ME && ME.agence || '');
-function helpLoad(){
-  try { const c = JSON.parse(localStorage.getItem(helpKeyLS()) || 'null'); if (c) { HELP.d = c; helpSync(); } } catch (e) {}
-  apiRaw('help_get').then(d => { HELP.d = d || {}; HELP.t = Date.now(); try { localStorage.setItem(helpKeyLS(), JSON.stringify(HELP.d)); } catch (e) {} helpSync(); }).catch(() => {});
-}
-// nettoyage du texte mis en forme : balises et styles simples seulement
-function hlpClean(html){
-  const d = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html'), root = d.body.firstChild;
-  const OK = {B:1, STRONG:1, I:1, EM:1, U:1, S:1, P:1, DIV:1, BR:1, UL:1, OL:1, LI:1, H3:1, H4:1, SPAN:1, FONT:1, BLOCKQUOTE:1, HR:1};
-  const walk = n => [...n.childNodes].forEach(c => {
-    if (c.nodeType === 3) return;
-    if (c.nodeType !== 1) { c.remove(); return; }
-    if (!OK[c.tagName]) { if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|TEMPLATE|LINK|META|IMG|VIDEO|AUDIO|FORM|INPUT|BUTTON|TEXTAREA|SELECT)$/.test(c.tagName)) c.remove(); else { walk(c); c.replaceWith(...c.childNodes); } return; }
-    const st = c.getAttribute('style') || '', col = c.tagName === 'FONT' ? c.getAttribute('color') : '';
-    [...c.attributes].forEach(a => c.removeAttribute(a.name));
-    const keep = [];
-    st.split(';').forEach(x => { const i = x.indexOf(':'); if (i < 0) return; const k = x.slice(0, i).trim().toLowerCase(), v = x.slice(i + 1).trim().toLowerCase();
-      if (/^(color|background-color|text-align|font-weight|font-style|text-decoration|text-decoration-line)$/.test(k) && /^[#a-z0-9(),.%\s-]+$/.test(v) && !/url|expression|var\(/.test(v)) keep.push(k + ':' + v); });
-    if (col && /^#?[a-z0-9]{3,20}$/i.test(col)) keep.push('color:' + col);
-    if (keep.length) c.setAttribute('style', keep.join(';'));
-    walk(c);
-  });
-  walk(root);
-  return root.innerHTML;
-}
-const helpEmpty = h => !String(h || '').replace(/<[^>]*>|&nbsp;|\s/g, '');
-function helpPcKey(){
-  const mn = document.getElementById('main'); if (!mn || !ME) return '';
-  if (mn.querySelector('.home')) return '_home';
-  if (mn.querySelector('#lsr')) return 'LSR';
-  const p = mn.querySelector('.pg[data-m]'); if (p) return p.dataset.m === 'SECURITY' ? 'LSR' : p.dataset.m;
-  return cur || '';
-}
-function helpMobKey(){ const v = MOB.view; if (v === 'mod') return MOB.lm === 'CCTV' ? 'cctv' : 'scms'; return v || ''; }
-function helpCurKey(){ return MOB.on ? 'mob:' + helpMobKey() : 'pc:' + helpPcKey(); }
-function helpBtn(){ const b = document.createElement('button'); b.type = 'button'; b.className = 'hlpb'; b.setAttribute('aria-label', 'Aide de cette page'); b.dataset.tip = 'Aide de cette page'; b.innerHTML = IC.help; b.onclick = e => { e.stopPropagation(); helpOpen(); }; return b; }
-let hlpQ = 0;
-function helpSync(){ cancelAnimationFrame(hlpQ); hlpQ = requestAnimationFrame(helpSync0); }
-function helpSync0(){
-  if (!ME) return;
-  const k = helpCurKey(), has = !helpEmpty(HELP.d[k]);
-  document.querySelectorAll('.hlpb').forEach(b => { if (!has || b.dataset.k !== k) b.remove(); });
-  if (!has) return;
-  if (MOB.on) {
-    const root = document.getElementById('mob'); if (!root) return;
-    const h = root.querySelector('.mh'); if (!h) return;
-    let b = h.querySelector(':scope > .hlpb.mob'); if (!b) { b = helpBtn(); b.classList.add('mob'); b.dataset.k = k; const p = h.querySelector(':scope > .mhp'); h.insertBefore(b, p); }
-    return;
-  }
-  const mn = document.getElementById('main'); if (!mn) return;
-  const ab = k === 'pc:_home' ? null : (mn.querySelector(':scope > .pg > .abh, :scope > .pg > div > .abh') || [...mn.querySelectorAll('#lsr .abh')].pop() || null);
-  if (ab) { if (!ab.querySelector(':scope > .hlpb')) { const b = helpBtn(); b.dataset.k = k; ab.appendChild(b); } return; }
-  const root = mn.firstElementChild; if (!root) return;
-  if (!root.querySelector(':scope > .hlpb.fx')) { if (getComputedStyle(root).position === 'static') root.style.position = 'relative'; const b = helpBtn(); b.classList.add('fx'); b.dataset.k = k; root.appendChild(b); }
-}
-function helpTitle(k){ const [s, p] = k.split(':'); const l = (s === 'mob' ? HELP_MOB : HELP_PC).find(x => x[0] === p); return l ? l[1] : (MODS[p] ? MODS[p].label : p); }
-function helpOpen(k){
-  k = k || helpCurKey(); const html = HELP.d[k]; if (helpEmpty(html)) return;
-  let ov = document.getElementById('hlpM'); if (!ov) { ov = document.createElement('div'); ov.id = 'hlpM'; ov.className = 'hlpov'; document.body.appendChild(ov); }
-  ov.innerHTML = '<div class="hlpbox' + (MOB.on ? ' mob' : '') + '" role="dialog" aria-modal="true" aria-label="Aide"><div class="hlph"><span class="hlpi">' + IC.help + '</span><b>' + esc(helpTitle(k)) + '</b>' + (helpCan() && !MOB.on ? '<button type="button" class="s" id="hlpEd">' + IC.edit2 + 'Modifier</button>' : '') + '<button type="button" class="ico sm" id="hlpX" aria-label="Fermer">' + IC.close + '</button></div><div class="hlpc">' + hlpClean(html) + '</div></div>';
-  ov.classList.add('on');
-  ov.onclick = e => { if (e.target === ov || e.target.closest('#hlpX')) ov.classList.remove('on'); else if (e.target.closest('#hlpEd')) { ov.classList.remove('on'); helpEditor(k); } };
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const o = document.getElementById('hlpM'); if (o && o.classList.contains('on')) { e.stopPropagation(); o.classList.remove('on'); } } }, true);
-addEventListener('resize', helpSync);
-
-// ---------- éditeur des textes d'aide (Administration, ou menu du profil pour le droit « Aide »)
-const HL_COL = ['#111827', '#e5484d', '#f08a00', '#2fb36b', '#2f6fde', '#8b5cf6', '#64748b'], HL_BG = ['#fff3b0', '#ffd6d6', '#d7f5e3', '#dbe8ff', '#efe3ff'];
-async function helpEditor(start){
-  if (!helpCan()) return toast('Droit « Aide » nécessaire');
-  let ags = [];
-  try { ags = await wait(() => api('help_agences')); } catch (e) { return toast(e.message); }
-  try { HELP.d = await api('help_get') || {}; } catch (e) {}
-  let sup = start && start.startsWith('mob:') ? 'mob' : 'pc', page = start ? start.split(':')[1] : '_home', dirty = false;
-  const agCode = ((ME.agences || []).find(a => a.id === ME.agence) || {}).code || '';
-  let ov = document.getElementById('hlpE'); if (!ov) { ov = document.createElement('div'); ov.id = 'hlpE'; ov.className = 'hlpov'; document.body.appendChild(ov); }
-  const tb = '<button type="button" data-c="formatBlock" data-v="h3" title="Titre">Titre</button><button type="button" data-c="formatBlock" data-v="h4" title="Sous-titre">Sous-titre</button><button type="button" data-c="formatBlock" data-v="p" title="Texte normal">Texte</button><i></i>' +
-    '<button type="button" data-c="bold" title="Gras"><b>G</b></button><button type="button" data-c="italic" title="Italique"><em>I</em></button><button type="button" data-c="underline" title="Souligné"><u>S</u></button><i></i>' +
-    '<button type="button" data-c="insertUnorderedList" title="Liste à puces">• Liste</button><button type="button" data-c="insertOrderedList" title="Liste numérotée">1. Liste</button><button type="button" data-c="formatBlock" data-v="blockquote" title="Encadré (procédure, rappel)">Encadré</button><i></i>' +
-    '<span class="hlsw" title="Couleur du texte">' + HL_COL.map(c => '<button type="button" data-c="foreColor" data-v="' + c + '" style="--c:' + c + '" aria-label="Couleur ' + c + '"></button>').join('') + '</span><i></i>' +
-    '<span class="hlsw bg" title="Surlignage">' + HL_BG.map(c => '<button type="button" data-c="hiliteColor" data-v="' + c + '" style="--c:' + c + '" aria-label="Surlignage ' + c + '"></button>').join('') + '</span><i></i>' +
-    '<button type="button" data-c="removeFormat" title="Effacer la mise en forme">Effacer</button><button type="button" data-c="undo" title="Annuler">↶</button><button type="button" data-c="redo" title="Rétablir">↷</button>';
-  ov.innerHTML = '<div class="hlpe" role="dialog" aria-modal="true" aria-label="Textes d\'aide"><div class="hlpeh"><h3>' + IC.help + 'Textes d’aide' + (agCode ? ' · agence ' + esc(agCode) : '') + '</h3><select id="heCp" aria-label="Copier les textes d\'une autre agence"><option value="">Copier d’une agence…</option>' + ags.filter(a => a.id !== ME.agence).map(a => '<option value="' + esc(a.id) + '"' + (a.n ? '' : ' disabled') + '>' + esc(a.code) + ' (' + a.n + ' texte' + (a.n > 1 ? 's' : '') + ')</option>').join('') + '</select><button type="button" class="ico sm" id="heX" aria-label="Fermer">' + IC.close + '</button></div>' +
-    '<div class="hlpeb"><div class="hlpen"><div class="hlseg"><button type="button" data-sup="pc">PC</button><button type="button" data-sup="mob">Mobile</button></div><div id="heL"></div></div>' +
-    '<section class="hlper"><div class="hlpet">' + tb + '</div><div id="heEd" class="hlpc hled" contenteditable="true" spellcheck="true"></div><div class="hlpef"><span id="heSt"></span><button type="button" class="s" id="heV">Aperçu</button><button type="button" class="s warn" id="heDel">Vider</button><button type="button" class="p" id="heOk">Enregistrer</button></div></section></div></div>';
-  ov.classList.add('on');
-  const ed = ov.querySelector('#heEd'), list = ov.querySelector('#heL');
-  const key = () => sup + ':' + page;
-  const draw = () => {
-    ov.querySelectorAll('[data-sup]').forEach(b => b.classList.toggle('on', b.dataset.sup === sup));
-    list.innerHTML = (sup === 'mob' ? HELP_MOB : HELP_PC).map(([k, l]) => '<button type="button" data-pg="' + k + '" class="' + (k === page ? 'on' : '') + '"><span>' + esc(l) + '</span>' + (helpEmpty(HELP.d[sup + ':' + k]) ? '' : '<i class="hldot" title="Texte présent"></i>') + '</button>').join('');
-    ed.innerHTML = hlpClean(HELP.d[key()] || ''); dirty = false; st();
-  };
-  const st = () => { ov.querySelector('#heSt').textContent = dirty ? 'Modifications non enregistrées' : (helpEmpty(HELP.d[key()]) ? 'Aucun texte : pas d’icône d’aide sur cette page' : 'Enregistré'); };
-  const leave = async () => !dirty || await ask('Abandonner les modifications ?', 'Le texte de cette page n’est pas enregistré.', 'Abandonner');
-  const save = async () => {
-    const html = hlpClean(ed.innerHTML), k = key();
-    try { await wait(() => api('help_set', {page, support: sup, html: helpEmpty(html) ? '' : html}), true); } catch (e) { return toast(e.message); }
-    if (helpEmpty(html)) delete HELP.d[k]; else HELP.d[k] = html;
-    try { localStorage.setItem(helpKeyLS(), JSON.stringify(HELP.d)); } catch (e) {}
-    dirty = false; toast('Aide enregistrée'); const sc = list.scrollTop; draw(); list.scrollTop = sc; helpSync();
-  };
-  try { document.execCommand('styleWithCSS', false, true); } catch (e) {}
-  ed.addEventListener('input', () => { dirty = true; st(); });
-  ov.querySelector('.hlpet').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
-  ov.onclick = async e => {
-    const c = e.target.closest('[data-c]');
-    if (c) { ed.focus(); try { document.execCommand('styleWithCSS', false, true); document.execCommand(c.dataset.c, false, c.dataset.v || null); } catch (x) {} dirty = true; st(); return; }
-    const s = e.target.closest('[data-sup]'); if (s && s.dataset.sup !== sup) { if (!await leave()) return; sup = s.dataset.sup; page = (sup === 'mob' ? HELP_MOB : HELP_PC)[0][0]; return draw(); }
-    const p = e.target.closest('[data-pg]'); if (p && p.dataset.pg !== page) { if (!await leave()) return; page = p.dataset.pg; return draw(); }
-    if (e.target.closest('#heOk')) return save();
-    if (e.target.closest('#heDel')) { if (helpEmpty(ed.innerHTML) || await ask('Vider cette page ?', 'L’icône d’aide disparaîtra de cette page après l’enregistrement.', 'Vider')) { ed.innerHTML = ''; dirty = true; st(); } return; }
-    if (e.target.closest('#heV')) { const k = key(), old = HELP.d[k]; HELP.d[k] = hlpClean(ed.innerHTML); helpOpen(k); HELP.d[k] = old; return; }
-    if (e.target === ov || e.target.closest('#heX')) { if (!await leave()) return; ov.classList.remove('on'); }
-  };
-  ov.querySelector('#heCp').onchange = async e => {
-    const from = e.target.value; e.target.value = ''; if (!from) return; const a = ags.find(x => x.id === from);
-    if (!await ask('Copier les textes de ' + a.code + ' ?', 'Les ' + a.n + ' texte' + (a.n > 1 ? 's' : '') + ' de ' + a.code + ' remplaceront tous les textes d’aide de cette agence.', 'Copier')) return;
-    try { const n = await wait(() => api('help_copy', {from}), true); HELP.d = await api('help_get') || {}; try { localStorage.setItem(helpKeyLS(), JSON.stringify(HELP.d)); } catch (x) {} toast(n + ' texte' + (n > 1 ? 's' : '') + ' copié' + (n > 1 ? 's' : '')); draw(); helpSync(); } catch (x) { toast(x.message); }
-  };
-  draw();
-}
 
 // ---------- historique de l'accueil mobile (par appareil, 24 h)
 const JNK = { k: () => 'wjn:' + (ME && ME.email || '') };
@@ -12247,12 +12142,10 @@ async function openUsersPage(){
 let V253 = false;
 function v253Boot(){
   if (V253 || !ME || !ME.rights) return; V253 = true;
-  helpLoad(); try { anuLoad(); } catch (e) {}
+  try { anuLoad(); } catch (e) {}
   if (!PRO) api('profile_get').then(p => { if (!PRO) PRO = p; meDraw(); }).catch(() => {});
-  const mn = document.getElementById('main'); if (mn) new MutationObserver(helpSync).observe(mn, {childList: true, subtree: true});
-  const mb = document.getElementById('mob'); if (mb) new MutationObserver(helpSync).observe(mb, {childList: true});
   const nv = document.getElementById('nav'); if (nv) { let nq = 0; new MutationObserver(() => { cancelAnimationFrame(nq); nq = requestAnimationFrame(navBub); }).observe(nv, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-n']}); }
-  navBub(); meDraw(); helpSync();
+  navBub(); meDraw();
 }
 setInterval(() => { if (!ME) return; v253Boot(); meDraw(); try { navBub(); } catch (e) {} if (!PRO && !v253Boot.p) { v253Boot.p = 1; api('profile_get').then(p => { PRO = p; }).catch(() => {}).then(() => { v253Boot.p = 0; }); } }, 1500);
 
@@ -12812,7 +12705,7 @@ function mobMsgSync(){
   const h = document.querySelector('#mob .mh'); if (!h) return;
   const n = (typeof NOT !== 'undefined' && NOT.msgs) || 0; let b = h.querySelector('.mhm');
   if (!n) { if (b) b.remove(); return; }
-  if (!b) { b = document.createElement('button'); b.className = 'mhm'; b.dataset.a = 'msgs'; b.setAttribute('aria-label', 'Messages non lus'); b.innerHTML = IC.mail; h.insertBefore(b, h.querySelector('.hlpb.mob') || h.querySelector('.mhp')); }
+  if (!b) { b = document.createElement('button'); b.className = 'mhm'; b.dataset.a = 'msgs'; b.setAttribute('aria-label', 'Messages non lus'); b.innerHTML = IC.mail; h.insertBefore(b, h.querySelector('.mhp')); }
   setBadge(b, n);
 }
 { const _db2 = drawBadges; drawBadges = function () { const r = _db2.apply(this, arguments); try { mobMsgSync(); } catch (e) {} return r; }; }
@@ -12903,8 +12796,8 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=15"></script>
-<script src="grid.js?v=10"></script>
+<script src="todolist.js?v=16"></script>
+<script src="grid.js?v=11"></script>
 <script src="galerie.js?v=2"></script>
 <script src="multi.js?v=3"></script>
 </body>

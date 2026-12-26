@@ -39,7 +39,9 @@
     const t = today(), l = [[7, 'J-7'], [1, 'J-1'], [0, 'Jour J']].map(([n, lab]) => ({lab, d: envoi(fin, n)})).filter(x => x.d >= t);
     return l.length ? 'Alertes au créateur : ' + l.map(x => x.lab + ' le ' + jfr(x.d).slice(0, 5)).join(' · ') + ' (veille travaillée si week-end ou férié).' : 'Aucune alerte à venir pour cette date.';
   }
-  const tri = l => l.slice().sort((a, b) => (a.etat === 'termine' ? 1 : 0) - (b.etat === 'termine' ? 1 : 0) || String(a.fin || '9').localeCompare(String(b.fin || '9')) || String(a.numero).localeCompare(String(b.numero), 'fr', {numeric: true}));
+  // v4.433 : À faire, puis En cours, puis Terminés ; dans chaque groupe, la date de fin la plus proche en premier
+  const rgE = g => ({afaire: 0, encours: 1, termine: 2})[g.etat] ?? 0;
+  const tri = l => l.slice().sort((a, b) => rgE(a) - rgE(b) || String(a.fin || '9').localeCompare(String(b.fin || '9')) || String(a.numero).localeCompare(String(b.numero), 'fr', {numeric: true}));
 
   // ---------------------------------------------------------- Lecture
   // v4.399 : comme les autres pages, la dernière copie gardée sur l'appareil s'affiche tout de suite, puis la liste est mise à jour
@@ -86,7 +88,7 @@
     if (b) b.innerHTML = basc();
     if (!d) { box.innerHTML = attente(); return; }
     const l = tri(d.items);
-    box.innerHTML = l.length ? l.map(carte).join('') : videListe();
+    box.innerHTML = l.length ? (S.arch ? arcListe(l, carte) : l.map(carte).join('')) : videListe();
   }
   const wbCell = (g, max = 3) => g.b.slice(0, max).map(n => '<a class="grdw1" target="_blank" rel="noopener" href="' + esc(wbHref(n)) + '">' + esc(n) + '</a>').join('') + (g.b.length > max ? '<button type="button" class="grdplus" data-gr="open">+' + (g.b.length - max) + '</button>' : '');
   const thumb = i => { const f = S.files[i]; return f && f.thumb ? '<img alt="" draggable="false" src="data:image/jpeg;base64,' + f.thumb + '">' : IC.camera; };
@@ -108,7 +110,7 @@
   const rapide = g => !(typeof MOB !== 'undefined' && MOB.on) || !canW() || g.archive ? '' : '<div class="grdqa"><button type="button" data-gr="qphoto">' + IC.camera + 'Photo</button><button type="button" data-gr="qscan">' + IC.scan + 'Scanner</button></div>';
   // case en alerte : orange à J-1 et au Jour J, rouge en retard (voir charte.css)
   const alerte = g => { const r = g.etat === 'termine' || g.archive ? null : reste(g); return r === null ? '' : r < 0 ? ' al-late' : r <= 1 ? ' al-warn' : ''; };
-  const carte = g => '<div class="grdc' + alerte(g) + '" data-id="' + esc(g.id) + '" data-st="' + g.etat + '">' + compte(g) +
+  const carte = g => '<div class="grdc rl-' + ({afaire: 'a', encours: 'c', termine: 'r'}[g.etat] || 'c') + alerte(g) + '" data-id="' + esc(g.id) + '" data-st="' + g.etat + '"><span class="rail" title="' + ETATS[rang(g)][1] + '">' + stIc({afaire: 'A_FAIRE', encours: 'EN_COURS', termine: 'TERMINE'}[g.etat]) + '</span>' + compte(g) +
     '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + jfr(g.debut) + ' → ' + jfr(g.fin) + '</span>' + (typeof dernAv === 'function' ? dernAv(dernQui(g), 22, 'grdav') : '') + '</div>' +
     (g.demande ? '<p title="' + esc(g.demande) + '">' + esc(g.demande) + '</p>' : '') +
     (g.b.length || g.p.length ? '<div class="grdcx">' + (g.p.length ? '<div class="gph">' + phCell(g, 4) + '</div>' : '') + (g.b.length ? '<div class="gwb">' + wbCell(g, 4) + '</div>' : '') + '</div>' : '') + '</div>' +
@@ -529,7 +531,7 @@
     const l = d ? tri(d.items) : [];
     return mobHead('', false) + '<div class="mbody grdmob"><div class="mptr"><h2 class="mpt">GRID</h2><button type="button" class="mall mdk" data-gr="pdf">PDF</button></div>' +
       (canW() && !S.arch ? '<button type="button" class="mnvb" data-gr="new">' + mi('plus', 24) + '<span>Nouveau GRID</span></button>' : '') + '<div class="mbsc">' + basc() + '</div>' +
-      (!d ? attente() : !l.length ? videListe() : l.map(carte).join('')) + '</div>';
+      (!d ? attente() : !l.length ? videListe() : S.arch ? arcListe(l, carte) : l.map(carte).join('')) + '</div>';
   };
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#mob .grdmob')) onClick(e); });
   setInterval(() => { if (ME && !document.hidden && cur === PAGE && !F) window.grdRefresh(); }, 300000);
