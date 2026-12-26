@@ -69,10 +69,10 @@ html[data-theme=dark] .e-z{--et:#A9B4C6}
 :where(.abh>h3){line-height:1.2!important;letter-spacing:-.01em!important}
 
 /* ================= 2. BOUTONS ================= */
-:is(button,a,label).s,:is(button,a).p,.fnb,.hpsp,.svb-next,.grdab,.grdqa button,.vb,.mgo,.mok,.mall,.msv-next,.svs-c,.mchips>button,.tdltabs>button,.tdlb>button,.acpp,.prch,.dhlb,.bsc>button,.seg2>button,.epd>button,.svf-seg>button,.grds>button,.tdls>button,.cch,.arcb{
+:is(button,a,label).s,:is(button,a).p,.fnb,.hpsp,.svb-next,.grdqa button,.vb,.mgo,.mok,.mall,.msv-next,.svs-c,.mchips>button,.tdltabs>button,.tdlb>button,.acpp,.prch,.dhlb,.bsc>button,.seg2>button,.epd>button,.svf-seg>button,.grds>button,.tdls>button,.cch,.arcb{
   background:var(--c-btn)!important;color:var(--c-btx)!important;border:1px solid var(--c-bd)!important;border-radius:var(--c-r)!important;
   box-shadow:none!important;text-shadow:none!important;font-weight:600!important;letter-spacing:0!important;filter:none!important}
-:is(button,a,label).s:hover,:is(button,a).p:hover,.fnb:hover,.hpsp:hover,.svb-next:hover,.grdab:hover,.svs-c:hover,.seg2>button:hover,.bsc>button:hover{background:var(--c-hov)!important;transform:none!important}
+:is(button,a,label).s:hover,:is(button,a).p:hover,.fnb:hover,.hpsp:hover,.svb-next:hover,.svs-c:hover,.seg2>button:hover,.bsc>button:hover{background:var(--c-hov)!important;transform:none!important}
 :is(.abh,.abr,.dpf-h,.dbf,.sheet,.foot,.lbar,.prtb,.acbar) :is(button,a,label):is(.s,.p){min-height:var(--c-h)!important;height:auto!important;padding:5px 14px!important}
 /* valider : bleu ; supprimer : rouge */
 :is(button,a).p,.s.go:not(.stp),.s.ok,.mok,.mgo{color:var(--c-bleu)!important;border-color:var(--c-bleu)!important}
@@ -130,20 +130,19 @@ html:not([data-mob="1"]) #seg>.mod.on{background:var(--c-bleuf)!important;box-sh
 html:not([data-mob="1"]) #seg>.mod.on :is(b:not(.nbub),.mi,.mi svg,.mi svg *){color:var(--c-bleu)!important}
 
 /* boutons d'étape dans les cases : clairs, avec le nom, contour et icône à la couleur de l'étape */
-.fnb,.hpsp,.svb-next,.grdab,.msv-next{--n:var(--fb,var(--nc,var(--c-bleu)));display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:auto!important;height:30px!important;min-height:30px!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important;overflow:hidden!important;margin:0!important;padding:0 12px!important;border-color:var(--n)!important;color:var(--c-btx)!important;white-space:nowrap!important}
-:is(.fnb,.hpsp,.svb-next,.grdab,.msv-next)>span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;opacity:1!important;color:inherit!important;font-weight:600!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
-:is(.fnb,.hpsp,.svb-next,.grdab,.msv-next) svg{width:16px!important;height:16px!important;margin:0!important;flex:none!important;color:var(--n)!important;stroke:currentColor!important}
-.svb-next.e-c,.grdab.gbgo{--n:var(--c-bleu)}
-.svb-next.e-r,.grdab.gbok,.hpsp:not(.fnb){--n:var(--c-vert)}
+.fnb,.hpsp,.svb-next,.msv-next{--n:var(--fb,var(--nc,var(--c-bleu)));display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:auto!important;height:30px!important;min-height:30px!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important;overflow:hidden!important;margin:0!important;padding:0 12px!important;border-color:var(--n)!important;color:var(--c-btx)!important;white-space:nowrap!important}
+:is(.fnb,.hpsp,.svb-next,.msv-next)>span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;opacity:1!important;color:inherit!important;font-weight:600!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+:is(.fnb,.hpsp,.svb-next,.msv-next) svg{width:16px!important;height:16px!important;margin:0!important;flex:none!important;color:var(--n)!important;stroke:currentColor!important}
+.svb-next.e-c{--n:var(--c-bleu)}
+.svb-next.e-r,.hpsp:not(.fnb){--n:var(--c-vert)}
 .svb-next.e-a{--n:var(--c-orange)}
 .svb-next>i{display:none!important}
 html:not([data-vw=table]) .svb-r2{flex-wrap:wrap!important}html:not([data-vw=table]) .svb-fin{max-width:100%!important;min-width:0!important;margin-left:auto!important;flex-wrap:wrap!important;justify-content:flex-end!important}
-.grdab.gbarc,.svb-next.e-z{--n:var(--mut)}
+.svb-next.e-z{--n:var(--mut)}
 .fnx{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important}
 .card>.hpsp{margin-top:6px!important;justify-self:start!important}
 /* sous-traitants du Suivi Spark : fond clair, le contour garde la couleur de l'étape */
 .svs-c{border-color:var(--e)!important;border-width:1.5px!important}
-.grdab.gbret{width:30px!important;min-width:30px!important;max-width:none!important;padding:0!important;border-color:var(--c-bd)!important;--n:var(--mut)}
 
 /* ================= 3. CASES EN ALERTE ================= */
 .card:is(.al-warn,.alh,.etal),.svb-c[data-st=A_FAIRE],.grdc.al-warn,.mc:is(.mwarn,.mal){--al:var(--c-alo)}
@@ -248,18 +247,11 @@ html[data-mob="1"] .arcs{margin:18px 2px 10px!important}
 /* ================= Téléphone ================= */
 .mnvb{border-radius:var(--c-r)!important}
 html[data-mob="1"] .tete{margin:16px 0 8px!important}
-html[data-mob="1"] :is(.fnb,.hpsp,.svb-next,.grdab,.msv-next){height:38px!important;min-height:38px!important}
-html[data-mob="1"] .grdab.gbret{width:38px!important;min-width:38px!important}
+html[data-mob="1"] :is(.fnb,.hpsp,.svb-next,.msv-next){height:38px!important;min-height:38px!important}
 .mall{min-height:40px!important;padding:0 16px!important}
 /* SCMS : la bulle « contact » passe à droite, sous le bouton étape */
 .mc.mscms{padding-bottom:44px!important}
 .mc.mscms>.cb{position:absolute!important;right:10px!important;bottom:8px!important;width:max-content!important;margin:0!important}
-/* GRID : la frise des étapes prend toute la largeur de la case */
-.grdmob .grdcs{flex-wrap:wrap!important;gap:10px!important}
-.grdmob .grdstep{flex:1 1 100%!important}
-.grdmob .grdstep li{flex:1 1 0!important;width:auto!important}
-.grdmob .grdstep li+li::before{width:calc(100% - 26px)!important;right:calc(50% + 13px)!important}
-.grdmob .grdabs{flex:1 1 100%!important}
 
 /* onglets de la Carte : l'icône suit la couleur du texte */
 .mzb .seg2>button{display:inline-flex!important;align-items:center!important;gap:8px!important}
@@ -292,7 +284,7 @@ html:not([data-vw=table]):not([data-mob="1"]) :is(.vc-f,.fnx){margin-right:-34px
   html:not([data-mob="1"]):not([data-vw=table]) .fscc .rcat{left:5px!important}
   html:not([data-mob="1"]):not([data-vw=table]) .fscc .r1 .ref{font-size:var(--c-txt)!important;letter-spacing:-.02em!important}
   html:not([data-mob="1"]):not([data-vw=table]) .fscc .r1 .cp{margin-left:0!important}
-  html:not([data-mob="1"]) :is(.fnb,.hpsp,.svb-next,.grdab):not(.gbret){padding:0 9px!important;gap:5px!important}
+  html:not([data-mob="1"]) :is(.fnb,.hpsp,.svb-next){padding:0 9px!important;gap:5px!important}
 }
 
 /* ================= SCMS : bulle « contact » sous le bouton étape ================= */
@@ -456,4 +448,12 @@ html:not([data-vw=table]) .scmsc:has(>.act .stp){min-height:94px!important}
 .mc.mscms:has(.mse>.mic){padding-bottom:0!important}
 html[data-mob="1"] .mc.mscms .mse:has(>.mic){gap:14px!important}
 .mc.mscms:has(.mse>.mic)>.cb{right:67px!important;bottom:17px!important}
+}
+
+/* v4.443 : GRID en 3 colonnes, bouton « Étape » rond comme sur les autres pages */
+@layer charte{
+html .grdc .grdcs .s.grdstp.grdstp{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;flex:none!important}
+html .grdc .grdcs .s.grdstp.grdstp svg{width:20px!important;height:20px!important;margin:0!important}
+html[data-mob="1"] .grdc .grdcs .s.grdstp.grdstp{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+html[data-mob="1"] .grdc .grdcs .s.grdstp.grdstp svg{width:26px!important;height:26px!important}
 }
