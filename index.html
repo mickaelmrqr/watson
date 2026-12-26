@@ -4279,7 +4279,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
-<link rel="stylesheet" href="charte.css?v=2">
+<link rel="stylesheet" href="charte.css?v=3">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4295,7 +4295,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.431</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.432</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4405,7 +4405,7 @@ const FSCURL = 'http://fsc.avi-dc.dhl.com/app?translateUrl=true&reference=';
 const isFsc = v => /^\d{8}\.\d{6}$/.test(String(v == null ? '' : v).trim());
 const wbUrl = v => isFsc(v) ? FSCURL + encodeURIComponent(String(v).trim()) : SHERLOC + encodeURIComponent(v);
 const wbApp = v => isFsc(v) ? 'FSC' : 'Sherloc';
-// v4.431 : la référence d'une fiche FSC s'ouvre toujours dans FSC, même si elle n'a pas le format habituel ; copie juste à côté
+// v4.432 : la référence d'une fiche FSC s'ouvre toujours dans FSC, même si elle n'a pas le format habituel ; copie juste à côté
 const fscLnk = v => v ? '<a class="ref" href="' + FSCURL + encodeURIComponent(String(v).trim()) + '" target="_blank" rel="noopener" title="Ouvrir dans FSC">' + esc(v) + '</a>' : '';
 const isoD = v => { if (!v) return ''; const t = String(v); if (/^\d{4}-\d\d-\d\d$/.test(t.slice(0, 10)) && t.length <= 10) return t; const d = new Date(v); return isNaN(d) ? t.slice(0, 10) : d.toLocaleDateString('sv-SE', {timeZone:'Europe/Paris'}); };
 const canHist = m => !!ME && (ME.rights[m] === 'admin' || ME.rights['HIST_' + m] === 'lecture');
@@ -5449,8 +5449,8 @@ function navBadges(){
    h.addEventListener('click',boardClick);
    h.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('svb-c'))openDetail(ev.target.dataset.id)});
    h.addEventListener('dragstart',ev=>{const c=ev.target.closest&&ev.target.closest('.svb-c');if(!c||S.arch)return;S.drag=c.dataset.id;ev.dataTransfer.setData('text/plain',c.dataset.id);ev.dataTransfer.effectAllowed='move';c.classList.add('drg')});
-   h.addEventListener('dragend',()=>{S.drag=null;dragOff(h)});
-   h.addEventListener('dragover',ev=>{const p=vise(ev);dragOff(h,true);if(!p)return;ev.preventDefault();p.col.classList.add('ov');const m=document.createElement('div');m.className='svb-ins';m.style.setProperty('--sc',stl(p.i.etat)[2]);p.list.insertBefore(m,p.before)});
+   h.addEventListener('dragend',()=>{S.drag=null;dragOff(h);document.querySelectorAll('#svSum .ov').forEach(x=>x.classList.remove('ov'))});
+   h.addEventListener('dragover',ev=>{dragOff(h,true);const p=vise(ev);if(!p)return;ev.preventDefault();p.col.classList.add('ov');const m=document.createElement('div');m.className='svb-ins';m.style.setProperty('--sc',stl(p.i.etat)[2]);p.list.insertBefore(m,p.before)});
    h.addEventListener('dragleave',ev=>{if(!h.contains(ev.relatedTarget))dragOff(h,true)});
    h.addEventListener('drop',ev=>{const p=vise(ev);if(!p){dragOff(h);return}ev.preventDefault();dragOff(h);S.drag=null;if(p.to)move(p.i.id,p.to);else poser(p)});
   }
@@ -5850,6 +5850,12 @@ async function todoRefresh(quiet){
   const ms = tdBoard !== 'PPWK' && v === 'act' ? [...new Set(TD_MODS.filter(m => ME.rights[m]).concat(tdMods()))] : tdMods();
   await Promise.all(ms.map(m => tdFetch(m, v).then(ch => { if (quiet && ch === false) return; tdDraw(); drawTiles(); }).catch(() => {})));
 }
+// v4.432 : glisser-déposer. Chrome n'accepte un dépôt qu'après un « dragover » ; en lâchant vite, il était refusé.
+// À l'entrée dans une zone, on lui pose tout de suite la question avec ses propres règles.
+document.addEventListener('dragenter', e => {
+  const t = e.target; if (e.defaultPrevented || !t || !t.dispatchEvent) return;
+  try { const v = new DragEvent('dragover', {bubbles: true, cancelable: true, composed: true, clientX: e.clientX, clientY: e.clientY, dataTransfer: e.dataTransfer}); t.dispatchEvent(v); if (v.defaultPrevented) e.preventDefault(); } catch (x) {}
+});
 // v4.430 : les mêmes éléments sur toutes les pages (règles et couleurs : charte.css)
 // bascule « Actifs / Archives » : bascule(true) dessine, basculeOn(élément, état, action) réagit seulement si l'on change de côté
 const bascule = (arch, id) => '<div class="bsc" role="group" aria-label="Dossiers affichés"' + (id ? ' id="' + id + '"' : '') + '>' + [['0', 'Actifs'], ['1', 'Archives']].map(([k, l]) => '<button type="button" data-arch="' + k + '" class="' + ((k === '1') === !!arch ? 'on' : '') + '" aria-pressed="' + ((k === '1') === !!arch) + '">' + l + '</button>').join('') + '</div>';
