@@ -4254,7 +4254,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
-<link rel="stylesheet" href="charte.css?v=5">
+<link rel="stylesheet" href="charte.css?v=6">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4270,7 +4270,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.434</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.435</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4369,7 +4369,7 @@ const IC = {
   scan: ic('<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>'),
   plus: ic('<path d="M12 5v14"/><path d="M5 12h14"/>'),
   AWB: ic('<path d="M4 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M16 5v10"/><path d="M20 5v14"/>'),
-  SPARK: ic('<path d="M13 2 3 14h9l-1 8 10-12h-9Z"/>'),
+  SPARK: ic('<path d="M12 3a9 9 0 1 1-9 9"/>'),
   DOM: ic('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-7h6v7"/>'),
   HP: ic('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a4 4 0 1 0 0 5"/><path d="M7 11h6"/><path d="M7 13.5h5"/>'),
   RTO: ic('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>')
@@ -4534,7 +4534,7 @@ MODS.DOCUMENTS = { label: 'Documents', noSteps: true, name: r => r.titre, show: 
     {k:'visibilite',l:'Visibilité',t:'vis'},
     {k:'_file',l:'Fichier',t:'file'}] };
 // v4.418 : inventaire des FSC, une fiche par référence (référence facultative) ; v4.428 : une seule référence par « Nouveau », toujours partagée dans l'agence (aucun choix)
-IC.FSC = ic('<path d="M16.5 9.4 7.5 4.2"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>');
+IC.FSC = ic('<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 10.4 20.7 7"/><path d="M9.8 13.6a2.3 2.3 0 0 1 4.5.6c0 1.6-2.3 2-2.3 3.2"/><path d="M12 19.5h.01"/>');
 const fscTitre = r => String(r.reference || '') || String(r.description || '').split('\n')[0].trim().slice(0, 60) || ('FSC du ' + fdateD(r.cree_le));
 MODS.FSC = { label: 'FSC', name: r => r.reference || '', show: [], title: fscTitre, fields: [
     {k:'reference',l:'Référence',t:'scan'},
@@ -4793,6 +4793,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.435', '26/12/2026', 'La case ouverte est éclairée et la fenêtre y retourne en se fermant, fiche version au survol, message de mise à jour, AWB en attente en bas'],
   ['4.434', '26/12/2026', 'Bouton Télécharger (PDF ou Excel), Debrief aligné à droite, pauses et tableau par route corrigés, commentaires modifiables, serveur plus fiable'],
   ['4.433', '26/12/2026', 'Icône d’étape au-dessus de la ligne de couleur, archives par date, Perf Dialog en PDF, FSC sur 4 colonnes, onglets plus petits'],
   ['4.432', '26/12/2026', 'Suivi Spark : glisser vers « Remis à demain » et « Bloqués » réparé'],
@@ -5820,7 +5821,11 @@ function tdCol(col){
   else if (!l.act.length && !l.done.length) h = '<div class="empty">Rien ici.</div>';
   else if (tdView === 'arch') h = arcListe(l.act, card);
   else if (col.part === 'al') h = [[0, 'Retards', 'r'], [1, 'À faire', 'o']].map(([k, t, c]) => { const x = l.act.filter(r => tdRank(col.m, r) === k); return x.length ? `<div class="tdsub ${c}">${t} · ${x.length}</div>` + x.map(card).join('') : ''; }).join('');
-  else h = l.act.map(card).join('') + (l.done.length ? `<div class="tddn"><div class="tddh">Terminés · ${l.done.length}</div>${l.done.map(card).join('')}</div>` : '');
+  else {
+    const att = col.m === 'AWB' ? l.act.filter(r => r.etape === 'EN_ATTENTE') : [];   // v4.435 : AWB, les « en attente » en bas de la colonne
+    const bas = (att.length ? `<div class="tddh">En attente · ${att.length}</div>${att.map(card).join('')}` : '') + (l.done.length ? `<div class="tddh">Terminés · ${l.done.length}</div>${l.done.map(card).join('')}` : '');
+    h = (att.length ? l.act.filter(r => r.etape !== 'EN_ATTENTE') : l.act).map(card).join('') + (bas ? `<div class="tddn">${bas}</div>` : '');
+  }
   list.innerHTML = h;
   const n = document.getElementById('tdn_' + col.id); if (n) n.textContent = l === null ? '' : l.act.length;
   visTag();
@@ -6495,7 +6500,7 @@ function rfRing(){ const b = $('#bRef'); if (!b.querySelector('.rfa')) b.insertA
     try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k !== 'watson-push').map(k => caches.delete(k))); const reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) {}
     location.replace(location.pathname + '?u=' + Date.now());
   };
-  setInterval(chk, 300000);
+  setInterval(chk, 120000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 60000) chk(); });
   setTimeout(chk, 20000);
   window.wChkVer = chk;
@@ -6651,7 +6656,7 @@ const RT_CODE={A_FAIRE:'liste',OUVERTE:'liste',EN_COURS:'points',TERMINE:'ok',RE
 const DSL={src:null,c:{}};
 function estDS(code,m){ const l=ME&&ME.etapes; if(!l) return false; if(DSL.src!==l){ DSL.src=l; DSL.c={}; l.forEach(e=>{ if(/(^|[^a-zà-ÿ0-9])DS([^a-zà-ÿ0-9]|$)/i.test(e.libelle_etat||'')||/destruction|détruire/i.test(e.libelle_etat||'')) DSL.c[e.module+'|'+e.code]=1; }); } return !!DSL.c[m+'|'+code]; }
 const stIc=(code,m)=>ic(RT_IC[m==='HP'&&code==='EN_ATTENTE'?'scan':m==='FSC'&&code==='EN_ATTENTE'?'points':estDS(code,m)?'colisbarre':RT_CODE[code]]||RT_IC.points);
-const rcatH=(r,cl,html)=>'<div class="rcat" title="'+esc(cl)+'"><span class="rci">'+stIc(r.etape,cur)+'</span><span class="rcl">'+html+'</span></div>';
+const rcatH=(r,cl,html)=>'<div class="rcat" title="'+esc(cl)+'"><span class="rci"'+(cur === 'AWB' && r.etape === 'EN_ATTENTE' && r.etape_par ? ' title="'+esc(cl)+'"' : '')+'>'+stIc(r.etape,cur)+'</span><span class="rcl">'+html+'</span></div>';
 const motifTxt = r => [r.motif_cb === true ? 'CB active' : '', r.motif_cash === true ? 'Argent liquide' : '', r.motif_libre ? String(r.motif_libre) : ''].filter(Boolean).join(' · ');
 // v4.430 : bulle « contact » d'un SCMS (PC et téléphone) ; le texte complet est dans l'infobulle
 const scmsBulle = r => { const b = (c, t, l, i) => '<span class="cb ' + c + '" title="' + t + '">' + (i || IC.phone) + l + '</span>';
@@ -6714,7 +6719,7 @@ function card(r){
   const hpl = cur === 'HP' ? `<div class="m">J0 ${r.j0 ? fdateD(r.j0) : '…'} · J+3 ${r.j3 ? fdateD(r.j3) : '…'}${r.paye === true ? ' · <b>Payé' + (r.paye_le ? ' le ' + fdateD(r.paye_le) : '') + '</b>' : ''}</div>` : '';
   const cl = stLabR(r);   // l'étape est écrite dans la bande de gauche
   const afl = !showArch && r.etape === 'A_FAIRE' && (cur === 'PPWK' || TD_MODS.includes(cur) || (cur === 'CCTV' && ME.rights.CCTV === 'admin'));
-  return `<div class="card st-${kind}${cur === 'HP' ? ' hpc' : ''}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? rcatH(r, cl, clh(r, cl)) : ''}${head}${cl ? `<div class="rstp">${clh(r, cl)}</div>` : ''}${wk}${hpl}${cur === 'HP' && !showArch && !tmp && hpSpOk(r) ? hpSpBtn(r) : ''}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
+  return `<div class="card st-${kind}${cur === 'HP' ? ' hpc' : ''}${nv ? ' cv2' : ''}${afl ? ' alh' : ''}${cl ? ' hascat' : ''} ${tmp ? ' tmpc' : ''}${alc}${ecCls(r)}${r.alerte_le ? ' etal' : ''}${cur === 'AWB' && r.etape === 'EN_ATTENTE' && r.etape_par ? ' wat' : ''}${gcl(r)}" ${gst(r)} data-id="${r.id}"${(cur === 'PPWK' || cur === 'AWB') && todoOn() && w && !showArch && !tmp ? ' draggable="true"' : ''}>${cl ? rcatH(r, cl, clh(r, cl)) : ''}${head}${cl ? `<div class="rstp">${clh(r, cl)}</div>` : ''}${wk}${hpl}${cur === 'HP' && !showArch && !tmp && hpSpOk(r) ? hpSpBtn(r) : ''}${lines}${r.suppr_par ? `<div class="rowb">${waitB(r)}</div>` : ''}${acts}</div>`;
 }
 
 // ------------------------------------------------------------ Recherche globale (suggestions)
@@ -8934,7 +8939,7 @@ const PGS = {
 };
 IC.pz = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
 IC.ACTIONS = ic('<path d="M4 4h16v16H4z"/><path d="m7.5 15 3-3.5 2.5 2 3.5-4.5"/><path d="M7.5 8h3"/>');
-IC.SUIVI = ic('<path d="M11 20l-8-4V8l8-4 8 4v2"/><path d="M3 8l8 4 8-4M11 12v3"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19 19l3 3"/>');
+IC.SUIVI = ic('<path d="M8.5 10 2 13.5V19l6.5 3.5L15 19v-5.5Z"/><path d="m2 13.5 6.5 3.5 6.5-3.5M8.5 17v5.5"/><path d="M13 1.5h8a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 21 9h-1v2.5L16.5 9H13a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 13 1.5Z"/><path d="M14.5 5.200h.01M17 5.200h.01M19.5 5.200h.01"/>');
 const PGT = {};
 IC.TODO = ic('<path d="m3 6 2 2 3-3"/><path d="m3 14 2 2 3-3"/><path d="M11 7h10M11 15h10M11 20h7"/>');
 IC.OUTILS = ic('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>');
@@ -10375,7 +10380,7 @@ function mobBack() {
   mobGo('home');
 }
 // ---------- Suivi Spark (mobile), fiche, formulaire Spark
-Object.assign(MOB_IC, { suivi: '<path d="M3 12h4l3-8 4 16 3-8h4"/>' });
+Object.assign(MOB_IC, { suivi: '<path d="M8.5 10 2 13.5V19l6.5 3.5L15 19v-5.5Z"/><path d="m2 13.5 6.5 3.5 6.5-3.5M8.5 17v5.5"/><path d="M13 1.5h8a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 21 9h-1v2.5L16.5 9H13a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 13 1.5Z"/><path d="M14.5 5.200h.01M17 5.200h.01M19.5 5.200h.01"/>' });
 const MOB_SV = [['BLOQUE', 'Bloqués', 'Bloqué', '#E5484D', 'ban'], ['A_FAIRE', 'À faire', 'À faire', '#f08a00', 'list'], ['EN_COURS', 'En cours', 'En cours', '#2F6FDE', 'dots'], ['TERMINE', 'Réponse reçue', 'Réponse reçue', '#2fb36b', 'check']];
 async function mobSuiviLoad() {
   if (!ME.rights.SUIVI || MOB.svBusy) return; MOB.svBusy = true;
@@ -12823,5 +12828,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 <script src="galerie.js?v=3"></script>
 <script src="multi.js?v=3"></script>
 <script src="export.js?v=1"></script>
+<script src="confort.js?v=1"></script>
 </body>
 </html>

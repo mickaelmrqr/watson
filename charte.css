@@ -318,3 +318,57 @@ html[data-vx]:not([data-mob="1"]) #main .pg:has(>.pgtabs>.abr):not(:has(>.abh>.a
 #wxMenu button{height:auto!important;min-height:36px!important;padding:8px 14px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--ink,#181b22)!important;font-size:var(--c-txt,14px)!important;font-weight:600!important;text-align:left;cursor:pointer}
 #wxMenu button:is(:hover,:focus-visible){background:rgba(127,140,160,.18)!important}
 }
+
+/* ================= v4.435 : case ouverte (projecteur et retour), carte de version, fenêtre de mise à jour, AWB en attente ================= */
+@layer charte{
+.modal.wx-spot{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.modal.wx-spot>:is(.sheet,.drawer){position:relative;z-index:1}
+.wx-trou{position:fixed!important;z-index:0;pointer-events:none;box-shadow:0 0 0 3px #E8740C,0 0 26px 8px rgba(232,116,12,.6),0 0 0 200vmax rgba(8,16,30,.56)!important}
+.wx-anneau,.wx-vol{position:fixed;z-index:980;pointer-events:none}
+.wx-vol{border:3px solid #E8740C;border-radius:14px;background:var(--tb,#fff);box-shadow:0 18px 40px rgba(10,20,40,.28)}
+#wxVer{position:fixed;z-index:985;width:290px;padding:14px 16px;border-radius:16px;background:var(--tb,#fff)!important;border:1px solid var(--sb,#d9dde3);box-shadow:0 16px 40px rgba(10,20,40,.24);color:var(--ink,#181b22);pointer-events:none;animation:wxv .22s cubic-bezier(.2,.9,.3,1.25)}
+#wxVer .wxv-h{display:flex;align-items:center;gap:12px}
+#wxVer b{display:block;font-size:var(--c-tit,16px)!important;font-weight:700}
+#wxVer small{display:block;font-size:12.5px!important;opacity:.7}
+#wxVer .wxv-e{display:flex;align-items:center;gap:8px;margin-top:11px;padding:7px 10px;border-radius:10px;background:rgba(47,179,107,.14);font-size:var(--c-txt,14px)!important;font-weight:600}
+#wxVer .wxv-e i{width:9px;height:9px;border-radius:50%;background:#2fb36b;flex:none}
+#wxVer .wxv-e.neuf{background:rgba(232,116,12,.16)}#wxVer .wxv-e.neuf i{background:#E8740C}
+#wxVer p{margin:10px 0 0;font-size:var(--c-txt,14px)!important;line-height:1.4}
+#wxVer .wxv-f{margin-top:8px}
+#wxMaj{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,16,30,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:wxfond .25s}
+#wxMaj .wxm{width:min(400px,100%);padding:28px 26px 22px;border-radius:20px;text-align:center;background:var(--tb,#fff)!important;color:var(--ink,#181b22);box-shadow:0 30px 70px rgba(0,0,0,.35);animation:wxv .32s cubic-bezier(.2,.9,.3,1.25)}
+#wxMaj .wxm-i{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(232,116,12,.16);color:#E8740C}
+#wxMaj .wxm-i svg{width:32px;height:32px;animation:wxtour 2.4s cubic-bezier(.6,0,.3,1) infinite}
+#wxMaj h3{margin:0;font-size:var(--c-page,20px)!important;font-weight:750}
+#wxMaj p{margin:8px 0 0;font-size:var(--c-txt,14px)!important;line-height:1.45}
+#wxMaj .wxm-n{opacity:.72}#wxMaj .wxm-n:empty{display:none}
+#wxMaj button{margin-top:18px!important;width:100%;height:auto!important;min-height:46px!important;border:0!important;border-radius:12px!important;background:#E8740C!important;color:#fff!important;font-size:var(--c-tit,16px)!important;font-weight:700!important;cursor:pointer}
+#wxMaj button:disabled{opacity:.7}
+html:not([data-vw=table]) #main .card.wat .rstp{display:none!important}
+#main .card.wat .rci{pointer-events:auto!important;cursor:help}
+}
+@keyframes wxv{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes wxfond{from{opacity:0}}
+@keyframes wxtour{0%,30%{transform:none}70%,100%{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#wxVer,#wxMaj,#wxMaj .wxm,#wxMaj .wxm-i svg{animation:none!important}}
+@layer charte{
+#wxVer,#wxMaj .wxm,#wxMenu,.wx-vol{background:#fff!important;color:#16202e!important}
+#wxMenu button{color:#16202e!important}
+html[data-theme=dark] :is(#wxVer,#wxMaj .wxm,#wxMenu,.wx-vol){background:#1a2231!important;color:#eef2f8!important;border-color:#34425a!important}
+html[data-theme=dark] #wxMenu button{color:#eef2f8!important}
+}
+/* v4.435 : la page choisie dans le menu se voit nettement */
+:root{--wsel:#1767C4;--wbar:#F08A1C}
+html[data-vx=orange]{--wsel:#D9640A;--wbar:#123A63}
+html[data-vx=gris]{--wsel:#27364D}
+html[data-theme=dark]{--wsel:#2F6FD0}
+@layer charte{
+html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on{background:var(--wsel)!important;border-color:transparent!important;color:#fff!important;padding-left:18px!important;box-shadow:inset 6px 0 0 var(--wbar),0 10px 20px -11px var(--wsel)!important;transition:padding-left .25s cubic-bezier(.2,.9,.3,1.6),background-color .2s}
+html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on :is(span,b,small,svg,i:not(.d3s i)){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on b{font-weight:750!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on .mi svg, html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on .mi svg *{stroke:#fff!important;color:#fff!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on .mi b.nbub.nbub{background:#fff!important;color:var(--wsel)!important;-webkit-text-fill-color:var(--wsel)!important}
+html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on .mi>svg{animation:wxsel .45s cubic-bezier(.2,.9,.3,1.6)}
+}
+@keyframes wxsel{from{transform:scale(.55) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){#seg .mod.on .mi>svg{animation:none!important}}
