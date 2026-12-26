@@ -319,11 +319,8 @@ html[data-vx]:not([data-mob="1"]) #main .pg:has(>.pgtabs>.abr):not(:has(>.abh>.a
 #wxMenu button:is(:hover,:focus-visible){background:rgba(127,140,160,.18)!important}
 }
 
-/* ================= v4.435 : case ouverte (projecteur et retour), carte de version, fenêtre de mise à jour, AWB en attente ================= */
+/* ================= v4.435 : retour vers la case à la fermeture (projecteur retiré en v4.441), carte de version, fenêtre de mise à jour, AWB en attente ================= */
 @layer charte{
-.modal.wx-spot{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.modal.wx-spot>:is(.sheet,.drawer){position:relative;z-index:1}
-.wx-trou{position:fixed!important;z-index:0;pointer-events:none;box-shadow:0 0 0 3px #E8740C,0 0 26px 8px rgba(232,116,12,.6),0 0 0 200vmax rgba(8,16,30,.56)!important}
 .wx-anneau,.wx-vol{position:fixed;z-index:980;pointer-events:none}
 .wx-vol{border:3px solid #E8740C;border-radius:14px;background:var(--tb,#fff);box-shadow:0 18px 40px rgba(10,20,40,.28)}
 #wxVer{position:fixed;z-index:985;width:290px;padding:14px 16px;border-radius:16px;background:var(--tb,#fff)!important;border:1px solid var(--sb,#d9dde3);box-shadow:0 16px 40px rgba(10,20,40,.24);color:var(--ink,#181b22);pointer-events:none;animation:wxv .22s cubic-bezier(.2,.9,.3,1.25)}
@@ -428,4 +425,21 @@ html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on .mi>svg{animation:wxsel 
   .ulvw:hover .ulv{border-color:#3a8cff!important}
   .ulvw:focus-within .ulv{outline:2px solid #3a8cff!important;outline-offset:2px!important}
   .grdavis{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:10px 14px!important;border:1px solid #e0a02c!important;border-radius:12px!important;background:rgba(255,176,32,.16)!important;color:var(--ink)!important;font-size:14px!important}
+}
+
+/* v4.441 : boutons « Télécharger » avec l'icône seule (le mot reste au survol et pour la lecture d'écran) */
+@layer charte{
+.wxdl{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;flex:none!important}
+:is(.abh,.abr,.dpf-h,.dbf,.sheet,.foot,.lbar,.prtb,.acbar,.pgtabs,.itxrow) .wxdl.wxdl.wxdl,.wxdl.wxdl{width:var(--c-h)!important;min-width:var(--c-h)!important;padding:0!important}
+.wxdl svg{width:18px!important;height:18px!important;margin:0!important;flex:none!important}
+#mPhoto #phDl{display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;padding:0!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:999px!important;background:#23262d!important;color:#fff!important}
+#mPhoto #phDl:hover{background:#333844!important}
+#grdArch:has(>#wxBtn){display:inline-flex!important;align-items:center!important;gap:10px!important}
+}
+
+/* v4.441 : fond derrière une fenêtre ouverte, plus foncé, le même dans tous les styles */
+@layer charte{
+html:not([data-mob="1"]) .modal{background:rgba(6,18,34,.74)!important}
+html:not([data-mob="1"])[data-theme=dark] .modal{background:rgba(0,0,0,.74)!important}
+html #mPhoto.modal{background:rgba(0,0,0,.88)!important}
 }

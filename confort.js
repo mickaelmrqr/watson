@@ -1,4 +1,4 @@
-/* v4.435 — repérer la case ouverte, carte au survol de la version, fenêtre « mise à jour disponible ». */
+/* v4.435 — retour vers la case à la fermeture, carte au survol de la version, fenêtre « mise à jour disponible ». */
 (function () {
   'use strict';
   const ver = document.getElementById('verBtn');
@@ -7,8 +7,9 @@
   const q = s => document.querySelector(s);
   const ORANGE = '#E8740C';
 
-  // ------------------------------------------------------------ 1. La case ouverte : projecteur, puis retour vers la case
-  let choix = null, spot = null, verif = 0;
+  // ------------------------------------------------------------ 1. À la fermeture d'une fenêtre, retour animé vers la case d'où elle vient
+  // v4.441 : plus de projecteur pendant que la fenêtre est ouverte ; elle garde sa place habituelle, sur un fond plus foncé (charte.css)
+  let choix = null, ouv = null, verif = 0;
   const sel = id => '#main [data-id="' + CSS.escape(String(id)) + '"]';
   function caseDe(id) {
     for (const c of document.querySelectorAll(sel(id))) {
@@ -26,96 +27,50 @@
 
   const feuille = m => m.querySelector(':scope > .sheet, :scope > .drawer');
   const visible = r => r.bottom > 40 && r.top < innerHeight - 10 && r.right > 0 && r.left < innerWidth;
+  // réglage « Taille » : les mesures sont en pixels de l'écran, les styles en pixels agrandis ; ce rapport passe de l'un à l'autre
+  function echelle() {
+    const p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;width:100px;height:0;visibility:hidden';
+    document.body.appendChild(p); const k = p.getBoundingClientRect().width / 100; p.remove();
+    return k > 0 ? k : 1;
+  }
+  window.wxEchelle = echelle;
+  const cadre = r => { const k = echelle(); return {left: r.left / k + 'px', top: r.top / k + 'px', width: r.width / k + 'px', height: r.height / k + 'px'}; };
 
-  function place() {
-    if (!spot) return;
-    const c = caseDe(spot.id), t = spot.trou;
-    if (!c) { t.style.display = 'none'; return; }
-    const r = c.getBoundingClientRect();
-    if (!visible(r)) { t.style.display = 'none'; return; }
-    const s = t.style;
-    s.display = 'block'; s.left = r.left + 'px'; s.top = r.top + 'px'; s.width = r.width + 'px'; s.height = r.height + 'px';
-    s.borderRadius = getComputedStyle(c).borderRadius;
-    const f = feuille(spot.m); if (f) spot.rect = f.getBoundingClientRect();
-  }
-  // la fenêtre se pousse (à côté, en dessous ou au-dessus) pour laisser voir la case
-  function ecarte() {
-    if (!spot || spot.m.matches('.right, .mm, .top') || innerWidth < 800) return;
-    const c = caseDe(spot.id), f = feuille(spot.m); if (!c || !f) return;
-    const r = c.getBoundingClientRect(), w = f.offsetWidth, h = f.offsetHeight;
-    const g = (innerWidth - w) / 2, haut = (innerHeight - h) / 2;
-    if (r.right <= g || r.left >= g + w || r.bottom <= haut || r.top >= haut + h) return;   // déjà visible
-    const pose = (k, v) => f.style.setProperty(k, v, 'important');
-    spot.f = f;
-    const aGauche = r.left + r.width / 2 < innerWidth / 2;
-    const x = aGauche ? r.right + 16 : r.left - 16 - w;
-    if (x >= 10 && x + w <= innerWidth - 10) { spot.m.style.justifyContent = 'flex-start'; pose('margin-left', x + 'px'); return; }
-    const dessous = innerHeight - r.bottom - 24, dessus = r.top - 24, besoin = Math.max(340, Math.min(h, 520));
-    const bas = dessous >= besoin || (dessus < besoin && dessous >= 320 && dessous >= dessus);
-    if (bas || dessus >= 320) {
-      const place2 = bas ? dessous : dessus;
-      spot.m.style.alignItems = 'flex-start';
-      pose('margin-top', (bas ? r.bottom + 14 : Math.max(10, r.top - 14 - Math.min(h, place2))) + 'px');
-      pose('max-height', (bas ? place2 : r.top - 14 - Math.max(10, r.top - 14 - Math.min(h, place2))) + 'px');
-      pose('overflow-y', 'auto');
-      return;
-    }
-    const proche = aGauche ? Math.min(r.right + 16, innerWidth - 10 - w) : Math.max(r.left - 16 - w, 10);   // au mieux : on découvre un bord
-    spot.m.style.justifyContent = 'flex-start'; pose('margin-left', Math.max(10, proche) + 'px');
-  }
-  function range(s) {
-    s.m.style.justifyContent = ''; s.m.style.alignItems = '';
-    if (s.f) ['margin-left', 'margin-top', 'max-height', 'overflow-y'].forEach(k => s.f.style.removeProperty(k));
-  }
-  function allume(m) {
+  const mesure = () => { const f = ouv && feuille(ouv.m); if (!f) return; const r = f.getBoundingClientRect(); if (r.width && r.height) ouv.rect = r; };
+  function suitFenetre(m) {
     if (!choix || Date.now() - choix.t > 2500 || mob() || !caseDe(choix.id)) return;
-    const trou = document.createElement('div'); trou.className = 'wx-trou'; trou.setAttribute('aria-hidden', 'true');
-    m.insertBefore(trou, m.firstChild); m.classList.add('wx-spot');
-    spot = {id: choix.id, m, trou, rect: null, f: null};
-    choix = null;
-    ecarte(); place();
-    spot.tic = setInterval(place, 120);
-  }
-  function eteint(s) {
-    clearInterval(s.tic);
-    setTimeout(() => {
-      if (s.m.classList.contains('on') && spot && spot.m === s.m) return;
-      s.trou.remove(); s.m.classList.remove('wx-spot'); range(s);
-    }, 260);
+    ouv = {id: choix.id, m, rect: null}; choix = null;
+    mesure(); ouv.tic = setInterval(mesure, 200);
   }
   function anneau(c) {
-    const r = c.getBoundingClientRect(), a = document.createElement('div');
+    const a = document.createElement('div');
     a.className = 'wx-anneau'; a.setAttribute('aria-hidden', 'true');
-    Object.assign(a.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(c).borderRadius});
+    Object.assign(a.style, cadre(c.getBoundingClientRect()), {borderRadius: getComputedStyle(c).borderRadius});
     document.body.appendChild(a);
     const fort = '0 0 0 4px ' + ORANGE + ', 0 0 26px 10px rgba(232,116,12,.65)', faible = '0 0 0 2px ' + ORANGE + ', 0 0 8px 2px rgba(232,116,12,.3)';
     a.animate([{boxShadow: fort, opacity: 1}, {boxShadow: faible, opacity: 1, offset: .3}, {boxShadow: fort, opacity: 1, offset: .6}, {boxShadow: fort, opacity: 0}], {duration: 1000, easing: 'ease-in-out'}).onfinish = () => a.remove();
   }
   function retour(s) {
-    let c = caseDe(s.id); if (!c) return;
+    const c = caseDe(s.id); if (!c) return;
     if (!visible(c.getBoundingClientRect())) c.scrollIntoView({block: 'nearest'});
-    const a = s.rect, b = c.getBoundingClientRect();
-    if (!a || doux()) return anneau(c);
+    if (!s.rect || doux()) return anneau(c);
     const g = document.createElement('div'); g.className = 'wx-vol'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g);
-    const de = {left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', opacity: .95};
-    const vers = {left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px', opacity: .6};
+    const de = {...cadre(s.rect), opacity: .95}, vers = {...cadre(c.getBoundingClientRect()), opacity: .6};
     Object.assign(g.style, vers);
     g.animate([de, vers], {duration: 620, easing: 'cubic-bezier(.45,0,.2,1)'}).onfinish = () => { g.remove(); const n = caseDe(s.id); if (n) anneau(n); };
   }
   function suit() {
     verif = 0;
-    if (!spot) return;
-    if (spot.m.classList.contains('on')) return;
-    const s = spot, autre = q('.modal.on'); spot = null;
-    eteint(s);
-    if (autre) { choix = {id: s.id, t: Date.now()}; allume(autre); return; }   // une autre fenêtre prend la suite
+    if (!ouv || ouv.m.classList.contains('on')) return;
+    const s = ouv, autre = q('.modal.on'); ouv = null; clearInterval(s.tic);
+    if (autre) { choix = {id: s.id, t: Date.now()}; suitFenetre(autre); return; }   // une autre fenêtre prend la suite
     retour(s);
   }
   new MutationObserver(list => {
     for (const x of list) {
       const m = x.target; if (!m.classList || !m.classList.contains('modal')) continue;
-      if (m.classList.contains('on') && !spot) allume(m);
-      else if (spot && !verif) verif = setTimeout(suit, 60);
+      if (m.classList.contains('on') && !ouv) suitFenetre(m);
+      else if (ouv && !verif) verif = setTimeout(suit, 60);
     }
   }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['class']});
 
@@ -137,7 +92,8 @@
       (dernier ? '<p>' + esc(dernier) + '</p>' : '') + '<small class="wxv-f">Clique pour voir l’historique</small>';
     document.body.appendChild(carte);
     const r = ver.getBoundingClientRect();
-    carte.style.left = Math.max(10, r.left - 8) + 'px'; carte.style.bottom = (innerHeight - r.top + 12) + 'px';
+    const k = echelle();
+    carte.style.left = Math.max(10, r.left - 8) / k + 'px'; carte.style.bottom = (innerHeight - r.top + 12) / k + 'px';
   }
   if (ver) {
     ver.removeAttribute('title'); ver.removeAttribute('data-tip'); ver.setAttribute('aria-label', 'Version ' + ver.textContent.trim() + ', à propos de Watson');

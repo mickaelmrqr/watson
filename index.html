@@ -4253,7 +4253,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
-<link rel="stylesheet" href="charte.css?v=10">
+<link rel="stylesheet" href="charte.css?v=11">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4269,7 +4269,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.440</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.441</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4309,7 +4309,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <label for="cMoyen">Moyen de contact</label><select id="cMoyen"></select>
   <label for="cCom">Commentaire</label><textarea id="cCom" rows="3" maxlength="500" placeholder="Ex. : message laissé, rappel prévu…"></textarea>
   <div class="foot"><button class="p" id="cOk" style="flex:1">Enregistrer</button><button class="s" id="cNo">Annuler</button></div></div></div>
-<div class="modal" id="mPhoto" role="dialog" aria-label="Aperçu de l’image"><div class="phbar"><button type="button" id="phDl" title="Télécharger l’image"></button><button type="button" id="phX" title="Fermer l’aperçu"></button></div><img id="phImg" alt="Photo"><p id="phCap"></p></div>
+<div class="modal" id="mPhoto" role="dialog" aria-label="Aperçu de l’image"><div class="phbar"><button type="button" id="phDl" title="Télécharger l’image" aria-label="Télécharger l’image"></button><button type="button" id="phX" title="Fermer l’aperçu"></button></div><img id="phImg" alt="Photo"><p id="phCap"></p></div>
 <div class="modal" id="mHist"><div class="sheet wide"><div class="sh"><div class="tt"><h3 id="hTitle"></h3><div class="sub">Historique</div></div><button class="ico sm" id="hX" aria-label="Fermer" title="Fermer"></button></div><div id="histBox" style="margin-top:6px"></div></div></div>
 <div id="ntoasts"></div>
 <div class="modal" id="mBand"><div class="sheet" id="band"></div></div>
@@ -4840,6 +4840,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.441', '26/12/2026', 'Fenêtre ouverte : fond plus foncé, seul le retour vers la case est animé ; boutons Télécharger avec l’icône seule'],
   ['4.440', '26/12/2026', 'Grand ménage : ancien code retiré, Excel et PDF mis à jour et contrôlés'],
   ['4.439', '26/12/2026', 'Bouton « Annuler » après un changement d’étape ou un archivage, choix des droits par menu, petits défauts corrigés'],
   ['4.438', '26/12/2026', 'Une alerte touchée ouvre son dossier, recherche avec tous les résultats, sélection multiple envoyée d’un coup, ouverture plus légère'],
@@ -7855,7 +7856,7 @@ function openContact(r){
   };
 }
 $('#hX').innerHTML = IC.close; $('#hX').onclick = closeHist; $('#mHist').addEventListener('mousedown', e => { if (e.target.id === 'mHist') closeHist(); });
-$('#cX').innerHTML = IC.close; $('#phDl').innerHTML = IC.download + '<span>Télécharger</span>'; $('#phX').innerHTML = IC.close + '<span>Fermer</span>';
+$('#cX').innerHTML = IC.close; $('#phDl').innerHTML = IC.download; $('#phX').innerHTML = IC.close + '<span>Fermer</span>';
 $('#cX').onclick = $('#cNo').onclick = () => $('#mContact').classList.remove('on');
 $('#mPhoto').onclick = e => { e.stopPropagation(); if (e.target.closest('#phDl')) return dlImg(); closeImg(); };
 /* v4.355 : un seul aperçu d'image dans l'application */
@@ -9588,7 +9589,7 @@ function itpDraw(){
   h.querySelector('#itpE').hidden = !!n;
   h.querySelector('#itpO').innerHTML = '<h4><i>2</i>Réglages</h4>' + (n ? '<div class="itpg"><span class="itpgl">Taille de page</span><div class="itps">' + seg('pg', 'img', ITP.page === 'img', '<b>Taille de l’image</b>') + seg('pg', 'a4', ITP.page === 'a4', '<b>A4</b>') + '</div></div><div class="itpg"><span class="itpgl">Compression</span><div class="itps">' + ITP_LV.map((L, i) => seg('lvl', i, ITP.lvl === i, '<b>' + L.k + '</b><small>' + (ok ? '≈ ' + itpMo(itpSize(i)) : '…') + '</small>')).join('') + '</div></div>' : '<p class="itpn">Ajoute d’abord des images.</p>');
   const np = n + (ITP.cov.on ? 1 : 0), A = h.querySelector('#itpA'); A.hidden = !n;
-  A.innerHTML = n ? '<h4>Ton PDF</h4>' + (ok ? '<input id="itpN" type="text" value="' + esc(ITP.name) + '" aria-label="Nom du fichier" maxlength="80"><div class="itxrow"><button type="button" class="s" data-a="view">Voir le PDF</button><button type="button" class="s go" data-a="dl">Télécharger</button><button type="button" class="s" data-a="clr">Tout effacer</button></div><span class="itpn">' + np + ' page' + (np > 1 ? 's' : '') + ' · ≈ ' + itpMo(itpSize(ITP.lvl)) + '</span>' : '<span class="itpn">Préparation… ' + done + '/' + n + '</span><div class="itxrow"><button type="button" class="s" data-a="clr">Tout effacer</button></div>') : '';
+  A.innerHTML = n ? '<h4>Ton PDF</h4>' + (ok ? '<input id="itpN" type="text" value="' + esc(ITP.name) + '" aria-label="Nom du fichier" maxlength="80"><div class="itxrow"><button type="button" class="s" data-a="view">Voir le PDF</button><button type="button" class="s go wxdl" data-a="dl" title="Télécharger" aria-label="Télécharger">' + IC.download + '</button><button type="button" class="s" data-a="clr">Tout effacer</button></div><span class="itpn">' + np + ' page' + (np > 1 ? 's' : '') + ' · ≈ ' + itpMo(itpSize(ITP.lvl)) + '</span>' : '<span class="itpn">Préparation… ' + done + '/' + n + '</span><div class="itxrow"><button type="button" class="s" data-a="clr">Tout effacer</button></div>') : '';
   itpStep(); itpPrev();
 }
 function itpW(txt, bold, size){ const c = itpW.c || (itpW.c = document.createElement('canvas').getContext('2d')); c.font = (bold ? 'bold ' : '') + size + 'px Arial, Helvetica, sans-serif'; return c.measureText(txt).width; }
@@ -9855,7 +9856,7 @@ function mrgDraw(){
     if (n) {
       if (!MRG.name) MRG.name = 'PDF_fusionné_' + itpToday();
       const ready = !!MRG.url;
-      A.innerHTML = '<h4>Ton PDF</h4><input id="mrgN" type="text" value="' + esc(MRG.name) + '" aria-label="Nom du fichier" maxlength="80"><div class="itxrow"><button type="button" class="s" data-a="view"' + (ready ? '' : ' disabled') + '>Voir le PDF</button><button type="button" class="s go" data-a="dl"' + (ready ? '' : ' disabled') + '>Télécharger</button><button type="button" class="s" data-a="clr">Tout effacer</button></div><span class="itpn">' + (ready ? MRG.pages + ' page' + (MRG.pages > 1 ? 's' : '') + ' · ' + itpMo(tot) + ' → ' + itpMo(MRG.bytes) + (MRG.info ? ' · ' + esc(MRG.info) : '') : (MRG.err ? '' : 'Préparation…')) + '</span>';
+      A.innerHTML = '<h4>Ton PDF</h4><input id="mrgN" type="text" value="' + esc(MRG.name) + '" aria-label="Nom du fichier" maxlength="80"><div class="itxrow"><button type="button" class="s" data-a="view"' + (ready ? '' : ' disabled') + '>Voir le PDF</button><button type="button" class="s go wxdl" data-a="dl" title="Télécharger" aria-label="Télécharger"' + (ready ? '' : ' disabled') + '>' + IC.download + '</button><button type="button" class="s" data-a="clr">Tout effacer</button></div><span class="itpn">' + (ready ? MRG.pages + ' page' + (MRG.pages > 1 ? 's' : '') + ' · ' + itpMo(tot) + ' → ' + itpMo(MRG.bytes) + (MRG.info ? ' · ' + esc(MRG.info) : '') : (MRG.err ? '' : 'Préparation…')) + '</span>';
     } else A.innerHTML = '';
   }
   mrgStep();
@@ -9865,7 +9866,7 @@ function mrgOut(dl){
   if (dl) {
     const nm = (String(MRG.name || '').trim().replace(/[\\/:*?"<>|]+/g, '_') || 'PDF_fusionné').replace(/\.pdf$/i, '') + '.pdf';
     const a = document.createElement('a'); a.href = MRG.url; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
-  } else if (!window.open(MRG.url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise Télécharger');
+  } else if (!window.open(MRG.url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise le bouton de téléchargement');
 }
 function mrgInit(host){
   if (!host) return;
@@ -10789,7 +10790,7 @@ function itpOut(dl){
     const nm = (String(ITP.name || '').trim().replace(/[\\/:*?"<>|]+/g, '_') || 'Images').replace(/\.pdf$/i, '') + '.pdf';
     const a = document.createElement('a'); a.href = url; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
     const cv = ITP.items.map(x => x.cvt).filter(Boolean); if (cv.length) { itpPhoneDel(cv); ITP.items.forEach(x => { x.cvt = ''; }); }   // PDF fait : les photos du téléphone sont effacées du serveur
-  } else if (!window.open(url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise Télécharger');
+  } else if (!window.open(url, '_blank')) toast('Le navigateur a bloqué l’ouverture : autorise les fenêtres, ou utilise le bouton de téléchargement');
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
 // v252 : Outils = Cartes et routes, Entreprises, Points relais, Envoyer à un mobile, Images → PDF, Fusionner PDF
@@ -12507,7 +12508,7 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 <script src="grid.js?v=15"></script>
 <script src="galerie.js?v=3"></script>
 <script src="multi.js?v=5"></script>
-<script src="export.js?v=3"></script>
-<script src="confort.js?v=1"></script>
+<script src="export.js?v=4"></script>
+<script src="confort.js?v=2"></script>
 </body>
 </html>

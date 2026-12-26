@@ -365,9 +365,9 @@
     menu.id = 'wxMenu'; menu.setAttribute('role', 'menu');
     menu.innerHTML = '<button type="button" role="menuitem" data-f="pdf">PDF</button><button type="button" role="menuitem" data-f="xlsx">Excel</button>';
     document.body.appendChild(menu);
-    const r = btn.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+    const r = btn.getBoundingClientRect(), z = window.wxEchelle ? window.wxEchelle() : 1;
     menu.style.top = ((r.bottom + 6) / z) + 'px';
-    menu.style.left = (Math.max(8, r.right - menu.offsetWidth * z) / z) + 'px';
+    menu.style.left = (Math.max(8, r.right - menu.getBoundingClientRect().width) / z) + 'px';
     menu.onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; ferme(); telecharger(b.dataset.f); };
     menu.querySelector('button').focus();
   }
@@ -393,9 +393,9 @@
     if (ancien && ancien.parentNode === barre && (!bsc || ancien.nextElementSibling === bsc)) return;
     if (ancien) ancien.remove();
     const b = document.createElement('button');
-    b.type = 'button'; b.id = 'wxBtn'; b.className = 's'; b.title = 'Télécharger la liste (PDF ou Excel)';
+    b.type = 'button'; b.id = 'wxBtn'; b.className = 's wxdl'; b.title = 'Télécharger la liste (PDF ou Excel)'; b.setAttribute('aria-label', b.title);
     b.setAttribute('aria-haspopup', 'menu');
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span>Télécharger</span>';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>';
     b.onclick = e => { e.stopPropagation(); ouvre(b); };
     const nouveau = barre.querySelector('.nvb');
     if (bsc) barre.insertBefore(b, bsc); else if (nouveau && nouveau.parentNode === barre) barre.insertBefore(b, nouveau); else barre.appendChild(b);
