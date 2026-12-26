@@ -416,3 +416,16 @@ html:not(#z#z#z#z):not([data-mob="1"]) #seg .mod.mod.on .mi>svg{animation:wxsel 
   #sug button.suplus:hover,#sug button.suplus.hl{background:var(--chip)!important}
 }
 @media (max-width:760px){@layer charte{#mTout .sheet{width:100vw!important;max-width:100vw!important;max-height:92vh!important}}}
+
+/* v4.439 : bouton « Annuler » du message du bas (n 38), choix des droits (n 32), alerte GRID (n 57) */
+@layer charte{
+  #toast.act.on{pointer-events:auto!important;display:flex!important;align-items:center!important;gap:14px!important;white-space:nowrap!important}
+  #toast .tundo{min-height:30px!important;margin:-4px -6px -4px 0!important;padding:5px 12px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--chip)!important;color:var(--ink)!important;font:600 14px var(--body)!important;cursor:pointer!important}
+  html[data-mob="1"] #toast.act{white-space:normal!important;width:max-content!important;max-width:92vw!important;bottom:110px!important}
+  html[data-mob="1"] #toast .tundo{font-size:17px!important;min-height:44px!important}
+  .ulvw{position:relative!important;display:inline-block!important;line-height:0!important}
+  .ulvw select{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;opacity:0!important;cursor:pointer!important;font-size:14px!important}
+  .ulvw:hover .ulv{border-color:#3a8cff!important}
+  .ulvw:focus-within .ulv{outline:2px solid #3a8cff!important;outline-offset:2px!important}
+  .grdavis{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:10px 14px!important;border:1px solid #e0a02c!important;border-radius:12px!important;background:rgba(255,176,32,.16)!important;color:var(--ink)!important;font-size:14px!important}
+}

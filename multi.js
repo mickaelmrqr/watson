@@ -142,8 +142,9 @@
     let done = 0; const coll = [];
     ids.forEach(id => { const r = (cache[m] || []).find(x => String(x.id) === id); if (!r) return; focusMod(m); doStep(r, code, true, bd || undefined, coll); done++; });
     if (coll.length) envoiLot(m, coll);   // v4.438 : un seul envoi pour la sélection
-    if (phone()) { mobRender(); mobOk(done + ' dossier' + pl(done) + ' modifié' + pl(done)); chain.then(() => mobRender()); }
-    else toast(done + ' dossier' + pl(done) + ' → ' + lab);
+    const an = coll.filter(x => x.old && peutAnnuler(m, x.old.etape, x.vers)), act = an.length && an.length === coll.length && an.length === done ? {fn: () => annulerEtapes(m, an)} : null;   // v4.439 (n 38)
+    if (phone()) { mobRender(); mobOk(done + ' dossier' + pl(done) + ' modifié' + pl(done)); if (act) toast(done + ' dossier' + pl(done) + ' → ' + lab, act); chain.then(() => mobRender()); }
+    else toast(done + ' dossier' + pl(done) + ' → ' + lab, act);
   }
 
   // ---------- archiver, désarchiver, supprimer : un envoi après l'autre ; en cas d'échec, seul le dossier concerné revient

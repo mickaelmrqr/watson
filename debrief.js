@@ -2341,7 +2341,14 @@ function flushDay(){
   var fin=function(){ ids.forEach(function(id){ delete dirtyIds[id]; var c=document.querySelector(sel(id)); if(c) c.classList.remove('sync'); }); };
   // v4.436 : les décisions que je n'ai pas touchées sont reprises du serveur (un collègue travaille peut-être sur la même journée)
   var recu=false;
-  var envoi=function(){ var rows=snaps.map(function(s){return toRow(s.r,s.d);}); return api('dbf_save',{date:date,rows:rows,tout:TOUT}).then(function(x){IDX=x.rows; fin(); if(recu) montre(date);}); };
+  /* v4.439 (n 53) : après une coupure, l'enregistrement a souvent réussi : on relit la journée avant d'annoncer une erreur */
+  var passe=function(lu){ var srv={}; (lu||[]).forEach(function(r){ srv[r.route]=parseData(r); });
+    var trace=function(a){ return (a||[]).map(function(x){return keyOf(x)+'='+JSON.stringify(x.d||{});}).sort().join('|'); };
+    return snaps.every(function(s){ return srv[s.r]&&trace(srv[s.r].a)===trace(s.d.a); }); };
+  var envoi=function(){ var rows=snaps.map(function(s){return toRow(s.r,s.d);}); return api('dbf_save',{date:date,rows:rows,tout:TOUT}).then(function(x){IDX=x.rows; fin(); if(recu) montre(date);}, function(e){
+    if(!(typeof netErr==='function'&&netErr(e))) throw e;
+    return new Promise(function(ok){setTimeout(ok,4000);}).then(function(){return api('dbf_day',{date:date});}).then(function(lu){ if(!passe(lu)) throw e; fin(); }, function(){ throw e; });
+  }); };
   if(snaps.length) enqueue(function(){ return api('dbf_day',{date:date}).then(function(lu){ recu=reprend(snaps,lu,ids,date); },function(){}).then(envoi); }, function(e){ fin(); if(typeof netErr==='function'&&netErr(e)) return; revenir(date); }, 'dbf');
 }
 /* v4.436 : décision refusée : l'écran revient à ce que le serveur a vraiment gardé */
@@ -2792,14 +2799,18 @@ function onClick(e){
 function addFiles(list){
   var arr=Array.prototype.slice.call(list), bad=[], got=[];
   patiente(true);
-  Promise.all(arr.map(function(f){return readFile(f).then(function(x){got.push(x);}).catch(function(err){bad.push(f.name+' : '+err.message);});}))
+  /* v4.439 (n 50) : empreinte du contenu, pour reconnaître un fichier déjà chargé même renommé */
+  Promise.all(arr.map(function(f){return readFile(f).then(function(x){x.sig=JSON.stringify(Object.assign({},x,{id:0,name:'',meta:0}));got.push(x);}).catch(function(err){bad.push(f.name+' : '+err.message);});}))
    .then(function(){
      patiente(false);
      var lbs=got.filter(function(x){return x.kind==='LB';}), mvs=got.filter(function(x){return x.kind==='MV';}), oth=got.filter(function(x){return x.kind!=='LB'&&x.kind!=='MV';});
      if(lbs.length) saveLivreurs(lbs[lbs.length-1]);
      if(!oth.length&&!bad.length){ render(); if(mvs.length) geoReceive(mvs); return; }
      if(mode==='day') leaveDay();
-     tab='anom'; oth.forEach(function(x){files.push(x);}); errs=bad; showFiles=true; run(); if(result) FX.on('add',CUBES); if(mvs.length) geoReceive(mvs);
+     var vus={}, dbl=[]; files.forEach(function(x){ if(x.sig) vus[x.sig]=1; });
+     oth=oth.filter(function(x){ if(vus[x.sig]){dbl.push(x.name); return false;} vus[x.sig]=1; return true; });
+     if(dbl.length) toast(dbl.length>1?dbl.length+' fichiers déjà chargés : ignorés':'« '+dbl[0]+' » est déjà chargé : ignoré');
+     tab='anom'; oth.forEach(function(x){files.push(x);}); errs=bad; showFiles=true; run(); if(result&&oth.length) FX.on('add',CUBES); if(mvs.length) geoReceive(mvs);
    });
 }
 /* Livreurs par route (fichier LB) : partagé avec la recherche de Watson */

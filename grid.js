@@ -77,6 +77,8 @@
   const basc = () => bascule(S.arch).replace(/data-arch=/g, 'data-gr="toggle" data-arch=');
   const videMsg = () => S.arch ? 'Aucun GRID archivé' : 'Aucun GRID pour le moment';
   // message seul (vide, chargement, erreur) : toujours dans une carte
+  // v4.439 (n 57) : la mise à jour a échoué alors qu'une liste est déjà affichée : le dire
+  const avis = () => S.err && L() ? '<div class="grdavis" role="status"><span>Mise à jour impossible : cette liste n’est peut-être plus à jour.</span><button type="button" class="s" data-gr="retry">Réessayer</button></div>' : '';
   const vide = (titre, plus) => '<div class="grdvide"><span class="grdvi">' + IC.GRID + '</span><b>' + titre + '</b>' + (plus || '') + '</div>';
   const videListe = () => vide(videMsg(), S.arch ? '<p>Les GRID terminés que tu archives apparaissent ici.</p>' : canW() ? '<p>Ajoute un GRID pour suivre sa date de fin.</p>' : '');
   const attente = () => S.err ? vide('Impossible de charger', '<p>' + esc(S.err) + '</p><button type="button" class="s" data-gr="retry">Réessayer</button>') : vide('Chargement…');
@@ -88,7 +90,7 @@
     if (b) b.innerHTML = basc();
     if (!d) { box.innerHTML = attente(); return; }
     const l = tri(d.items);
-    box.innerHTML = l.length ? (S.arch ? arcListe(l, carte) : l.map(carte).join('')) : videListe();
+    box.innerHTML = avis() + (l.length ? (S.arch ? arcListe(l, carte) : l.map(carte).join('')) : videListe());
   }
   const wbCell = (g, max = 3) => g.b.slice(0, max).map(n => '<a class="grdw1" target="_blank" rel="noopener" href="' + esc(wbHref(n)) + '">' + esc(n) + '</a>').join('') + (g.b.length > max ? '<button type="button" class="grdplus" data-gr="open">+' + (g.b.length - max) + '</button>' : '');
   const thumb = i => { const f = S.files[i]; return f && f.thumb ? '<img alt="" draggable="false" src="data:image/jpeg;base64,' + f.thumb + '">' : IC.camera; };
@@ -173,7 +175,8 @@
   const chips = () => F.b.map(n => '<span class="grdchip"><a target="_blank" rel="noopener" href="' + esc(wbHref(n)) + '">' + esc(n) + '</a>' + (ro() ? '' : '<button type="button" data-t="wbdel" data-n="' + esc(n) + '" aria-label="Retirer ' + esc(n) + '" title="Retirer">' + IC.close + '</button>') + '</span>').join('');
   const phRow = (k, i, im, c) => '<div class="grdpr" data-k="' + k + '" data-i="' + i + '"><button type="button" class="grdth big" data-t="phview" aria-label="Agrandir la photo">' + im + '</button><input class="grdcap" maxlength="200" autocomplete="off" placeholder="Légende" aria-label="Légende de la photo" value="' + esc(c) + '"' + (ro() ? ' readonly' : '') + '>' + (ro() ? '<span></span>' : '<button type="button" class="ico sm" data-t="phdel" title="Retirer la photo" aria-label="Retirer la photo">' + IC.trash + '</button>') + '</div>';
   const photos = () => F.p.map((y, i) => phRow('p', i, thumb(y.i), y.c)).concat(F.np.map((y, i) => phRow('n', i, '<img alt="" draggable="false" src="data:image/jpeg;base64,' + y.thumb + '">', y.c))).join('');
-  const drawWb = () => { const e = document.getElementById('grdWbs'); if (e) e.innerHTML = chips(); const c = document.getElementById('grdNb'); if (c) c.textContent = F.b.length || ''; };
+  const drawWb = () => { const e = document.getElementById('grdWbs'); if (e) e.innerHTML = chips(); const c = document.getElementById('grdNb'); if (c) c.textContent = F.b.length || '';
+    const cp = sheet.querySelector('[data-t="copy"]'); if (e && F.b.length > 1 && !cp) e.insertAdjacentHTML('afterend', '<button type="button" class="s grdadd" data-t="copy">' + IC.copy + 'Tout copier</button>'); else if (cp && F.b.length < 2) cp.remove(); };   // v4.439 (n 57) : « Tout copier » suit le nombre de bordereaux
   const drawPh = () => { const e = document.getElementById('grdPhs'); if (e) e.innerHTML = photos(); const c = document.getElementById('grdNp'); if (c) c.textContent = (F.p.length + F.np.length) || ''; };
   function fiche() {
     const r = ro(), dis = r ? ' readonly' : '';
@@ -551,7 +554,7 @@
     const l = d ? tri(d.items) : [];
     return mobHead('', false) + '<div class="mbody grdmob"><div class="mptr"><h2 class="mpt">GRID</h2><button type="button" class="mall mdk" data-gr="pdf">PDF</button></div>' +
       (canW() && !S.arch ? '<button type="button" class="mnvb" data-gr="new">' + mi('plus', 24) + '<span>Nouveau GRID</span></button>' : '') + '<div class="mbsc">' + basc() + '</div>' +
-      (!d ? attente() : !l.length ? videListe() : S.arch ? arcListe(l, carte) : l.map(carte).join('')) + '</div>';
+      (!d ? attente() : avis()) + (!d ? '' : !l.length ? videListe() : S.arch ? arcListe(l, carte) : l.map(carte).join('')) + '</div>';
   };
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#mob .grdmob')) onClick(e); });
   setInterval(() => { if (ME && !document.hidden && cur === PAGE && !F) window.grdRefresh(); }, 300000);

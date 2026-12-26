@@ -4254,7 +4254,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
-<link rel="stylesheet" href="charte.css?v=9">
+<link rel="stylesheet" href="charte.css?v=10">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4270,7 +4270,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.438</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.439</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4565,7 +4565,37 @@ const cache = {};
 const key = () => cur + (showArch ? '_a' : '');
 const fetchList = (m, arch) => m === 'LIBRARY' ? api('lib_list') : m === 'ENTREPRISES' ? api('ent_list') : api('list', {module: m, archives: arch});
 
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function toast(m, act){
+  const t = $('#toast'); t.textContent = m; t.classList.toggle('act', !!act);
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tundo'; b.textContent = act.label || 'Annuler'; b.onclick = e => { e.stopPropagation(); t.classList.remove('on', 'act'); clearTimeout(toast.h); act.fn(); }; t.appendChild(b); }
+  t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on', 'act'), act ? 6000 : 2600);
+}
+// v4.439 (n 38) : « Annuler » pendant quelques secondes après un changement d'étape (sauf les étapes qui créent ou envoient quelque chose)
+function peutAnnuler(m, avant, vers){
+  if (!avant || avant === vers) return false;
+  if (m === 'HP' && (vers === 'PAYE' || vers === 'OUVRIR_SPARK')) return false;
+  if (m === 'FSC' && (vers === 'ENVOYE' || FSC_FIN[vers])) return false;
+  if (m === 'SECURITY' && vers === 'SCMS_CREE') return false;
+  return true;
+}
+function annulerEtapes(m, L, apres){
+  const peindre = () => { if (typeof MOB !== 'undefined' && MOB.on) mobRender(); else { drawCards(); drawTiles(); } try { if (det && det.r && L.some(x => String(x.id) === String(det.r.id))) renderDet(); } catch (e) {} };
+  const faits = [];
+  L.forEach(x => {
+    const r = (cache[m] || []).find(y => String(y.id) === String(x.id));
+    if (!r || r.etape !== x.vers) return;   // le dossier a encore changé entre-temps : on n'y touche pas
+    const apresCoup = {etape:r.etape, etape_par:r.etape_par, etape_le:r.etape_le, bordereau:r.bordereau, rto_vu:r.rto_vu};
+    const ev = {date_heure:new Date().toISOString(), utilisateur:ME.email, action:'etape', ancienne_valeur:x.vers, nouvelle_valeur:x.old.etape};
+    Object.assign(r, x.old); if (H[r.id]) H[r.id].unshift(ev);
+    faits.push({id:r.id, etape:x.old.etape, rate:() => { Object.assign(r, apresCoup); if (H[r.id]) H[r.id] = H[r.id].filter(y => y !== ev); peindre(); }});
+  });
+  if (!faits.length) return toast('Ce dossier a changé depuis : rien n’a été annulé');
+  peindre(); faits.forEach(x => FX.on('mod', FX.card(x.id)));
+  hintRec = null;
+  if (faits.length > 1) envoiLot(m, faits.map(x => ({op:{a:'step', id:x.id, etape:x.etape}, rate:x.rate})));
+  else enqueue(async () => { if (apres) { try { await apres; } catch (e) { return; } } await api('step', {module:m, id:faits[0].id, etape:faits[0].etape}); }, faits[0].rate);
+  toast(faits.length > 1 ? faits.length + ' changements annulés' : 'Changement annulé');
+}
 function fdate(v,time){if(!v)return '';const d=new Date(v);const tz=(window.ME&&ME.prefs&&ME.prefs.tz)||undefined;const o=tz?{timeZone:tz}:{};return d.toLocaleDateString('fr-FR',o)+(time?' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',...o}):'')}
 const link = (v, label) => v ? `<a class="ref" href="${wbUrl(v)}" target="_blank" rel="noopener" title="Ouvrir dans ${wbApp(v)}">${label ? `<small>${label}</small>` : ''}${esc(v)}</a>` : '';
 
@@ -4738,8 +4768,10 @@ async function apiRaw1(action, p = {}, encore) {
   } catch (e) {
     if (ctl.signal.aborted) {
       if (!encore && (p.rid || API_R.test(action))) return apiRaw1(action, p, true);
-      e = new TypeError('network : le serveur ne répond pas');
+      e = new TypeError('Le serveur ne répond pas. Réessaie dans un instant.');
     }
+    else if (e && e.name === 'TypeError') e = new TypeError('Pas de réseau : vérifie ta connexion, puis réessaie.');
+    else if (e && e.name === 'SyntaxError') e = new SyntaxError('Réponse du serveur illisible. Réessaie dans un instant.');
     e.act = action; e.par = parSum(p); throw e;
   } finally { clearTimeout(minuteur); }
   if (!j.ok) { if (j.error === 'AUTH') { logout(); throw new Error('Session expirée'); } const er = new Error(j.error); er.act = action; er.par = parSum(p); throw er; }
@@ -4787,7 +4819,7 @@ function syncUi(r){ skMarks(); }
 function syncOn(r){ r._n = (r._n || 0) + 1; r._sync = true; hintRec = r.id; queueMicrotask(() => { hintRec = null; }); syncUi(r); }
 function syncOff(r){ r._n = Math.max(0, (r._n || 1) - 1); r._sync = r._n > 0; syncUi(r); }
 function relinkDet(){ if (det && det.r) det.r = rows.find(x => x.id === det.r.id) || det.r; if (bandR) bandR = rows.find(x => x.id === bandR.id) || bandR; }
-const ADMIN_MAIL = 'mickael.mrqr@gmail.com';
+const adminMail = () => String((ME && ME.createur) || '').toLowerCase();   // v4.439 (n 81) : l'adresse vient du serveur
 let SERR = [];
 const decEnt = s => { const t = document.createElement('textarea'); t.innerHTML = String(s || ''); return t.value; };
 const errText = () => SERR.map(x => fdate(x.t, true) + ' · ' + (x.act || 'action inconnue') + (x.pg ? ' · ' + x.pg : '') + (x.par ? '\n' + x.par : '') + '\n' + x.msg).join('\n\n');
@@ -4800,6 +4832,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.439', '26/12/2026', 'Bouton « Annuler » après un changement d’étape ou un archivage, choix des droits par menu, petits défauts corrigés'],
   ['4.438', '26/12/2026', 'Une alerte touchée ouvre son dossier, recherche avec tous les résultats, sélection multiple envoyée d’un coup, ouverture plus légère'],
   ['4.437', '26/12/2026', 'Rien n’est perdu : texte rendu si le serveur refuse, photos à renvoyer, question avant de fermer une saisie'],
   ['4.436', '26/12/2026', 'Saisies gardées : Speed Scan et Todo repris après fermeture, on n’efface plus la saisie d’un collègue, bouton Télécharger sans clignotement'],
@@ -4819,7 +4852,7 @@ const MAJ = [
 function closeAbout(){ $('#mAbout').classList.remove('on'); }
 function showAbout(){
   const ver = (($('footer .ver') || {}).textContent || '').trim();
-  $('#sAbout').innerHTML = `<div class="wab"><div class="wabg"><span class="wlg" style="--lw:104px" role="img" aria-label="Watson"></span><h3>WATSON</h3><div class="wabv">${esc(ver)}</div><div class="wabd">Mise à jour du ${esc(APP_DATE)}</div><div class="wabr"><p>Application créée par<b>Mickael Marquaire</b></p><div class="wabl">${IC.mail}<a class="wabm" href="mailto:${ADMIN_MAIL}?subject=Watson">Cliquez ici pour m’envoyer un mail</a></div></div></div><div class="wabj"><h4>Dernières mises à jour</h4><ol>${MAJ.slice(0, 10).map(x => `<li><b>v${x[0]}</b><small>${x[1].slice(0, 5)}</small><span>${esc(x[2])}</span></li>`).join('')}</ol></div></div><div class="cma"><button class="s" id="abC">Fermer</button></div>`;
+  $('#sAbout').innerHTML = `<div class="wab"><div class="wabg"><span class="wlg" style="--lw:104px" role="img" aria-label="Watson"></span><h3>WATSON</h3><div class="wabv">${esc(ver)}</div><div class="wabd">Mise à jour du ${esc(APP_DATE)}</div><div class="wabr"><p>Application créée par<b>Mickael Marquaire</b></p>${adminMail() ? `<div class="wabl">${IC.mail}<a class="wabm" href="mailto:${esc(adminMail())}?subject=Watson">Cliquez ici pour m’envoyer un mail</a></div>` : ''}</div></div><div class="wabj"><h4>Dernières mises à jour</h4><ol>${MAJ.slice(0, 10).map(x => `<li><b>v${x[0]}</b><small>${x[1].slice(0, 5)}</small><span>${esc(x[2])}</span></li>`).join('')}</ol></div></div><div class="cma"><button class="s" id="abC">Fermer</button></div>`;
   $('#abC').onclick = closeAbout;
   $('#mAbout').classList.add('on');
 }
@@ -4828,7 +4861,7 @@ $('#verBtn').addEventListener('click', showAbout);
 $('#verBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showAbout(); } });
 function showErr(){
   if (!SERR.length) return;
-  const own = String(ME.email).toLowerCase() === ADMIN_MAIL;
+  const own = String(ME.email).toLowerCase() === adminMail();
   $('#sErr').innerHTML = `<div class="sh"><div class="tt"><h3>Erreur de synchronisation</h3><div class="sub">Une modification n’a pas pu être enregistrée</div></div><button class="ico sm" id="erX" title="Fermer" aria-label="Fermer">${IC.close}</button></div>
     <div class="erl">${SERR.map(x => `<div class="eri"><b>${esc(x.msg)}</b><small>${fdate(x.t, true)}${x.act ? ' · ' + esc(x.act) : ''}${x.pg ? ' · ' + esc(x.pg) : ''}</small>${x.par ? `<code>${esc(x.par)}</code>` : ''}</div>`).join('')}</div>
     <div class="cma"><button class="s" id="erC">Fermer</button><button class="p" id="erS">${own ? 'Copier le détail' : 'Envoyer à l’administrateur'}</button></div>`;
@@ -4836,7 +4869,7 @@ function showErr(){
   $('#erS').onclick = async () => {
     const texte = ('Erreur de synchronisation (Watson ' + (($('footer .ver') || {}).textContent || '').trim() + ')\nUtilisateur : ' + ME.email + '\n\n' + errText()).slice(0, 1500);
     if (own) { try { await navigator.clipboard.writeText(texte); toast('Détail copié'); } catch (e) { toast('Copie impossible'); } return; }
-    try { await wait(() => api('msg_send', {to: ADMIN_MAIL, texte, conv: newConvId(), titre: 'Erreur de synchronisation', ref_module: '', ref_id: ''})); toast('Envoyé à l’administrateur'); closeErr(); } catch (e) { toast(e.message); }
+    try { await wait(() => api('msg_send', {to: adminMail(), texte, conv: newConvId(), titre: 'Erreur de synchronisation', ref_module: '', ref_id: ''})); toast('Envoyé à l’administrateur'); closeErr(); } catch (e) { toast(e.message); }
   };
   $('#mErr').classList.add('on');
 }
@@ -4862,7 +4895,7 @@ function applyDisplay(){
   try { t = localStorage.getItem('wtheme') || t || 'dark'; z = Number(localStorage.getItem('wzoom')) || z || 1; z = Math.min(1.4, Math.max(0.7, z)); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
   let sty = ''; try { sty = localStorage.getItem('wstyle') || ''; } catch (e) {}
-  const adm0 = ME && String(ME.email || '').toLowerCase() === ADMIN_MAIL;
+  const adm0 = ME && !!adminMail() && String(ME.email || '').toLowerCase() === adminMail();
   if (sty !== 'mono') { sty = 'verre'; try { localStorage.setItem('wstyle', sty); } catch (e) {} }   // v4.393 : deux styles pour tous, Verrière (défaut) et Monochrome ; Ardoise, Sobre et Aurore passent en Verrière
   document.documentElement.dataset.style = 'sobre';
   const vx0 = document.documentElement.dataset.vx || '';
@@ -5160,7 +5193,7 @@ function navBadges(){
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
 (function(){
-  const OK = () => String((ME && ME.email) || '').toLowerCase() === 'mickael.mrqr@gmail.com';
+  const OK = () => !!adminMail() && String((ME && ME.email) || '').toLowerCase() === adminMail();
   window.rmOk = OK;
   window.rmDoneN = () => get().filter(x => x.st === 'done').length;
   window.rmArchive = () => { save(get().filter(x => x.st !== 'done')); };
@@ -5490,7 +5523,10 @@ function navBadges(){
   ids.forEach((id,n)=>{const x=S.items.find(y=>y.id===id);if(x)x.rang=n+1});if(change)i.col=p.k;
   draw();FX.on('mod',FX.card(i.id));
   const reels=ids.filter(x=>!String(x).startsWith('tmp_'));
-  try{await api('suivi_ordre',change?{ids:reels,id:i.id,pour:p.k}:{ids:reels})}catch(x){old.forEach(([o,r,c])=>{o.rang=r;o.col=c});draw();toast(x.message)}
+  const envoi=api('suivi_ordre',change?{ids:reels,id:i.id,pour:p.k}:{ids:reels});
+  const av0=old.find(([o])=>o.id===i.id),colAv=av0?colK(Object.assign({},i,{col:av0[2]})):'';
+  if(change&&colAv&&!String(i.id).startsWith('tmp_'))toast('Dossier placé chez '+colDe(p.k).nom,{fn:()=>envoi.then(async()=>{const c=i.col;i.col=av0[2];draw();try{await api('suivi_ordre',{ids:[],id:i.id,pour:colAv});toast('Dossier remis en place')}catch(x){i.col=c;draw();toast(x.message)}await reload()},()=>{})});
+  try{await envoi}catch(x){old.forEach(([o,r,c])=>{o.rang=r;o.col=c});draw();toast(x.message)}
   await reload();
  }
  window.svRedraw=()=>{if(S.host&&S.host.isConnected&&S.loaded)draw()};
@@ -5504,13 +5540,17 @@ function navBadges(){
  window.svListe=()=>{const C=(k,n,w,r)=>({k,n,w,r:r||'texte'});return {titre:'Suivi Spark'+(S.arch?' (archives)':''),
   cols:[C('nom','Dossier',32,'titre'),C('etat','Étape',16,'meta'),C('qui','Colonne',14,'meta'),C('client','Client',28),C('wb','Bordereaux',34,'puce'),C('motif','Motif',24),C('routes','Routes',14),C('details','Détails',50),C('pour','Partenaires',24),C('cree','Créé le',12,'meta')],
   lignes:()=>S.items.slice().sort(tri).map(i=>{const st=stl(isRp(i)?'REPORTE':i.etat);return {_g:colDe(colK(i)).nom,_c:st[2],nom:String(titre(i)),etat:st[1],qui:colDe(colK(i)).nom,client:i.nom_client||'',wb:(i.bordereaux||[]).join(' '),motif:i.motif||'',routes:(i.routes||[]).join(', '),details:i.details||'',pour:pnames(i),cree:i.cree_le?fdate(i.cree_le):''}}).sort((a,b)=>a.qui.localeCompare(b.qui,'fr'))}};
- async function move(id,to){const i=S.items.find(x=>x.id===id);if(!i||i.etat===to)return;if(!canStep(i)){toast('Déplacement impossible');return}
+ // v4.439 (n 58) : un dossier tout juste créé n'a pas encore son numéro au serveur
+ const enVol=id=>{if(String(id).startsWith('tmp_')){toast('Le dossier s’enregistre encore : un instant…');return true}return false};
+ async function desarchiver(id){toast('Annulation…');try{await api('suivi_archive',{id,annuler:true});toast('Dossier sorti des archives')}catch(x){toast(x.message)}S.loaded=false;S.mem={};await reload()}
+ async function move(id,to,muet){if(enVol(id))return;const i=S.items.find(x=>x.id===id);if(!i||i.etat===to)return;if(!canStep(i)){toast('Déplacement impossible');return}
   const old=Object.assign({},i);i.etat=to;i.rang=Date.now();if(to!=='A_FAIRE'&&!i.d_prise_fin){i.d_prise_fin=true;i.prise_le=new Date().toISOString();i.d_res=0}i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():'';i.reporte=false;i.veille=to==='TERMINE'?false:i.veille;draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
-  try{await api('suivi_state',{id,etat:to})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id)refD()}
+  const p=api('suivi_state',{id,etat:to});if(!muet)toast('Dossier : '+stl(to)[1],{fn:()=>p.then(()=>move(id,old.etat,true),()=>{})});
+  try{await p}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id)refD()}
  function askMotif(){return new Promise(res=>{let m=document.getElementById('svRp');if(m)m.remove();m=document.createElement('div');m.className='modal on';m.id='svRp';m.style.zIndex='80';m.innerHTML='<div class="sheet" style="max-width:420px"><h3>Remettre à demain</h3><p class="m">Indiquez le motif (obligatoire). Le suivi repasse à « À faire ».</p><textarea id="svRpT" rows="3" maxlength="300" placeholder="Motif" style="width:100%;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="s" id="svRpNo">Annuler</button><button type="button" class="s go" id="svRpOk" disabled>Remettre à demain</button></div></div>';document.body.appendChild(m);const t=m.querySelector('#svRpT'),ok=m.querySelector('#svRpOk');const end=v=>{m.remove();res(v)};t.oninput=()=>{ok.disabled=!t.value.trim()};ok.onclick=()=>{const v=t.value.trim();if(v)end(v)};m.querySelector('#svRpNo').onclick=()=>end(null);m.onmousedown=ev=>{if(ev.target===m)end(null)};t.onkeydown=ev=>{if(ev.key==='Escape'){ev.stopPropagation();end(null)}};setTimeout(()=>t.focus(),50)})}
-  async function report(id,annuler,motif){const i=S.items.find(x=>x.id===id);if(!i||(!annuler&&isP()))return;if(!annuler&&motif==null){motif=await askMotif();if(!motif)return}const old=Object.assign({},i);i.reporte=!annuler;i.reporte_au='';if(!annuler){i.reporte_prenom=ME.prenom||'';i.reporte_par=me();i.reporte_motif=motif;i.etat='A_FAIRE';i.resolu_le='';i.d_res_fin=false;i.veille=false}else i.reporte_motif='';draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
+  async function report(id,annuler,motif){if(enVol(id))return;const i=S.items.find(x=>x.id===id);if(!i||(!annuler&&isP()))return;if(!annuler&&motif==null){motif=await askMotif();if(!motif)return}const old=Object.assign({},i);i.reporte=!annuler;i.reporte_au='';if(!annuler){i.reporte_prenom=ME.prenom||'';i.reporte_par=me();i.reporte_motif=motif;i.etat='A_FAIRE';i.resolu_le='';i.d_res_fin=false;i.veille=false}else i.reporte_motif='';draw();if(S.cur===id&&!S.F)drawD();FX.on('mod',FX.card(id));
   try{await api('suivi_report',{id,annuler:!!annuler,motif:motif||''})}catch(x){Object.assign(i,old);toast(x.message)}await reload();if(S.cur===id&&!S.F)drawD()}
- async function retirer(i,kind,action){closeM();FX.out(kind,FX.card(i.id));const av=S.items;S.items=S.items.filter(x=>x.id!==i.id);oubli(i.id);if(action==='suivi_archive'&&S.mem[true])S.mem[true].items.unshift(Object.assign({},i,{archive:true,archive_le:new Date().toISOString()}));draw();try{await api(action,{id:i.id})}catch(x){S.mem={};S.items=av;draw();toast(x.message)}await reload()}
+ async function retirer(i,kind,action){if(enVol(i.id))return;closeM();FX.out(kind,FX.card(i.id));const av=S.items;S.items=S.items.filter(x=>x.id!==i.id);oubli(i.id);if(action==='suivi_archive'&&S.mem[true])S.mem[true].items.unshift(Object.assign({},i,{archive:true,archive_le:new Date().toISOString()}));draw();const p=api(action,{id:i.id});if(action==='suivi_archive'&&adm())toast('Dossier archivé',{fn:()=>p.then(()=>desarchiver(i.id),()=>{})});try{await p}catch(x){S.mem={};S.items=av;draw();toast(x.message)}await reload()}
  function oubli(id){Object.keys(S.mem).forEach(k=>{const r=S.mem[k];if(r&&r.items)r.items=r.items.filter(x=>x.id!==id)})}
  function closeSteps(){const m=q('#mBand');if(m)m.classList.remove('on')}
  // ---- fenêtre (mêmes composants que les autres pages)
@@ -5518,7 +5558,7 @@ function navBadges(){
  function closeM(){const o=q('#svM');if(o)o.classList.remove('on');if(q('#band .stp[data-sv]'))closeSteps();S.cur=null;S.F=null;S.cmOpen=false;S.cmD=''}
  const hd=(t,x,close)=>`<div class="sh"><div class="tt"><h3>${e(t)}</h3></div>${x||''}<button class="ico sm" data-a="${close||'close'}" title="Fermer" aria-label="Fermer">${IC.close}</button></div>`;
  const row=(l,v)=>`<dt>${l}</dt><dd>${v}</dd>`;
- async function openDetail(id){S.cur=id;S.F=null;S.cmOpen=false;S.cmD='';const c=S.pre[id];S.fl=c?c.fl:[];S.cm=c?c.cm:[];mod();fetchD(id,true);drawD()}   // v4.326 : fetchD d'abord, pour que la fiche s'ouvre avec un squelette pour les pièces jointes et les commentaires
+ async function openDetail(id){if(enVol(id))return;S.cur=id;S.F=null;S.cmOpen=false;S.cmD='';const c=S.pre[id];S.fl=c?c.fl:[];S.cm=c?c.cm:[];mod();fetchD(id,true);drawD()}   // v4.326 : fetchD d'abord, pour que la fiche s'ouvre avec un squelette pour les pièces jointes et les commentaires
  // v4.438 (n 5) : un seul appel pour tous les dossiers
  async function fetchLot(ids){ids.forEach(id=>S.inf[id]=1);try{const r=await api('suivi_lot',{ids})||{};ids.forEach(id=>{const x=r[id];if(x)S.pre[id]={fl:x.fl||[],cm:x.cm||[]}});const o=S.cur&&ids.includes(S.cur)&&r[S.cur];if(o&&!S.F){S.fl=o.fl||[];S.cm=o.cm||[];const t=q('#svCt');if(t)S.cmD=t.value;drawD()}}catch(x){}finally{ids.forEach(id=>delete S.inf[id])}}
  async function fetchD(id,paint){if(S.inf[id]&&!paint)return;S.inf[id]=1;try{const [fl,cm]=await Promise.all([api('suivi_files',{id}),api('suivi_comments',{id})]);S.pre[id]={fl:fl||[],cm:cm||[]};if(paint&&S.cur===id&&!S.F){S.fl=fl||[];S.cm=cm||[];const x=q('#svCt');if(x)S.cmD=x.value;drawD()}}catch(x){delete S.inf[id];if(paint&&S.cur===id){toast(x.message);drawD()}}finally{delete S.inf[id]}}
@@ -6480,16 +6520,18 @@ async function reloadAll(){
     ME = me; window.ME = me; ensureOutils(); applyDisplay(); rfStep();
     const mods = Object.keys(MODS).filter(m => ME.rights[m]);
     if (JSON.stringify(ME.rights) !== old) buildNav();
-    const keys = Object.keys(cache); keys.forEach(k => delete cache[k]);
+    const keys = Object.keys(cache), vieux = {}, rates = []; keys.forEach(k => { vieux[k] = cache[k]; delete cache[k]; });
     rfTot = rfDn + mods.length + 4; try { if (window.svRefresh) svRefresh(); } catch (e) {}
-    await Promise.all([...mods.map(async m => { try { cache[m] = await fetchList(m, false); } catch (e) {} rfStep(); }), Promise.resolve(pollNotifs()).then(rfStep, rfStep), Promise.resolve(warm(true)).then(rfStep, rfStep), Promise.resolve(typeof mmPreload === 'function' ? mmPreload() : 0).then(rfStep, rfStep), Promise.resolve(window.wChkVer ? window.wChkVer(true) : 0).then(rfStep, rfStep)]);
+    await Promise.all([...mods.map(async m => { try { cache[m] = await fetchList(m, false); } catch (e) { rates.push(m); if (vieux[m]) cache[m] = vieux[m]; } rfStep(); }), Promise.resolve(pollNotifs()).then(rfStep, rfStep), Promise.resolve(warm(true)).then(rfStep, rfStep), Promise.resolve(typeof mmPreload === 'function' ? mmPreload() : 0).then(rfStep, rfStep), Promise.resolve(window.wChkVer ? window.wChkVer(true) : 0).then(rfStep, rfStep)]);
     if (cur === '_home') renderHome();
     else if (todoOn()) renderTodo('VIEW');
     else if (cur === 'LIBRARY') renderLib();
     else if (cur === 'ENTREPRISES') renderEnt();
     else if (cur && MODS[cur]) { if (showArch) { try { cache[key()] = await api('list', {module:cur, archives:true}); } catch (e) {} } rows = cache[key()] || rows; relinkDet(); renderList(); }
     if (cur === 'MYTODO' && window.tdlOpen) window.tdlOpen(); if (cur === 'GRID' && window.grdRefresh) window.grdRefresh(); if (window.tdlBadges) window.tdlBadges();
-    drawTiles(); rfDone(); if (!MOB.on) toast('Données rechargées');
+    drawTiles(); rfDone();
+    if (rates.length) toast(rates.length === mods.length ? 'Rien n’a pu être rechargé : vérifie ta connexion' : 'Non rechargé : ' + rates.map(m => (MODS[m] || {}).label || m).join(', '));
+    else if (!MOB.on) toast('Données rechargées');
   } catch (e) { toast(e.message || 'Rechargement impossible'); }
   reloading = false; rfEnd();
 }
@@ -7130,8 +7172,9 @@ function doStep(r, code, lot, bd, coll){   // lot : sélection multiple ; bd : b
   if (lot) hintRec = null;
   const bien = () => { syncOff(r); if (key() === k || todoOn()) { drawCards(); waveCard(r.id); } if (det && det.r === r) renderDet(); },
     rate = () => { syncOff(r); Object.assign(r, old); if (H[r.id]) H[r.id] = H[r.id].filter(x => x !== ev); if (key() === k || todoOn()) drawCards(); if (det && det.r === r) renderDet(); };
-  if (coll) return coll.push({op: Object.assign({a: 'step', id: r.id, etape: code}, bd ? {bordereau: bd} : {}), bien, rate});
+  if (coll) return coll.push({op: Object.assign({a: 'step', id: r.id, etape: code}, bd ? {bordereau: bd} : {}), bien, rate, id: r.id, vers: code, old});
   enqueue(async () => { await api('step', Object.assign({module:m, id:r.id, etape:code}, bd ? {bordereau: bd} : {})); bien(); }, rate);
+  if (!lot && !String(r.id).startsWith('tmp_') && peutAnnuler(m, old.etape, code)) toast('Étape : ' + stLabel(code, m), {fn: () => annulerEtapes(m, [{id: r.id, vers: code, old}])});
 }
 // v4.438 (n 40) : une sélection part en un seul envoi (par paquets de 20) ; seuls les dossiers refusés reviennent en arrière
 function envoiLot(m, coll, apres){
@@ -7177,6 +7220,13 @@ async function doArchive(r, archive){
   FX.out('arch', FX.card(r.id));
   rows = before.filter(x => x.id !== r.id); cache[k] = rows; drawCards(); if (typeof MOB !== 'undefined' && MOB.on && MOB.arc) mobRender();
   enqueue(() => api(archive ? 'archive' : 'unarchive', {module:m, id:r.id}), () => { cache[k] = before; if (key() === k) { rows = before; drawCards(); } else tdDraw(); });
+  // v4.439 (n 38) : annuler un archivage pendant quelques secondes
+  if (archive && !String(r.id).startsWith('tmp_') && ['ecriture', 'admin'].includes(ME.rights[m]) && !(m === 'CCTV' && ME.rights.CCTV !== 'admin') && !(m === 'FSC' && FSC_FIN[r.etape])) toast('Dossier archivé', {fn: () => {
+    if (!(cache[k] || []).some(x => x.id === r.id)) cache[k] = [r].concat(cache[k] || []);
+    if (key() === k) rows = cache[k];
+    delete cache[m + '_a']; drawCards(); drawTiles(); if (typeof MOB !== 'undefined' && MOB.on) mobRender();
+    enqueue(() => api('unarchive', {module:m, id:r.id}), () => { cache[k] = (cache[k] || []).filter(x => x.id !== r.id); if (key() === k) { rows = cache[k]; drawCards(); } });
+  }});
 }
 // Fenêtre de confirmation
 // v4.351 : la saisie d'un commentaire s'ouvre toujours dans sa propre fenêtre ; renvoie le texte, ou null si on annule
@@ -8789,7 +8839,7 @@ async function renderSec(){
     el.innerHTML = `<h3>Affichage</h3><p class="lead">Apparence de l'application.</p>
       <div class="prow wide"><div><b>Style</b><div class="m">Verrière (ciel et panneaux de verre) ou Monochrome. Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['verre','Verrière'],['mono','Monochrome']].map(([v, l]) => `<button data-v="${v}" class="${stn === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       ${vxn ? `<div class="prow wide"><div><b>Couleur</b><div class="m">Teinte du style Verrière (à la place du mode jour ou nuit).</div></div><div class="seg2" id="aVx">${[['bleu','Bleu'],['orange','Orange'],['gris','Gris clair']].map(([v, l]) => `<button data-v="${v}" class="${vxn === v ? 'on' : ''}" aria-pressed="${vxn === v}"><i class="vxp ${v}" aria-hidden="true"></i>${l}</button>`).join('')}</div></div>` : ''}
-      <div class="prow"${vxn ? ' hidden' : ''}><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end"><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div>${String((ME && ME.email) || '').toLowerCase() === ADMIN_MAIL ? `<small style="color:var(--mut);white-space:nowrap;margin-left:10px">Listes</small><div class="seg2" id="aView">${[['cases','Cases'],['table','Tableau']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.vw === 'table' ? 'table' : 'cases') === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}</div></div>
+      <div class="prow"${vxn ? ' hidden' : ''}><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end"><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div>${!!adminMail() && String((ME && ME.email) || '').toLowerCase() === adminMail() ? `<small style="color:var(--mut);white-space:nowrap;margin-left:10px">Listes</small><div class="seg2" id="aView">${[['cases','Cases'],['table','Tableau']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.vw === 'table' ? 'table' : 'cases') === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}</div></div>
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
       <div class="prow wide"><div><b>Densité de l'affichage</b><div class="m">Normal, condensé ou ultra condensé : réduit les marges et les espaces pour voir plus de choses à l'écran.</div></div><div class="seg2" id="aDense"><button data-v="0" class="${dnv === '0' ? 'on' : ''}">Normal</button><button data-v="1" class="${dnv === '1' ? 'on' : ''}">Condensé</button><button data-v="2" class="${dnv === '2' ? 'on' : ''}" title="Ultra condensé">Ultra</button></div></div>
       <div class="prow wide"${vxn ? ' hidden' : ''}><div><b>Position du menu</b><div class="m">À gauche ou en haut de la page. Sur petit écran, il est toujours en haut.</div></div><div class="seg2" id="aNavPos"><button data-v="t" class="${navPosPref() === 't' ? 'on' : ''}">En haut</button><button data-v="l" class="${navPosPref() === 't' ? '' : 'on'}">À gauche</button></div></div>
@@ -8960,9 +9010,9 @@ async function renderUsers(el){
       <div class="utw"><table class="utab"><thead><tr><th class="uth unm">Utilisateur</th>${th('Actif', 'Compte actif : la personne peut se connecter', 'ucb')}${th('Admin', 'Administrateur : Paramètres et Administration', 'ucb')}${th('Part.', 'Partenaire : Suivi Spark et lecture des dossiers partagés', 'ucb')}${th('Dossiers', 'Peut utiliser les pages AWB, HP, DOM et Spark à ouvrir', 'ucb sepr')}${UCOLS.map(c => th(c[1], c[3])).join('')}<th class="uth"><span class="sr">Plus</span></th></tr></thead><tbody>
       ${L.map(u => { const pt = !!u.rights.PARTENAIRE; return `<tr class="${u.actif ? '' : 'off'}"><td class="unm"><span class="unw">${avatar(u.photo, 'sm')}<span><b>${esc(full(u))}</b><small>${esc(u.tel || u.email)}</small></span></span></td>
         <td class="ucb">${ck(u.actif, `data-xa="${esc(u.email)}"`, me(u))}</td><td class="ucb">${ck(u.rights.PARAMETRES === 'admin', `data-xp="${esc(u.email)}"`, me(u))}</td><td class="ucb">${ck(pt, `data-xt="${esc(u.email)}"`)}</td><td class="ucb sepr">${pt ? '<span class="uz">—</span>' : ck(!u.rights.SANS_TODO, `data-xo="${esc(u.email)}"`)}</td>
-        ${UCOLS.map(c => { const v = rv(u, c[0]); return `<td><button type="button" class="ulv ${LCL[v] || 'n'}" data-lu="${esc(u.email)}" data-lm="${c[0]}" aria-label="${esc(c[1] + ' : ' + ({'': 'aucun', lecture: 'lecture', ecriture: 'écriture', admin: 'admin'}[v] || v))}">${LVL[v] || ''}</button></td>`; }).join('')}
+        ${UCOLS.map(c => { const v = rv(u, c[0]); const lab = {'': 'Aucun', lecture: 'Lecture', ecriture: 'Écriture', admin: 'Admin'}, choix = c[2].includes(v) ? c[2] : c[2].concat(v); return `<td><span class="ulvw"><span class="ulv ${LCL[v] || 'n'}" aria-hidden="true">${LVL[v] || ''}</span><select data-lu="${esc(u.email)}" data-lm="${c[0]}" aria-label="${esc(c[1] + ', ' + full(u))}">${choix.map(o => `<option value="${o}"${o === v ? ' selected' : ''}>${lab[o] || o}</option>`).join('')}</select></span></td>`; }).join('')}
         <td><button type="button" class="ico sm" data-ud="${esc(u.email)}" data-tip="Plus : agences, historique, photo, connexions, suppression" aria-label="Plus de réglages">${mi('dots', 18)}</button></td></tr>`; }).join('') || `<tr><td colspan="${6 + UCOLS.length}" class="m">Aucun utilisateur ne correspond.</td></tr>`}
-      </tbody></table></div><p class="ulg">Cliquer sur une case pour passer au niveau suivant : vide → <b class="ulv l">L</b> lecture → <b class="ulv e">É</b> écriture → <b class="ulv a">A</b> admin. Survoler un titre pour le détail.</p>`;
+      </tbody></table></div><p class="ulg">Cliquer sur une case pour choisir le niveau : vide = aucun, <b class="ulv l">L</b> lecture, <b class="ulv e">É</b> écriture, <b class="ulv a">A</b> admin. Survoler un titre pour le détail.</p>`;
     $('#uAdd').onclick = addForm;
     const qi = $('#uQ'); qi.oninput = () => { uq = qi.value; const p = qi.selectionStart; grid(); const n = $('#uQ'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} };
     el.onchange = e => {
@@ -8971,14 +9021,10 @@ async function renderUsers(el){
       else if (t.dataset.xp && (u = fu(t.dataset.xp))) put(u, {rights: {PARAMETRES: t.checked ? 'admin' : ''}});
       else if (t.dataset.xt && (u = fu(t.dataset.xt))) { put(u, {rights: {PARTENAIRE: t.checked ? 'lecture' : ''}}); grid(); }
       else if (t.dataset.xo && (u = fu(t.dataset.xo))) put(u, {rights: {SANS_TODO: t.checked ? '' : 'lecture'}});
+      else if (t.dataset.lu && (u = fu(t.dataset.lu))) { const nv = t.value, p = t.previousElementSibling; p.className = 'ulv ' + (LCL[nv] || 'n'); p.textContent = LVL[nv] || ''; put(u, {rights: {[t.dataset.lm]: nv}}); }
     };
     el.onclick = e => {
       const d = e.target.closest('[data-ud]'); if (d) return details(d.dataset.ud);
-      const b = e.target.closest('[data-lu]'); if (!b) return;
-      const u = us.find(x => x.email === b.dataset.lu), c = UCOLS.find(x => x[0] === b.dataset.lm); if (!u || !c) return;
-      const o = c[2], nv = o[(o.indexOf(rv(u, c[0])) + 1) % o.length];
-      b.className = 'ulv ' + LCL[nv]; b.textContent = LVL[nv];
-      put(u, {rights: {[c[0]]: nv}});
     };
   };
   const addForm = () => {
@@ -9449,7 +9495,7 @@ function itpInit(host){
     + '<div class="itxnav"><button type="button" class="s" data-a="prev" id="itpPrevB">← Précédent</button><button type="button" class="s go" data-a="next" id="itpNextB">Suivant →</button></div></div>'
     + '<div class="itx-c2"><section class="itxc"><h4>Aperçu <span id="itpCnt"></span></h4><div class="itxpv" id="itpPv"></div><div id="itpE2" class="itxe">L’aperçu des pages apparaît ici dès que tu ajoutes des images.</div></section>'
     + '<section class="itxc" id="itpA" hidden></section>'
-    + '<div class="itpn">Rien n’est enregistré : tout reste dans ton navigateur et disparaît quand tu fermes la page.</div></div></div>';
+    + '<div class="itpn">Les images ajoutées depuis cet appareil restent dans ton navigateur. Les photos envoyées par le téléphone passent par le serveur et sont effacées après le téléchargement du PDF, ou au bout de 24 h.</div></div></div>';
   const $ = q => host.querySelector(q);
   const dz = $('#itpDz'), inp = $('#itpIn');
   const isFiles = e => !!(e.dataTransfer && [...(e.dataTransfer.types || [])].indexOf('Files') >= 0);
@@ -10158,7 +10204,9 @@ async function mobStep(m, r, code) {
   const range = m === 'FSC' && FSC_FIN[code] && r.archive !== true;   // v4.433 : FSC terminé = archivé tout de suite
   if (range) { Object.assign(prev, {archive: false, archive_par: '', archive_le: ''}); Object.assign(r, {archive: true, archive_par: ME.email, archive_le: r.etape_le}); delete cache.FSC_a; }
   MOB.flash = r.id; mobRender(); mobOk(range ? 'Terminé, archivé' : mobStepLab(m, r)); try { if (det && det.r && String(det.r.id) === String(r.id)) renderDet(); } catch (e) {}
-  try { await api('step', Object.assign({ module: m, id: r.id, etape: code }, bd ? { bordereau: bd } : {})); if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); } } catch (e) { Object.assign(r, prev); toast(e.message); MOB.flash = r.id; }
+  const envoi = api('step', Object.assign({ module: m, id: r.id, etape: code }, bd ? { bordereau: bd } : {}));
+  if (!range && !String(r.id).startsWith('tmp_') && peutAnnuler(m, prev.etape, code)) toast(mobStepLab(m, r), {fn: () => annulerEtapes(m, [{id: r.id, vers: code, old: prev}], envoi)});
+  try { await envoi; if (m === 'HP' && code === 'OUVRIR_SPARK') { cache.HP = await api('list', { module: 'HP', archives: false }); if (ME.rights.SPARK) cache.SPARK = await api('list', { module: 'SPARK', archives: false }); } } catch (e) { Object.assign(r, prev); toast(e.message); MOB.flash = r.id; }
   mobRender();
 }
 
@@ -10578,13 +10626,16 @@ function mobSvSheet(id) {
   const states = MOB_SV.slice().sort((a, b) => ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(a[0]) - ['A_FAIRE', 'EN_COURS', 'BLOQUE', 'TERMINE'].indexOf(b[0])).map(x => '<button class="msp' + (i.etat === x[0] ? ' cur' : '') + '" data-a="svset" data-id="' + esc(i.id) + '" data-c="' + x[0] + '"' + (can ? '' : ' disabled') + '><span class="mdot">' + mi(x[4], 30) + '</span><span class="mspl">' + x[2] + '</span><span class="msw"></span></button>').join('');
   s.innerHTML = '<div class="msh-bg" data-a="shx"></div><div class="msh"><div class="msh-t"><b>' + esc(mobSvName(i)) + '</b><button data-a="shx" aria-label="Fermer">' + mi('x', 31) + '</button></div>' + row('Client', esc(i.nom_client || '')) + row('Bordereaux', bs) + row('Routes', esc((i.routes || []).join(' · '))) + row('Colonne', window.svApi ? esc(svApi.colNom(i)) : '') + row('Réponse', window.svApi ? esc(svApi.rep(i)) : '') + row('Créé', esc(who(i.cree_par)) + ' · ' + esc(fdate(i.cree_le, true))) + '<div style="height:10px"></div>' + states + '</div>';
 }
-async function mobSvSet(id, to) {
+async function mobSvSet(id, to, muet) {
+  if (String(id).startsWith('tmp_')) { mobSheetClose(); return toast('Le dossier s’enregistre encore : un instant…'); }
   const i = (MOB.sv || []).find(x => String(x.id) === String(id)); mobSheetClose(); if (!i || i.etat === to || !mobSvCan(i)) return;
   const old = Object.assign({}, i); i.etat = to; i.rang = Date.now();
   if (to !== 'A_FAIRE' && !i.d_prise_fin) { i.d_prise_fin = true; i.prise_le = new Date().toISOString(); i.d_res = 0; }
   i.d_res_fin = to === 'TERMINE'; i.resolu_le = to === 'TERMINE' ? new Date().toISOString() : ''; i.reporte = false; if (to === 'TERMINE') i.veille = false;
   MOB.flash = i.id; mobRender(); mobOk((MOB_SV.find(x => x[0] === to) || [])[2] || '');
-  try { await api('suivi_state', { id: i.id, etat: to }); } catch (e) { Object.assign(i, old); toast((e && e.message) || 'Changement impossible'); mobRender(); }
+  const envoi = api('suivi_state', { id: i.id, etat: to });
+  if (!muet) toast((MOB_SV.find(x => x[0] === to) || [])[2] || 'État modifié', {fn: () => envoi.then(() => mobSvSet(id, old.etat, true), () => {})});
+  try { await envoi; } catch (e) { Object.assign(i, old); toast((e && e.message) || 'Changement impossible'); mobRender(); }
   try { await svApi.load(); MOB.sv = svApi.items().slice(); svApi.refD(); } catch (e) {}
   MOB.svAt = Date.now(); mobRender();
 }
@@ -10831,7 +10882,7 @@ function dbfOpen(box, sui) {   // sui : 1 = Perf dialog, 2 = PU loupés (ouverts
   if (!sui && !dbfW()) { box.innerHTML = '<p class="mpb">L’analyse est réservée aux droits Debrief « Écriture » et « Admin ».</p>'; return; }
   if (window.DBFOK) { go(); return; }
   box.innerHTML = skx('rows', 4);
-  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=284'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
+  dbfLib = dbfLib || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'debrief.js?v=285'; s.onload = () => { window.DBFOK = true; ok(); }; s.onerror = () => { dbfLib = null; ko(); }; document.head.appendChild(s); });
   dbfLib.then(() => { if (box.isConnected) go(); }, () => { box.innerHTML = '<p class="mpb">Debrief indisponible (réseau). Rouvre la page.</p>'; });
 }
 // ===== PR (points relais) =====
@@ -10944,7 +10995,9 @@ function prEdit(id) {
     const data = {};
     ['code_pr', 'code_relais', 'nom', 'adresse', 'instructions', 'route'].forEach(function (k) { data[k] = $('#pf_' + k).value; });
     if (!data.code_pr.trim()) { toast('Le code point relais est obligatoire'); return $('#pf_code_pr').focus(); }
+    const bt = this; if (bt.disabled) return; bt.disabled = true;   // v4.439 (n 59) : un double-clic ne crée plus deux relais
     try { const nid = await api('pr_save', {id: r ? r.id : undefined, data: data}); await prLoad(true); close(); prDrawChips(); prDrawList(); toast('Enregistré'); FX.on(r ? 'mod' : 'add', FX.card(r ? r.id : nid)); } catch (e) { toast(e.message || 'Erreur'); }
+    finally { bt.disabled = false; }
   };
   if (r) $('#pfDel').onclick = async function () {
     if (!confirm('Supprimer ce point relais ?')) return;
@@ -11430,7 +11483,7 @@ function entAdrSug(v){
   clearTimeout(entAdrT); if (String(v).trim().length < 3) return;
   entAdrT = setTimeout(async () => {
     const ia = $('#eAdr'); if (ia) ia.classList.add('srch');
-    try { const j = await (await fetch('https://api-adresse.data.gouv.fr/search/?limit=6&autocomplete=1&q=' + encodeURIComponent(v))).json();
+    try { const j = await (await fetch('https://data.geopf.fr/geocodage/search/?limit=6&autocomplete=1&q=' + encodeURIComponent(v))).json();
       const l = $('#entAdrL'); if (l) l.innerHTML = (j.features || []).map(f => `<option value="${esc(f.properties.label)}">`).join(''); } catch (e) {} finally { if (ia) ia.classList.remove('srch'); }
   }, 250);
 }
@@ -11598,7 +11651,7 @@ function openAbsEdit(id, d){
     <div class="erow"><label class="etm">Du<input type="date" id="abD1" value="${bl[0]}"></label><label class="etm">Au<input type="date" id="abD2" value="${bl[bl.length - 1]}"></label></div>
     <div class="erow"><label class="etm">Période<select id="abP"><option value="j">Journée</option><option value="am"${per0 === 'am' ? ' selected' : ''}>Matin</option><option value="pm"${per0 === 'pm' ? ' selected' : ''}>Après-midi</option></select></label></div>
     <div class="erow" id="abCodes">${Object.keys(ABS_C).map(c => `<button class="s${c === ABS.ed.code ? ' on' : ''}" data-c="${c}" title="${esc(ABS_L[c])}" style="--c:${ABS_C[c]};border-color:${ABS_C[c]}">${esc(c)}</button>`).join('')}<button class="s" data-c="">Effacer</button></div>
-    <p class="m">${Object.keys(ABS_C).map(c => esc(c) + ' : ' + ABS_L[c].toLowerCase()).join(' · ')}. Les week-ends sont ignorés.</p>
+    <p class="m">${Object.keys(ABS_C).map(c => esc(c) + ' : ' + ABS_L[c].toLowerCase()).join(' · ')}. Les week-ends et les jours fériés sont ignorés.</p>
     <label>Commentaire <small class="m" style="margin:0">(visible au clic et en infobulle)</small><textarea id="abCom" rows="3" maxlength="500">${esc(ABS.ed.com0)}</textarea></label>
     <div class="esec"><h4>Fichiers · ${esc(absDate(d))}</h4><div id="abF"><div class="m ld"><span class="srl" role="status" aria-label="Chargement"><i></i><i></i><i></i></span></div></div></div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">${absPdfBtn(p, d)}<button class="s" id="abCl">Fermer</button><button class="p" id="abS">Enregistrer</button></div>`;
@@ -11608,9 +11661,10 @@ function openAbsEdit(id, d){
   $('#abS').onclick = async () => {
     const d1 = $('#abD1').value, d2 = $('#abD2').value || d1; if (!d1) return toast('Choisis une date');
     if (d2 < d1) return toast('La date de fin est avant le début');
-    const dates = []; for (let x = new Date(d1 + 'T12:00:00'); absIso(x) <= d2 && dates.length < 400; x.setDate(x.getDate() + 1)) { if (x.getDay() % 6) dates.push(absIso(x)); }
-    if (!dates.length) return toast('Aucun jour ouvré dans cette période');
     const per = $('#abP').value, c = ABS.ed.code, com = $('#abCom').value.trim();
+    // v4.439 (n 60) : même règle que pour les demandes, pas de code un jour férié (« Effacer » et le commentaire restent possibles)
+    const dates = []; for (let x = new Date(d1 + 'T12:00:00'); absIso(x) <= d2 && dates.length < 400; x.setDate(x.getDate() + 1)) { if (x.getDay() % 6 && !(c && absHol(x))) dates.push(absIso(x)); }
+    if (!dates.length) return toast('Aucun jour ouvré dans cette période');
     const pl = {id, dates, am: per === 'pm' ? null : c, pm: per === 'am' ? null : c};
     if (c === '') pl.com = ''; else if (com !== ABS.ed.com0.trim()) pl.com = com;
     const pp = (ABS.rows || []).find(x => String(x.id) === String(id));
@@ -11930,6 +11984,7 @@ function libSave(){
   const liens = L.liens.map(l => ({titre: l.titre.trim(), url: l.url.trim()})).filter(l => l.url);
   const bad = liens.find(l => !/^(https?:\/\/)?[^\s/]+\.[^\s]+$/i.test(l.url)); if (bad) return toast('Lien invalide : ' + bad.url);
   let txt = cleanHtml(L.texte); if (!htmlText(txt)) txt = '';
+  if (txt.length > 20000) return toast('Texte trop long : ' + txt.length.toLocaleString('fr-FR') + ' caractères (20 000 au plus, mise en forme comprise). Raccourcis-le avant d’enregistrer.');
   const data = {titre, texte: txt, liens, mots_cles: L.tags.join(', '), visibilite: L.vis};
   const now = new Date().toISOString(), newDocs = L.docs.filter(d => d._new), newPh = L.photos.filter(p => p._new), rm = L.rm.slice();
   const keepF = (L.id ? (libItems().find(x => x.id === L.id).fichiers || []) : []).filter(f => !rm.includes(f.id));
@@ -12991,9 +13046,9 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 })();
 </script>
 <script src="todolist.js?v=18"></script>
-<script src="grid.js?v=13"></script>
+<script src="grid.js?v=14"></script>
 <script src="galerie.js?v=3"></script>
-<script src="multi.js?v=4"></script>
+<script src="multi.js?v=5"></script>
 <script src="export.js?v=2"></script>
 <script src="confort.js?v=1"></script>
 </body>
