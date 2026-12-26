@@ -39,6 +39,22 @@ html:root:root .card.hpc.st-wait{opacity:1!important;filter:none!important}   /*
 html:root:root:root:root button.hpsp.hpspd{align-self:flex-start;min-height:38px!important;margin:10px 0 4px!important;padding:8px 16px!important}
 html:root:root:root:root .mc.mcsp{flex-wrap:wrap!important;max-height:none!important}
 html:root:root:root:root .mc button.hpsp.hpspm{flex:0 0 calc(100% - 20px);min-height:40px!important;margin:0 10px 8px!important;font-size:15px!important}
+/* v4.428 : FSC, deux étapes l'une sous l'autre dans la 3e colonne, et bouton « étape suivante » */
+.tdduo{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0;min-height:0}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdduo{border-left:1px solid var(--line)!important;gap:0!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdduo+.tdc{border-left:1px solid var(--line)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-sx=mono] .tdduo>.tdc+.tdc{border-left:0!important;border-top:1px solid var(--line)!important;padding-top:10px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .tdduo{display:contents!important}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .tdduo{border:0!important;gap:12px!important}
+html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .tdduo+.tdc,html:not(#z#z#z)[data-vx]:not([data-mob="1"]) #main .tdduo>.tdc{border:0!important;padding:0!important}
+html:root:root .card.fscc.st-wait{opacity:1!important;filter:none!important}
+.fnx{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;min-width:0;margin-top:6px}
+html:root:root:root:root button.hpsp.fnb{background:var(--fb)!important;margin:0!important;flex:1 1 auto;min-width:0;white-space:nowrap}
+html:root:root:root:root .fnx.fnxd{margin:10px 0 4px}
+html:root:root:root:root .fnx.fnxd button.fnb{flex:0 0 auto;min-height:38px!important;padding:8px 16px!important}
+html:root:root:root:root .mc .fnx.fnxm{flex:0 0 calc(100% - 20px);margin:0 10px 8px;gap:8px}
+html:root:root:root:root .mc .fnx.fnxm button.fnb{flex:1 1 0;min-height:40px!important;font-size:15px!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-vw="table"] #main .card .fnx{margin:0!important;flex:0 1 auto}
 </style>
 <title>Watson</title>
 <style>
@@ -4278,7 +4294,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.427</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.428</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson<span class="ver" style="font-size:16px">v4.281</span></div>
@@ -4539,17 +4555,25 @@ MODS.DOCUMENTS = { label: 'Documents', noSteps: true, name: r => r.titre, show: 
     {k:'titre',l:'Titre',t:'text',req:1},
     {k:'visibilite',l:'Visibilité',t:'vis'},
     {k:'_file',l:'Fichier',t:'file'}] };
-// v4.418 : inventaire des FSC, une fiche par référence (référence facultative)
+// v4.418 : inventaire des FSC, une fiche par référence (référence facultative) ; v4.428 : une seule référence par « Nouveau », toujours partagée dans l'agence (aucun choix)
 IC.FSC = ic('<path d="M16.5 9.4 7.5 4.2"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>');
 const fscTitre = r => String(r.reference || '') || String(r.description || '').split('\n')[0].trim().slice(0, 60) || ('FSC du ' + fdateD(r.cree_le));
 MODS.FSC = { label: 'FSC', name: r => r.reference || '', show: [], title: fscTitre, fields: [
     {k:'reference',l:'Référence',t:'scan'},
     {k:'description',l:'Description',t:'area'},
     {k:'bordereau',l:'Bordereau d’envoi',t:'scan'},
-    {k:'visibilite',l:'Visibilité',t:'vis'},
     {k:'_photos',l:'Photos',t:'photos'}] };
-const FSC_AL = ['A_FAIRE', 'CLAIMED', 'METTRE_DS'];   // étapes en alerte : orange le jour même, rouge dès le jour ouvré suivant
-const FSC_COLS = [['A_FAIRE', '#00aabe'], ['CLAIMED', '#3a8cff'], ['METTRE_DS', '#9668f0']];
+const FSC_AL = ['A_FAIRE', 'CLAIMED', 'METTRE_DS'];   // étapes en alerte : orange le jour même, rouge dès le jour ouvré suivant ; « En attente » n'en a pas et n'est pas compté dans la bulle
+// v4.428 : À créer | En attente | Mettre en DS au-dessus de Claimed (même colonne) | Terminés
+const FSC_COLS = [['A_FAIRE', '#00aabe'], ['EN_ATTENTE', '#8a93a3'], ['METTRE_DS', '#9668f0', 'a'], ['CLAIMED', '#3a8cff', 'b']];
+// Bouton « étape suivante » : depuis « En attente » on choisit entre les deux, puis le bouton termine la fiche
+const FSC_SUITE = {A_FAIRE: ['EN_ATTENTE'], EN_ATTENTE: ['METTRE_DS', 'CLAIMED'], METTRE_DS: ['DS_FAIT'], CLAIMED: ['ENVOYE']};
+const FSC_BC = {EN_ATTENTE: '#5f6b7c', METTRE_DS: '#7c4fe0', CLAIMED: '#2467d1'};
+function fscSuite(r, cls){
+  if (!r || r.archive === true || r.suppr_par || String(r.id || '').startsWith('tmp_') || !['ecriture', 'admin'].includes(ME.rights.FSC)) return '';
+  const st = stepsOf('FSC', r), l = (FSC_SUITE[r.etape] || []).filter(c => st.some(x => x.code === c));
+  return l.length ? '<div class="fnx' + (cls ? ' ' + cls : '') + '">' + l.map(c => { const n = stLabel(c, 'FSC'), fin = !FSC_BC[c]; return '<button type="button" class="hpsp fnb" style="--fb:' + (FSC_BC[c] || '#23804f') + '" data-a="fscnext" data-id="' + esc(r.id) + '" data-c="' + c + '" title="Passer à l’étape « ' + esc(n) + ' »">' + (fin ? IC.check : stepIc(c)) + '<span>' + (fin ? 'Terminer' : esc(n)) + '</span></button>'; }).join('') + '</div>' : '';
+}
 const STEP_KIND = {CLAIMED:'go',METTRE_DS:'go',ENVOYE:'ok',DS_FAIT:'ok',PAYE:'go',EN_ATTENTE:'wait',OUVRIR_SPARK:'go',EN_COURS:'go',ATTENTE_CLIENT:'go',ATTENTE_COMMERCIAL:'go',SCMS_CREE:'go',RRS_RELANCE:'go',TERMINE:'ok',A_ARCHIVER:'ok',RTO_FAIT:'ok',INSTRUCTION_APPLIQUEE:'ok',RESOLU:'ok'};
 const $ = s => document.querySelector(s);
 // v4.326 : écrans squelettes (skeleton.js) ; sans ce fichier, l'ancien indicateur de chargement revient
@@ -5719,8 +5743,8 @@ const tdCols = (b = tdBoard) => {
   if (b === 'PPWK') return ME.rights.PPWK ? catsFor('PPWK').map(c => ({id: 'PPWK_' + c.id, m: 'PPWK', cat: c.id, label: c.libelle, color: '#a66a3e'})) : [];
   if (!COL_MODS.includes(b) || !ME.rights[b]) return [];
   if (tdView === 'arch') return [{id: b + '_arch', m: b, part: 'arch', label: 'Archives', color: TD_COL[b]}];
-  // v4.418 : FSC, une colonne par étape en cours puis les terminés
-  if (b === 'FSC') return FSC_COLS.map(([step, color], i) => ({id: 'FSC_' + step, m: 'FSC', part: 'o', step: step, noNew: i > 0, label: stLabel(step, 'FSC'), color: color})).concat({id: 'FSC_ok', m: 'FSC', part: 'ok', label: 'Terminés', color: '#2fb36b'});
+  // v4.418 : FSC, une colonne par étape en cours puis les terminés ; duo a / b : deux étapes l'une sous l'autre dans la même colonne
+  if (b === 'FSC') return FSC_COLS.map(([step, color, duo], i) => ({id: 'FSC_' + step, m: 'FSC', part: 'o', step: step, duo: duo || '', noNew: i > 0, label: step === 'EN_ATTENTE' ? 'En attente' : stLabel(step, 'FSC'), color: color})).concat({id: 'FSC_ok', m: 'FSC', part: 'ok', label: 'Terminés', color: '#2fb36b'});
   return TD_PARTS.map(([part, label, color]) => ({id: b + '_' + part, m: b, part: part, label: label, color: color || TD_COL[b]}));
 };
 const tdMods = () => [...new Set(tdCols().map(c => c.m))];
@@ -5832,9 +5856,9 @@ async function renderTodo(want){
   cur = f; rows = cache[key()] || [];
   const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && tdView !== 'arch';
   const title = (tdBoard === 'PPWK' ? 'PPWK' : MODS[tdBoard].label) + (tdView === 'arch' ? ' · Archives' : '');
-  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="tdArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
+  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr"><button class="s" id="tdArch">${showArch ? IC.unarchive + 'Voir les actifs' : IC.archive + 'Voir les archives'}</button>${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().filter(c => c.duo !== 'b').length}">${tdCols().map(c => {
     const nv = c.cat ? 'dossier « ' + c.label + ' »' : (MODS[c.m].nv || MODS[c.m].label);
-    return `<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" data-wp="${c.part || ''}" data-step="${c.step || ''}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && !c.noNew && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
+    return `${c.duo === 'a' ? '<div class="tdduo">' : ''}<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" data-wp="${c.part || ''}" data-step="${c.step || ''}" style="--c:${c.color}"><div class="tdch"><b>${esc(c.label)}</b><small id="tdn_${c.id}"></small><span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && !c.noNew && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>${c.duo === 'b' ? '</div>' : ''}`; }).join('')}</div></div>`;
   const box = $('#main .tdp');
   box.querySelectorAll('.tdc').forEach(c => c.addEventListener('click', () => focusMod(c.dataset.m), true));
   box.querySelectorAll('.tdl').forEach(l => l.onclick = onListClick);
@@ -6519,7 +6543,7 @@ function frameBar(){
   bar.querySelectorAll('button').forEach(b => abr.appendChild(b));
   bar.remove();
 }
-function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c => { if (c.querySelector('.cvis') || c.querySelector('.cvi') || c.querySelector('.dvis')) return; const r = (rows || []).find(x => x.id === c.dataset.id); if (!r || !r.visibilite) return; const p = r.visibilite === 'prive'; const a = c.querySelector('.act'); if (a && a.querySelector('.cvi')) return; const s = document.createElement('span'); s.className = (a ? 'cvi ' : 'cvis ') + (p ? 'pv' : 'sh'); s.dataset.tip = p ? 'Privé' : 'Partagé'; s.setAttribute('aria-label', p ? 'Privé' : 'Partagé'); s.innerHTML = p ? IC.lock : IC.users; if (a) { a.style.padding = ''; a.prepend(s); } else c.appendChild(s); }); } catch (e) {} try { if (window.selSync) selSync(); } catch (e) {} }
+function visTag(){ try { document.querySelectorAll('.card[data-id]').forEach(c => { if (c.classList.contains('fscc') || c.querySelector('.cvis') || c.querySelector('.cvi') || c.querySelector('.dvis')) return; const r = (rows || []).find(x => x.id === c.dataset.id); if (!r || !r.visibilite) return; const p = r.visibilite === 'prive'; const a = c.querySelector('.act'); if (a && a.querySelector('.cvi')) return; const s = document.createElement('span'); s.className = (a ? 'cvi ' : 'cvis ') + (p ? 'pv' : 'sh'); s.dataset.tip = p ? 'Privé' : 'Partagé'; s.setAttribute('aria-label', p ? 'Privé' : 'Partagé'); s.innerHTML = p ? IC.lock : IC.users; if (a) { a.style.padding = ''; a.prepend(s); } else c.appendChild(s); }); } catch (e) {} try { if (window.selSync) selSync(); } catch (e) {} }
 function drawCards(...a){ const x = drawCards0(...a); visTag(); return x; }
 function drawCards0(){
   if (todoOn()) { tdDraw(); drawTiles(); return; }
@@ -6616,7 +6640,7 @@ function cardFsc(r){
   const acts = w && !showArch ? `<div class="act">${avTop(r)}<button class="s go stp" ${tmp ? 'disabled' : ''} data-a="stepmenu" data-id="${r.id}" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button></div>` : `<div class="act" style="padding:0">${avTop(r)}</div>`;
   const cl = stLabel(r.etape, 'FSC');
   return `<div class="card st-${kind} hascat fscc${tmp ? ' tmpc' : ''}${alc}${gcl(r)}" ${gst(r)} data-id="${r.id}"${w && !showArch && !tmp ? ' draggable="true"' : ''}>${rcatH(r, cl, esc(cl))}${r.thumb ? `<div class="bgph"><img alt="" src="data:image/jpeg;base64,${r.thumb}"></div>` : ''}<div class="r1"><div class="name" title="${esc(ref || 'Sans référence')}">${esc(ref || 'Sans référence')}</div>${ref ? `<button class="cp sm" data-copy="${esc(ref)}" title="Copier la référence" aria-label="Copier la référence">${IC.copy}</button>` : ''}</div><div class="rstp">${esc(cl)}</div>
-    <div class="r2"><div class="refs">${r.bordereau ? lnkc(r.bordereau, 'Envoi') : ''}</div></div>${desc ? `<div class="m csub"><span class="crq">${esc(desc)}</span></div>` : ''}<div class="m">Créé le ${fdateD(r.cree_le)}</div><div class="rowb">${waitB(r)}</div>${acts}</div>`;
+    <div class="r2"><div class="refs">${r.bordereau ? lnkc(r.bordereau, 'Envoi') : ''}</div></div>${desc ? `<div class="m csub"><span class="crq">${esc(desc)}</span></div>` : ''}<div class="m">Créé le ${fdateD(r.cree_le)}</div><div class="rowb">${waitB(r)}${showArch ? '' : fscSuite(r)}</div>${acts}</div>`;
 }
 function card(r){
   if (cur === 'FSC') return cardFsc(r);
@@ -6972,6 +6996,7 @@ function onListClick(e){
   if (b.disabled) return;
   if (b.dataset.a === 'stepmenu') showStepMenu(b, r);
   else if (b.dataset.a === 'hpspark') hpSpAsk(r);
+  else if (b.dataset.a === 'fscnext') doStep(r, b.dataset.c);
   else if (b.dataset.a === 'dl') downloadFile(b.dataset.fid);
 }
 const H = {};                                              // historique par élément
@@ -7132,7 +7157,7 @@ async function loadHist(r, band, force){
 const who = e => { e = String(e || '').toLowerCase(); return (ME.annuaire && ME.annuaire[e]) || (e === ME.email ? ME.prenom : e.split('@')[0]); };
 const SYS = e => String(e).toLowerCase() === 'auto' ? 'Automatique' : who(e);
 function histHtml(h, m){
-  const M = MODS[m], lab = k => ({categorie_id:'Catégorie', contacter_client:'Client', photos:'Photos', fichier:'Fichier', contact:'Contact client', motif_cb:'CB active', motif_cash:'Argent liquide', motif_libre:'Autre motif', paye:'Payé', paye_le:'Date de paiement', j0:'J0', j3:'J+3'})[k] || (M.fields.find(f => f.k === k) || {}).l || k;
+  const M = MODS[m], lab = k => ({categorie_id:'Catégorie', visibilite:'Visibilité', contacter_client:'Client', photos:'Photos', fichier:'Fichier', contact:'Contact client', motif_cb:'CB active', motif_cash:'Argent liquide', motif_libre:'Autre motif', paye:'Payé', paye_le:'Date de paiement', j0:'J0', j3:'J+3'})[k] || (M.fields.find(f => f.k === k) || {}).l || k;
   const fv = (k, v) => { if ((k === 'j0' || k === 'j3') && v) return fdateD(v); if (k === 'contacter_client') return (v === true || v === 'TRUE') ? 'Contacter le client' : v === 'pas_besoin' ? 'Pas besoin de contacter le client' : 'Ne pas contacter le client'; if (v === '' || v == null) return '—'; if (v === true || v === 'TRUE') return 'Oui'; if (v === false || v === 'FALSE') return 'Non';
     if (k === 'categorie_id') { const c = ME.categories_awb.find(c => c.id === v); return c ? c.libelle : v; }
     if (k === 'visibilite') return v === 'prive' ? 'Privé' : 'Partagé'; const t = String(v); return t.length > 80 ? t.slice(0, 77) + '…' : t; };
@@ -7232,14 +7257,13 @@ function renderDet(){
     ? `<button class="ico sm ok" id="dSave" title="Enregistrer" aria-label="Enregistrer">${IC.check}</button><button class="ico sm" id="dX" title="${r ? 'Annuler la modification' : 'Fermer'}" aria-label="Annuler">${IC.close}</button>`
     : gA + [gH, gD, gM, gP].filter(Boolean).join('<span class="vsep"></span>') + '<span class="gsp"></span><button class="ico sm" id="dX" title="Fermer" aria-label="Fermer">' + IC.close + '</button>';
   const hlc = det && det.hl && det.hl.champs || [], canTg = r && w && !showArch && !ed, hasU = r && M.fields.some(f => f.k === 'urgent'), hasW = r && M.fields.some(f => f.k === 'wrong_ok'), hasP = r && M.fields.some(f => f.k === 'paye');
-  const bubs = r && !ed ? `<div class="bbs">${hasP ? `<button class="bb tg ${r.paye === true ? 'wk' : 'off'}" data-tg="paye" ${canTg ? '' : 'disabled'} title="${r.paye === true ? 'Payé' : 'Non payé'}${canTg ? ' · cliquer pour changer' : ''}">${r.paye === true ? IC.check + 'Payé' : 'Non payé'}</button>` : ''}${hasU ? `<button class="bb tg ${r.urgent === true ? 'u' : 'off'} ${hlc.includes('urgent') ? 'hl' : ''}" data-tg="urgent" ${canTg ? '' : 'disabled'} title="${r.urgent === true ? 'Urgent' : 'Pas urgent'}${canTg ? ' · cliquer pour changer' : ''}" aria-label="${r.urgent === true ? 'Urgent' : 'Pas urgent'}">${r.urgent === true ? IC.alert : ic('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M3 3l18 18"/>')}</button>` : ''}${hasW ? `<button class="bb tg ${r.wrong_ok === true ? 'wk' : 'off'} ${hlc.includes('wrong_ok') ? 'hl' : ''}" data-tg="wrong_ok" ${canTg ? '' : 'disabled'} title="${canTg ? 'Cliquer pour changer' : ''}">${IC.check}${r.wrong_ok === true ? 'Wrong OK' : 'Pas wrong OK'}</button>` : ''}<button class="bb tg ${r.visibilite === 'prive' ? '' : 'sh'} ${hlc.includes('visibilite') ? 'hl' : ''}" data-tg="visibilite" ${canTg ? '' : 'disabled'} title="${r.visibilite === 'prive' ? 'Privé' : 'Partagé'}${canTg ? ' · cliquer pour changer' : ''}" aria-label="${r.visibilite === 'prive' ? 'Privé' : 'Partagé'}">${r.visibilite === 'prive' ? IC.lock : IC.users}</button>${waitB(r)}</div>` : '';
+  const bubs = r && !ed ? `<div class="bbs">${hasP ? `<button class="bb tg ${r.paye === true ? 'wk' : 'off'}" data-tg="paye" ${canTg ? '' : 'disabled'} title="${r.paye === true ? 'Payé' : 'Non payé'}${canTg ? ' · cliquer pour changer' : ''}">${r.paye === true ? IC.check + 'Payé' : 'Non payé'}</button>` : ''}${hasU ? `<button class="bb tg ${r.urgent === true ? 'u' : 'off'} ${hlc.includes('urgent') ? 'hl' : ''}" data-tg="urgent" ${canTg ? '' : 'disabled'} title="${r.urgent === true ? 'Urgent' : 'Pas urgent'}${canTg ? ' · cliquer pour changer' : ''}" aria-label="${r.urgent === true ? 'Urgent' : 'Pas urgent'}">${r.urgent === true ? IC.alert : ic('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M3 3l18 18"/>')}</button>` : ''}${hasW ? `<button class="bb tg ${r.wrong_ok === true ? 'wk' : 'off'} ${hlc.includes('wrong_ok') ? 'hl' : ''}" data-tg="wrong_ok" ${canTg ? '' : 'disabled'} title="${canTg ? 'Cliquer pour changer' : ''}">${IC.check}${r.wrong_ok === true ? 'Wrong OK' : 'Pas wrong OK'}</button>` : ''}${cur === 'FSC' ? '' : `<button class="bb tg ${r.visibilite === 'prive' ? '' : 'sh'} ${hlc.includes('visibilite') ? 'hl' : ''}" data-tg="visibilite" ${canTg ? '' : 'disabled'} title="${r.visibilite === 'prive' ? 'Privé' : 'Partagé'}${canTg ? ' · cliquer pour changer' : ''}" aria-label="${r.visibilite === 'prive' ? 'Privé' : 'Partagé'}">${r.visibilite === 'prive' ? IC.lock : IC.users}</button>`}${waitB(r)}</div>` : '';
   const stat = r && !M.noSteps ? `<div class="dstat ${ed ? 'lock' : ''}"><div class="dl">${bubs}</div><div class="dr"><span class="tag ${kind} ${det && det.hl && det.hl.etape ? 'hl' : ''}">${esc(stLabR(r))}</span>${w && !showArch && !(cur === 'CCTV' && ME.rights.CCTV !== 'admin') ? `<button class="s go stp" data-a="stepmenu" title="Changer d'étape" aria-label="Changer d'étape">${IC.step}</button>` : ''}</div></div>` : '';
   const hideView = k => k === 'urgent' || k === 'visibilite' || k === 'wrong_ok' || k === 'paye';
   const fields = M.fields.map(x => {
     if (x.t === 'photos' || x.t === 'file') return '';
-    // v4.418 : nouvelle FSC : plusieurs références d'un coup (une fiche chacune), le bordereau viendra à l'étape « Envoyé »
+    // nouvelle FSC : le bordereau viendra à l'étape « Envoyé »
     if (cur === 'FSC' && !r && x.k === 'bordereau') return '';
-    if (cur === 'FSC' && !r && x.k === 'reference') return `<dt>Références</dt><dd class="ed"><div style="flex:1;min-width:0"><textarea id="f_reference" rows="2" placeholder="Une référence par ligne (facultatif)" autocomplete="off"></textarea><button type="button" class="s" data-scanl="f_reference" style="margin-top:6px">${IC.scan}Scanner à la suite</button><div class="m" style="margin-top:4px;white-space:normal;overflow:visible;text-overflow:clip;display:block">Une fiche est créée pour chaque référence. La description et les photos sont copiées sur chacune.</div></div></dd>`;
     if (x.k === 'j0') return ed && r ? `<dt>${x.l}</dt><dd class="ed"><div style="flex:1">${editCell(x, v)}<div class="j0p" id="j0p"></div></div></dd>` : '';
     if (cur === 'PPWK' && PPCAT[x.k]) {
       const on = catOn(v.categorie_id, x.k);
@@ -7282,7 +7306,7 @@ function renderDet(){
     return `<div class="dt3 ${cls}"><small>${l}</small><b>${dd.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'})}</b><span>${sub || '&nbsp;'}</span></div>`; }).join('')}</div>` : '';
   const j0ok = !!r && w && !showArch && r.archive !== true && !r.suppr_par && !String(r.id).startsWith('tmp_');
   const hpx = r && !ed && cur === 'HP' ? `<div class="dates">${[['J0', r.j0], ['J+3', r.j3]].map(([l, d]) => `<div class="dt3 ${l === 'J+3' && tdRank('HP', r) <= 1 ? 'warn' : ''}${l === 'J0' && j0ok ? ' clk' : ''}"${l === 'J0' && j0ok ? ' data-j0="1" role="button" title="Modifier le J0 (le J+3 est recalculé)"' : ''}><small>${l}${l === 'J0' && j0ok ? IC.pencil : ''}</small><b>${d ? new Date(d).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) : '…'}</b><span>&nbsp;</span></div>`).join('')}</div><div class="hpd">${r.retour_id ? '<button class="s" id="dRetV">' + IC.open + 'Voir le Spark à ouvrir</button>' : ''}</div>` : '';
-  el.innerHTML = `<div class="sh"><div class="tt"><h3>${esc(title)}</h3>${stat ? '' : bubs}</div>${btns}</div>${stat}${sp ? '<div class="dsp' + (cur === 'CCTV' ? ' cct' : '') + '"><div class="dspl">' : ''}${dates}${hpx}${r && !ed && cur === 'HP' && !showArch && hpSpOk(r) ? hpSpBtn(r, 'hpspd') : ''}
+  el.innerHTML = `<div class="sh"><div class="tt"><h3>${esc(title)}</h3>${stat ? '' : bubs}</div>${btns}</div>${stat}${sp ? '<div class="dsp' + (cur === 'CCTV' ? ' cct' : '') + '"><div class="dspl">' : ''}${dates}${hpx}${r && !ed && cur === 'HP' && !showArch && hpSpOk(r) ? hpSpBtn(r, 'hpspd') : ''}${r && !ed && cur === 'FSC' && !showArch ? fscSuite(r, 'fnxd') : ''}
     ${cur === 'SECURITY' && r && !ed ? '' : `<dl class="det">${fields}${!r && cur === 'AWB' ? awbCreaRow(det.etape) : ''}${meta.filter(m => m[1]).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
     ${sp ? '' : xb}
     ${sp ? (cur === 'CCTV' ? `</div>${xb}</div>` : `</div><div class="dspr">${xb}</div></div>`) : ''}`;
@@ -7343,6 +7367,7 @@ function renderDet(){
         if (x.t === 'bool') data[x.k] = e2.checked;
         else if (x.t === 'multi') data[x.k] = [...e2.querySelectorAll('input:checked')].map(i => i.value).join(' ; ');
         else data[x.k] = x.up ? e2.value.trim().toUpperCase() : e2.value.trim();
+        if (cur === 'FSC' && x.k === 'reference' && fscPlus(data.reference)) return toast('Une seule référence par FSC');
         if (x.req && !data[x.k]) { if (x.t === 'cat' && $('#catp')) $('#catp').classList.add('err'); return toast(x.l + (x.t === 'cat' ? ' obligatoire : choisis-en une' : ' obligatoire')); }
       }
       if (cur === 'DOCUMENTS' && !r && !(det.staged && det.staged.files && det.staged.files.length)) return toast('Ajoute au moins un fichier');
@@ -7359,7 +7384,6 @@ function renderDet(){
     const evb = e.target.closest('[data-ev]'); if (evb) { det.etape = evb.dataset.ev; evb.parentNode.querySelectorAll('[data-ev]').forEach(x => x.classList.toggle('on', x === evb)); return; }
     const j0t = e.target.closest('[data-j0]'); if (j0t) { det.editing = true; det.focusK = 'j0'; renderDet(); return; }
     const sc = e.target.closest('[data-scan]'); if (sc) return scanInto(sc.dataset.scan);
-    const sl = e.target.closest('[data-scanl]'); if (sl) return scanList(sl.dataset.scanl);
     const cp = e.target.closest('[data-copy]'); if (cp) return navigator.clipboard.writeText(cp.dataset.copy).then(() => toast('Copié : ' + cp.dataset.copy));
     const tg = e.target.closest('[data-tg]'); if (tg && !tg.disabled) { const k = tg.dataset.tg; const nv = k === 'visibilite' ? (r.visibilite === 'prive' ? 'agence' : 'prive') : !(r[k] === true);
       const Q = k === 'urgent' ? (nv ? ['Marquer comme urgent ?', 'Les autres utilisateurs seront prévenus.', 'Marquer urgent'] : ["Retirer l'urgence ?", "Cet élément ne sera plus marqué comme urgent.", "Retirer l'urgence"])
@@ -7369,6 +7393,7 @@ function renderDet(){
       ask(Q[0], Q[1], Q[2]).then(ok => { if (!ok) return; saveLocal(r, k === 'paye' ? {paye: nv, paye_le: nv ? todayISO() : ''} : {[k]: nv}); det.hl = null; renderDet(); }); return; }
     const sm = e.target.closest('[data-a="stepmenu"]'); if (sm) return showStepMenu(sm, r);
     if (e.target.closest('[data-a="hpspark"]')) return hpSpAsk(live(r));
+    const fn = e.target.closest('[data-a="fscnext"]'); if (fn) return typeof MOB !== 'undefined' && MOB.on ? mobStep('FSC', live(r), fn.dataset.c) : doStep(r, fn.dataset.c);
     if (e.target.closest('#dArch')) return doArchive(r, true);
     if (e.target.closest('#dUn')) return doArchive(r, false);
   };
@@ -7677,37 +7702,18 @@ async function scanInto(inputId){
   } catch (e) { $('#scanMsg').textContent = 'Caméra indisponible : ' + e.message; }
 }
 function stopScan(){ if (reader) { reader.reset(); reader = null; } $('#mScan').classList.remove('on'); }
-// v4.418 (FSC) : plusieurs codes à la suite, un par ligne
-async function scanList(inputId){
-  $('#mScan').classList.add('on'); $('#scanMsg').textContent = 'Scanne les codes à la suite, puis ferme.';
-  let n = 0;
-  try {
-    reader = new ZXing.BrowserMultiFormatReader();
-    await reader.decodeFromConstraints({video:{facingMode:'environment'}}, 'vid', res => {
-      if (!res) return;
-      const code = scanFix(res.getText()).trim(), i = document.getElementById(inputId); if (!i) return stopScan();
-      const l = i.value.split('\n').map(v => v.trim()).filter(Boolean);
-      if (!code || l.includes(code)) return;
-      l.push(code); i.value = l.join('\n') + '\n'; i.dispatchEvent(new Event('input', {bubbles: true}));
-      n++; $('#scanMsg').textContent = n + (n > 1 ? ' références scannées' : ' référence scannée') + ' · dernière : ' + code;
-      if (navigator.vibrate) navigator.vibrate(60);
-    });
-  } catch (e) { $('#scanMsg').textContent = 'Caméra indisponible : ' + e.message; }
-}
-const fscRefs = v => [...new Set(String(v || '').split(/[\n;]+/).map(x => scanFix(x).trim()).filter(Boolean))];
-// Références déjà présentes dans l'inventaire : on demande avant de créer un doublon
-async function fscDoublons(refs){
-  const deja = refs.filter(v => (cache.FSC || []).some(x => String(x.reference || '').toLowerCase() === v.toLowerCase()));
-  return !deja.length || await ask('Déjà dans l’inventaire', (deja.length > 1 ? deja.length + ' références existent déjà : ' : 'Cette référence existe déjà : ') + deja.slice(0, 6).join(', ') + (deja.length > 6 ? '…' : '') + '. Créer quand même ?', 'Créer');
-}
+// v4.428 (FSC) : une seule référence par fiche. Deux numéros collés ensemble sont refusés au lieu d'être mélangés.
+const fscPlus = v => String(v || '').split(/[\n;]+/).filter(x => x.trim()).length > 1 || (String(v || '').match(/\d{8}\.\d{6}/g) || []).length > 1;
+document.addEventListener('paste', e => { if (!e.target || e.target.id !== 'f_reference' || cur !== 'FSC') return; const t = (e.clipboardData || window.clipboardData).getData('text'); if (fscPlus(t)) { e.preventDefault(); toast('Une seule référence par FSC'); } });
 async function fscCreer(data){
-  const refs = fscRefs(data.reference), extra = det.staged;
-  if (!refs.length && !data.description && !(extra && extra.photos && extra.photos.length)) return toast('Ajoute une référence, une description ou une photo');
-  if (!await fscDoublons(refs) || !det) return;
+  const ref = scanFix(data.reference).trim(), extra = det.staged;
+  if (!ref && !data.description && !(extra && extra.photos && extra.photos.length)) return toast('Ajoute une référence, une description ou une photo');
+  // référence déjà dans l'inventaire : on demande avant de créer un doublon
+  if (ref && (cache.FSC || []).some(x => String(x.reference || '').toLowerCase() === ref.toLowerCase()) && !await ask('Déjà dans l’inventaire', 'Cette référence existe déjà : ' + ref + '. Créer quand même ?', 'Créer')) return;
+  if (!det) return;
   det.staged = null; closeDet();
-  (refs.length ? refs : ['']).forEach(ref => saveLocal(null, Object.assign({}, data, {reference: ref}), extra));
-  if (typeof MOB !== 'undefined' && MOB.on) { mobRender(); mobOk(refs.length > 1 ? refs.length + ' fiches créées' : 'Créé'); chain.then(() => mobRender()); }
-  else if (refs.length > 1) toast(refs.length + ' fiches FSC créées');
+  saveLocal(null, Object.assign({}, data, {reference: ref, visibilite: 'agence'}), extra);
+  if (typeof MOB !== 'undefined' && MOB.on) { mobRender(); mobOk('Créé'); chain.then(() => mobRender()); }
 }
 // « Envoyé » : le bordereau d'envoi est demandé (saisi ou scanné) ; en sélection multiple il vaut pour toutes les fiches
 function fscBordereau(valeur, n){
@@ -9819,9 +9825,9 @@ function mobSk(code) { code = String(code || ''); if (MOB_SKC[code]) return MOB_
 function mobRow(x) {
   const m = x.m, r = x.r, wb = m === 'FSC' ? (r.reference && r.description ? String(r.description).split('\n')[0] : 'Créé le ' + fdateD(r.cree_le)) : (r.waybill || r.pid || ''), fin = mobFinal(m, r);
   const rk = r.archive !== true && !fin ? tdRank(m, r) : 2;
-  const hsp = m === 'HP' && hpSpOk(r);
+  const hsp = m === 'HP' && hpSpOk(r), fnx = m === 'FSC' ? fscSuite(r, 'fnxm') : '';
   const dem = m === 'CCTV' ? String(r.demande || '').trim() : '';   // v4.412 : titre = texte de la demande
-  return '<div class="mc' + (hsp ? ' mcsp' : '') + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b' + (dem ? ' style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:16px"' : '') + '>' + esc(dem || mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span></button>' + mobStepBtn(m, r) + (hsp ? hpSpBtn(r, 'hpspm') : '') + '</div>';
+  return '<div class="mc' + (hsp || fnx ? ' mcsp' : '') + (r.alerte_le ? ' mal' : '') + (rk === 0 ? ' mlate' : rk === 1 ? ' mwarn' : '') + '" data-id="' + esc(r.id) + '" style="--sk:' + mobSk(r.etape) + '"><button class="mcb" data-a="card" data-m="' + m + '" data-id="' + esc(r.id) + '"><b' + (dem ? ' style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:16px"' : '') + '>' + esc(dem || mobName(m, r) || wb || '—') + '</b><span class="mw">' + esc(wb) + '</span><span class="mst" data-k="' + (fin ? 'ok' : (r.etape === 'EN_ATTENTE' ? 'wait' : 'go')) + '">' + esc(mobStepLab(m, r)) + '</span></button>' + mobStepBtn(m, r) + (hsp ? hpSpBtn(r, 'hpspm') : '') + fnx + '</div>';
 }
 function mobGroups(m, items) {
   const g = {}, ord = []; items.forEach(r => { const k = mobStepLab(m, r); if (!g[k]) { g[k] = []; ord.push(k); } g[k].push(r); });
@@ -9829,11 +9835,11 @@ function mobGroups(m, items) {
 }
 // v4.381 : bouton « Nouveau » des pages mobiles, partout pareil ; sur AWB, HP, DOM, Spark à ouvrir et PPWK, il ouvre le scan déjà réglé sur la page (MOB.pre)
 const mobNewB = (a, k, lab) => '<button type="button" class="mnvb" data-a="' + a + '"' + (k ? ' data-k="' + esc(k) + '"' : '') + '>' + mi('plus', 24) + '<span>' + esc(lab) + '</span></button>';
-// v4.418 : « Nouveau FSC » ouvre la même fiche que sur PC (références scannées à la suite, description, photos)
+// v4.418 : « Nouveau FSC » ouvre la même fiche que sur PC (référence, description, photos)
 function mobFscNew(code) {
   if (!mobWr('FSC')) return;
   mobSheetClose(); cur = 'FSC'; showArch = false; rows = cache.FSC || (cache.FSC = []); openDetail(null, true);
-  const w = document.getElementById('f_reference'); if (w && code) { w.value = code + '\n'; w.dispatchEvent(new Event('input', {bubbles: true})); }
+  const w = document.getElementById('f_reference'); if (w && code) { w.value = code; w.dispatchEvent(new Event('input', {bubbles: true})); }
 }
 function mobNewGo(m) {
   if (m === 'FSC') return mobFscNew();
@@ -9851,7 +9857,7 @@ function mobList(kind) {
     }
     const m = MOB.tm, open = mobSort(m, mobOpenRows(m)), done = (cache[m] || []).filter(r => r.archive !== true && mobFinal(m, r)).sort((a, b) => String(b.etape_le || '').localeCompare(String(a.etape_le || '')));
     const sec = (t, c, l) => l.length ? '<h3 class="mgh ' + c + '">' + t + '<i>' + l.length + '</i></h3>' + l.map(r => mobRow({ m: m, r: r })).join('') : '';
-    const body = m === 'FSC' ? FSC_COLS.map(([code]) => sec(esc(stLabel(code, 'FSC')), 'o', open.filter(r => r.etape === code || (code === 'A_FAIRE' && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || String(a.cree_le).localeCompare(String(b.cree_le))))).join('') + sec('Terminés', 'g', done) : sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
+    const body = m === 'FSC' ? FSC_COLS.map(([code]) => sec(code === 'EN_ATTENTE' ? 'En attente' : esc(stLabel(code, 'FSC')), code === 'EN_ATTENTE' ? '' : 'o', open.filter(r => r.etape === code || (code === 'A_FAIRE' && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || String(a.cree_le).localeCompare(String(b.cree_le))))).join('') + sec('Terminés', 'g', done) : sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
     return mobHead(MOB_LAB[m], true) + '<div class="mbody">' + (mobWr(m) ? mobNewB('mnew', m, 'Nouveau ' + (MOB_LAB[m] || m)) : '') + (body || '<p class="mmpty">Aucun dossier.</p>') + '</div>';
   }
   const all = mobPpwkRows(), cats = mobCats().filter(c => all.some(x => String(x.r.categorie_id) === String(c.id)));
@@ -10139,13 +10145,15 @@ function mobScmsNew(code) {
   const w = document.getElementById('f_waybill'); if (w && code) { w.value = code; w.dispatchEvent(new Event('input', {bubbles: true})); }
 }
 // v261 : 4 grosses tuiles (AWB, HP, DOM, Spark) puis les catégories PPWK (un seul toucher)
+// v4.428 : pas de FSC dans Speed Scan (une seule référence à la fois)
+const mobSpMods = () => mobMods().filter(m => m !== 'FSC' && mobWr(m));
 function mobChoose(a) {
-  const td = mobMods().filter(mobWr), pc = mobWr('PPWK') ? mobCats().map(c => [String(c.id), c.libelle]) : [];
+  const td = a === 'spick' ? mobSpMods() : mobMods().filter(mobWr), pc = mobWr('PPWK') ? mobCats().map(c => [String(c.id), c.libelle]) : [];
   const btn = (k, v, lab, col) => '<button data-a="' + a + '" data-k="' + k + '" data-v="' + esc(v) + '" class="' + (mobLast(k) === v ? 'mon' : '') + '" style="--c:' + col + '">' + esc(lab) + '</button>';
   const sc = a === 'fpick' && mobScmsAdm() ? btn('scms', 'SECURITY', 'SCMS', '#ef4444') : '';
   const h = (td.length || sc ? '<div class="mtg mpick">' + td.map(m => btn('todo', m, MOB_LAB[m] || m, TD_COL[m])).join('') + sc + '</div>' : '') +
     (pc.length ? '<div class="mpsep">PPWK</div><div class="mpl">' + pc.map(o => btn('ppwk', o[0], o[1], '#a66a3e')).join('') + '</div>' : '');
-  return h || '<p class="mmpty">Tu n’as pas le droit de créer de dossier.</p>';
+  return h || '<p class="mmpty">' + (a === 'spick' && mobWr('FSC') ? 'Speed Scan ne sert pas aux FSC : passe par « Nouveau » dans la page FSC.' : 'Tu n’as pas le droit de créer de dossier.') + '</p>';
 }
 function mobScanCode(code) { const p = MOB.pre; MOB.form = p ? { code: code, type: p.type, mod: p.mod, cat: p.cat } : { code: code, type: '' }; mobCamStop(); mobRender(); }
 function mobFormRead() { const f = MOB.form; if (!f) return; const g = s => { const e = $m(s); return e ? e.value : undefined; }; const c = g('#fWb'), n = g('#fNom'), r = g('#fRem'); if (c !== undefined) f.code = c; if (n !== undefined) f.nom = n; if (r !== undefined) f.rem = r; }
@@ -10196,12 +10204,12 @@ function mobSpeed() {
   const S = MOB.speed || (MOB.speed = { step: 0, type: '', mod: '', cat: '', codes: [], done: null });
   if (S.done) return mobHead('Speed Scan', true) + '<div class="mbody"><div class="msum">' + mi('check', 67) + '<h2>' + S.done.ok + ' créé' + (S.done.ok > 1 ? 's' : '') + '</h2>' + (S.done.ko ? '<p class="mko">' + S.done.ko + ' en erreur</p>' + S.done.errs.map(e => '<p class="mko">' + esc(e) + '</p>').join('') : '') + '<button class="mgo" data-a="sfin">Terminé</button></div></div>';
   if (S.step === 0) return mobHead('Speed Scan', true) + '<div class="mbody"><p class="mq">C\'est pour…</p>' + mobChoose('spick') + '</div>';
-  if (S.step === 1) { const opts = S.type === 'ppwk' ? mobCats().map(c => [String(c.id), c.libelle]) : mobMods().filter(mobWr).map(m => [m, MOB_LAB[m] || m]); const last = mobLast(S.type); return mobHead('Catégorie', true) + '<div class="mbody"><div class="mcats big">' + opts.map(o => '<button data-a="scat" data-v="' + esc(o[0]) + '" class="' + (last === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div></div>'; }
+  if (S.step === 1) { const opts = S.type === 'ppwk' ? mobCats().map(c => [String(c.id), c.libelle]) : mobSpMods().map(m => [m, MOB_LAB[m] || m]); const last = mobLast(S.type); return mobHead('Catégorie', true) + '<div class="mbody"><div class="mcats big">' + opts.map(o => '<button data-a="scat" data-v="' + esc(o[0]) + '" class="' + (last === o[0] ? 'mon' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div></div>'; }
   const lab = S.type === 'ppwk' ? mobCatName(S.cat) : (MOB_LAB[S.mod] || S.mod);
   return mobHead(lab, true) + '<div class="mbody">' + (S.type !== 'ppwk' && S.mod === 'AWB' ? mobEtapes('setape', S.etape) : '') + mobVid() + mobManual('ou saisis un numéro') + '<div class="mcl">' + S.codes.map((c, i) => '<div class="mcr" data-id="' + esc(c) + '"><b>' + esc(c) + '</b><button data-a="sdel" data-i="' + i + '" aria-label="Retirer">' + mi('trash', 29) + '</button></div>').join('') + '</div>' + (S.codes.length ? '<button class="mgo' + (MOB.busy ? ' mbusy' : '') + '" data-a="sdone"' + (MOB.busy ? ' disabled' : '') + '>' + (MOB.busy ? '<span class="mspin"></span>Création…' : 'Terminer (' + S.codes.length + ')') + '</button>' : '') + '</div>';
 }
 function mobSpeedAdd(code) { const S = MOB.speed; if (!S) return; if (S.codes.includes(code)) { toast('Déjà ajouté'); return; }
-  if (S.mod === 'FSC' && (cache.FSC || []).some(x => String(x.reference || '').toLowerCase() === String(code).toLowerCase())) toast('Attention : ' + code + ' est déjà dans l’inventaire'); S.codes.unshift(code); MOB.flash = code; mobRender(); }
+  S.codes.unshift(code); MOB.flash = code; mobRender(); }
 async function mobSpeedDone() {
   const S = MOB.speed; if (!S || MOB.busy) return; MOB.busy = true; mobCamStop(); mobRender(); const isP = S.type === 'ppwk', mod = isP ? 'PPWK' : S.mod; let ok = 0, ko = 0; const errs = [];
   for (const c of S.codes.slice().reverse()) { try { await mobCreate(mod, { code: c, cat: isP ? S.cat : '' }); ok++; } catch (e) { ko++; errs.push(c + ' : ' + (e.message || 'erreur')); } }
@@ -10396,6 +10404,7 @@ function mobClick(e) {
   else if (a === 'chip') { if (MOB.view === 'ppwk') MOB.cat = d.k; else MOB.mod = d.k; mobRender(); }
   else if (a === 'card') { mobCamStop(); mobOpenDet(d.m, d.id); }
   else if (a === 'hpspark') { const r = (cache.HP || []).find(x => String(x.id) === String(d.id)); if (r) hpSpAsk(r); }
+  else if (a === 'fscnext') { const r = mobFind('FSC', d.id); if (r) mobStep('FSC', r, d.c); }
   else if (a === 'rowstep') mobStepSheet(d.m, d.id)
   else if (a === 'svcard') mobSvOpen(d.id)
   else if (a === 'svstep') mobSvSheet(d.id)
