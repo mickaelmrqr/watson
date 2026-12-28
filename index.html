@@ -4269,7 +4269,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.443</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.444</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4840,6 +4840,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.444', '28/12/2026', 'Cases à cocher aussi sur Suivi Spark, GRID, Todo et RoadMap ; la sélection se télécharge en PDF ou Excel ; bouton Supprimer plus lisible'],
   ['4.443', '26/12/2026', 'GRID en 3 colonnes (À faire, En cours, Terminés) : on glisse la case ou on clique sur le bouton rond'],
   ['4.442', '26/12/2026', 'SCMS : la bulle « À contacter » passe à gauche du bouton étape'],
   ['4.441', '26/12/2026', 'Fenêtre ouverte : fond plus foncé, seul le retour vers la case est animé ; boutons Télécharger avec l’icône seule'],
@@ -5323,6 +5324,22 @@ function navBadges(){
     host.querySelectorAll('.rmi').forEach(b => { b.ondragstart = e => { e.dataTransfer.setData('text/plain', b.dataset.id); e.dataTransfer.effectAllowed = 'move'; b.classList.add('drg'); }; b.ondragend = () => b.classList.remove('drg'); });
     host.querySelectorAll('.rmc').forEach(c => { c.ondragover = e => { e.preventDefault(); c.classList.add('ov'); }; c.ondragleave = e => { if (!c.contains(e.relatedTarget)) c.classList.remove('ov'); }; c.ondrop = e => { e.preventDefault(); const id = e.dataTransfer.getData('text/plain'), on = e.target.closest('.rmi'); let after = true; if (on) { const r = on.getBoundingClientRect(); after = e.clientY > r.top + r.height / 2; } if (!on || on.dataset.id !== id) place(id, c.dataset.st, on ? on.dataset.id : null, after); draw(); }; });
   }
+  // sélection de plusieurs tâches (appui long, voir multi.js)
+  window.rmSel = {
+    nom: 'tâche', archive: false,
+    items: get,
+    arch: () => false,
+    ecrit: OK,
+    steps: () => ST.map(([k, l]) => [k, l, {wait: 'EN_ATTENTE', todo: 'A_FAIRE', doing: 'EN_COURS', done: 'TERMINE'}[k], k === 'done']),
+    stepOf: x => x.st,
+    stepCan: () => true,
+    setStep: (l, st) => { const ids = l.map(x => x.id); save(get().map(x => ids.includes(x.id) ? Object.assign({}, x, {st}) : x)); draw(); },
+    archCan: () => false,
+    delCan: () => true,
+    del: l => { const ids = l.map(x => x.id); save(get().filter(x => !ids.includes(x.id))); draw(); },
+    spec: l => ({titre: 'RoadMap', cols: [{k: 'nom', n: 'Tâche', w: 40, r: 'titre'}, {k: 'etape', n: 'Étape', w: 18, r: 'meta'}, {k: 'details', n: 'Détails', w: 70, r: 'texte'}],
+      lignes: () => ST.flatMap(([k, lab]) => l.filter(x => x.st === k).map(x => ({_g: lab, _c: '#f08214', nom: x.t || '', etape: lab, details: x.d || ''})))})
+  };
   window.renderRoadmap = function(){
     $('#main').innerHTML = '<div class="pg absb" data-m="ROADMAP"><div class="abh"><h3>RoadMap</h3></div><div id="rmBody"></div></div>';
     ed = null; ask = null; draw();
@@ -5549,7 +5566,25 @@ function navBadges(){
  // v4.434 : liste du Suivi Spark pour le bouton Télécharger
  window.svListe=()=>{const C=(k,n,w,r)=>({k,n,w,r:r||'texte'});return {titre:'Suivi Spark'+(S.arch?' (archives)':''),
   cols:[C('nom','Dossier',32,'titre'),C('etat','Étape',16,'meta'),C('qui','Colonne',14,'meta'),C('client','Client',28),C('wb','Bordereaux',34,'puce'),C('motif','Motif',24),C('routes','Routes',14),C('details','Détails',50),C('pour','Partenaires',24),C('cree','Créé le',12,'meta')],
-  lignes:()=>S.items.slice().sort(tri).map(i=>{const st=stl(isRp(i)?'REPORTE':i.etat);return {_g:colDe(colK(i)).nom,_c:st[2],nom:String(titre(i)),etat:st[1],qui:colDe(colK(i)).nom,client:i.nom_client||'',wb:(i.bordereaux||[]).join(' '),motif:i.motif||'',routes:(i.routes||[]).join(', '),details:i.details||'',pour:pnames(i),cree:i.cree_le?fdate(i.cree_le):''}}).sort((a,b)=>a.qui.localeCompare(b.qui,'fr'))}};
+  lignes:()=>S.items.slice().sort(tri).map(i=>{const st=stl(isRp(i)?'REPORTE':i.etat);return {_id:String(i.id),_g:colDe(colK(i)).nom,_c:st[2],nom:String(titre(i)),etat:st[1],qui:colDe(colK(i)).nom,client:i.nom_client||'',wb:(i.bordereaux||[]).join(' '),motif:i.motif||'',routes:(i.routes||[]).join(', '),details:i.details||'',pour:pnames(i),cree:i.cree_le?fdate(i.cree_le):''}}).sort((a,b)=>a.qui.localeCompare(b.qui,'fr'))}};
+ // sélection de plusieurs dossiers (appui long, voir multi.js) : un envoi après l'autre, puis une seule relecture
+ const majTel=()=>{if(typeof MOB!=='undefined'&&MOB.on){MOB.sv=S.items.slice();mobRender()}};
+ async function lotSv(l,avant,envoi,fini){let n=0,err='';l.forEach(avant);draw();majTel();
+  await wait(async()=>{for(const i of l){try{await envoi(i);n++}catch(x){err=x.message}}});
+  toast(err?n+' sur '+l.length+' : '+err:fini(n));S.mem={};await reload();majTel()}
+ const ds=n=>n+' dossier'+(n>1?'s':'');
+ window.svSel={
+  items:()=>S.items,arch:()=>!!S.arch,
+  ecrit:()=>S.items.some(i=>canStep(i)||canArch(i)||(i.archive&&adm())),
+  steps:()=>FLOW.map(k=>[k,stl(k)[1],k,k==='TERMINE']),
+  stepOf:i=>i.etat,stepCan:i=>canStep(i),
+  setStep:(l,to)=>lotSv(l,i=>{i.etat=to;i.reporte=false;i.d_res_fin=to==='TERMINE';i.resolu_le=to==='TERMINE'?new Date().toISOString():''},i=>api('suivi_state',{id:i.id,etat:to}),n=>ds(n)+' → '+stl(to)[1]),
+  archCan:i=>i.archive?adm():canArch(i),
+  arch_:(l,on)=>lotSv(l,i=>{S.items=S.items.filter(x=>x.id!==i.id)},i=>api('suivi_archive',on?{id:i.id}:{id:i.id,annuler:true}),n=>ds(n)+(on?(n>1?' archivés':' archivé'):(n>1?' sortis des archives':' sorti des archives'))),
+  delCan:i=>!i.archive&&(adm()||(own(i)&&!isP())),
+  del:l=>lotSv(l,i=>{S.items=S.items.filter(x=>x.id!==i.id);oubli(i.id)},i=>api('suivi_delete',{id:i.id}),n=>ds(n)+(n>1?' supprimés':' supprimé')),
+  spec:l=>window.wxSpecSuivi(l)
+ };
  // v4.439 (n 58) : un dossier tout juste créé n'a pas encore son numéro au serveur
  const enVol=id=>{if(String(id).startsWith('tmp_')){toast('Le dossier s’enregistre encore : un instant…');return true}return false};
  async function desarchiver(id){toast('Annulation…');try{await api('suivi_archive',{id,annuler:true});toast('Dossier sorti des archives')}catch(x){toast(x.message)}S.loaded=false;S.mem={};await reload()}
@@ -12506,11 +12541,11 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   sched();
 })();
 </script>
-<script src="todolist.js?v=18"></script>
-<script src="grid.js?v=16"></script>
+<script src="todolist.js?v=19"></script>
+<script src="grid.js?v=17"></script>
 <script src="galerie.js?v=3"></script>
-<script src="multi.js?v=5"></script>
-<script src="export.js?v=4"></script>
+<script src="multi.js?v=6"></script>
+<script src="export.js?v=5"></script>
 <script src="confort.js?v=2"></script>
 </body>
 </html>

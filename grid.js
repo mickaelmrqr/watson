@@ -478,9 +478,9 @@
   }
   // PDF-FIN
   let pdfEnCours = false;
-  async function pdf() {
+  async function pdf(seuls) {
     if (pdfEnCours) return;
-    const d = L(), arch = S.arch;
+    const tout = L(), arch = S.arch, d = tout && seuls ? {items: tout.items.filter(g => seuls.includes(String(g.id)))} : tout;
     if (!d) return toast('Liste pas encore chargée');
     if (!d.items.length) return toast('Aucun GRID à mettre dans le PDF');
     pdfEnCours = true;
@@ -521,6 +521,30 @@
     if (id) edit(id);
   }
   window.grdBtn = () => ok() ? '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.GRID + '</span><span><b>GRID</b></span></button>' : '';
+  window.grdPdf = ids => pdf(ids);
+  // sélection de plusieurs GRID (appui long, voir multi.js)
+  async function lot(l, faire, fini) {
+    let n = 0, erreur = '';
+    await wait(async () => { for (const g of l) { try { await faire(g); n++; } catch (e) { erreur = e.message; } } });
+    toast(erreur ? (n + ' sur ' + l.length + ' : ' + erreur) : fini(n));
+    reload();
+  }
+  window.grdSel = {
+    nom: 'GRID', delPlus: ', avec leurs bordereaux et leurs photos',
+    items: () => { const d = L(); return d ? d.items : []; },
+    arch: () => !!S.arch,
+    ecrit: canW,
+    steps: () => ETATS.map(([v, l]) => [v, l, IC_ET[v], v === 'termine']),
+    stepOf: g => g.etat,
+    stepCan: g => canW() && !g.archive,
+    setStep: (l, v) => lot(l, async g => { await api('grid_save', {id: g.id, etat: v}); g.etat = v; garde(0); garde(1); draw(); }, n => n + ' GRID → ' + ETATS.find(x => x[0] === v)[1]),
+    archCan: g => canW() && (S.arch ? true : g.etat === 'termine'),
+    archNon: 'Seuls les GRID terminés peuvent être archivés',
+    arch_: (l, on) => lot(l, async g => { await api('grid_archive', {id: g.id, archive: on}); [0, 1].forEach(a => { if (S.data[a]) S.data[a].items = S.data[a].items.filter(x => x.id !== g.id); }); garde(0); garde(1); draw(); }, n => n + (on ? ' GRID archivés' : ' GRID remis dans la liste')),
+    delCan: g => canW() && (String(g.cree_par).toLowerCase() === String(ME.email).toLowerCase() || ME.rights.PARAMETRES === 'admin'),
+    del: l => lot(l, async g => { await api('grid_del', {id: g.id}); [0, 1].forEach(a => { if (S.data[a]) S.data[a].items = S.data[a].items.filter(x => x.id !== g.id); }); draw(); }, n => n + ' GRID supprimé' + (n > 1 ? 's' : '')),
+    spec: l => window.wxSpecGrid(l)
+  };
   window.grdListe = () => { const d = L(); return d ? tri(d.items) : []; };
   window.grdOpen = () => {
     S.arch = false;

@@ -25,7 +25,7 @@
     try { if (r.categorie_id) cat = ((ME.categories_awb || []).find(c => c.id === r.categorie_id) || {}).libelle || ''; } catch (e) {}
     const nom = txt((M.name && M.name(r)) || r.nom_client || r.nom_dest || r.titre || r.reference || r.waybill || r.pid || '-').toUpperCase();
     return {
-      _g: groupe, _c: couleur, nom: nom, etape: r.etape ? txt(stLabel(r.etape, m, r.categorie_id)) : '', cat: cat,
+      _id: String(r.id), _g: groupe, _c: couleur, nom: nom, etape: r.etape ? txt(stLabel(r.etape, m, r.categorie_id)) : '', cat: cat,
       wb: [r.waybill, r.waybill_atr, r.waybill_rt, r.bordereau].map(txt).filter(Boolean).join(' '), pid: txt(r.pid),
       adresse: txt(r.adresse), problemes: liste(r.problemes), location: txt(r.location),
       remarque: txt(r.remarque || r.description), commentaire: txt(r.commentaire),
@@ -58,18 +58,34 @@
     return {titre: showArch ? 'SCMS archivés' : 'SCMS', note: 'Seuls les SCMS sont téléchargés (pas les CCTV).', cols: COLS_SCMS, lignes: async () => {
       const k = 'SECURITY' + (showArch ? '_a' : '');
       if (!cache[k]) cache[k] = await api('list', {module: 'SECURITY', archives: showArch});
-      return cache[k].map(r => {
-        const fin = kindOfM('SECURITY', r) === 'ok';
-        return {
-          _g: showArch ? 'Archives' : fin ? 'Terminés' : 'En cours', _c: showArch ? GRIS : fin ? VERT : ROUGE,
-          nom: txt(r.waybill) || '-', etape: r.etape ? txt(stLabel(r.etape, 'SECURITY')) : '', dec: jour(r.date_decouverte), scms: jour(r.scms_le),
-          motif: [r.motif_cb === true ? 'Carte bancaire' : '', r.motif_cash === true ? 'Argent liquide' : '', txt(r.motif_libre)].filter(Boolean).join(', '),
-          contact: r.contact_fait_le ? [jour(r.contact_fait_le), r.contact_moyen, r.contact_commentaire].map(txt).filter(Boolean).join(' - ') : (r.contacter_client === true ? 'À contacter' : ''),
-          par: qui(r.cree_par)
-        };
-      });
+      return cache[k].map(r => ligneScms(r, showArch));
     }};
   }
+  function ligneScms(r, arch) {
+    const fin = kindOfM('SECURITY', r) === 'ok';
+    return {
+      _id: String(r.id), _g: arch ? 'Archives' : fin ? 'Terminés' : 'En cours', _c: arch ? GRIS : fin ? VERT : ROUGE,
+      nom: txt(r.waybill) || '-', etape: r.etape ? txt(stLabel(r.etape, 'SECURITY')) : '', dec: jour(r.date_decouverte), scms: jour(r.scms_le),
+      motif: [r.motif_cb === true ? 'Carte bancaire' : '', r.motif_cash === true ? 'Argent liquide' : '', txt(r.motif_libre)].filter(Boolean).join(', '),
+      contact: r.contact_fait_le ? [jour(r.contact_fait_le), r.contact_moyen, r.contact_commentaire].map(txt).filter(Boolean).join(' - ') : (r.contacter_client === true ? 'À contacter' : ''),
+      par: qui(r.cree_par)
+    };
+  }
+
+  // les seuls dossiers cochés (bouton « Télécharger » de la sélection)
+  const COLS_CCTV = [
+    COL('nom', 'Bordereau', 22, 'titre'), COL('etape', 'Étape', 22, 'meta'), COL('demande', 'Demande', 60), COL('cree', 'Créé le', 14, 'meta'), COL('par', 'Créé par', 14, 'meta')
+  ];
+  window.wxSpecDossiers = (m, records, arch) => {
+    const suffixe = arch ? ' (archives)' : '';
+    if (m === 'SECURITY') return {titre: 'SCMS' + suffixe, cols: COLS_SCMS, lignes: () => records.map(r => ligneScms(r, arch))};
+    const groupe = r => { const fin = r.etape && kindOfM(m, r) === 'ok'; return [arch ? 'Archives' : fin ? 'Terminés' : 'En cours', arch ? GRIS : fin ? VERT : ORANGE]; };
+    if (m === 'CCTV') return {titre: 'CCTV' + suffixe, cols: COLS_CCTV, lignes: () => records.map(r => {
+      const g = groupe(r);
+      return {_g: g[0], _c: g[1], nom: txt(r.waybill) || '-', etape: r.etape ? txt(stLabel(r.etape, m)) : '', demande: txt(r.demande), cree: jour(r.cree_le), par: qui(r.cree_par)};
+    })};
+    return {titre: txt((MODS[m] || {}).label || m) + suffixe, cols: COLS_DOSSIER, lignes: () => records.map(r => { const g = groupe(r); return dossier(m, r, g[0], g[1]); })};
+  };
 
   function srcListe(pg) {
     const m = pg.dataset.m, titre = txt((pg.querySelector('.abh h3') || {}).textContent) || m;
@@ -127,10 +143,16 @@
         const jourJ = absIso(new Date()), items = (ME.prefs && ME.prefs.tdl && ME.prefs.tdl.items) || [];
         return items.filter(x => x && x.t).map(x => {
           const s = x.r === 'once' ? (x.s || 'todo') : (x.sd === jourJ && x.s ? x.s : 'todo'), g = COUL[s] || COUL.todo;
-          return {_g: g[0], _c: g[1], _o: Object.keys(COUL).indexOf(s), nom: txt(x.t), etape: g[0], wb: (x.b || []).join(' '), texte: txt(x.x), liens: (x.l || []).map(l => txt(l.u)).join('\n')};
+          return {_id: String(x.id), _g: g[0], _c: g[1], _o: Object.keys(COUL).indexOf(s), nom: txt(x.t), etape: g[0], wb: (x.b || []).join(' '), texte: txt(x.x), liens: (x.l || []).map(l => txt(l.u)).join('\n')};
         }).sort((a, b) => a._o - b._o);
       }};
   }
+
+  // pour la sélection : la liste de la page, réduite aux cases cochées
+  const reduit = (s, records) => { const ids = new Set(records.map(r => String(r.id))); return Object.assign({}, s, {note: '', pdf: null, lignes: async () => (await s.lignes()).filter(l => ids.has(l._id))}); };
+  window.wxSpecGrid = records => Object.assign(reduit(srcGrid(), records), {pdf: () => window.grdPdf(records.map(r => String(r.id)))});
+  window.wxSpecTodo = records => reduit(srcTodoListe(), records);
+  window.wxSpecSuivi = records => reduit(window.svListe(), records);
 
   // planning des absences : on reprend le tableau affiché
   function srcAbsences(table) {
@@ -150,7 +172,7 @@
     ], lignes: () => {
       const d = window.grdListe ? window.grdListe() : [];
       const E = {afaire: 'À faire', encours: 'En cours', termine: 'Terminé'};
-      return d.map(g => ({_g: E[g.etat] || 'À faire', _c: ORANGE, nom: txt(g.numero), etape: E[g.etat] || 'À faire', fin: jour(g.fin), demande: txt(g.demande), wb: (g.b || []).join(' '), photos: String((g.p || []).length)}));
+      return d.map(g => ({_id: String(g.id), _g: E[g.etat] || 'À faire', _c: ORANGE, nom: txt(g.numero), etape: E[g.etat] || 'À faire', fin: jour(g.fin), demande: txt(g.demande), wb: (g.b || []).join(' '), photos: String((g.p || []).length)}));
     }};
   }
 
@@ -331,9 +353,24 @@
   }
 
   let enCours = false;
-  async function telecharger(format) {
+  // téléphone : la feuille de partage (Fichiers, e-mail, impression) ; sinon téléchargement direct
+  async function donner(blob, nom) {
+    if (typeof MOB !== 'undefined' && MOB.on && navigator.canShare) {
+      const f = new File([blob], nom, {type: blob.type});
+      if (navigator.canShare({files: [f]})) {
+        try { await navigator.share({files: [f]}); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nom;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  async function telecharger(format, choisie) {
     if (enCours) return;
-    const spec = source();
+    const spec = choisie || source();
     if (!spec) return toast('Rien à télécharger sur cette page');
     enCours = true;
     try {
@@ -341,17 +378,15 @@
       const lignes = await spec.lignes();
       if (!lignes.length) return toast('Rien à télécharger : la liste est vide.');
       const nom = spec.titre.replace(/[^\wÀ-ÿ]+/g, '-').replace(/^-+|-+$/g, '') + '-' + new Date().toLocaleDateString('sv-SE');
-      if (format === 'pdf') (await jspdf(), pdfDoc(window.jspdf.jsPDF, spec, lignes).save(nom + '.pdf'));
+      if (format === 'pdf') { await jspdf(); await donner(pdfDoc(window.jspdf.jsPDF, spec, lignes).output('blob'), nom + '.pdf'); }
       else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(classeur(spec.titre, spec.cols, lignes));
-        a.download = nom + '.xlsx';
-        document.body.appendChild(a); a.click();
-        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        const x = classeur(spec.titre, spec.cols, lignes);
+        await donner(new Blob([x], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), nom + '.xlsx');
       }
     } catch (e) { toast('Téléchargement impossible : ' + e.message); }
     finally { enCours = false; }
   }
+  window.wxSelection = (spec, format) => telecharger(format, spec);
 
   // ---------------------------------------------------------- Bouton et choix du format
   let menu = null;

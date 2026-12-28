@@ -225,6 +225,22 @@
   const EMPTY = {todo: 'Rien à faire', doing: 'Rien en cours', done: 'Rien de terminé'};
   const dayTitle = () => new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
 
+  // sélection de plusieurs todo (appui long, voir multi.js)
+  window.tdlSel = {
+    nom: 'todo', archive: false, delPlus: ', ainsi que leurs répétitions',
+    items: () => { const now = new Date(); return data().items.filter(x => visible(x, now)); },
+    arch: () => false,
+    ecrit: () => true,
+    steps: () => COLS.map(([k, l]) => [k, l, {todo: 'A_FAIRE', doing: 'EN_COURS', done: 'TERMINE'}[k], k === 'done']),
+    stepOf: it => state(it, today()),
+    stepCan: () => true,
+    setStep: (l, s) => { const day = today(); commit(...l.map(it => ({k: 'state', id: it.id, s, day}))); toast(plur(l.length, 'todo déplacé', 'todo déplacés')); },
+    archCan: () => false,
+    delCan: () => true,
+    del: l => { commit(...l.map(it => ({k: 'del', id: it.id}))); toast(plur(l.length, 'todo supprimé', 'todo supprimés')); },
+    spec: l => window.wxSpecTodo(l)
+  };
+
   window.tdlOpen = () => {
     const btns = '<button type="button" class="s" id="tdlMan"><span>Gérer<span class="lg"> les todo</span></span></button><button type="button" class="s nvb" id="tdlNew">' + IC.plus + '<span>Nouveau<span class="lg"> todo</span></span></button>';
     if (enAccueil() && accOn()) accPaint('todo', btns, '<div id="tdlBody"></div>');
