@@ -4269,7 +4269,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.444</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.445</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4840,6 +4840,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.445', '28/12/2026', 'Fermeture d’une fenêtre : un seul mouvement, plus discret, qui rentre dans la case'],
   ['4.444', '28/12/2026', 'Cases à cocher aussi sur Suivi Spark, GRID, Todo et RoadMap ; la sélection se télécharge en PDF ou Excel ; bouton Supprimer plus lisible'],
   ['4.443', '26/12/2026', 'GRID en 3 colonnes (À faire, En cours, Terminés) : on glisse la case ou on clique sur le bouton rond'],
   ['4.442', '26/12/2026', 'SCMS : la bulle « À contacter » passe à gauche du bouton étape'],
@@ -12546,6 +12547,6 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 <script src="galerie.js?v=3"></script>
 <script src="multi.js?v=6"></script>
 <script src="export.js?v=5"></script>
-<script src="confort.js?v=2"></script>
+<script src="confort.js?v=3"></script>
 </body>
 </html>

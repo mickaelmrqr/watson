@@ -1,4 +1,4 @@
-/* v4.435 — retour vers la case à la fermeture, carte au survol de la version, fenêtre « mise à jour disponible ». */
+/* v4.445 — à la fermeture, la fenêtre rentre dans sa case, carte au survol de la version, fenêtre « mise à jour disponible ». */
 (function () {
   'use strict';
   const ver = document.getElementById('verBtn');
@@ -7,9 +7,10 @@
   const q = s => document.querySelector(s);
   const ORANGE = '#E8740C';
 
-  // ------------------------------------------------------------ 1. À la fermeture d'une fenêtre, retour animé vers la case d'où elle vient
+  // ------------------------------------------------------------ 1. À la fermeture, la fenêtre rentre dans la case d'où elle vient
+  // v4.445 : un seul mouvement (la fenêtre elle-même rétrécit vers la case en s'effaçant), puis un fin liseré
   // v4.441 : plus de projecteur pendant que la fenêtre est ouverte ; elle garde sa place habituelle, sur un fond plus foncé (charte.css)
-  let choix = null, ouv = null, verif = 0;
+  let choix = null, ouv = null, vol = null;
   const sel = id => '#main [data-id="' + CSS.escape(String(id)) + '"]';
   function caseDe(id) {
     for (const c of document.querySelectorAll(sel(id))) {
@@ -42,25 +43,37 @@
     ouv = {id: choix.id, m, rect: null}; choix = null;
     mesure(); ouv.tic = setInterval(mesure, 200);
   }
-  function anneau(c) {
+  function lisere(c) {
     const a = document.createElement('div');
     a.className = 'wx-anneau'; a.setAttribute('aria-hidden', 'true');
-    Object.assign(a.style, cadre(c.getBoundingClientRect()), {borderRadius: getComputedStyle(c).borderRadius});
+    Object.assign(a.style, cadre(c.getBoundingClientRect()), {borderRadius: getComputedStyle(c).borderRadius, boxShadow: '0 0 0 2px ' + ORANGE, opacity: 0});
     document.body.appendChild(a);
-    const fort = '0 0 0 4px ' + ORANGE + ', 0 0 26px 10px rgba(232,116,12,.65)', faible = '0 0 0 2px ' + ORANGE + ', 0 0 8px 2px rgba(232,116,12,.3)';
-    a.animate([{boxShadow: fort, opacity: 1}, {boxShadow: faible, opacity: 1, offset: .3}, {boxShadow: fort, opacity: 1, offset: .6}, {boxShadow: fort, opacity: 0}], {duration: 1000, easing: 'ease-in-out'}).onfinish = () => a.remove();
+    a.animate([{opacity: 0}, {opacity: .7, offset: .25}, {opacity: 0}], {duration: 700, easing: 'ease-out'}).onfinish = () => a.remove();
+  }
+  function arrete() {   // fin (ou abandon) du mouvement : la fenêtre retrouve ses réglages
+    if (!vol) return; const v = vol; vol = null;
+    clearTimeout(v.tl); v.anims.forEach(x => x.cancel()); v.styles.forEach(([el, t]) => el.style.transition = t);
   }
   function retour(s) {
     const c = caseDe(s.id); if (!c) return;
     if (!visible(c.getBoundingClientRect())) c.scrollIntoView({block: 'nearest'});
-    if (!s.rect || doux()) return anneau(c);
-    const g = document.createElement('div'); g.className = 'wx-vol'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g);
-    const de = {...cadre(s.rect), opacity: .95}, vers = {...cadre(c.getBoundingClientRect()), opacity: .6};
-    Object.assign(g.style, vers);
-    g.animate([de, vers], {duration: 620, easing: 'cubic-bezier(.45,0,.2,1)'}).onfinish = () => { g.remove(); const n = caseDe(s.id); if (n) anneau(n); };
+    const f = feuille(s.m), r = s.rect;
+    if (!f || !r || doux()) return lisere(c);
+    arrete();
+    const cr = c.getBoundingClientRect(), k = echelle();
+    const dx = (cr.left + cr.width / 2 - r.left - r.width / 2) / k, dy = (cr.top + cr.height / 2 - r.top - r.height / 2) / k;
+    const z = Math.max(.3, Math.min(.6, cr.width / r.width));
+    const styles = [s.m, f].map(el => [el, el.style.transition]);
+    styles.forEach(([el]) => el.style.transition = 'none');   // sinon le fondu d'origine passe devant le mouvement
+    const d = {duration: 260, fill: 'forwards'};
+    const anims = [
+      f.animate([{transform: 'none'}, {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + z + ')'}], {...d, easing: 'cubic-bezier(.4,0,.2,1)'}),
+      s.m.animate([{opacity: 1}, {opacity: 0}], {...d, easing: 'cubic-bezier(.4,0,.6,1)'})];
+    vol = {id: s.id, t0: Date.now(), anims, styles};
+    vol.tl = setTimeout(() => { const n = caseDe(s.id); if (n) lisere(n); }, 180);
+    anims[1].onfinish = arrete;
   }
   function suit() {
-    verif = 0;
     if (!ouv || ouv.m.classList.contains('on')) return;
     const s = ouv, autre = q('.modal.on'); ouv = null; clearInterval(s.tic);
     if (autre) { choix = {id: s.id, t: Date.now()}; suitFenetre(autre); return; }   // une autre fenêtre prend la suite
@@ -69,8 +82,12 @@
   new MutationObserver(list => {
     for (const x of list) {
       const m = x.target; if (!m.classList || !m.classList.contains('modal')) continue;
+      if (vol && m.classList.contains('on')) {   // une fenêtre s'ouvre pendant le mouvement : on l'arrête
+        if (Date.now() - vol.t0 < 150) choix = {id: vol.id, t: Date.now()};
+        arrete();
+      }
       if (m.classList.contains('on') && !ouv) suitFenetre(m);
-      else if (ouv && !verif) verif = setTimeout(suit, 60);
+      else if (ouv) suit();
     }
   }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['class']});
 
