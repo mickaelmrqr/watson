@@ -168,19 +168,48 @@
     const v = majDispo(); if (v && !essaiRecent(v) && libre()) ouvreMaj(v);
   }, 1500);
 
-  // ------------------------------------------------------------ 4. Annonce « nouveau style Nacre » (v4.448) : une fois par appareil, avec un aperçu
-  const CLE_NEW = 'wnew-nacre', FIN_NEW = Date.parse('2027-02-01');   // passé cette date, ce n'est plus une nouveauté
-  let annonce = null, raté = false;
-  const dejaVu = () => { try { return !!localStorage.getItem(CLE_NEW); } catch (e) { return true; } };
-  function ouvreNouveau(img) {
-    let deja = false; try { deja = localStorage.getItem('wstyle') === 'nacre'; } catch (e) {}
+  // ------------------------------------------------------------ 4. Annonces de nouveautés : une fois par appareil, avec un aperçu (une seule par ouverture de Watson)
+  let annonce = null, raté = false, déjàUne = false;
+  const lu = c => { try { return !!localStorage.getItem(c); } catch (e) { return true; } };
+  const nacreChoisi = () => { try { return localStorage.getItem('wstyle') === 'nacre'; } catch (e) { return false; } };
+  const partenaire = () => !!(typeof ME !== 'undefined' && ME && ME.rights && ME.rights.PARTENAIRE);
+  const ANNONCES = [
+    { // v4.450 : les deux nouveaux outils
+      cle: 'wnew-outils', fin: Date.parse('2027-03-01'), large: true,
+      pour: () => !partenaire() && !!window.cldInit && !!window.dcpInit,
+      images: () => ['cloud', 'decoupe'].map(n => 'outils-apercu-' + n + (mob() ? '-tel' : '') + '.webp?v=1'),
+      html: () => {
+        const fig = (titre, texte) => '<figure><figcaption><b>' + titre + '</b><span>' + texte + '</span></figcaption></figure>';
+        return '<h3 id="wxNewT">Deux nouveaux outils</h3><div class="wxm-2">' +
+          fig('Cloud Watson', 'Dépose un fichier, reprends-le sur un autre appareil ou un autre compte. Effacé après une semaine.') +
+          fig('Découper un PDF', 'Garde seulement les pages voulues, par exemple 11 à 14.') + '</div>' +
+          '<p class="wxm-n">Ils sont dans ' + (mob() ? 'Plus.' : 'Outils.') + '</p>';
+      },
+      alts: ['Aperçu de Cloud Watson', 'Aperçu de Découper un PDF'],
+      non: () => 'Fermer', oui: () => 'Voir les outils',
+      action: () => { if (mob()) mobGo('more'); else { PGT.OUTILS = 'cld'; openMod('OUTILS'); } }
+    },
+    { // v4.448 : le style Nacre
+      cle: 'wnew-nacre', fin: Date.parse('2027-02-01'),
+      pour: () => true,
+      images: () => [(mob() ? 'nacre-apercu-tel.webp' : 'nacre-apercu.webp') + '?v=1'],
+      html: () => '<h3 id="wxNewT">Nouveau style disponible : Nacre</h3>' +
+        '<p>Un style clair, avec des boutons et des cartes en relief. ' + (nacreChoisi() ? 'Tu l’utilises déjà.' : 'Essaie-le : tu peux revenir en arrière quand tu veux.') + '</p>' +
+        '<p class="wxm-n">Pour changer de style : ' + (mob() ? 'Plus ▸ Réglages' : 'ta pastille en haut à droite ▸ Paramètres ▸ Affichage') + '.</p>',
+      alts: ['Aperçu du style Nacre : fond clair, cartes en relief et touches orange'],
+      non: () => nacreChoisi() ? '' : 'Plus tard', oui: () => nacreChoisi() ? 'Fermer' : 'Essayer Nacre',
+      action: () => { if (!nacreChoisi()) setLocal('wstyle', 'nacre'); }
+    }
+  ];
+  function ouvreNouveau(A, imgs) {
+    const non = A.non(), action = A.action;
     annonce = document.createElement('div'); annonce.id = 'wxNew'; annonce.setAttribute('role', 'dialog'); annonce.setAttribute('aria-modal', 'true'); annonce.setAttribute('aria-labelledby', 'wxNewT');
-    annonce.innerHTML = '<div class="wxm"><h3 id="wxNewT">Nouveau style disponible : Nacre</h3>' +
-      '<p>Un style clair, avec des boutons et des cartes en relief. ' + (deja ? 'Tu l’utilises déjà.' : 'Essaie-le : tu peux revenir en arrière quand tu veux.') + '</p>' +
-      '<p class="wxm-n">Pour changer de style : ' + (mob() ? 'Plus ▸ Réglages' : 'ta pastille en haut à droite ▸ Paramètres ▸ Affichage') + '.</p>' +
-      '<div class="wxm-b">' + (deja ? '<button type="button" class="wxm-oui">Fermer</button>' : '<button type="button" class="wxm-non">Plus tard</button><button type="button" class="wxm-oui">Essayer Nacre</button>') + '</div></div>';
-    img.alt = 'Aperçu du style Nacre : fond clair, cartes en relief et touches orange';
-    annonce.querySelector('h3').after(img);
+    if (A.large) annonce.className = 'wxm-large';
+    annonce.innerHTML = '<div class="wxm">' + A.html() + '<div class="wxm-b">' + (non ? '<button type="button" class="wxm-non">' + non + '</button>' : '') + '<button type="button" class="wxm-oui">' + A.oui() + '</button></div></div>';
+    imgs.forEach((img, i) => { img.alt = A.alts[i] || ''; });
+    const figs = annonce.querySelectorAll('figure');
+    if (figs.length) imgs.forEach((img, i) => { if (figs[i]) figs[i].prepend(img); });
+    else annonce.querySelector('h3').after(imgs[0]);
     const avant = document.activeElement;
     const inertes = [...document.body.children].filter(el => !el.hasAttribute('inert'));
     document.body.appendChild(annonce);
@@ -193,19 +222,22 @@
       try { avant && avant.focus && avant.focus(); } catch (e) {}
     }
     window.addEventListener('keydown', touche, true);
-    try { localStorage.setItem(CLE_NEW, '1'); } catch (e) {}
-    const non = annonce.querySelector('.wxm-non'), oui = annonce.querySelector('.wxm-oui');
-    if (non) non.onclick = ferme;
-    oui.onclick = () => { ferme(); if (!deja) setLocal('wstyle', 'nacre'); };
-    oui.focus();
+    try { localStorage.setItem(A.cle, '1'); } catch (e) {}
+    déjàUne = true;
+    const bNon = annonce.querySelector('.wxm-non'), bOui = annonce.querySelector('.wxm-oui');
+    if (bNon) bNon.onclick = ferme;
+    bOui.onclick = () => { ferme(); action(); };
+    bOui.focus({preventScroll: true});
   }
-  const nouveauPossible = () => !annonce && !boite && !raté && !dejaVu() && Date.now() < FIN_NEW && !majDispo() && libre();
+  const àMontrer = () => ANNONCES.find(A => !lu(A.cle) && Date.now() < A.fin);
+  const nouveauPossible = () => !annonce && !boite && !raté && !déjàUne && !majDispo() && libre();
   const veille = setInterval(() => {
-    if (dejaVu() || Date.now() >= FIN_NEW) return void clearInterval(veille);
+    if (déjàUne || !àMontrer()) return void clearInterval(veille);
     if (!nouveauPossible()) return;
+    const A = ANNONCES.find(a => !lu(a.cle) && Date.now() < a.fin && a.pour());
+    if (!A) return;
     raté = true;                                             // une seule tentative de chargement à la fois
-    const img = new Image();
-    img.onload = () => { raté = false; if (nouveauPossible()) ouvreNouveau(img); };
-    img.src = (mob() ? 'nacre-apercu-tel.webp' : 'nacre-apercu.webp') + '?v=1';
+    Promise.all(A.images().map(src => new Promise((ok, ko) => { const img = new Image(); img.onload = () => ok(img); img.onerror = ko; img.src = src; })))
+      .then(imgs => { raté = false; if (nouveauPossible()) ouvreNouveau(A, imgs); }, () => {});   // image absente : pas d'annonce cette fois
   }, 1500);
 })();

@@ -4257,7 +4257,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
 <style>@layer nacre, charte;</style>
-<link rel="stylesheet" href="charte.css?v=14">
+<link rel="stylesheet" href="charte.css?v=15">
 <link rel="stylesheet" href="nacre.css?v=2">
 </head>
 <body>
@@ -4274,7 +4274,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.449</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.450</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4368,6 +4368,7 @@ const IC = {
   clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   mail: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
   send: ic('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'),
+  CLOUD: ic('<path d="M7 19h10a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6 9.5 4.75 4.75 0 0 0 7 19z"/>'),
   DECOUPE: ic('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9"/><path d="m14.5 14.5 5.5 5.5"/><path d="M8.1 8.1 12 12"/>'),
   back: ic('<path d="m15 18-6-6 6-6"/>'),
   home: ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
@@ -4682,7 +4683,7 @@ function moiNote(a, p) {
 async function api(action, p = {}) {
   if (action === 'profile_set' && p.data && p.data.prefs && window.tdlGuard) await window.tdlGuard(p.data.prefs);
   if (API_W.test(action)) { // un envoi de fichier, long, ne fait pas patienter les listes
-    const f = /(file|cvt|gal)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f;
+    const f = /(file|cvt|gal|cld)_add$/.test(action) ? 0 : 1; WSEQ++; WFLY += f;
     if (!p.rid) p = Object.assign({}, p, {rid: obRid()}); obPut(action, p);   // v4.369 : identifiant d'envoi + copie gardée sur l'appareil
     WREG.set(p.rid, {a: action, p, t: Date.now()}); wqDraw();   // v4.370 : visible dans la pastille des envois
     const moiAnnule = moiNote(action, p);
@@ -4846,6 +4847,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.450','29/12/2026','Outils : Cloud Watson, pour déposer un fichier et le reprendre sur un autre appareil ou compte'],
   ['4.449', '29/12/2026', 'Outils : découper un PDF (garder les pages choisies)'],
   ['4.448', '29/12/2026', 'Nouveau style disponible : Nacre (PC et téléphone). Bulle GRID dans le menu'],
   ['4.447', '29/12/2026', 'Affichage : réglage personnel ajouté (PC)'],
@@ -10113,17 +10115,18 @@ function mobNavB(v) {
 }
 function mobNav() {
   const it = [['home', 'Accueil', 'home']].concat(window.tdlMob ? [['mytodo', 'Todo', 'mytodo']] : [], mobMods().length ? [['todo', 'Dossiers', 'list']] : [], ME.rights.PPWK ? [['ppwk', 'PPWK', 'file']] : [], svOk() ? [['suivi', 'Suivi', 'suivi']] : [], [['more', 'Plus', 'dots']]);
-  const on = ({grid: 'more', mod: 'more', carte: 'more', lib: 'more', ent: 'more', pr: 'more', gen: 'more', photos: 'more', decoupe: 'more'})[MOB.view] || MOB.view;
+  const on = ({grid: 'more', mod: 'more', carte: 'more', lib: 'more', ent: 'more', pr: 'more', gen: 'more', photos: 'more', decoupe: 'more', cloud: 'more'})[MOB.view] || MOB.view;
   return '<nav class="mnav">' + it.map(x => '<button data-a="tab" data-v="' + x[0] + '" class="' + (on === x[0] ? 'mon' : '') + '"><span class="mnw">' + mi(x[2], 34) + mobNavB(x[0]) + '</span>' + (x[0] === 'notifs' && NOT.unread ? '<i class="mbd">' + NOT.unread + '</i>' : '') + (x[0] === 'more' && NOT.msgs ? '<i class="mdt"></i>' : '') + '<span>' + x[1] + '</span></button>').join('') + '</nav>';
 }
 function mobRender() {
   if (!MOB.on) return; const e = mobEl(), v = MOB.view; let h = '', nav = false;
   if (v === 'carte' && e.dataset.v === 'carte' && e.querySelector('.mmap > *')) return;
-  if (v === 'decoupe' && e.dataset.v === 'decoupe' && e.querySelector('#dcpBox > *')) return;   // v4.449 : on ne redessine pas pendant qu'on choisit les pages
+  if (v === 'decoupe' && e.dataset.v === 'decoupe' && e.querySelector('#dcpBox > *')) return;
+  if (v === 'cloud' && e.dataset.v === 'cloud' && e.querySelector('#cldBox > *')) return;   // v4.450 : on ne redessine pas pendant qu'on prépare un dépôt   // v4.449 : on ne redessine pas pendant qu'on choisit les pages
   if (v === 'home') h = mobHome(); else if (v === 'todo' || v === 'ppwk') { h = mobList(v); nav = true; }
   else if (v === 'mytodo' && window.tdlMob) { h = window.tdlMob(); nav = true; } else if (v === 'grid' && window.grdMob) { h = window.grdMob(); nav = true; } else if (v === 'notifs') { h = mobNotifs(); } else if (v === 'more') { h = mobMore(); }
   else if (v === 'detail') h = mobDetail(); else if (v === 'scan') h = mobScan(); else if (v === 'live') h = mobLive(); else if (v === 'speed') h = mobSpeed();
-  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'photos') h = mobPhotos(); else if (v === 'gal' && window.galMob) h = window.galMob(); else if (v === 'decoupe' && window.dcpMob) h = window.dcpMob(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
+  else if (v === 'mod') h = mobModList(); else if (v === 'carte') h = mobCarte(); else if (v === 'lib') h = mobLibList(); else if (v === 'ent') h = mobEntList(); else if (v === 'pr') h = mobPrList(); else if (v === 'gen') h = mobGen(); else if (v === 'photos') h = mobPhotos(); else if (v === 'gal' && window.galMob) h = window.galMob(); else if (v === 'decoupe' && window.dcpMob) h = window.dcpMob(); else if (v === 'cloud' && window.cldMob) h = window.cldMob(); else if (v === 'suivi') { h = mobSuivi(); nav = true; }
   const keep = e.querySelector('.mbody') ? e.querySelector('.mbody').scrollTop : 0, same = e.dataset.v === v, ov = MOB.cam ? e.querySelector('.mvid') : null;
   if (!nav && !h.includes('class="mnav"') && !((v === 'scan' && !MOB.form) || v === 'speed' || v === 'live')) nav = true;   // v259 : menu du bas partout sauf écrans caméra
   e.dataset.v = v; e.innerHTML = h + (nav ? mobNav() : '');
@@ -10153,6 +10156,7 @@ function mobArcList(m) {
 function mobAfter() {
   const v = MOB.view;
   if (v === 'decoupe' && window.dcpInit) window.dcpInit($m('#dcpBox'));
+  if (v === 'cloud' && window.cldInit) window.cldInit($m('#cldBox'));
   if (v === 'scan' && !MOB.form && !MOB.cam) mobCamStart(c => mobScanCode(c)); else if (v === 'live' && !MOB.cam) mobCamStart(c => mobLiveCode(c)); else if (v === 'speed') mobCamKeep();
   if (!['scan', 'live', 'speed'].includes(v)) mobCamStop();
   if (v === 'home' && !mobDetP) setTimeout(() => { if (MOB.on) mobDetector().catch(() => {}); }, 2500);
@@ -10298,7 +10302,7 @@ function mobMore() {
     rt.GRID && !rt.PARTENAIRE && window.grdMob ? T('tile', 'grid', 'GRID', 'grid', '#14aaa0', mobGrdB('mbd')) : '',
     rt.LIBRARY ? T('tile', 'lib', 'Bibliothèque', 'book', '#6366f1') : '', rt.ENTREPRISES ? T('tile', 'ent', 'Entreprises', 'building', '#ec4899') : '',
     rt.PR ? T('tile', 'pr', 'Points relais', 'pin', '#f97316') : '',
-    T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('gal', '', 'Galerie photos', 'photo', '#0ea5e9'), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'), T('decoupe', '', 'Découper un PDF', 'cut', '#f59e0b'),
+    T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('gal', '', 'Galerie photos', 'photo', '#0ea5e9'), !rt.PARTENAIRE && window.cldInit ? T('cloud', '', 'Cloud Watson', 'cloud', '#3b82f6') : '', T('photos', '', 'Photos → PDF', 'img', '#14b8a6'), T('decoupe', '', 'Découper un PDF', 'cut', '#f59e0b'),
     ...(envOn() ? [T('envoi', '', 'Envoyer à un mobile', 'send', '#8b5cf6')] : []), T('params', '', 'Paramètres', 'gear', '#64748b'), T('pc', '', 'Version PC', 'monitor', '#475569')].join('');
   const ags = ME.agences || [], ag = ags.length > 1
     ? '<label class="magr"><span>Agence</span><select id="mobAg">' + ags.map(a => '<option value="' + esc(a.id) + '"' + (a.id === ME.agence ? ' selected' : '') + '>' + esc(a.code) + '</option>').join('') + '</select></label>'
@@ -10650,7 +10654,7 @@ function mobBack() {
   if (v === 'todo' && MOB.tm) { MOB.tm = ''; MOB.arc = false; return mobRender(); }
   if (['mod', 'carte', 'lib', 'ent', 'pr'].includes(v)) return mobGo('more');
   if (v === 'photos') { if (MOB.phBusy) return; return mobGo('more'); }
-  if (v === 'decoupe') return mobGo('more');
+  if (v === 'decoupe' || v === 'cloud') return mobGo('more');
   if (v === 'gal') { if (window.galMobBusy && window.galMobBusy()) return; return mobGo('more'); }
   mobGo('home');
 }
@@ -10793,6 +10797,7 @@ function mobClick(e) {
   else if (a === 'envoi' && envOn()) envOuvrir();
   else if (a === 'photos') mobGo('photos');
   else if (a === 'decoupe') mobGo('decoupe');
+  else if (a === 'cloud') mobGo('cloud');
   else if (a === 'gal') mobGo('gal');
   else if (a.startsWith('gal-') && window.galMobClick) window.galMobClick(a, d);
   else if (a === 'phcam' || a === 'phgal') { const i = document.getElementById(a === 'phcam' ? 'mobPhC' : 'mobPhG'); if (i) i.click(); }
@@ -10914,7 +10919,7 @@ function itpOut(dl){
   setTimeout(() => URL.revokeObjectURL(url), 180000);
 }
 // v252 : Outils = Cartes et routes, Entreprises, Points relais, Envoyer à un mobile, Images → PDF, Fusionner PDF
-const OUT_TABS = () => [['gal', 'Galerie photos', IC.GALERIE, true], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true], ['dcp', 'Découper un PDF', IC.DECOUPE, true], ['env', 'Envoyer à un mobile', IC.send, envOn()]].filter(x => x[3]);
+const OUT_TABS = () => [['gal', 'Galerie photos', IC.GALERIE, true], ['cld', 'Cloud Watson', IC.CLOUD, !(ME.rights && ME.rights.PARTENAIRE) && !!window.cldInit], ['itp', 'Images → PDF', IC.camera, true], ['mrg', 'Fusionner PDF', IC.DOCUMENTS, true], ['dcp', 'Découper un PDF', IC.DECOUPE, true], ['env', 'Envoyer à un mobile', IC.send, envOn()]].filter(x => x[3]);
 function outTabs(k){
   return '<div class="pgtabs" role="tablist">' + OUT_TABS().map(x => '<button class="pgtab' + (x[0] === k ? ' on' : '') + '" role="tab" data-ok="' + x[0] + '">' + x[2] + esc(x[1]) + '</button>').join('') + '</div>';
 }
@@ -10924,10 +10929,10 @@ function renderOutils(){
   const T = OUT_TABS(); let k = PGT.OUTILS; if (!T.some(x => x[0] === k)) k = PGT.OUTILS = T[0][0];
   if (k === 'ent') return renderEnt();
   cur = 'OUTILS'; closePop(); closeDet(); $('#bSet').classList.remove('on'); outSel();
-  const body = k === 'carte' ? '<div class="cbox" id="cBox"></div>' : k === 'pr' ? '<div id="prBox"></div>' : k === 'env' ? '<div id="envTool"></div>' : k === 'mrg' ? '<div id="mrgBox"></div>' : k === 'dcp' ? '<div id="dcpBox"></div>' : k === 'gal' ? '<div id="galBox"></div>' : '<div id="itpBox"></div>';
+  const body = k === 'carte' ? '<div class="cbox" id="cBox"></div>' : k === 'pr' ? '<div id="prBox"></div>' : k === 'env' ? '<div id="envTool"></div>' : k === 'mrg' ? '<div id="mrgBox"></div>' : k === 'dcp' ? '<div id="dcpBox"></div>' : k === 'cld' ? '<div id="cldBox"></div>' : k === 'gal' ? '<div id="galBox"></div>' : '<div id="itpBox"></div>';
   $('#main').innerHTML = '<div class="pg absb" data-m="OUTILS"><div class="abh"><h3>Outils</h3></div>' + outTabs(k) + '<div class="pgbody" data-t="' + k + '">' + body + '</div></div>';
   outBind();
-  if (k === 'carte') carteInit(); else if (k === 'pr') prInit(); else if (k === 'env') envToolInit(document.getElementById('envTool')); else if (k === 'mrg') mrgInit(document.getElementById('mrgBox')); else if (k === 'dcp') { if (window.dcpInit) window.dcpInit(document.getElementById('dcpBox')); } else if (k === 'gal') { if (window.galInit) window.galInit(document.getElementById('galBox')); } else itpInit(document.getElementById('itpBox'));
+  if (k === 'carte') carteInit(); else if (k === 'pr') prInit(); else if (k === 'env') envToolInit(document.getElementById('envTool')); else if (k === 'mrg') mrgInit(document.getElementById('mrgBox')); else if (k === 'dcp') { if (window.dcpInit) window.dcpInit(document.getElementById('dcpBox')); } else if (k === 'cld') window.cldInit(document.getElementById('cldBox')); else if (k === 'gal') { if (window.galInit) window.galInit(document.getElementById('galBox')); } else itpInit(document.getElementById('itpBox'));
 }
 function renderPg(m) {
   if (m === 'OUTILS') return renderOutils();
@@ -12657,9 +12662,10 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 <script src="todolist.js?v=20"></script>
 <script src="grid.js?v=19"></script>
 <script src="decoupe.js?v=1"></script>
+<script src="cloud.js?v=1"></script>
 <script src="galerie.js?v=3"></script>
 <script src="multi.js?v=6"></script>
 <script src="export.js?v=5"></script>
-<script src="confort.js?v=4"></script>
+<script src="confort.js?v=5"></script>
 </body>
 </html>

@@ -347,6 +347,14 @@ html:not([data-vw=table]) #main .card.wat .rstp{display:none!important}
 #wxNew button{flex:1;height:auto!important;min-height:46px!important;border-radius:12px!important;font-size:var(--c-tit,16px)!important;font-weight:700!important;cursor:pointer}
 #wxNew button.wxm-oui{border:0!important;background:#E8740C!important;color:#fff!important}
 #wxNew button.wxm-non{border:1px solid rgba(20,30,50,.22)!important;background:#eef0f4!important;color:#16202e!important}
+#wxNew.wxm-large .wxm{width:min(760px,100%)}
+#wxNew .wxm-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:start}
+#wxNew figure{margin:0;min-width:0}
+#wxNew .wxm-2 img{margin:0;max-height:44vh}
+#wxNew figcaption{margin-top:8px;font-size:var(--c-txt,14px)!important;line-height:1.4}
+#wxNew figcaption b{display:block;font-size:var(--c-tit,16px)!important}
+#wxNew figcaption span{display:block;opacity:.78}
+html[data-mob="1"] #wxNew .wxm-2{gap:8px}html[data-mob="1"] #wxNew figcaption span{font-size:13px}
 @media(prefers-reduced-motion:reduce){#wxNew,#wxNew .wxm{animation:none!important}}
 @layer charte{#wxNew .wxm{background:#fff!important;color:#16202e!important}html[data-theme=dark] #wxNew .wxm{background:#1a2231!important;color:#eef2f8!important}}
 @keyframes wxv{from{opacity:0;transform:translateY(8px) scale(.94)}}
