@@ -7,12 +7,34 @@
   const MAXB = 200, MAXP = 40;
   IC.GRID = ic('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/>');
 
-  const S = {busyE: {}, arch: false, data: [null, null], files: {}, err: '', seq: 0};
+  const S = {arch: false, data: [null, null], files: {}, err: '', seq: 0};
   const ok = () => !!(ME && ME.rights && ME.rights.GRID && !ME.rights.PARTENAIRE);
   const canW = () => (ME.rights.GRID === 'ecriture' || ME.rights.GRID === 'admin');
   const L = () => S.data[S.arch ? 1 : 0];
   const find = id => (S.data[0] && S.data[0].items.find(g => g.id === id)) || (S.data[1] && S.data[1].items.find(g => g.id === id));
   const newId = () => 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // ---------------------------------------------------------- v4.446 : envois en arrière-plan
+  // Chaque action s'affiche tout de suite, puis part dans la file d'envoi. Tant que le serveur n'a pas répondu,
+  // elle est « rejouée » sur toute liste relue, pour qu'un dossier archivé ne réapparaisse pas entre-temps.
+  const ATT = [];          // actions parties, pas encore confirmées
+  const ENVOL = {};        // GRID dont les photos s'envoient encore
+  const LOCAL = {};        // grandes images déjà sur cet appareil
+  const rejouer = () => ATT.forEach(f => f());
+  // range le GRID g dans la bonne liste (actifs ou archives) et l'ôte de l'autre
+  const posee = (g, arch) => [0, 1].forEach(a => {
+    const d = S.data[a]; if (!d) return;
+    const i = d.items.findIndex(x => x.id === g.id);
+    if (a === (arch ? 1 : 0)) { if (i < 0) d.items.push(g); else d.items[i] = g; } else if (i >= 0) d.items.splice(i, 1);
+  });
+  const otee = id => [0, 1].forEach(a => { if (S.data[a]) S.data[a].items = S.data[a].items.filter(x => x.id !== id); });
+  function envoyer(demandes, appliquer, annuler, plus) {
+    const o = plus || {}, fin = () => { const i = ATT.indexOf(appliquer); if (i >= 0) ATT.splice(i, 1); };
+    ATT.push(appliquer); appliquer(); garde(0); garde(1); draw();
+    let ko = false;
+    enFond(demandes, o.bien, (e, n) => { ko = true; fin(); annuler(e, n); garde(0); garde(1); draw(); })
+      .then(() => { fin(); if (!ko && o.fini) o.fini(); if (!ATT.length) reload(); });
+  }
 
   // ---------------------------------------------------------- Numéros et dates
   const fsc = v => typeof isFsc === 'function' && isFsc(v);
@@ -68,7 +90,7 @@
     try {
       const r = await api('grid_list', {arch: !!arch});
       Object.assign(S.files, r.files || {});
-      S.data[a] = r; S.err = ''; garde(a);
+      S.data[a] = r; S.err = ''; rejouer(); garde(a);
     } catch (e) { if (seq === S.seq) S.err = e.message; }
     draw();
   }
@@ -104,9 +126,9 @@
   const phCell = (g, max = 3) => g.p.slice(0, max).map(p => '<button type="button" class="grdth" data-gr="ph" data-ph="' + esc(p.i) + '" title="' + esc(p.c || 'Voir la photo') + '">' + thumb(p.i) + (p.c ? '<small>' + esc(p.c) + '</small>' : '') + '</button>').join('') + (g.p.length > max ? '<button type="button" class="grdplus" data-gr="open">+' + (g.p.length - max) + '</button>' : '');
   const rang = g => Math.max(0, ETATS.findIndex(x => x[0] === g.etat));
   const CAL = ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>');
-  const bouton = (g, gr, icone, txt) => '<button type="button" class="s grdarc" data-gr="' + gr + '" title="' + txt + '" aria-label="' + txt + ' (GRID ' + esc(g.numero) + ')"' + (S.busyE[g.id] ? ' disabled' : '') + '>' + icone + '<span>' + txt + '</span></button>';
+  const bouton = (g, gr, icone, txt) => '<button type="button" class="s grdarc" data-gr="' + gr + '" title="' + txt + '" aria-label="' + txt + ' (GRID ' + esc(g.numero) + ')"' + '>' + icone + '<span>' + txt + '</span></button>';
   // à droite de la case : la dernière personne, puis le bouton rond « Étape », comme sur les autres pages
-  const boutonEtape = g => !canW() || g.archive ? '' : '<button type="button" class="s grdstp" data-gr="etape" title="Changer d\'étape" aria-label="Changer d\'étape (GRID ' + esc(g.numero) + ')"' + (S.busyE[g.id] ? ' disabled' : '') + '>' + IC.step + '</button>';
+  const boutonEtape = g => !canW() || g.archive ? '' : '<button type="button" class="s grdstp" data-gr="etape" title="Changer d\'étape" aria-label="Changer d\'étape (GRID ' + esc(g.numero) + ')"' + '>' + IC.step + '</button>';
   const ranger = g => !canW() ? '' : g.archive ? bouton(g, 'unarch', IC.unarchive, 'Désarchiver') : g.etat === 'termine' ? bouton(g, 'arch', IC.archive, 'Archiver') : '';
   // v4.400 : sur téléphone, photo et scan directement depuis la carte
   const rapide = g => !(typeof MOB !== 'undefined' && MOB.on) || !canW() || g.archive ? '' : '<div class="grdqa"><button type="button" data-gr="qphoto">' + IC.camera + 'Photo</button><button type="button" data-gr="qscan">' + IC.scan + 'Scanner</button></div>';
@@ -120,17 +142,20 @@
     '<div class="grdcs">' + (typeof dernAv === 'function' ? dernAv(dernQui(g), 22, 'grdav') : '') + boutonEtape(g) + '</div>' + rapide(g) + '</div>';
 
   // ---------------------------------------------------------- Actions sur la liste
-  async function setEtat(id, v) {
-    const g = find(id); if (!g || g.etat === v || S.busyE[id]) return;
-    const avant = g.etat; g.etat = v; S.busyE[id] = 1; draw();
-    try { await api('grid_save', {id, etat: v}); toast('GRID ' + g.numero + ' : ' + ETATS.find(x => x[0] === v)[1], {fn: () => setEtat(id, avant)}); }
-    catch (e) { g.etat = avant; toast('Non enregistré : ' + e.message); }
-    delete S.busyE[id]; const h = find(id); if (h && h !== g) h.etat = g.etat; garde(0); garde(1); draw();
+  function etape(id, v) {
+    const g = find(id); if (!g || g.etat === v) return null;
+    const avant = g.etat;
+    envoyer([['grid_save', {id, etat: v}]], () => { const x = find(id); if (x) x.etat = v; }, () => { const x = find(id); if (x && x.etat === v) x.etat = avant; });
+    return {g, avant};
+  }
+  function setEtat(id, v) {
+    const r = etape(id, v); if (!r) return;
+    toast('GRID ' + r.g.numero + ' : ' + ETATS.find(x => x[0] === v)[1], {fn: () => setEtat(id, r.avant)});
   }
   // choix de l'étape : la même fenêtre que sur les autres pages (feuille du bas sur téléphone)
   const IC_ET = {afaire: 'A_FAIRE', encours: 'EN_COURS', termine: 'TERMINE'};
   function menuEtape(id) {
-    const g = find(id); if (!g || !canW() || S.busyE[id]) return;
+    const g = find(id); if (!g || !canW()) return;
     const r = rang(g), choisi = (e, ferme) => { const b = e.target.closest('[data-e]'); if (!b || b.classList.contains('cur')) return; ferme(); setEtat(id, b.dataset.e); };
     if (typeof MOB !== 'undefined' && MOB.on) {
       let s = document.getElementById('mobSheet'); if (!s) { s = document.createElement('div'); s.id = 'mobSheet'; document.body.appendChild(s); }
@@ -156,25 +181,33 @@
     pg.addEventListener('dragleave', e => { if (!pg.contains(e.relatedTarget)) net(); });
     pg.addEventListener('drop', e => { const c = e.target.closest('.tdc'), x = id; if (!x || !c || c === de) return; e.preventDefault(); id = null; net(); pg.querySelectorAll('.drg').forEach(y => y.classList.remove('drg')); S.apres = false; setEtat(x, c.dataset.etat); });
   }
-  async function archiver(id, on) {
+  function ranger1(id, on) {
     const g = find(id); if (!g) return false;
-    try { await wait(() => api('grid_archive', {id, archive: on})); } catch (e) { toast('Non enregistré : ' + e.message); return false; }
-    toast(on ? 'GRID ' + g.numero + ' archivé' : 'GRID ' + g.numero + ' remis dans la liste');
-    // la fiche passe d'une liste à l'autre tout de suite, sans attendre le serveur
-    const a = on ? 0 : 1; copie(1 - a);
-    const d = S.data[a], o = S.data[1 - a];
-    if (d) d.items = d.items.filter(x => x.id !== id);
-    g.archive = !!on;
-    if (o) o.items = o.items.filter(x => x.id !== id).concat(g);
-    if (S.data[0]) S.data[0].archives = Math.max(0, (S.data[0].archives || 0) + (on ? 1 : -1));
-    garde(0); garde(1); draw(); reload();
+    copie(0); copie(1);   // la fiche passe d'une liste à l'autre tout de suite
+    const mettre = v => { const x = find(id) || g; x.archive = v; posee(x, v); };
+    envoyer([['grid_archive', {id, archive: on}]], () => mettre(!!on), () => mettre(!on));
     return true;
+  }
+  function archiver(id, on) {
+    const g = find(id); if (!g || !ranger1(id, on)) return false;
+    toast(on ? 'GRID ' + g.numero + ' archivé' : 'GRID ' + g.numero + ' remis dans la liste');
+    return true;
+  }
+  function oter1(id) {
+    const g = find(id); if (!g) return;
+    envoyer([['grid_del', {id}]], () => otee(id), () => posee(g, g.archive));
   }
   async function showPh(id) {
     let c = ''; [0, 1].forEach(a => S.data[a] && S.data[a].items.forEach(g => g.p.forEach(p => { if (p.i === id) c = p.c; })));
     if (F) { const y = F.p.find(x => x.i === id); if (y) c = y.c; }
-    try { const r = await wait(() => api('grid_file_get', {id})); viewImg('data:' + r.mime + ';base64,' + r.b64, r.nom, c); }
-    catch (e) { toast('Photo indisponible : ' + e.message); }
+    const uri = r => 'data:' + r.mime + ';base64,' + r.b64;
+    if (LOCAL[id]) return viewImg(uri(LOCAL[id]), LOCAL[id].nom, c);
+    const f = S.files[id] || {};
+    viewLazy(f.thumb ? 'data:image/jpeg;base64,' + f.thumb : '', f.nom, c, async () => {
+      const r = await api('grid_file_get', {id});
+      const l = Object.keys(LOCAL).filter(k => !k.startsWith('tmp_')); if (l.length >= 8) delete LOCAL[l[0]];
+      LOCAL[id] = r; return [uri(r), r.nom];
+    });
   }
 
   // ---------------------------------------------------------- Fiche
@@ -182,6 +215,7 @@
   const modal = document.createElement('div'); modal.className = 'modal'; modal.id = 'mGrd'; modal.innerHTML = '<div class="sheet" id="sGrd"></div>'; document.body.appendChild(modal);
   const sheet = modal.firstChild;
   function edit(id) {
+    if (id && ENVOL[id]) return toast('Les photos de ce GRID s’envoient encore : un instant…');
     const g = id ? find(id) : null;
     F = g ? {id: g.id, neuf: false, arch: g.archive, numero: g.numero, demande: g.demande, etat: g.etat, debut: g.debut, fin: g.fin, b: g.b.slice(), p: g.p.map(x => ({i: x.i, c: x.c})), out: [], np: [], dirty: false, cree_par: g.cree_par, cree_le: g.cree_le, pend: ''}
       : {id: newId(), neuf: true, arch: false, numero: '', demande: '', etat: 'afaire', debut: today(), fin: '', b: [], p: [], out: [], np: [], dirty: false, pend: ''};
@@ -282,49 +316,65 @@
     drawPh();
     if (!(typeof MOB !== 'undefined' && MOB.on)) { const i = sheet.querySelectorAll('.grdpr[data-k="n"] .grdcap')[n0]; if (i) i.focus(); }
   }
-  let saving = false;
-  async function save() {
-    if (saving) return;
+  function save() {
     read(); if (F.pend.trim()) fromInput();
     const f = F;
     const manque = !f.numero.trim() ? ['grdN', 'Indique le numéro de GRID'] : !isDate(f.debut) ? ['grdA', 'Indique la date de début'] : !isDate(f.fin) ? ['grdF', 'Indique la date de fin prévue'] : f.fin < f.debut ? ['grdF', 'La date de fin est avant la date de début'] : null;
     if (manque) { toast(manque[1]); const e = document.getElementById(manque[0]); if (e) e.focus(); return; }
-    let p = {id: f.id, numero: f.numero.trim(), demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b};
-    const neuf = f.neuf, etat = etatDe(f);
-    if (!neuf) {
+    const id = f.id, numero = f.numero.trim(), etat = etatDe(f);
+    let p = {id, numero, demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b.slice()};
+    if (!f.neuf) {
       const d = f.depart || {b: [], leg: {}};
-      p = {id: f.id};
+      p = {id};
       ['numero', 'demande', 'etat', 'debut', 'fin'].forEach(k => { if (etat[k] !== d[k]) p[k] = etat[k]; });
       const plus = f.b.filter(x => !d.b.includes(x)), moins = d.b.filter(x => !f.b.includes(x));
       if (plus.length) p.b_add = plus;
       if (moins.length) p.b_rm = moins;
       const leg = {}; Object.keys(etat.leg).forEach(i => { if (etat.leg[i] !== d.leg[i]) leg[i] = etat.leg[i]; });
       if (Object.keys(leg).length) p.legendes = leg;
-      if (f.out.length) p.retirer = f.out;
+      if (f.out.length) p.retirer = f.out.slice();
     }
-    const numero = f.numero.trim();
-    saving = true;
-    try {
-      await wait(async () => {
-        await api('grid_save', p); f.neuf = false; f.out = []; f.depart = etat;
-        while (f.np.length) {
-          const y = f.np[0], r = await api('grid_file_add', {gid: f.id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb, c: y.c.trim()});
-          S.files[r.id] = {nom: r.nom, mime: r.mime, thumb: y.thumb};
-          f.p.push({i: r.id, c: y.c.trim()}); f.np.shift();
-        }
-      });
-    } catch (e) { saving = false; toast((f.neuf ? 'Non enregistré : ' : 'Photo non envoyée : ') + e.message); if (F === f && !f.neuf) { drawPh(); reload(); } return; }
-    saving = false; f.dirty = false;
-    if (F === f) close();
+    copie(0); copie(1);
+    const g = find(id), avant = g ? Object.assign({}, g, {b: g.b.slice(), p: g.p.map(y => ({i: y.i, c: y.c}))}) : null;
+    // les nouvelles photos sont visibles tout de suite, avec un numéro provisoire
+    const nv = f.np.map((y, i) => {
+      const t = 'tmp_' + newId() + i;
+      S.files[t] = {nom: y.name, mime: y.mime, thumb: y.thumb}; LOCAL[t] = {nom: y.name, mime: y.mime, b64: y.b64};
+      return {i: t, c: y.c.trim()};
+    });
+    const champs = {numero, demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b.slice(), p: f.p.map(y => ({i: y.i, c: y.c.trim()})).concat(nv)};
+    const base = g || {id, archive: false, cree_par: ME.email, cree_le: new Date().toISOString()};
+    const demandes = [['grid_save', p]].concat(f.np.map(y => ['grid_file_add', {gid: id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb, c: y.c.trim()}]));
+    if (nv.length) ENVOL[id] = 1;
+    close();
     toast('GRID ' + numero + ' enregistré');
-    reload();
+    envoyer(demandes,
+      () => { const x = find(id) || base; Object.assign(x, champs); posee(x, x.archive); },
+      (e, n) => { delete ENVOL[id]; reprise(f, n, avant, nv); },
+      {
+        bien: (r, n) => {
+          if (!n || !r) return;
+          const y = nv[n - 1], t = y.i;
+          S.files[r.id] = {nom: r.nom, mime: r.mime, thumb: S.files[t] && S.files[t].thumb}; LOCAL[r.id] = LOCAL[t];
+          delete S.files[t]; delete LOCAL[t]; y.i = r.id; garde(0); garde(1); draw();
+        },
+        fini: () => { delete ENVOL[id]; }
+      });
+  }
+  // refus du serveur : rien n'est perdu, la fiche revient avec la saisie (n = nombre de demandes passées avant le refus)
+  function reprise(f, n, avant, nv) {
+    if (!n) { if (avant) posee(avant, avant.archive); else otee(f.id); }
+    else {
+      const x = find(f.id); if (x) x.p = x.p.filter(y => !String(y.i).startsWith('tmp_'));
+      f.p = f.p.concat(nv.slice(0, n - 1).map(y => ({i: y.i, c: y.c}))); f.np = f.np.slice(n - 1); f.neuf = false; f.out = []; f.depart = etatDe(f);
+    }
+    const rouvrir = () => { if (F) return toast('Ferme d’abord la fiche ouverte'); F = f; f.dirty = true; fiche(); modal.classList.add('on'); sheet.scrollTop = 0; };
+    if (!F) rouvrir(); else toast('GRID ' + f.numero.trim() + ' non enregistré', {label: 'Rouvrir', fn: rouvrir});
   }
   async function supprimer() {
     const f = F;
     if (!await ask('Supprimer le GRID ' + f.numero + ' ?', 'Ses bordereaux et ses photos seront supprimés. Pour le garder, utilise plutôt l’état Terminé puis Archiver.', 'Supprimer')) return;
-    try { await wait(() => api('grid_del', {id: f.id})); } catch (e) { return toast('Non supprimé : ' + e.message); }
-    [0, 1].forEach(a => { if (S.data[a]) S.data[a].items = S.data[a].items.filter(x => x.id !== f.id); });
-    close(); toast('GRID supprimé'); draw(); reload();
+    close(); oter1(f.id); toast('GRID supprimé');
   }
   async function copier() {
     const t = F.b.join('\n');
@@ -339,7 +389,7 @@
     if (t === 'arch' || t === 'unarch') {
       read();
       if (F.dirty && !await ask('Archiver sans enregistrer ?', 'Tes modifications de la fiche seront perdues.', 'Continuer')) return;
-      if (await archiver(F.id, t === 'arch')) close(); return;
+      if (archiver(F.id, t === 'arch')) close(); return;
     }
     if (t === 'etat') { F.etat = b.dataset.v; F.dirty = true; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); return; }
     if (t === 'wbadd') return fromInput();
@@ -523,12 +573,6 @@
   window.grdBtn = () => ok() ? '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.GRID + '</span><span><b>GRID</b></span></button>' : '';
   window.grdPdf = ids => pdf(ids);
   // sélection de plusieurs GRID (appui long, voir multi.js)
-  async function lot(l, faire, fini) {
-    let n = 0, erreur = '';
-    await wait(async () => { for (const g of l) { try { await faire(g); n++; } catch (e) { erreur = e.message; } } });
-    toast(erreur ? (n + ' sur ' + l.length + ' : ' + erreur) : fini(n));
-    reload();
-  }
   window.grdSel = {
     nom: 'GRID', delPlus: ', avec leurs bordereaux et leurs photos',
     items: () => { const d = L(); return d ? d.items : []; },
@@ -537,12 +581,12 @@
     steps: () => ETATS.map(([v, l]) => [v, l, IC_ET[v], v === 'termine']),
     stepOf: g => g.etat,
     stepCan: g => canW() && !g.archive,
-    setStep: (l, v) => lot(l, async g => { await api('grid_save', {id: g.id, etat: v}); g.etat = v; garde(0); garde(1); draw(); }, n => n + ' GRID → ' + ETATS.find(x => x[0] === v)[1]),
+    setStep: (l, v) => { l.forEach(g => etape(g.id, v)); toast(l.length + ' GRID → ' + ETATS.find(x => x[0] === v)[1]); },
     archCan: g => canW() && (S.arch ? true : g.etat === 'termine'),
     archNon: 'Seuls les GRID terminés peuvent être archivés',
-    arch_: (l, on) => lot(l, async g => { await api('grid_archive', {id: g.id, archive: on}); [0, 1].forEach(a => { if (S.data[a]) S.data[a].items = S.data[a].items.filter(x => x.id !== g.id); }); garde(0); garde(1); draw(); }, n => n + (on ? ' GRID archivés' : ' GRID remis dans la liste')),
+    arch_: (l, on) => { l.forEach(g => ranger1(g.id, on)); toast(l.length + (on ? (l.length > 1 ? ' GRID archivés' : ' GRID archivé') : ' GRID remis dans la liste')); },
     delCan: g => canW() && (String(g.cree_par).toLowerCase() === String(ME.email).toLowerCase() || ME.rights.PARAMETRES === 'admin'),
-    del: l => lot(l, async g => { await api('grid_del', {id: g.id}); [0, 1].forEach(a => { if (S.data[a]) S.data[a].items = S.data[a].items.filter(x => x.id !== g.id); }); draw(); }, n => n + ' GRID supprimé' + (n > 1 ? 's' : '')),
+    del: l => { l.forEach(g => oter1(g.id)); toast(l.length + ' GRID supprimé' + (l.length > 1 ? 's' : '')); },
     spec: l => window.wxSpecGrid(l)
   };
   window.grdListe = () => { const d = L(); return d ? tri(d.items) : []; };

@@ -2236,7 +2236,10 @@ var savedDates=function(){return IDX?[...new Set(IDX.map(function(r){return r.da
 
 /* ---------- enregistrer / ouvrir / supprimer ---------- */
 /* attente bloquante : celle de Watson (logo) ; le compteur de Watson doit rester équilibré */
-function patiente(v){ v=!!v; if(v===loading) return; loading=v; busy(v); }
+var attDoux=false, TOUCHE=0;
+function patiente(v,doux){ v=!!v; if(v===loading) return; loading=v; if(v) attDoux=!!doux; busy(v,attDoux); }
+/* v4.446 : dernier geste de l'utilisateur, pour ne pas changer d'écran sous ses doigts après un enregistrement en arrière-plan */
+['pointerdown','keydown'].forEach(function(t){ document.addEventListener(t,function(){ TOUCHE=Date.now(); },true); });
 /* animations de Watson (case ajoutée, modifiée, retirée) */
 var sel=function(id){return FX.card(id);}, CUBES='#main .dbf .cubes';
 function fx(kind,id){ FX.on(kind,sel(id)); }
@@ -2284,23 +2287,30 @@ function saveWarn(){
 async function doSave(){
   var date=$('#s-date').value; if(!date) return;
   var ok=!!($('#s-ok')&&$('#s-ok').checked), by=collect(ok);
-  $('#overlaySave').classList.remove('on'); patiente(true);
-  try{
+  $('#overlaySave').classList.remove('on');
+  /* v4.446 : la fenêtre se ferme tout de suite, la journée s'envoie en arrière-plan ; elle s'ouvre toute seule si tu n'as rien touché entre-temps */
+  var t0=Date.now(), res=result, tout=TOUT;
+  var vu=function(){ return !!(host&&host.isConnected&&host.offsetParent!==null); };
+  var libre=function(){ return TOUCHE<=t0&&result===res&&mode==='import'&&vu(); };
+  toast('Enregistrement de la journée du '+fdate(date)+'…');
+  enqueue(async function(){
     var old={}; (await api('dbf_day',{date:date})).forEach(function(r){old[r.route]=parseData(r);});
     var rows=Object.keys(by).map(function(r){return toRow(r,old[r]?merge(old[r],by[r]):by[r]);});
-    IDX=(await api('dbf_save',{date:date,rows:rows,tout:TOUT})).rows;
-    await openDay(date);
-    patiente(false); render(); toast('Journée du '+fdate(date)+' enregistrée'); FX.on('add',CUBES);
-  }catch(e){ patiente(false); render(); syncErr(e); }
+    IDX=(await api('dbf_save',{date:date,rows:rows,tout:tout})).rows;
+    var fait='Journée du '+fdate(date)+' enregistrée';
+    if(libre()&&await openDay(date,libre)){ toast(fait); FX.on('add',CUBES); }
+    else { render(); toast(fait, vu()&&!(mode==='day'&&dayDate===date)?{label:'Ouvrir',fn:function(){openDay(date);}}:null); }
+  }, null, 'dbf');
 }
 function leaveDay(){
   if(mode!=='day') return;
   flushDay(); mode='import'; dayDate=''; daySt={}; files=stash.files; result=stash.result; showFiles=stash.showFiles; SST=stash.sst; stash=null; view='work'; repTab=null; showExc={};
 }
-async function openDay(date){
-  patiente(true);
+async function openDay(date,si){
+  if(!si) patiente(true,true);
   try{
     var rows=await api('dbf_day',{date:date});
+    if(si&&!si()) return false;
     leaveDay();
     stash={files:files,result:result,showFiles:showFiles,sst:SST}; SST={};
     mode='day'; dayDate=date; daySt={}; view='work'; repTab=null; showExc={};
@@ -2320,7 +2330,7 @@ async function openDay(date){
     if(geoReseuil()) ajout++;
     if(ajout) flushDay();
   }catch(e){ toast(e.message||'Chargement impossible'); }
-  patiente(false); render();
+  if(!si) patiente(false); render(); return true;
 }
 var dirty={}, dirtyIds={};
 function saveDay(all){

@@ -187,6 +187,26 @@
     if (!data().items.some(x => x.p.some(y => !TF.map[y.i]))) return;
     TF.tm = setTimeout(() => { TF.tm = 0; loadThumbs(); }, 40);
   }
+  // v4.446 : photos en route vers le serveur : visibles tout de suite (voile « envoi en cours »), rattachées au todo dès qu'elles sont arrivées
+  const PEND = {}, RATE = {};   // par todo : photos qui partent, photos refusées (reproposées dans la fiche)
+  const enRoute = id => PEND[id] || [];
+  function ote(id, y) { PEND[id] = enRoute(id).filter(x => x !== y); if (!PEND[id].length) delete PEND[id]; delete TF.map[y.t]; }
+  function envoiPhotos(id, liste) {
+    liste.forEach(y => { y.t = 'tmp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); TF.map[y.t] = {id: y.t, tid: id, nom: y.name, mime: y.mime, thumb: y.thumb}; });
+    PEND[id] = enRoute(id).concat(liste); redraw();
+    liste.forEach(y => enqueue(async () => {
+      const r = await api('tdl_file_add', {tid: id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb});
+      TF.map[r.id] = {id: r.id, tid: id, nom: y.name, mime: y.mime, thumb: y.thumb};
+      FULL[r.id] = {mime: y.mime, b64: y.b64, nom: y.name}; const k = Object.keys(FULL); if (k.length > 6) delete FULL[k[0]];
+      ote(id, y);
+      if (!data().items.some(x => x.id === id)) dropFiles([r.id]);   // todo supprimé entre-temps
+      else commit({k: 'add', id, p: [{i: r.id, c: y.c.trim().slice(0, MAXC)}]});
+    }, () => {
+      ote(id, y);
+      if (V.mode === 'view' && V.id === id) { V.q.np.push(y); redraw(); qDraw(); } else { (RATE[id] || (RATE[id] = [])).push(y); redraw(); }
+      toast('Photo non envoyée : ouvre le todo pour réessayer');
+    }, 'tdlph'));
+  }
   function dropFiles(ids) {
     if (!ids || !ids.length) return;
     ids.forEach(i => { delete TF.map[i]; delete FULL[i]; });
@@ -195,7 +215,8 @@
   const wbs = (it, cls) => it.b.length ? '<div class="tdlw ' + (cls || '') + '">' + it.b.map(n => '<a class="tdlwb" href="' + esc(href(n)) + '" target="_blank" rel="noopener noreferrer" draggable="false" title="Ouvrir dans ' + app(n) + '">' + esc(n) + '</a>').join('') +
     '<button type="button" class="tdlcp" data-cpall="1" title="Copier ' + (it.b.length > 1 ? 'les ' + it.b.length + ' bordereaux' : 'le bordereau') + '" aria-label="Copier ' + (it.b.length > 1 ? 'les ' + it.b.length + ' bordereaux' : 'le bordereau') + '">' + IC.copy + (it.b.length > 1 ? '<em>Tout copier</em>' : '') + '</button></div>' : '';
   const phThumb = y => { const f = TF.map[y.i]; return f && f.thumb ? '<img alt="" draggable="false" src="data:image/jpeg;base64,' + f.thumb + '">' : IC.camera; };
-  const phs = it => it.p.length ? '<div class="tdlps">' + it.p.map(y => '<button type="button" class="tdlph" data-ph="' + esc(y.i) + '" draggable="false" title="' + esc(y.c || 'Photo') + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + (y.c ? '<small>' + esc(y.c) + '</small>' : '') + '</button>').join('') + '</div>' : '';
+  const toutes = it => it.p.concat(enRoute(it.id).map(y => ({i: y.t, c: y.c, envoi: true})));
+  const phs = it => { const l = toutes(it); return l.length ? '<div class="tdlps">' + l.map(y => '<button type="button" class="tdlph' + (y.envoi ? ' sync' : '') + '" data-ph="' + esc(y.i) + '" draggable="false" title="' + esc(y.c || 'Photo') + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + (y.c ? '<small>' + esc(y.c) + '</small>' : '') + '</button>').join('') + '</div>' : ''; };
   const plur = (n, a, b) => n + ' ' + (n > 1 ? b : a);
   async function copyAll(id) {
     const it = data().items.find(x => x.id === id); if (!it || !it.b.length) return;
@@ -207,11 +228,15 @@
   }
   async function showPh(id) {
     const y = data().items.reduce((a, it) => a || it.p.find(q => q.i === id), null) || {c: ''};
-    try {
-      let f = FULL[id];
-      if (!f) { f = await wait(() => api('tdl_file_get', {id}), true); const k = Object.keys(FULL); if (k.length >= 6) delete FULL[k[0]]; FULL[id] = f; }
-      viewImg('data:' + f.mime + ';base64,' + f.b64, f.nom, y.c);
-    } catch (e) { toast('Photo indisponible : ' + e.message); }
+    const loc = Object.values(PEND).flat().find(x => x.t === id);
+    if (loc) return viewImg('data:' + loc.mime + ';base64,' + loc.b64, loc.name, loc.c);
+    const vu = FULL[id];
+    if (vu) return viewImg('data:' + vu.mime + ';base64,' + vu.b64, vu.nom, y.c);
+    const th = TF.map[id] && TF.map[id].thumb;
+    await viewLazy(th ? 'data:image/jpeg;base64,' + th : '', (TF.map[id] || {}).nom, y.c, async () => {
+      const f = await api('tdl_file_get', {id}), k = Object.keys(FULL); if (k.length >= 6) delete FULL[k[0]]; FULL[id] = f;
+      return ['data:' + f.mime + ';base64,' + f.b64, f.nom];
+    });
   }
   const rmI = k => { try { return k && window.rmIcons ? window.rmIcons.svg(k) : ''; } catch (e) { return ''; } };
   const delB = cls => '<button type="button"' + cls + ' title="Supprimer ce todo" aria-label="Supprimer ce todo">' + IC.trash + '</button>';
@@ -303,7 +328,7 @@
   const V = {mode: '', id: '', back: '', f: null, dirty: false, pick: false, q: {np: [], pend: ''}};   // q : ajouts faits depuis la fiche (photos pas encore envoyées, numéro en cours de frappe)
   const modal = document.createElement('div'); modal.className = 'modal'; modal.id = 'mTdl'; modal.innerHTML = '<div class="sheet" id="sTdl"></div>'; document.body.appendChild(modal);
   const sheet = modal.firstChild;
-  function open(mode, id) { V.mode = mode; V.id = id || ''; V.back = ''; V.q = {np: [], pend: ''}; sheet.dataset.vid = ''; modalDraw(); modal.classList.add('on'); }
+  function open(mode, id) { V.mode = mode; V.id = id || ''; V.back = ''; V.q = {np: mode === 'view' && RATE[id] ? RATE[id].splice(0) : [], pend: ''}; sheet.dataset.vid = ''; modalDraw(); modal.classList.add('on'); }
   function discard() { const f = V.f; if (V.mode === 'form' && f && f.up && f.up.length) { const u = f.up; f.up = []; dropFiles(u); } }   // photos envoyées pour un formulaire abandonné
   function close() { discard(); V.mode = ''; V.f = null; V.dirty = false; V.pick = false; V.q = {np: [], pend: ''}; sheet.dataset.vid = ''; modal.classList.remove('on'); }
   function back() { if (V.mode === 'form' && V.back) { discard(); V.mode = V.back; V.f = null; V.dirty = false; V.pick = false; return modalDraw(); } close(); }
@@ -340,7 +365,7 @@
       const it = d.items.find(x => x.id === V.id); if (!it) return close();
       const vis = visible(it, new Date());
       const hd = head(rmI(it.ic) + esc(it.t), recLabel(it));
-      const top = (it.x ? '<p class="tdlfull">' + esc(it.x) + '</p>' : '') + links(it, 'tdll col') + wbs(it, 'col') + (it.p.length ? '<div class="tdlpg">' + it.p.map(y => '<figure><button type="button" class="tdlph" data-ph="' + esc(y.i) + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + '</button>' + (y.c ? '<figcaption>' + esc(y.c) + '</figcaption>' : '') + '</figure>').join('') + '</div>' : '');
+      const top = (it.x ? '<p class="tdlfull">' + esc(it.x) + '</p>' : '') + links(it, 'tdll col') + wbs(it, 'col') + (toutes(it).length ? '<div class="tdlpg">' + toutes(it).map(y => '<figure><button type="button" class="tdlph' + (y.envoi ? ' sync' : '') + '" data-ph="' + esc(y.i) + '" aria-label="Voir la photo' + (y.c ? ' : ' + esc(y.c) : '') + '">' + phThumb(y) + '</button>' + (y.c ? '<figcaption>' + esc(y.c) + '</figcaption>' : '') + '</figure>').join('') + '</div>' : '');
       const bot = (vis ? '<label>Étape</label>' + seg('st', COLS, state(it, day)) : '<p class="tdlv">Pas prévu aujourd’hui.</p>') +
         '<label>Priorité</label><div class="tdls"><button type="button" data-t="top">▲ Haut de liste</button><button type="button" data-t="bot">▼ Bas de liste</button></div>' +
         '<div class="tdlf"><button type="button" class="s" data-t="edit">Modifier</button></div>';
@@ -401,7 +426,7 @@
   }
   async function qPhotos(files) {
     const q = V.q, it = item(), id = V.id; if (V.mode !== 'view' || !it) return; qRead();
-    const room = MAXP - it.p.length - q.np.length;
+    const room = MAXP - it.p.length - q.np.length - enRoute(id).length;
     if (room <= 0) return toast(MAXP + ' photos au maximum par todo');
     const L = files.filter(x => /^image\//.test(x.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(x.name)).slice(0, room);
     if (files.length > L.length) toast(L.length < room || !files.length ? 'Seules les images sont gardées' : 'Seulement ' + plur(room, 'photo', 'photos') + ' de plus pour ce todo');
@@ -412,33 +437,16 @@
     const z = $('#tdlQp'); if (z) z.scrollIntoView({block: 'nearest'});
     if (!coarse()) { const i = sheet.querySelectorAll('.tdlpr[data-s="q"] .tdlcap')[n0]; if (i) i.focus(); }
   }
-  async function qSave() {   // chaque photo part au serveur puis est rattachée au todo, une à une : rien ne reste en route si ça s'arrête
-    if (V.saving) return;
+  function qSave() {   // les photos partent derrière, une à une ; la fiche reste utilisable
     const q = V.q, id = V.id, it = item(); if (!it || !q.np.length) return; qRead();
     const essai = {k: 'add', id, p: q.np.map((y, k) => ({i: 'i00000000' + k, c: y.c.trim()}))};
     if (JSON.stringify(apply(data(), essai)).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte, retire des photos ou supprime des todo');
-    V.saving = true; let n = 0;
-    try {
-      await wait(async () => {
-        while (q.np.length) {
-          const y = q.np[0], cur = item();
-          if (!cur) throw new Error('ce todo n’existe plus');
-          if (cur.p.length >= MAXP) throw new Error(MAXP + ' photos au maximum par todo');
-          const r = await api('tdl_file_add', {tid: id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb});
-          TF.map[r.id] = {id: r.id, tid: id, nom: y.name, mime: y.mime, thumb: y.thumb};
-          if (!data().items.some(x => x.id === id)) { dropFiles([r.id]); throw new Error('ce todo n’existe plus'); }
-          commit({k: 'add', id, p: [{i: r.id, c: y.c.trim().slice(0, MAXC)}]});
-          q.np.shift(); n++;
-          if (V.q === q && V.mode === 'view' && V.id === id) qDraw();
-        }
-      });
-    } catch (e) { V.saving = false; if (V.q === q && V.mode === 'view') qDraw(); return toast('Photo non envoyée : ' + e.message); }
-    V.saving = false;
-    if (V.q === q && V.mode === 'view' && V.id === id) { qDraw(); toast(plur(n, 'photo ajoutée', 'photos ajoutées')); }
+    const l = q.np.splice(0);
+    qDraw(); envoiPhotos(id, l); toast(plur(l.length, 'photo ajoutée', 'photos ajoutées'));
   }
   function qAct(t, b) {
     const q = V.q; qRead();
-    const plein = () => { const it = item(); if (it && it.p.length + q.np.length >= MAXP) { toast(MAXP + ' photos au maximum par todo'); return true; } return false; };
+    const plein = () => { const it = item(); if (it && it.p.length + q.np.length + enRoute(it.id).length >= MAXP) { toast(MAXP + ' photos au maximum par todo'); return true; } return false; };
     if (t === 'qadd') { quickAdd(); const i = $('#tdlQ'); if (i) i.focus(); }
     else if (t === 'qscan') scanMany();
     else if (t === 'qcam') { if (!plein()) $('#tdlFC').click(); }
@@ -494,7 +502,7 @@
   { const sc = $('#mScan'); if (sc) new MutationObserver(() => { if (!sc.classList.contains('on') && sc.classList.contains('tdlscan')) sc.classList.remove('tdlscan'); }).observe(sc, {attributes: true, attributeFilter: ['class']}); }
   async function addPhotos(files) {
     const f = V.f; if (!f) return; read();
-    const room = MAXP - f.p.length - f.np.length;
+    const room = MAXP - f.p.length - f.np.length - enRoute(f.id).length;
     if (room <= 0) return toast(MAXP + ' photos au maximum par todo');
     const L = files.filter(x => /^image\//.test(x.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(x.name)).slice(0, room);
     if (files.length > L.length) toast(L.length < room || !files.length ? 'Seules les images sont gardées' : 'Seulement ' + plur(room, 'photo', 'photos') + ' de plus pour ce todo');
@@ -509,7 +517,7 @@
     if (t === 'wbadd') { addFromInput(); const i = $('#tdlB'); if (i) i.focus(); }
     else if (t === 'wbdel') { const k = f.b.indexOf(b.dataset.n); if (k >= 0) f.b.splice(k, 1); wbDraw(); }
     else if (t === 'wbscan') scanMany();
-    else if (t === 'phadd') { if (f.p.length + f.np.length >= MAXP) return toast(MAXP + ' photos au maximum par todo'); $('#tdlF').click(); }
+    else if (t === 'phadd') { if (f.p.length + f.np.length + enRoute(f.id).length >= MAXP) return toast(MAXP + ' photos au maximum par todo'); $('#tdlF').click(); }
     else if (t === 'phdel') {
       const r = b.closest('.tdlpr'), k = +r.dataset.i;
       if (r.dataset.s === 'p') { const y = f.p.splice(k, 1)[0]; if (y && f.up.includes(y.i)) { f.up.splice(f.up.indexOf(y.i), 1); dropFiles([y.i]); } } else f.np.splice(k, 1);
@@ -534,7 +542,6 @@
     try { const x = new URL(v); return /^(https?|mailto|tel):$/.test(x.protocol) ? v : null; } catch (e) { return null; }
   }
   async function save() {
-    if (V.saving) return;
     read(); const f = V.f, t = f.t.trim();
     if (!t) { toast('Titre requis'); $('#tdlT').focus(); return; }
     if (f.r === 'week' && !f.j.length) return toast('Choisis au moins un jour');
@@ -547,19 +554,13 @@
     const mk = () => ({id: f.id, t, x: f.x.trim(), ic: f.ic || '', l, r: f.r, j: f.r === 'week' ? f.j.slice().sort() : [], d: f.r === 'once' ? (f.d || today()) : '', b: f.b.slice(), p: f.p.map(y => ({i: y.i, c: y.c.trim().slice(0, MAXC)}))});
     const essai = mk(); essai.p = essai.p.concat(f.np.map(y => ({i: 'i000000000', c: y.c.trim().slice(0, MAXC)})));
     if (JSON.stringify(apply(data(), {k: 'save', id: f.id, item: essai, place: f.place})).length > MAXLEN) return toast('Todo List pleine : raccourcis un texte, retire des photos ou supprime des todo');
-    if (f.np.length) {   // photos pas encore sur le serveur : envoyées une à une (celles déjà parties ne sont pas renvoyées si on réessaie)
-      V.saving = true;
-      try {
-        await wait(async () => { while (f.np.length) { const n = f.np[0], r = await api('tdl_file_add', {tid: f.id, name: n.name, mime: n.mime, b64: n.b64, thumb: n.thumb}); TF.map[r.id] = {id: r.id, tid: f.id, nom: n.name, mime: n.mime, thumb: n.thumb}; f.p.push({i: r.id, c: n.c.trim().slice(0, MAXC)}); f.up.push(r.id); f.np.shift(); } });
-      } catch (e) { V.saving = false; if (V.f === f) phDraw(); return toast(/Action inconnue/i.test(e.message) ? 'Photos : le serveur n’est pas encore à jour' : 'Photo non envoyée : ' + e.message); }
-      V.saving = false;
-      if (V.f !== f) return;
-    }
     const item = mk(), op = {k: 'save', id: f.id, item, place: f.place};
     const from = V.back, quand = visible(item, new Date());
     f.up = [];   // enregistrées avec le todo : plus rien à reprendre si on ferme
+    const photos = f.np.splice(0);
     if (from) { V.mode = from; V.f = null; V.dirty = false; } else close();
     commit(op);
+    if (photos.length) envoiPhotos(f.id, photos);
     if (!quand) toast('Enregistré : il apparaîtra le jour prévu');
   }
   async function remove(id) {
