@@ -2285,6 +2285,8 @@ html[data-mob="1"] #toast{font-size:20px}
 #mob .mbar{display:flex;border-radius:14px;background:#2a2d33;color:#fff;overflow:hidden}
 #mob .mbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 2px;font-size:16px;font-weight:700;color:#fff}
 #mob .mbar button svg{color:#bfe3ff}
+#mob .mbar button{position:relative}
+#mob .mbar .mgn{position:absolute;top:5px;left:calc(50% + 7px);min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:var(--orange);color:#fff;font:700 13px/20px var(--body);font-style:normal;text-align:center}
 #mob .mnav{flex:none;display:flex;background:#2a2d33;padding-bottom:env(safe-area-inset-bottom)}
 #mob .mnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;font-size:16px;color:#aeb4bf;position:relative}
 #mob .mnav button.mon{color:#fff;background:none;border:0}
@@ -4255,8 +4257,8 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
 <style>@layer nacre, charte;</style>
-<link rel="stylesheet" href="charte.css?v=13">
-<link rel="stylesheet" href="nacre.css?v=1">
+<link rel="stylesheet" href="charte.css?v=14">
+<link rel="stylesheet" href="nacre.css?v=2">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4272,7 +4274,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.447</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.448</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4843,6 +4845,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.448', '29/12/2026', 'Nouveau style disponible : Nacre (PC et téléphone). Bulle GRID dans le menu'],
   ['4.447', '29/12/2026', 'Affichage : réglage personnel ajouté (PC)'],
   ['4.446', '29/12/2026', 'Plus d’attente devant un écran flouté : ce que tu archives, modifies ou envoies se voit tout de suite et part en arrière-plan'],
   ['4.445', '28/12/2026', 'Fermeture d’une fenêtre : un seul mouvement, plus discret, qui rentre dans la case'],
@@ -4926,8 +4929,7 @@ function applyDisplay(){
   document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
   let sty = ''; try { sty = localStorage.getItem('wstyle') || ''; } catch (e) {}
   const adm0 = ME && !!adminMail() && String(ME.email || '').toLowerCase() === adminMail();
-  if (sty !== 'mono' && sty !== 'nacre') { sty = 'verre'; try { localStorage.setItem('wstyle', sty); } catch (e) {} }   // v4.393 : deux styles pour tous, Verrière (défaut) et Monochrome ; Ardoise, Sobre et Aurore passent en Verrière
-  if (sty === 'nacre' && ME && !adm0) sty = 'verre';   // v4.447 : Nacre, proposé au seul compte du créateur
+  if (sty !== 'mono' && sty !== 'nacre') { sty = 'verre'; try { localStorage.setItem('wstyle', sty); } catch (e) {} }   // v4.448 : trois styles pour tous, Verrière (défaut), Monochrome et Nacre ; Ardoise, Sobre et Aurore passent en Verrière
   document.documentElement.dataset.style = 'sobre';
   const vx0 = document.documentElement.dataset.vx || '', nc0 = document.documentElement.dataset.nacre !== undefined;
   if (sty === 'nacre') { document.documentElement.dataset.nacre = ''; document.documentElement.dataset.theme = 'light'; } else delete document.documentElement.dataset.nacre;
@@ -5188,9 +5190,10 @@ function navBadges(){
     if (m === 'LSR') { let n = 0; try { const ids = new Set(); const w = document.createElement('div'); w.innerHTML = lsrTile(); w.querySelectorAll('.hls .hli[data-id]').forEach(b => ids.add(String(b.dataset.id))); n = ids.size; if (ME.rights.CCTV === 'admin') n += af('CCTV'); if (ME.rights.SECURITY) n += (cache.SECURITY || []).filter(x => x.etape === 'A_FAIRE' && !ids.has(String(x.id))).length; } catch (e) {} return n; }
     if (m === 'ENTREPRISES') { try { return entNR(cache.ENTREPRISES || []); } catch (e) { return 0; } }
     if (m === 'SUIVI') return window.svTodo ? window.svTodo() : 0;
+    if (m === 'GRID') return window.grdCompte ? window.grdCompte() : 0;   // v4.448 : GRID « À faire » + « En cours »
     return 0;
   };
-  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (b.dataset.new || ['AWB', 'HP', 'SPARK', 'DOM', 'FSC', 'SECURITY', 'CCTV', 'ENTREPRISES', 'SUIVI'].indexOf(m) < 0) return; const n = m === 'SECURITY' && secTabs() ? secAl('SECURITY') + secAl('CCTV') : cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
+  document.querySelectorAll('#nav .mod[data-m]').forEach(b => { const m = b.dataset.m; if (b.dataset.new || ['AWB', 'HP', 'SPARK', 'DOM', 'FSC', 'SECURITY', 'CCTV', 'ENTREPRISES', 'SUIVI', 'GRID'].indexOf(m) < 0) return; const n = m === 'SECURITY' && secTabs() ? secAl('SECURITY') + secAl('CCTV') : cnt(m); if (n) b.dataset.n = n; else delete b.dataset.n; });
 }
 (function(){ let q = 0; const mark = () => { q = 0; document.querySelectorAll('button:not(.ic0)').forEach(b => { if (!b.textContent.trim() && b.querySelector('svg')) b.classList.add('ic0'); }); }; const go = () => { mark(); new MutationObserver(() => { if (!q) q = requestAnimationFrame(mark); }).observe(document.body, {childList: true, subtree: true}); }; if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
 (function(){
@@ -8897,9 +8900,8 @@ async function renderSec(){
   } else if (setSec === 'aff') {
     const th = document.documentElement.dataset.theme || P.theme || 'dark', zp = clampZ(Math.round((Number(localStorage.getItem('wzoom')) || P.zoom || 1) * 100)), dnv = document.documentElement.dataset.ultra === '1' ? '2' : (document.documentElement.dataset.dense === '1' ? '1' : '0');
     const vxn = document.documentElement.dataset.vx || '', ncr = document.documentElement.dataset.nacre !== undefined, stn = vxn ? 'verre' : ncr ? 'nacre' : 'mono';
-    const ncOk = !!adminMail() && String((ME && ME.email) || '').toLowerCase() === adminMail() && !document.documentElement.dataset.mob;
     el.innerHTML = `<h3>Affichage</h3><p class="lead">Apparence de l'application.</p>
-      <div class="prow wide"><div><b>Style</b><div class="m">Verrière (ciel et panneaux de verre) ou Monochrome. ${ncOk ? 'Nacre (relief clair) : ton style, sur PC. ' : ''}Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['verre','Verrière'],['mono','Monochrome']].concat(ncOk ? [['nacre','Nacre']] : []).map(([v, l]) => `<button data-v="${v}" class="${stn === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="prow wide"><div><b>Style</b><div class="m">Verrière (ciel et panneaux de verre), Monochrome ou Nacre (relief clair). Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['verre','Verrière'],['mono','Monochrome'],['nacre','Nacre']].map(([v, l]) => `<button data-v="${v}" class="${stn === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       ${vxn ? `<div class="prow wide"><div><b>Couleur</b><div class="m">Teinte du style Verrière (à la place du mode jour ou nuit).</div></div><div class="seg2" id="aVx">${[['bleu','Bleu'],['orange','Orange'],['gris','Gris clair']].map(([v, l]) => `<button data-v="${v}" class="${vxn === v ? 'on' : ''}" aria-pressed="${vxn === v}"><i class="vxp ${v}" aria-hidden="true"></i>${l}</button>`).join('')}</div></div>` : ''}
       <div class="prow"${vxn || ncr ? ' hidden' : ''}><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end"><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div>${!!adminMail() && String((ME && ME.email) || '').toLowerCase() === adminMail() ? `<small style="color:var(--mut);white-space:nowrap;margin-left:10px">Listes</small><div class="seg2" id="aView">${[['cases','Cases'],['table','Tableau']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.vw === 'table' ? 'table' : 'cases') === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}</div></div>
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
@@ -10158,6 +10160,7 @@ function mobOk(txt) { const e = mobEl(); const o = document.createElement('div')
 
 // ---------- Accueil
 function mobTile(k, lab, ic, col) { return '<button class="mtl" data-a="tile" data-k="' + k + '" style="--c:' + col + '"><span class="mtc">' + mi(ic, 38) + '</span><span>' + lab + '</span></button>'; }
+function mobGrdB(cl) { const n = window.grdCompte ? window.grdCompte() : 0; return n ? '<i class="' + cl + '">' + (n > 99 ? '99+' : n) + '</i>' : ''; }
 function mobHome() {
   const T = [['cctv', 'CCTV', 'cam', '#06b6d4', ME.rights.CCTV], ['scms', 'SCMS', 'shield', '#ef4444', ME.rights.SECURITY], ['carte', 'Carte', 'map', '#22c55e', true], ['lib', 'Biblio', 'book', '#6366f1', ME.rights.LIBRARY], ['ent', 'Entreprises', 'building', '#ec4899', ME.rights.ENTREPRISES], ['pr', 'Points relais', 'pin', '#f97316', ME.rights.PR]];
   const tiles = T.filter(t => t[4]).map(t => mobTile(t[0], t[1], t[2], t[3])).join('');
@@ -10166,7 +10169,7 @@ function mobHome() {
   return mobHead('', false) + '<div class="mbody mhome">' + mobHomeNots() + mobJn() + '</div><div class="mdock">' + '<div class="mbig' + ((NOT.items || []).length ? ' mhid' : '') + '">' +
     (mobMods().length ? '<button data-a="tab" data-v="todo">' + mi('list', 36) + '<span>Dossiers</span>' + (nt > 0 ? '<b>' + nt + '</b>' : '') + '</button>' : '') +
     (ME.rights.PPWK ? '<button data-a="tab" data-v="ppwk">' + mi('file', 36) + '<span>Mes PPWK</span>' + (np > 0 ? '<b>' + np + '</b>' : '') + '</button>' : '') + (svOk() ? '<button data-a="open" data-v="suivi">' + mi('suivi', 36) + '<span>Suivi Spark</span><em class="msbs">' + mobSvBubbles() + '</em></button>' : '') + '</div>' +
-    '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 36) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 36) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 36) + '<span>Live Scan</span></button>' + (ME.rights.GRID && !ME.rights.PARTENAIRE && window.grdMob ? '<button data-a="tile" data-k="grid">' + mi('grid', 36) + '<span>GRID</span></button>' : '') + '</div></div>' + mobNav();
+    '<div class="mbar"><button data-a="open" data-v="scan">' + mi('scan', 36) + '<span>Scan</span></button><button data-a="open" data-v="speed">' + mi('bolt', 36) + '<span>Speed Scan</span></button><button data-a="open" data-v="live">' + mi('live', 36) + '<span>Live Scan</span></button>' + (ME.rights.GRID && !ME.rights.PARTENAIRE && window.grdMob ? '<button data-a="tile" data-k="grid">' + mi('grid', 36) + '<span>GRID</span>' + mobGrdB('mgn') + '</button>' : '') + '</div></div>' + mobNav();
 }
 
 // ---------- Listes
@@ -10287,7 +10290,7 @@ function mobMore() {
   const L = [
     rt.CCTV ? T('tile', 'cctv', 'CCTV', 'cam', '#06b6d4') : '', cctvDem() ? T('cctvnew', '', 'Demande de CCTV', 'plus', '#0891b2') : '',
     rt.SECURITY ? T('tile', 'scms', 'SCMS', 'shield', '#ef4444') : '', T('tile', 'carte', 'Carte', 'map', '#22c55e'),
-    rt.GRID && !rt.PARTENAIRE && window.grdMob ? T('tile', 'grid', 'GRID', 'grid', '#14aaa0') : '',
+    rt.GRID && !rt.PARTENAIRE && window.grdMob ? T('tile', 'grid', 'GRID', 'grid', '#14aaa0', mobGrdB('mbd')) : '',
     rt.LIBRARY ? T('tile', 'lib', 'Bibliothèque', 'book', '#6366f1') : '', rt.ENTREPRISES ? T('tile', 'ent', 'Entreprises', 'building', '#ec4899') : '',
     rt.PR ? T('tile', 'pr', 'Points relais', 'pin', '#f97316') : '',
     T('msgs', '', 'Messages', 'mail', '#3b82f6', NOT.msgs ? '<i class="mbd">' + NOT.msgs + '</i>' : ''), T('gal', '', 'Galerie photos', 'photo', '#0ea5e9'), T('photos', '', 'Photos → PDF', 'img', '#14b8a6'),
@@ -12645,10 +12648,10 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 })();
 </script>
 <script src="todolist.js?v=20"></script>
-<script src="grid.js?v=18"></script>
+<script src="grid.js?v=19"></script>
 <script src="galerie.js?v=3"></script>
 <script src="multi.js?v=6"></script>
 <script src="export.js?v=5"></script>
-<script src="confort.js?v=3"></script>
+<script src="confort.js?v=4"></script>
 </body>
 </html>

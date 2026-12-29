@@ -164,7 +164,48 @@
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
   setInterval(() => {
-    if (boite) return;
+    if (boite || document.getElementById('wxNew')) return;
     const v = majDispo(); if (v && !essaiRecent(v) && libre()) ouvreMaj(v);
+  }, 1500);
+
+  // ------------------------------------------------------------ 4. Annonce « nouveau style Nacre » (v4.448) : une fois par appareil, avec un aperçu
+  const CLE_NEW = 'wnew-nacre', FIN_NEW = Date.parse('2027-02-01');   // passé cette date, ce n'est plus une nouveauté
+  let annonce = null, raté = false;
+  const dejaVu = () => { try { return !!localStorage.getItem(CLE_NEW); } catch (e) { return true; } };
+  function ouvreNouveau(img) {
+    let deja = false; try { deja = localStorage.getItem('wstyle') === 'nacre'; } catch (e) {}
+    annonce = document.createElement('div'); annonce.id = 'wxNew'; annonce.setAttribute('role', 'dialog'); annonce.setAttribute('aria-modal', 'true'); annonce.setAttribute('aria-labelledby', 'wxNewT');
+    annonce.innerHTML = '<div class="wxm"><h3 id="wxNewT">Nouveau style disponible : Nacre</h3>' +
+      '<p>Un style clair, avec des boutons et des cartes en relief. ' + (deja ? 'Tu l’utilises déjà.' : 'Essaie-le : tu peux revenir en arrière quand tu veux.') + '</p>' +
+      '<p class="wxm-n">Pour changer de style : ' + (mob() ? 'Plus ▸ Réglages' : 'ta pastille en haut à droite ▸ Paramètres ▸ Affichage') + '.</p>' +
+      '<div class="wxm-b">' + (deja ? '<button type="button" class="wxm-oui">Fermer</button>' : '<button type="button" class="wxm-non">Plus tard</button><button type="button" class="wxm-oui">Essayer Nacre</button>') + '</div></div>';
+    img.alt = 'Aperçu du style Nacre : fond clair, cartes en relief et touches orange';
+    annonce.querySelector('h3').after(img);
+    const avant = document.activeElement;
+    const inertes = [...document.body.children].filter(el => !el.hasAttribute('inert'));
+    document.body.appendChild(annonce);
+    for (const el of inertes) el.setAttribute('inert', '');
+    const touche = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); ferme(); } else if (!e.ctrlKey && !e.metaKey && !['F5', 'Tab', 'Enter', ' '].includes(e.key)) e.stopImmediatePropagation(); };
+    function ferme() {
+      window.removeEventListener('keydown', touche, true);
+      for (const el of inertes) el.removeAttribute('inert');
+      annonce.remove(); annonce = null;
+      try { avant && avant.focus && avant.focus(); } catch (e) {}
+    }
+    window.addEventListener('keydown', touche, true);
+    try { localStorage.setItem(CLE_NEW, '1'); } catch (e) {}
+    const non = annonce.querySelector('.wxm-non'), oui = annonce.querySelector('.wxm-oui');
+    if (non) non.onclick = ferme;
+    oui.onclick = () => { ferme(); if (!deja) setLocal('wstyle', 'nacre'); };
+    oui.focus();
+  }
+  const nouveauPossible = () => !annonce && !boite && !raté && !dejaVu() && Date.now() < FIN_NEW && !majDispo() && libre();
+  const veille = setInterval(() => {
+    if (dejaVu() || Date.now() >= FIN_NEW) return void clearInterval(veille);
+    if (!nouveauPossible()) return;
+    raté = true;                                             // une seule tentative de chargement à la fois
+    const img = new Image();
+    img.onload = () => { raté = false; if (nouveauPossible()) ouvreNouveau(img); };
+    img.src = (mob() ? 'nacre-apercu-tel.webp' : 'nacre-apercu.webp') + '?v=1';
   }, 1500);
 })();

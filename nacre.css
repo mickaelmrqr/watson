@@ -1,9 +1,9 @@
-/* Nacre : style clair en relief doux, sur PC seulement. Posé sur Monochrome clair : html[data-nacre].
-   Proposé dans Paramètres > Affichage au seul compte du créateur.
+/* Nacre : style clair en relief doux, PC et téléphone. Posé sur Monochrome clair : html[data-nacre].
+   Au choix de chacun dans Paramètres > Affichage (v4.448).
    La couche « nacre » est déclarée avant « charte » dans index.html : ses !important passent devant tout le reste. */
 @layer nacre {
 @media screen {
-html[data-nacre]:not([data-mob="1"]) {
+html[data-nacre] {
   --body: 'Red Hat Text', 'Figtree', system-ui, sans-serif !important;
   --disp: 'Red Hat Display', 'Figtree', system-ui, sans-serif !important;
   --nbg: #E9EAEF; --ns: #EFF0F4; --nor: #E4683A; --nort: #A93F17; --nrouge: #B3261E; --ntrait: #D6D8E0;
@@ -17,6 +17,10 @@ html[data-nacre]:not([data-mob="1"]) {
   --c-btn: #EFF0F4 !important; --c-fd: #EFF0F4 !important; --c-hov: #F7F8FA !important; --c-bd: transparent !important;
   --c-r: 999px !important; --c-rt: 20px !important; --c-omb: 4px 6px 12px -2px rgba(128,133,156,.3) !important;
 
+}
+
+/* ====================================================== ordinateur */
+html[data-nacre]:not([data-mob="1"]) {
   & body { background: var(--nbg) !important; color: var(--ink) !important; }
   & body::before { display: none !important; }
   & :is(header, footer) { --bg: #EFF0F4 !important; --panel: #EFF0F4 !important; --raised: #E5E6EC !important; --line: #DADCE3 !important; --ink: #17181C !important; --mut: #595C66 !important; --hov2: #E5E6EC !important; }
@@ -37,10 +41,12 @@ html[data-nacre]:not([data-mob="1"]) {
   & footer .ico { border-radius: 50% !important; border: 0 !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
   & footer #bRm.on { background: #ff8a1f !important; } & footer #bAdm.on { background: var(--nrouge) !important; }
 
-  /* menu de gauche */
-  & #app:not(.hide) { column-gap: 4px !important; padding: 0 8px !important; }
-  & nav#nav { top: 82px !important; max-height: calc(100vh - 130px) !important; margin: 16px 0 0 10px !important; padding: 8px !important; width: auto !important; border: 0 !important; border-radius: 24px !important; background: var(--ns) !important; box-shadow: var(--nup2) !important; }
-  & #app #nav #seg { gap: 2px !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  /* menu de gauche : comme en Verrière, les lignes se resserrent pour tenir dans la hauteur, sans ascenseur */
+  & #app:not(.hide) { display: block !important; padding: 0 8px 0 240px !important; }
+  & nav#nav { position: fixed !important; left: 18px !important; top: 88px !important; bottom: auto !important; z-index: 4 !important; width: 208px !important; height: auto !important; min-height: 0 !important; max-height: calc(100% - 88px - 46px) !important; margin: 0 !important; padding: 7px 8px !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; border: 0 !important; border-radius: 24px !important; background: var(--ns) !important; box-shadow: var(--nup2) !important; }
+  & #app #nav #seg { flex: 0 1 auto !important; min-height: 0 !important; width: 100% !important; display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; gap: 1px !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: thin; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  & #app #nav #seg > .mod { flex: 0 1 44px !important; height: auto !important; min-height: 24px !important; max-height: 44px !important; width: 100% !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  & #app #nav #seg > .mod .mi svg { width: 22px !important; height: 22px !important; }
   & #app #nav #seg > .mod { border: 0 !important; border-radius: 19px !important; background: transparent !important; box-shadow: none !important; transform: none !important; }
   & #app #nav #seg > .mod::before, & #app #nav #seg > .mod::after { display: none !important; }
   & #app #nav #seg > .mod:hover { box-shadow: var(--nup) !important; }
@@ -148,6 +154,90 @@ html[data-nacre]:not([data-mob="1"]) {
     & table.abt.nfr :is(.abc, .abc em) { height: 21px !important; }
   }
   & .abq b { background: transparent !important; color: var(--nrouge) !important; border: 1.5px solid var(--nrouge) !important; border-radius: 17px !important; }
+}
+
+/* ====================================================== téléphone */
+html[data-nacre][data-mob="1"] {
+  & body { background: var(--nbg) !important; color: var(--ink) !important; }
+  & #mob { background: var(--nbg) !important; color: var(--ink) !important; font-family: var(--body) !important; }
+  & #mobSheet { font-family: var(--body) !important; }
+
+  /* en-tête et barre du bas : deux plaques arrondies */
+  & #mob .mh { margin: calc(env(safe-area-inset-top) + 8px) 10px 0 !important; padding: 0 14px !important; height: 56px !important; border: 0 !important; border-radius: 22px !important; background: var(--ns) !important; color: var(--ink) !important; box-shadow: var(--nup) !important; }
+  & #mob .mh :is(.mlogo, .mht, .mhb, .mhn, .mag, .mhh) { color: var(--ink) !important; }
+  & #mob .mh :is(.mlogo, .mht) { font-family: var(--disp) !important; font-weight: 500 !important; }
+  & #mob .mbody { background: var(--nbg) !important; }
+  & #mob .mnav { width: auto !important; align-self: stretch !important; margin: 4px 10px calc(env(safe-area-inset-bottom) + 8px) !important; padding: 5px !important; gap: 3px !important; border: 0 !important; border-radius: 26px !important; background: var(--ns) !important; box-shadow: var(--nup2) !important; }
+  & #mob .mnav button { padding: 8px 0 6px !important; border: 0 !important; border-radius: 21px !important; background: transparent !important; color: var(--mut) !important; }
+  & #mob .mnav button.mon { color: var(--nort) !important; box-shadow: var(--nin) !important; }
+  & #mob .mnav button svg { color: var(--mut) !important; }
+  & #mob .mnav button.mon svg { color: var(--nort) !important; }
+  & #mob :is(.mnav .msb, .mbd, .mbar .mgn, .mbig b) { background: var(--nrouge) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+  /* accueil */
+  & #mob .mdock { padding: 8px 14px 8px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  & #mob .mbig button { padding: 11px 14px !important; margin-bottom: 12px !important; border: 0 !important; border-radius: 26px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob .mbig button > svg { box-sizing: content-box !important; width: 24px !important; height: 24px !important; padding: 10px !important; border-radius: 50% !important; background: var(--nor) !important; color: #fff !important; box-shadow: 0 6px 14px rgba(228,104,58,.4) !important; }
+  & #mob .mbig b { border-radius: 19px !important; }
+  & #mob .mbar { padding: 6px !important; margin-bottom: 4px !important; border: 0 !important; border-radius: 26px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; color: var(--ink) !important; }
+  & #mob .mbar button { border-radius: 21px !important; color: var(--ink) !important; }
+  & #mob .mbar button:active { box-shadow: var(--nin) !important; }
+  & #mob .mbar button > svg { color: var(--nor) !important; }
+
+  /* titres */
+  & #mob :is(.mpt, .mq) { font-family: var(--disp) !important; font-weight: 500 !important; }
+
+  /* tuiles (Dossiers, Plus) */
+  & #mob .mtg button { border-width: 3px 0 0 !important; border-style: solid !important; border-radius: 24px !important; background-color: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob :is(.mtg button, .mtl):active { box-shadow: var(--nin) !important; }
+  & #mob .mpick button.mon { box-shadow: 0 0 0 3px var(--nor), var(--nup) !important; }
+  & #mob .mtl { border: 0 !important; border-radius: 24px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob .mtl .mtc { border-radius: 50% !important; background: var(--ns) !important; box-shadow: var(--nin) !important; color: var(--nor) !important; }
+  & #mob .mtl .mtc svg { color: var(--nor) !important; }
+  & #mob :is(.mout2, .magr, .mfull) { border: 0 !important; border-radius: 999px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+
+  /* cases : les alertes orange et rouges restent celles de la charte */
+  & #mob :is(.mc, .grdc, .tdlc, .mnt, .mli, .mxr, .mcr, .mrw) { border-radius: 20px !important; }
+  & #mob .mc:not(.mwarn, .mlate, .mal) { border: 1px solid transparent !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob .grdc:not(.al-warn, .al-late) { border: 1px solid transparent !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob :is(.tdlc, .mnt, .mli, .mxr, .mcr, .mrw) { border-color: transparent !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob :is(.mse, .mck) { border-left-color: var(--ntrait) !important; }
+  & #mob .tete { border-color: transparent !important; border-radius: 999px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+
+  /* boutons */
+  & #mob :is(.mnvb, .nvb) { border-color: var(--ink) !important; border-radius: 999px !important; background: var(--ink) !important; box-shadow: var(--nup) !important; }
+  & #mob :is(.mall, .msv-next, .grdstp, .grdarc, .grdqa button, .tdlb button, .grdplus) { border: 0 !important; border-radius: 999px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob .bsc { gap: 4px !important; padding: 4px !important; border: 0 !important; border-radius: 999px !important; background: var(--ns) !important; box-shadow: var(--nin) !important; }
+  & #mob .bsc button { border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; }
+  & #mob .bsc button.on { background: var(--ns) !important; color: var(--nort) !important; box-shadow: var(--nup) !important; }
+  & #mob :is(.tdltabs button, .mchips button, .mcats button, .mchoice button) { border-color: transparent !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & #mob :is(.tdltabs button, .mchips button) { border-radius: 999px !important; }
+  & #mob :is(.mcats button, .mchoice button) { border-radius: 22px !important; }
+  & #mob :is(.tdltabs button.on, .mchips button.mon, .mcats button.mon) { background: var(--ns) !important; color: var(--nort) !important; box-shadow: var(--nin) !important; }
+  & #mob :is(.mgo, .mman button) { border-radius: 999px !important; background: var(--nor) !important; color: #fff !important; box-shadow: 0 6px 14px rgba(228,104,58,.4) !important; }
+  & #mob :is(.mdn button, .mnx2) { border-color: transparent !important; border-radius: 50% !important; }
+  & #mob .mdn button { background: var(--ns) !important; box-shadow: var(--nup) !important; }
+
+  /* champs */
+  & :is(#mob, #mobSheet, #sDet, #mGrd, #mSet, #mMsg) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, textarea) { border-color: transparent !important; border-radius: 16px !important; background-color: var(--ns) !important; box-shadow: var(--nin) !important; }
+  & #mob .msr { border-color: transparent !important; border-radius: 999px !important; background: var(--ns) !important; box-shadow: var(--nin) !important; }
+  & #mob .msr input { background-color: transparent !important; box-shadow: none !important; }
+  & #mob .mvid { border-radius: 26px !important; box-shadow: var(--nup2) !important; }
+
+  /* volet des étapes et fenêtres */
+  & #mobSheet .msh { border-radius: 30px 30px 0 0 !important; background: var(--nbg) !important; }
+  & #mobSheet .msp.cur { background: var(--ns) !important; box-shadow: var(--nin) !important; border-radius: 24px !important; }
+  & #mobSheet .mnx { border-radius: 999px !important; }
+  & #mobSheet .mhr { border-color: transparent !important; border-radius: 20px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & .modal .sheet { border: 0 !important; background: var(--nbg) !important; }
+  & .modal .sheet .sh { background: var(--nbg) !important; }
+  & .modal .sheet :is(.s, .p) { border-radius: 999px !important; box-shadow: var(--nup) !important; }
+  & .modal .sheet .ico { border: 0 !important; border-radius: 50% !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & .modal .sheet :is(.seg2, .grds) { gap: 4px !important; padding: 4px !important; border: 0 !important; border-radius: 999px !important; background: var(--ns) !important; box-shadow: var(--nin) !important; }
+  & .modal .sheet :is(.seg2, .grds) > button { border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; }
+  & .modal .sheet :is(.seg2, .grds) > button.on { background: var(--ns) !important; color: var(--nort) !important; box-shadow: var(--nup) !important; }
+  & #sSet .spane { border-color: transparent !important; }
+  & #sSet .snav button { border-color: transparent !important; border-radius: 22px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
 }
 }
 }

@@ -104,8 +104,11 @@
   const vide = (titre, plus) => '<div class="grdvide"><span class="grdvi">' + IC.GRID + '</span><b>' + titre + '</b>' + (plus || '') + '</div>';
   const videListe = () => vide(videMsg(), S.arch ? '<p>Les GRID terminés que tu archives apparaissent ici.</p>' : canW() ? '<p>Ajoute un GRID pour suivre sa date de fin.</p>' : '');
   const attente = () => S.err ? vide('Impossible de charger', '<p>' + esc(S.err) + '</p><button type="button" class="s" data-gr="retry">Réessayer</button>') : vide('Chargement…');
+  let vuNb = 0;
   function draw() {
-    if (typeof MOB !== 'undefined' && MOB.on) { if (MOB.view === 'grid') mobRender(); return; }
+    const tel = typeof MOB !== 'undefined' && MOB.on, nb = window.grdCompte ? window.grdCompte() : 0;
+    if (tel) { if (MOB.view === 'grid' || (nb !== vuNb && (MOB.view === 'home' || MOB.view === 'more'))) mobRender(); vuNb = nb; return; }
+    vuNb = nb; try { navBadges(); } catch (e) {}
     const box = document.getElementById('grdBody'); if (!box || cur !== PAGE) return;
     copie(S.arch ? 1 : 0);
     const d = L(), b = document.getElementById('grdArch');
@@ -572,6 +575,8 @@
   }
   window.grdBtn = () => ok() ? '<button class="mod" data-m="' + PAGE + '"><span class="mi">' + IC.GRID + '</span><span><b>GRID</b></span></button>' : '';
   window.grdPdf = ids => pdf(ids);
+  // v4.448 : bulle du menu = GRID « À faire » + « En cours »
+  window.grdCompte = () => { if (!ok()) return 0; copie(0); const d = S.data[0]; return d ? d.items.filter(g => rang(g) < 2).length : 0; };
   // sélection de plusieurs GRID (appui long, voir multi.js)
   window.grdSel = {
     nom: 'GRID', delPlus: ', avec leurs bordereaux et leurs photos',
