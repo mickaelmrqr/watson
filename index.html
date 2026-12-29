@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(localStorage.getItem('wview')==='table')d.dataset.vw='table';if(t)d.dataset.theme=t;if(y==='mono'){d.dataset.style='sobre';d.dataset.sx='mono'}else{var c=localStorage.getItem('wvx');d.dataset.style='sobre';d.dataset.sx='mono';d.dataset.vx=c==='orange'||c==='gris'?c:'bleu';d.dataset.theme='light';delete d.dataset.vw}d.dataset.menu='v';if(z)d.style.zoom=z;try{if(localStorage.getItem('wst')||sessionStorage.getItem('wtk'))d.dataset.sp='1'}catch(e){}var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('wtheme'),z=localStorage.getItem('wzoom'),y=localStorage.getItem('wstyle');if(localStorage.getItem('wview')==='table')d.dataset.vw='table';if(t)d.dataset.theme=t;if(y==='mono'){d.dataset.style='sobre';d.dataset.sx='mono'}else if(y==='nacre'){d.dataset.style='sobre';d.dataset.sx='mono';d.dataset.nacre='';d.dataset.theme='light';delete d.dataset.vw}else{var c=localStorage.getItem('wvx');d.dataset.style='sobre';d.dataset.sx='mono';d.dataset.vx=c==='orange'||c==='gris'?c:'bleu';d.dataset.theme='light';delete d.dataset.vw}d.dataset.menu='v';if(z)d.style.zoom=z;try{if(localStorage.getItem('wst')||sessionStorage.getItem('wtk'))d.dataset.sp='1'}catch(e){}var n=localStorage.getItem('wdense');if(n==='1'||n==='2')d.dataset.dense='1';if(n==='2')d.dataset.ultra='1'}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15181F">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Sora:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Red+Hat+Display:wght@300;400;500;600&family=Red+Hat+Text:wght@400;500;600;700&family=Sora:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <!-- v4.354 : zéro barré (0) pour le distinguer de la lettre O ; à garder après la feuille Google Fonts -->
 <style id="wz0">
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAIkAA4AAAAABAQAAAHNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKgZgP1NUQVReADQRCAp4gQ0BNgIkAwgLBgAEIAWBKgcgGxwDIJ4Dbju8SpIjKHZCOglBjx/P//9+tH3ue6OCqKTJmDTRqlonk0iBECmF0Giwuib+/6zNf5hWHonQxNKRVD3hIcsszZtGzVs1UOWaA8lBpdvyn55z6qY+vk3g1aJc/tINEtDa4lmCLxwGFtZ54oFCukOb7B7FEl0qmLTZVjmj1NuBpMMAEEzaa7+KmDGeRepFYAXPQa/N2TFCfTo3gMutSR6AIFxG8Sucv25SwQscd7z9/H+n/YoEgfyrB9huvYhxDcsaDquX5VoXIfHxYbqOkOVxPZJH2MqoRTsFsmwWTVRm8hn1FZpS2QQCigNhaO22o4+D4wO9ZvgmIDIwBwp0NOzGCqAD2vx8jyy+msk2tUys6o3l9zJpJxdqNbmRksadVP/cq9jn89LM/f7pCKYrDRqQi8deL7sBGYo+kImg0Q7KV/7ExV09DSDoGb1xev/5TPQ3Cdt+wvcOpwzAD83lP8eHr495xagC4f9ZfQlAx3cA4aJqn8vwB2W3thE4GnMHVvqEMsvoybj1ZvmEaXv5jFn4snEn+UbTVu7cZNI5VgkpDXkRVSZldRkxEXkcb2V0JbgkZKSk1fGdDjKNerDwMauSgogiLDDkJAMAAAA=) format('woff2');unicode-range:U+0030}
@@ -4254,7 +4254,9 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 .svs-d .svs-di>span.svda{flex:none;display:inline-flex;flex-direction:row;margin-left:auto}.svs-d .svs-di>span.svda>span.upc{flex:none;display:inline-grid;flex-direction:row;min-width:var(--s)}
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
+<style>@layer nacre, charte;</style>
 <link rel="stylesheet" href="charte.css?v=13">
+<link rel="stylesheet" href="nacre.css?v=1">
 </head>
 <body>
 <div id="wsp" aria-hidden="true"><div class="lg"><svg class="b" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg><div class="fl go"><svg class="o" viewBox="0 0 192 192"><path d="M22 57L22 133L56 150.5L90 168L90 67"/><path d="M90 168L131.5 150.5L173 133L173 50"/><path d="M22 57L99 19"/><path d="M173 50L126 28"/><path d="M57 79L57 63L122 31"/><path d="M90 67L155 41"/></svg></div><svg class="d" viewBox="0 0 192 192"><circle cx="113" cy="115.4" r="7"/><circle cx="131" cy="108" r="7"/><circle cx="149" cy="100.6" r="7"/></svg></div><b>WATSON</b></div>
@@ -4270,7 +4272,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.446</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.447</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4841,6 +4843,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.447', '29/12/2026', 'Affichage : réglage personnel ajouté (PC)'],
   ['4.446', '29/12/2026', 'Plus d’attente devant un écran flouté : ce que tu archives, modifies ou envoies se voit tout de suite et part en arrière-plan'],
   ['4.445', '28/12/2026', 'Fermeture d’une fenêtre : un seul mouvement, plus discret, qui rentre dans la case'],
   ['4.444', '28/12/2026', 'Cases à cocher aussi sur Suivi Spark, GRID, Todo et RoadMap ; la sélection se télécharge en PDF ou Excel ; bouton Supprimer plus lisible'],
@@ -4923,13 +4926,15 @@ function applyDisplay(){
   document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
   let sty = ''; try { sty = localStorage.getItem('wstyle') || ''; } catch (e) {}
   const adm0 = ME && !!adminMail() && String(ME.email || '').toLowerCase() === adminMail();
-  if (sty !== 'mono') { sty = 'verre'; try { localStorage.setItem('wstyle', sty); } catch (e) {} }   // v4.393 : deux styles pour tous, Verrière (défaut) et Monochrome ; Ardoise, Sobre et Aurore passent en Verrière
+  if (sty !== 'mono' && sty !== 'nacre') { sty = 'verre'; try { localStorage.setItem('wstyle', sty); } catch (e) {} }   // v4.393 : deux styles pour tous, Verrière (défaut) et Monochrome ; Ardoise, Sobre et Aurore passent en Verrière
+  if (sty === 'nacre' && ME && !adm0) sty = 'verre';   // v4.447 : Nacre, proposé au seul compte du créateur
   document.documentElement.dataset.style = 'sobre';
-  const vx0 = document.documentElement.dataset.vx || '';
+  const vx0 = document.documentElement.dataset.vx || '', nc0 = document.documentElement.dataset.nacre !== undefined;
+  if (sty === 'nacre') { document.documentElement.dataset.nacre = ''; document.documentElement.dataset.theme = 'light'; } else delete document.documentElement.dataset.nacre;
   if (sty === 'verre') { document.documentElement.dataset.vx = vxC(); document.documentElement.dataset.theme = 'light'; } else delete document.documentElement.dataset.vx;   // v4.388 : Verrière = Monochrome clair + une couche (data-vx = couleur) ; pas de mode nuit
-  if (sty === 'mono' || sty === 'verre') document.documentElement.dataset.sx = 'mono'; else delete document.documentElement.dataset.sx;   // Monochrome = Sobre + une couche de réglages (data-sx)
+  if (sty === 'mono' || sty === 'verre' || sty === 'nacre') document.documentElement.dataset.sx = 'mono'; else delete document.documentElement.dataset.sx;   // Monochrome = Sobre + une couche de réglages (data-sx)
   { let vw = ''; try { vw = localStorage.getItem('wview') || ''; } catch (e) {}
-    if (vw === 'table' && adm0 && sty !== 'verre') document.documentElement.dataset.vw = 'table'; else delete document.documentElement.dataset.vw;   // v4.372 : affichage en tableau, réservé à l'administrateur
+    if (vw === 'table' && adm0 && sty === 'mono') document.documentElement.dataset.vw = 'table'; else delete document.documentElement.dataset.vw;   // v4.372 : affichage en tableau, réservé à l'administrateur
     try { wvSync(); } catch (e) {} }
   document.documentElement.style.zoom = z === 1 ? '' : z;
   let dn = '0'; try { dn = localStorage.getItem('wdense'); if (dn === null) dn = P.dense === true ? '1' : '0'; if (dn !== '1' && dn !== '2') dn = '0'; localStorage.setItem('wdense', dn); } catch (e) {}
@@ -4938,8 +4943,9 @@ function applyDisplay(){
   document.documentElement.dataset.envbox = envOn() ? '' : '0';   // v257 : réglage personnel, non par défaut
   let mn = P.menu; try { if (mn === undefined) mn = localStorage.getItem('wmenu') || ''; localStorage.setItem('wmenu', mn || ''); } catch (e) {}
   document.documentElement.dataset.navpos = navPosV(); document.documentElement.dataset.menu = 'v';
-  $('meta[name=theme-color]').content = ({ardoise: t === 'light' ? '#F2F4F8' : '#15181F', sobre: t === 'light' ? '#FFFFFF' : '#0F1012', mono: t === 'light' ? '#FFFFFF' : '#111214', aurore: t === 'light' ? '#FFCC00' : '#0E0A09', verre: ({bleu: '#4A9BDF', orange: '#F58A5B', gris: '#CAD0D7'})[vxC()]})[sty];
+  $('meta[name=theme-color]').content = ({ardoise: t === 'light' ? '#F2F4F8' : '#15181F', sobre: t === 'light' ? '#FFFFFF' : '#0F1012', mono: t === 'light' ? '#FFFFFF' : '#111214', aurore: t === 'light' ? '#FFCC00' : '#0E0A09', nacre: '#E9EAEF', verre: ({bleu: '#4A9BDF', orange: '#F58A5B', gris: '#CAD0D7'})[vxC()]})[sty];
   if (vx0 !== (document.documentElement.dataset.vx || '') && window.svRedraw) svRedraw();
+  if (nc0 !== (sty === 'nacre')) { try { absDraw(); } catch (e) {} }
   try { sDock(); } catch (e) {}
   try { localStorage.setItem('wtheme', t); localStorage.setItem('wzoom', z); } catch (e) {}
 }
@@ -5095,7 +5101,7 @@ const NGRP = [
   {id:'lsr', label:'LSR', items:['SECURITY','CCTV','CCTV+'], icon:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'},
 ];
 function navPosPref(){ try { return localStorage.getItem('wnavpos') === 't' ? 't' : 'l'; } catch (e) { return 'l'; } }
-function navPosV(){ try { return window.matchMedia('(min-width:760px)').matches && (localStorage.getItem('wnavpos') !== 't' || document.documentElement.dataset.vx) ? 'l' : ''; } catch (e) { return ''; } }
+function navPosV(){ try { return window.matchMedia('(min-width:760px)').matches && (localStorage.getItem('wnavpos') !== 't' || document.documentElement.dataset.vx || document.documentElement.dataset.nacre !== undefined) ? 'l' : ''; } catch (e) { return ''; } }
 try { window.matchMedia('(min-width:760px)').addEventListener('change', () => { document.documentElement.dataset.navpos = navPosV(); }); } catch (e) {}
 function closeGm(){ document.querySelectorAll('#seg .gw.open').forEach(w => { w.classList.remove('open'); const b = w.firstElementChild; if (b) b.setAttribute('aria-expanded', 'false'); }); }
 function footGo(m){ const b = document.querySelector(`#seg>.mod[data-m="${m}"]`); if (b) b.click(); }
@@ -8890,14 +8896,15 @@ async function renderSec(){
         () => { ME.prefs = Object.assign({}, ME.prefs, {ds: ds0}); }); };
   } else if (setSec === 'aff') {
     const th = document.documentElement.dataset.theme || P.theme || 'dark', zp = clampZ(Math.round((Number(localStorage.getItem('wzoom')) || P.zoom || 1) * 100)), dnv = document.documentElement.dataset.ultra === '1' ? '2' : (document.documentElement.dataset.dense === '1' ? '1' : '0');
-    const vxn = document.documentElement.dataset.vx || '', stn = vxn ? 'verre' : 'mono';
+    const vxn = document.documentElement.dataset.vx || '', ncr = document.documentElement.dataset.nacre !== undefined, stn = vxn ? 'verre' : ncr ? 'nacre' : 'mono';
+    const ncOk = !!adminMail() && String((ME && ME.email) || '').toLowerCase() === adminMail() && !document.documentElement.dataset.mob;
     el.innerHTML = `<h3>Affichage</h3><p class="lead">Apparence de l'application.</p>
-      <div class="prow wide"><div><b>Style</b><div class="m">Verrière (ciel et panneaux de verre) ou Monochrome. Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['verre','Verrière'],['mono','Monochrome']].map(([v, l]) => `<button data-v="${v}" class="${stn === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="prow wide"><div><b>Style</b><div class="m">Verrière (ciel et panneaux de verre) ou Monochrome. ${ncOk ? 'Nacre (relief clair) : ton style, sur PC. ' : ''}Mémorisé sur cet appareil.</div></div><div class="seg2" id="aStyle">${[['verre','Verrière'],['mono','Monochrome']].concat(ncOk ? [['nacre','Nacre']] : []).map(([v, l]) => `<button data-v="${v}" class="${stn === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       ${vxn ? `<div class="prow wide"><div><b>Couleur</b><div class="m">Teinte du style Verrière (à la place du mode jour ou nuit).</div></div><div class="seg2" id="aVx">${[['bleu','Bleu'],['orange','Orange'],['gris','Gris clair']].map(([v, l]) => `<button data-v="${v}" class="${vxn === v ? 'on' : ''}" aria-pressed="${vxn === v}"><i class="vxp ${v}" aria-hidden="true"></i>${l}</button>`).join('')}</div></div>` : ''}
-      <div class="prow"${vxn ? ' hidden' : ''}><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end"><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div>${!!adminMail() && String((ME && ME.email) || '').toLowerCase() === adminMail() ? `<small style="color:var(--mut);white-space:nowrap;margin-left:10px">Listes</small><div class="seg2" id="aView">${[['cases','Cases'],['table','Tableau']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.vw === 'table' ? 'table' : 'cases') === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}</div></div>
+      <div class="prow"${vxn || ncr ? ' hidden' : ''}><div><b>Mode</b><div class="m">Jour (fond clair) ou nuit (fond sombre).</div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end"><div class="seg2" id="aMode"><button data-v="light" class="${th === 'light' ? 'on' : ''}">Jour</button><button data-v="dark" class="${th === 'dark' ? 'on' : ''}">Nuit</button></div>${!!adminMail() && String((ME && ME.email) || '').toLowerCase() === adminMail() ? `<small style="color:var(--mut);white-space:nowrap;margin-left:10px">Listes</small><div class="seg2" id="aView">${[['cases','Cases'],['table','Tableau']].map(([v, l]) => `<button data-v="${v}" class="${(document.documentElement.dataset.vw === 'table' ? 'table' : 'cases') === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}</div></div>
       <div class="prow wide"><div><b>Taille du texte</b><div class="m">Agrandit ou réduit tout l'affichage.</div></div><div class="seg2"><button id="zMin" aria-label="Réduire">A−</button><input type="range" id="zRng" min="70" max="140" step="5" value="${zp}" aria-label="Taille du texte"><span id="zVal">${zp} %</span><button id="zPlus" aria-label="Agrandir">A+</button></div></div>
       <div class="prow wide"><div><b>Densité de l'affichage</b><div class="m">Normal, condensé ou ultra condensé : réduit les marges et les espaces pour voir plus de choses à l'écran.</div></div><div class="seg2" id="aDense"><button data-v="0" class="${dnv === '0' ? 'on' : ''}">Normal</button><button data-v="1" class="${dnv === '1' ? 'on' : ''}">Condensé</button><button data-v="2" class="${dnv === '2' ? 'on' : ''}" title="Ultra condensé">Ultra</button></div></div>
-      <div class="prow wide"${vxn ? ' hidden' : ''}><div><b>Position du menu</b><div class="m">À gauche ou en haut de la page. Sur petit écran, il est toujours en haut.</div></div><div class="seg2" id="aNavPos"><button data-v="t" class="${navPosPref() === 't' ? 'on' : ''}">En haut</button><button data-v="l" class="${navPosPref() === 't' ? '' : 'on'}">À gauche</button></div></div>
+      <div class="prow wide"${vxn || ncr ? ' hidden' : ''}><div><b>Position du menu</b><div class="m">À gauche ou en haut de la page. Sur petit écran, il est toujours en haut.</div></div><div class="seg2" id="aNavPos"><button data-v="t" class="${navPosPref() === 't' ? 'on' : ''}">En haut</button><button data-v="l" class="${navPosPref() === 't' ? '' : 'on'}">À gauche</button></div></div>
       <div class="prow wide"><div><b>Envoyer un numéro ou un lien à un mobile</b><div class="m">Affiche le champ « Lien ou numéro… » du bandeau, l’onglet dans Outils et la tuile sur le mobile. Réglage de ton compte (PC et mobile).</div></div>${sw('aEnvBox', envOn())}</div>
       `;
     $('#aEnvBox').onchange = e => { setDisplay({envmob: e.target.checked}); if (cur === 'OUTILS') renderPg('OUTILS'); };
@@ -11584,14 +11591,18 @@ function absDraw(){
   const pend = [];
   rows.forEach(p => { const j = absJ(p); Object.keys(j).sort().forEach(k => { const c = j[k] || []; if (c[0] === '??' || c[1] === '??' || (c[5] === 's' && absPAdm(p.id))) pend.push({n: p.nom, k}); }); });
   const qb = pend.length ? '<div class="abq"><b>À confirmer !</b></div>' : '';
+  const fr = document.documentElement.dataset.nacre !== undefined && !document.documentElement.dataset.mob;   // v4.447 : style Nacre, planning en frise
+  const plein = (j, i) => { const d = days[i]; if (!d || i % 7 > 4 || absHol(d)) return ''; const c = j[absIso(d)] || []; return c[0] && c[0] === c[1] ? c[0] : ''; };
   el.innerHTML = `<div class="abh"><h3>Planning des absences</h3><button class="s" data-an="0">Aujourd’hui</button><button class="s" data-an="-1" title="Semaine précédente" aria-label="Semaine précédente">‹</button><b>${fm(days[0])} – ${fm(days[SPAN - 3])}</b><button class="s" data-an="1" title="Semaine suivante" aria-label="Semaine suivante">›</button>${adm && !(el.dataset.span && isAdmin()) ? `<button class="ico sm" data-am="1" title="Gérer les personnes" aria-label="Gérer les personnes">${IC.users}</button>` : ''}${ABS.g.some(g => g.admin) && !(el.dataset.span && isAdmin()) ? `<button class="ico sm" data-ag="1" title="Gérer les groupes" aria-label="Gérer les groupes">${IC.gear}</button>` : ''}</div>
     <div class="abgr">${ABS.g.length ? `<div class="abg"><span>Groupes :</span>${ABS.g.map(g => `<label class="chk"><input type="checkbox" data-agk="${esc(g.id)}" ${hid[String(g.id)] ? '' : 'checked'}>${esc(g.nom)}</label>`).join('')}</div>` : ''}${qb}</div>
-    ${rows.length ? `<table class="abt"><thead><tr><th></th>${Array.from({length: SPAN / 7}, (_, w) => w).map(w => `<th colspan="7" class="wkh">${fm(days[w * 7])}</th>`).join('')}</tr><tr><th></th>${days.map((d, i) => `<th class="${absIso(d) === today ? 'td tdy ' : ''}${i % 7 === 0 ? 'wk' : ''}${i % 7 > 4 || absHol(d) ? ' we' : ''}"${absHol(d) ? ` title="${esc(absHol(d))}"` : ''}>${dn[i % 7]}<br>${d.getDate()}</th>`).join('')}</tr></thead><tbody>${rows.map(p => { const j = absJ(p); return `<tr><td class="nm">${esc(p.nom)}</td>${days.map((d, di) => {
+    ${rows.length ? `<table class="abt${fr ? ' nfr' : ''}">${fr ? `<colgroup><col style="width:100px">${days.map((d, i) => i % 7 > 4 ? '<col style="width:8px">' : '<col>').join('')}</colgroup>` : ''}<thead><tr><th></th>${Array.from({length: SPAN / 7}, (_, w) => w).map(w => `<th colspan="7" class="wkh">${fr ? '<span>' + fm(days[w * 7]) + ' – ' + fm(days[w * 7 + 4]) + '</span>' : fm(days[w * 7])}</th>`).join('')}</tr><tr><th></th>${days.map((d, i) => `<th class="${absIso(d) === today ? 'td tdy ' : ''}${i % 7 === 0 ? 'wk' : ''}${i % 7 > 4 || absHol(d) ? ' we' : ''}${i % 7 > 4 ? ' nwe' : ''}"${absHol(d) ? ` title="${esc(absHol(d))}"` : ''}>${dn[i % 7]}${fr ? ' ' : '<br>'}${d.getDate()}</th>`).join('')}</tr></thead><tbody>${rows.map(p => { const j = absJ(p); return `<tr><td class="nm">${esc(p.nom)}</td>${days.map((d, di) => {
       const fer = absHol(d), we = di % 7 > 4 || !!fer, k = absIso(d), c = we ? [] : (j[k] || []), a = c[0] || '', b = c[1] || '', note = c[2] || '', nf = Number(c[3]) || 0, has = a || b || note || nf;
       const tip = has ? [p.nom + ' · ' + d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}), a && a === b ? (ABS_L[a] || a) : [a ? 'Matin : ' + (ABS_L[a] || a) : '', b ? 'Après-midi : ' + (ABS_L[b] || b) : ''].filter(Boolean).join(' · '), note, nf ? nf + ' fichier' + (nf > 1 ? 's' : '') : ''].filter(Boolean).join('\n') : '';
-      const cell = a && a === b ? `<i style="background:${ABS_C[a]}">${esc(a)}</i>` : [a, b].map(x => x ? `<i style="background:${ABS_C[x]}">${esc(x)}</i>` : '<i></i>').join('');
+      let cell = a && a === b ? `<i style="background:${ABS_C[a]}">${esc(a)}</i>` : [a, b].map(x => x ? `<i style="background:${ABS_C[x]}">${esc(x)}</i>` : '<i></i>').join('');
+      let run = '';
+      if (fr && a && a === b) { const deb = di % 7 === 0 || plein(j, di - 1) !== a; run = ' full' + (deb ? ' rs' : '') + (di % 7 === 4 || plein(j, di + 1) !== a ? ' re' : ''); if (deb) { let n = 1; while ((di + n) % 7 < 5 && (di + n) % 7 && plein(j, di + n) === a) n++; cell += `<em style="--n:${n}">${esc(n > 1 ? ABS_L[a] || a : a)}</em>`; } }
       const clk = !we && (absPAdm(p.id) || has || p._me);
-      return `<td class="${di % 7 === 0 ? 'wk' : ''}${absIso(d) === today ? ' tdy' : ''}"><div class="abc${we ? ' wend' : clk ? ' adm' : ''}" ${tip || fer ? `title="${esc(tip || fer)}"` : ''} ${clk ? `data-ac="${esc(p.id)}|${k}"` : ''}>${cell}${note || nf ? '<u class="abn"></u>' : ''}</div></td>`; }).join('')}</tr>`; }).join('')}</tbody></table>`
+      return `<td class="${di % 7 === 0 ? 'wk' : ''}${absIso(d) === today ? ' tdy' : ''}${di % 7 > 4 ? ' nwe' : ''}${di % 7 === 4 ? ' nfv' : ''}"><div class="abc${we ? ' wend' : clk ? ' adm' : ''}${run}" ${tip || fer ? `title="${esc(tip || fer)}"` : ''} ${clk ? `data-ac="${esc(p.id)}|${k}"` : ''}>${cell}${note || nf ? '<u class="abn"></u>' : ''}</div></td>`; }).join('')}</tr>`; }).join('')}</tbody></table>`
       : `<p class="m">${adm ? 'Aucune personne pour le moment : ajoute-en ' + (el.dataset.span && isAdmin() ? 'depuis l’Administration.' : 'avec le bouton ci-dessus.') : 'Aucune personne pour le moment.'}</p>`}
     ${el.dataset.span ? '' : `<div class="abl">${(() => { const full = rows.some(p => absPAdm(p.id)), part = rows.some(p => !absPAdm(p.id)); return (full ? Object.keys(ABS_C).filter(c => c !== '??') : []).concat(part ? ['ABS'] : [], ['??']); })().map(c => `<span><i style="background:${ABS_C[c]}"></i>${esc(c)} : ${ABS_L[c]}</span>`).join('')}</div>`}`;
 }
@@ -12627,7 +12638,7 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
   const sched = () => { if (!q) q = requestAnimationFrame(run); };
   addEventListener('resize', sched);
   const m = document.getElementById('main'); if (m) new MutationObserver(sched).observe(m, {childList: true, subtree: true});
-  new MutationObserver(sched).observe(d, {attributes: true, attributeFilter: ['style', 'data-dense', 'data-ultra', 'data-navpos', 'data-menu', 'data-vx']});
+  new MutationObserver(sched).observe(d, {attributes: true, attributeFilter: ['style', 'data-dense', 'data-ultra', 'data-navpos', 'data-menu', 'data-vx', 'data-nacre']});
   const a = document.getElementById('app'); if (a) new MutationObserver(sched).observe(a, {attributes: true, attributeFilter: ['class']});
   if (window.ResizeObserver) { const ro = new ResizeObserver(sched); ['nav', 'foot'].forEach(id => { const e = document.getElementById(id); if (e) ro.observe(e); }); const hd = document.querySelector('header'); if (hd) ro.observe(hd); }
   sched();

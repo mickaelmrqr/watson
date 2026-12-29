@@ -1,0 +1,153 @@
+/* Nacre : style clair en relief doux, sur PC seulement. Posé sur Monochrome clair : html[data-nacre].
+   Proposé dans Paramètres > Affichage au seul compte du créateur.
+   La couche « nacre » est déclarée avant « charte » dans index.html : ses !important passent devant tout le reste. */
+@layer nacre {
+@media screen {
+html[data-nacre]:not([data-mob="1"]) {
+  --body: 'Red Hat Text', 'Figtree', system-ui, sans-serif !important;
+  --disp: 'Red Hat Display', 'Figtree', system-ui, sans-serif !important;
+  --nbg: #E9EAEF; --ns: #EFF0F4; --nor: #E4683A; --nort: #A93F17; --nrouge: #B3261E; --ntrait: #D6D8E0;
+  --nup: -4px -4px 9px #fff, 5px 6px 12px rgba(128,133,156,.3);
+  --nup2: -8px -8px 18px #fff, 10px 12px 26px rgba(128,133,156,.28);
+  --nin: inset 3px 3px 7px rgba(128,133,156,.32), inset -3px -3px 7px #fff;
+  --bg: #E9EAEF !important; --panel: #EFF0F4 !important; --raised: #E5E6EC !important; --line: #DADCE3 !important;
+  --ink: #17181C !important; --mut: #595C66 !important; --hi: #000 !important; --hov: #F5F6F9 !important; --hov2: #E5E6EC !important;
+  --bd2: #B6B9C4 !important; --bd3: #D3D5DD !important; --hair: rgba(23,24,28,.07) !important; --hdr: #EFF0F4 !important;
+  --t1: #EFF0F4 !important; --t2: #EFF0F4 !important; --ac: #A93F17 !important; --ac-bg: #F3E4DD !important;
+  --c-btn: #EFF0F4 !important; --c-fd: #EFF0F4 !important; --c-hov: #F7F8FA !important; --c-bd: transparent !important;
+  --c-r: 999px !important; --c-rt: 20px !important; --c-omb: 4px 6px 12px -2px rgba(128,133,156,.3) !important;
+
+  & body { background: var(--nbg) !important; color: var(--ink) !important; }
+  & body::before { display: none !important; }
+  & :is(header, footer) { --bg: #EFF0F4 !important; --panel: #EFF0F4 !important; --raised: #E5E6EC !important; --line: #DADCE3 !important; --ink: #17181C !important; --mut: #595C66 !important; --hov2: #E5E6EC !important; }
+
+  /* bandeau du haut : une plaque arrondie posée sur le fond */
+  & header { top: 8px !important; margin: 10px 18px 0 !important; min-height: 62px !important; padding: 6px 14px 6px 22px !important; border: 0 !important; border-radius: 22px !important; background: var(--ns) !important; box-shadow: var(--nup2) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  & header .logo { font-family: var(--disp) !important; font-weight: 500 !important; }
+  & header :is(.ico, .ico:hover) { width: 40px !important; height: 40px !important; border-radius: 50% !important; border: 0 !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & header .ico:active, & header .ico.on { box-shadow: var(--nin) !important; }
+  & header .hmid, & header .hrt { gap: 12px !important; }
+  & header .hsep { display: none !important; }
+  & header .hmid .ico.hide, & header .hrt .ico.hide { display: none !important; }
+  & #envIn { height: 38px !important; padding: 0 16px !important; border: 0 !important; border-radius: 19px !important; background: var(--ns) !important; box-shadow: var(--nin) !important; }
+
+  /* pied de page : sans barre */
+  & footer { background: var(--nbg) !important; border: 0 !important; box-shadow: none !important; color: var(--mut) !important; padding: 0 26px !important; }
+  & footer .ver { background: transparent !important; border: 0 !important; color: var(--mut) !important; }
+  & footer .ico { border-radius: 50% !important; border: 0 !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & footer #bRm.on { background: #ff8a1f !important; } & footer #bAdm.on { background: var(--nrouge) !important; }
+
+  /* menu de gauche */
+  & #app:not(.hide) { column-gap: 4px !important; padding: 0 8px !important; }
+  & nav#nav { top: 82px !important; max-height: calc(100vh - 130px) !important; margin: 16px 0 0 10px !important; padding: 8px !important; width: auto !important; border: 0 !important; border-radius: 24px !important; background: var(--ns) !important; box-shadow: var(--nup2) !important; }
+  & #app #nav #seg { gap: 2px !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  & #app #nav #seg > .mod { border: 0 !important; border-radius: 19px !important; background: transparent !important; box-shadow: none !important; transform: none !important; }
+  & #app #nav #seg > .mod::before, & #app #nav #seg > .mod::after { display: none !important; }
+  & #app #nav #seg > .mod:hover { box-shadow: var(--nup) !important; }
+  & #app #nav #seg > .mod.on { background: var(--ns) !important; box-shadow: var(--nin) !important; }
+  & #app #nav #seg > .mod { color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; }
+  & #app #nav #seg > .mod :is(b:not(.nbub), .mi, .mi svg, .mi svg *) { color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; }
+  & #app #nav #seg > .mod.on :is(b:not(.nbub), .mi, .mi svg, .mi svg *) { color: var(--nort) !important; font-weight: 600 !important; }
+  & #app #nav #seg > .mod .mi :is(svg, svg *) { stroke: currentColor !important; }
+  & #app #nav #seg > .mod .mi .nbub:is(b, span) { background: var(--nrouge) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; box-shadow: none !important; }
+
+  /* page : plus de grand cadre, les blocs sont posés directement sur le fond */
+  & #main .pg { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+  & .abh > h3 { font-family: var(--disp) !important; font-weight: 500 !important; }
+  & #main .pg .pgtabs { gap: 12px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; padding-top: 4px !important; padding-bottom: 10px !important; }
+  & #main .pg .pgtabs::before, & #main .pg .pgtabs::after { display: none !important; }
+  & #main .pg .pgtabs .pgtab { height: 36px !important; padding: 0 18px !important; border: 0 !important; border-radius: 18px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; color: var(--ink) !important; }
+  & #main .pg .pgtabs .pgtab.on { background: var(--ns) !important; box-shadow: var(--nin) !important; color: var(--nort) !important; }
+  & #main .pg .pgtabs .pgtab.on svg { color: var(--nort) !important; }
+  & #main .pgbody { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  /* un peu de marge autour des zones qui défilent, pour ne pas couper les ombres */
+  & #main .accpg > .pgbody { padding: 10px 14px 18px !important; margin: -10px -14px -18px !important; }
+  & #main .pg:not(.accpg) > :last-child:not(.tdp) { padding: 8px 12px 16px !important; margin-left: -12px !important; margin-right: -12px !important; }
+
+  /* boutons */
+  & :is(button, a, label):is(.s, .p), & :is(.seg2, .bsc, .epd, .svf-seg, .grds, .tdls) > button, & :is(.fnb, .hpsp, .svb-next, .vb, .acpp, .prch, .cch, .arcb, .svs-c) { box-shadow: var(--nup) !important; }
+  & :is(button, a, label):is(.s, .p):active { box-shadow: var(--nin) !important; }
+  & .card .act .stp, & .svb-c button.stp { border: 0 !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & :is(.nvb, .mnvb):is(button, a) { background: var(--ink) !important; border-color: var(--ink) !important; }
+  & :is(.s, .acpp, .prch, .cch, .mchips > button, .tdltabs > button):is(.on, .mon, [aria-pressed=true]) { background: var(--ns) !important; color: var(--nort) !important; border-color: transparent !important; box-shadow: var(--nin) !important; }
+  & :is(.seg2, .bsc, .epd, .svf-seg, .grds, .tdls) { padding: 4px !important; gap: 4px !important; border: 0 !important; border-radius: 999px !important; background: var(--ns) !important; box-shadow: var(--nin) !important; }
+  & :is(.seg2, .bsc, .epd, .svf-seg, .grds, .tdls) > button:not(.on) { background: transparent !important; box-shadow: none !important; }
+  & :is(.seg2, .bsc, .epd, .svf-seg, .grds, .tdls) > button.on { background: var(--ns) !important; color: var(--nort) !important; border-color: transparent !important; box-shadow: var(--nup) !important; }
+
+  /* têtes de colonnes et cases */
+  & #main :is(.tdc, .svb-col, .rmg.tdlg > .rmc) { border-color: transparent !important; }
+  & :is(.svs-p, .svs-d:not(.svs-bl)) { border: 0 !important; border-radius: 18px !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & .tete { background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & :is(.card, .svb-c, .grdc) { border-radius: 18px !important; }
+  & :is(.card, .svb-c, .grdc):not(.al-warn, .al-late, .alh, .etal, .late, .st-wait, [data-st=A_FAIRE], [data-st=BLOQUE]) { border: 1px solid transparent !important; background: var(--ns) !important; box-shadow: var(--nup) !important; }
+  & :is(.card, .svb-c, .grdc):not(.al-warn, .al-late, .alh, .etal, .late, [data-st=A_FAIRE], [data-st=BLOQUE]):hover { border-color: var(--bd2) !important; }
+  & .card.st-wait:not(.al-warn, .al-late) { background: var(--ns) !important; border: 1px solid transparent !important; box-shadow: var(--nup) !important; }
+  & :is(.card, .svb-c, .grdc):hover { transform: none !important; }
+  /* les listes défilantes gardent la place de l'ombre */
+  & .tdp .tdl { padding: 6px 10px 10px 8px !important; }
+  & .tdp .tdch { margin-left: 8px !important; margin-right: 10px !important; }
+
+  /* numéros de dossier : texte foncé, l'orange est gardé pour les alertes et le choix */
+  & :is(.card, .svb-c, .grdc) .ref { color: var(--ink) !important; }
+
+  /* champs et fenêtres */
+  & :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], #envIn), select, textarea) { border-color: transparent !important; border-radius: 14px !important; background-color: var(--ns) !important; box-shadow: var(--nin) !important; }
+  & :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus-visible { outline: 2px solid var(--nor) !important; outline-offset: 1px !important; }
+  & .modal .sheet { border: 0 !important; border-radius: 28px !important; background: var(--ns) !important; box-shadow: 0 30px 70px rgba(40,44,66,.3) !important; }
+  & .modal .sheet .sh { background: var(--ns) !important; }
+
+  & .snav button.on { border-color: transparent !important; background: var(--ns) !important; box-shadow: var(--nin) !important; color: var(--nort) !important; }
+  & .modal .sheet .spane { border-color: transparent !important; }
+
+  /* accueil : les deux grands boutons à droite */
+  & .accpg .accb { display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: space-between !important; gap: 16px !important; min-height: 140px !important; padding: 18px 20px !important; text-align: left !important; border: 0 !important; border-radius: 28px !important; background: var(--ns) !important; box-shadow: var(--nup2) !important; }
+  & .accpg .accb .accbi { width: 52px !important; height: 52px !important; flex: none !important; display: grid !important; place-items: center !important; border-radius: 50% !important; background: var(--nor) !important; box-shadow: 0 6px 14px rgba(228,104,58,.45) !important; }
+  & .accpg .accb .accbi :is(svg, svg *) { color: #fff !important; }
+  & .accpg .accb b { font-weight: 600 !important; }
+
+  /* planning des absences : la frise */
+  & .accpg .absb, & #main .absb:not(.pg, .lcol), & .hcal .absb { border: 0 !important; border-radius: 28px !important; background: var(--ns) !important; box-shadow: var(--nup2) !important; padding: 18px 20px !important; }
+  & .accpg .hcal { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  & table.abt.nfr { border-spacing: 0 !important; }
+  & table.abt.nfr :is(th, td) { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  & table.abt.nfr td { position: relative !important; height: 36px !important; }
+  & table.abt.nfr td.nm { font-weight: 600 !important; padding-right: 8px !important; }
+  & table.abt.nfr th { height: 26px !important; white-space: nowrap !important; color: var(--mut) !important; font-weight: 500 !important; }
+  & table.abt.nfr th.tdy { color: var(--nort) !important; font-weight: 700 !important; }
+  & table.abt.nfr th.we:not(.nwe) { opacity: .5 !important; }
+  & table.abt.nfr th.nwe { font-size: 0 !important; }
+  & table.abt.nfr th.wkh { height: 36px !important; text-align: center !important; }
+  & table.abt.nfr th.wkh > span { display: block; margin: 0 6px 6px 0; padding: 5px 0; border-radius: 14px; box-shadow: var(--nin); color: var(--ink); font-weight: 600; }
+  /* la ligne de fond de chaque personne, une par semaine */
+  & table.abt.nfr td:not(.nm, .nwe)::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--ntrait); }
+  & table.abt.nfr td.wk:not(.nm)::before { border-radius: 2px 0 0 2px; }
+  & table.abt.nfr td.nfv::before { border-radius: 0 2px 2px 0; }
+  /* aujourd'hui : un trait orange */
+  & table.abt.nfr td.tdy::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--nor); opacity: .5; pointer-events: none; z-index: 2; }
+  & table.abt.nfr .abc { height: 26px !important; overflow: visible !important; border-radius: 0 !important; background: transparent !important; z-index: 1; }
+  & table.abt.nfr td:has(em) .abc { z-index: 3; }
+  & table.abt.nfr .abc.wend { background: transparent !important; }
+  & table.abt.nfr td:not(.nwe) .abc.wend { background: #DFE0E7 !important; border-radius: 10px !important; }
+  & table.abt.nfr .abc i { position: relative; border-radius: 15px !important; margin: 0 2px !important; color: #fff !important; font-weight: 600 !important; }
+  & table.abt.nfr .abc i:not([style]) { visibility: hidden; }
+  /* demi-journées : la couleur suffit, le détail est au survol */
+  & table.abt.nfr .abc:not(.full) i { font-size: 0 !important; }
+  /* jours qui se suivent : une seule barre */
+  & table.abt.nfr .abc.full i { font-size: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+  & table.abt.nfr .abc.full.rs i { margin-left: 3px !important; border-top-left-radius: 15px !important; border-bottom-left-radius: 15px !important; }
+  & table.abt.nfr .abc.full.re i { margin-right: 3px !important; border-top-right-radius: 15px !important; border-bottom-right-radius: 15px !important; }
+  & table.abt.nfr .abc em { position: absolute; left: 0; top: 0; height: 26px; width: calc(var(--n) * 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; color: #fff; font-style: normal; font-size: 12px !important; font-weight: 600; pointer-events: none; }
+  & table.abt.nfr .abc.adm:hover { outline: 2px solid var(--nor) !important; border-radius: 15px !important; }
+  & table.abt.nfr td.hcol .abc, & table.abt.nfr td.hrow .abc { filter: brightness(.93) !important; }
+  & table.abt.nfr td.nm.hrow { color: var(--nort) !important; }
+  /* écran bas ou affichage condensé : lignes plus serrées, pour voir toute l'équipe */
+  &[data-dense="1"] table.abt.nfr td { height: 29px !important; }
+  &[data-dense="1"] table.abt.nfr :is(.abc, .abc em) { height: 21px !important; }
+  @media (max-height: 760px) {
+    & table.abt.nfr td { height: 29px !important; }
+    & table.abt.nfr :is(.abc, .abc em) { height: 21px !important; }
+  }
+  & .abq b { background: transparent !important; color: var(--nrouge) !important; border: 1.5px solid var(--nrouge) !important; border-radius: 17px !important; }
+}
+}
+}
