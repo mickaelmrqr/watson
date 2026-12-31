@@ -477,4 +477,6 @@ html .grdc .grdcs .s.grdstp.grdstp{width:32px!important;height:32px!important;mi
 html .grdc .grdcs .s.grdstp.grdstp svg{width:20px!important;height:20px!important;margin:0!important}
 html[data-mob="1"] .grdc .grdcs .s.grdstp.grdstp{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
 html[data-mob="1"] .grdc .grdcs .s.grdstp.grdstp svg{width:26px!important;height:26px!important}
+/* v4.452 : bouton « Inventaire » de la page FSC sur téléphone, sur toute la largeur */
+html[data-mob="1"] #mob .s.finv{width:100%!important;height:var(--c-h)!important;justify-content:center!important;margin:0 0 12px!important}
 }

@@ -4257,7 +4257,7 @@ html:not(#z#z#z) .svb-c.vc{position:relative}html:not(#z#z#z) .svb-c.vc>.svda{po
 small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,transparent)}
 </style>
 <style>@layer nacre, charte;</style>
-<link rel="stylesheet" href="charte.css?v=15">
+<link rel="stylesheet" href="charte.css?v=16">
 <link rel="stylesheet" href="nacre.css?v=2">
 </head>
 <body>
@@ -4274,7 +4274,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.451</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.452</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4847,6 +4847,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.452','31/12/2026','FSC : bouton « Inventaire », la liste des références à copier'],
   ['4.451','31/12/2026','Alerte administrateur plus claire quand le serveur met plus de 6 minutes'],
   ['4.450','29/12/2026','Outils : Cloud Watson, pour déposer un fichier et le reprendre sur un autre appareil ou compte'],
   ['4.449', '29/12/2026', 'Outils : découper un PDF (garder les pages choisies)'],
@@ -6053,7 +6054,7 @@ async function renderTodo(want){
   cur = f; rows = cache[key()] || [];
   const canNew = m => ['ecriture', 'admin'].includes(ME.rights[m]) && tdView !== 'arch';
   const title = tdBoard === 'PPWK' ? 'PPWK' : MODS[tdBoard].label;
-  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr">${bascule(showArch, 'tdArch')}${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
+  $('#main').innerHTML = `<div class="pg absb" data-m="${tdBoard}" id="tdPage" data-board="${tdBoard}"><div class="abh"><h3>${title}</h3><div class="abr">${tdBoard === 'FSC' ? '<button type="button" class="s" id="bInv">' + TETE_IC.l + 'Inventaire</button>' : ''}${bascule(showArch, 'tdArch')}${canNewM(tdBoard) ? '<button class="s nvb" id="bAdd">' + IC.plus + 'Nouveau</button>' : ''}</div></div><div class="tdp" style="--tdn:${tdCols().length}">${tdCols().map(c => {
     const nv = c.cat ? 'dossier « ' + c.label + ' »' : (MODS[c.m].nv || MODS[c.m].label);
     return `<section class="tdc" data-m="${c.m}" data-cat="${esc(c.cat || '')}" data-wp="${c.part || ''}" data-step="${c.step || ''}" style="--c:${c.color}"><div class="tdch tete e-${tdTon(c)[0]}">${tete(tdTon(c)[1], '', c.label, 'tdn_' + c.id)}<span style="flex:1"></span>${c.id === 'DOM_o' ? `<button class="ico sm" data-advice="1" title="Conseil" aria-label="Conseil">${IC.bulb}</button>` : ''}${canNew(c.m) && !c.noNew && (!c.part || c.part === 'o') ? `<button class="ico sm" data-new="${c.m}" data-cat="${esc(c.cat || '')}" title="Nouveau ${esc(nv)}" aria-label="Nouveau ${esc(nv)}">${IC.plus}</button>` : ''}</div>${c.id === 'DOM_o' ? `<div class="advice tdadv${tdAdvice ? '' : ' hide'}"><div class="acx"><ol><li>Contacter l’expéditeur pour savoir quoi faire du colis.</li><li>Sans réponse à J+4, ou s’il est injoignable : demander au commercial qui gère le compte.</li><li>Sans instruction à J+10 : faire un RTO avec le compte de l’expéditeur.</li></ol><div class="no">On n’ouvre plus de dossier Spark.</div></div></div>` : ''}<div class="tdl" id="list_${c.id}"></div></section>`; }).join('')}</div></div>`;
   const box = $('#main .tdp');
@@ -6066,6 +6067,7 @@ async function renderTodo(want){
   box.querySelectorAll('[data-advice]').forEach(b => b.onclick = () => { tdAdvice = !tdAdvice; box.querySelector('.tdadv').classList.toggle('hide', !tdAdvice); });
   basculeOn($('#tdArch'), showArch, a => { showArch = a; renderTodo('VIEW'); });
   if ($('#bAdd')) $('#bAdd').onclick = () => newHere().catch(e => toast(e.message));
+  if ($('#bInv')) $('#bInv').onclick = () => fscInventaire();
   document.querySelectorAll('#seg .mod').forEach(b => b.classList.toggle('on', b.dataset.m === tdBoard && !b.dataset.new));
   tdDraw();
   const need = f && !cache[tdKey(f)];
@@ -8029,6 +8031,39 @@ function fscBordereau(valeur, n){
     document.addEventListener('keydown', k, true);
     m.classList.add('on'); setTimeout(() => i.focus(), 60);
   });
+}
+// v4.452 : inventaire FSC. Chaque référence non archivée, suivie de la ligne du lieu ; « Copier » prend toute la colonne.
+const FSC_LIEU = 'FSC-A-0';
+async function fscInventaire(){
+  let l;
+  try { l = (!showArch && cache.FSC) || await fetchList('FSC', false); } catch (e) { return toast(e.message || 'Liste FSC indisponible'); }
+  const actives = (l || []).filter(r => r && r.archive !== true && !r.suppr_par);
+  const refs = actives.map(r => String(r.reference || '').trim()).filter(Boolean).sort((a, b) => a.localeCompare(b, 'fr', {numeric: true}));
+  const sans = actives.length - refs.length, lignes = refs.flatMap(x => [x, FSC_LIEU]);
+  let m = document.getElementById('mInv'); if (m) m.remove();
+  m = document.createElement('div'); m.className = 'modal'; m.id = 'mInv'; m.style.zIndex = '970';
+  m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="Inventaire FSC" style="max-width:420px;display:flex;flex-direction:column;overflow:hidden">'
+    + '<div class="sh"><div class="tt"><h3>Inventaire FSC</h3><p class="m" style="margin:2px 0 0">' + refs.length + (refs.length > 1 ? ' références' : ' référence') + (sans ? ' · ' + sans + (sans > 1 ? ' fiches sans référence non listées' : ' fiche sans référence non listée') : '') + '</p></div><button type="button" class="ico sm" id="invX" title="Fermer" aria-label="Fermer">' + IC.close + '</button></div>'
+    + (refs.length ? '<div style="flex:1;min-height:0;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px"><table id="invT" style="width:100%;border-collapse:collapse;user-select:text">'
+        + lignes.map((x, i) => '<tr><td' + (i % 2 ? ' class="m" style="padding:2px 14px 10px' + (i < lignes.length - 1 ? '' : ';border-bottom:0') + '"' : ' style="padding:10px 14px 2px;border-bottom:0;font-weight:700"') + '>' + esc(x) + '</td></tr>').join('')
+        + '</table></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" class="p" id="invC">' + IC.copy + 'Copier</button></div>'
+      : '<p class="m" style="margin-top:12px">Aucune référence FSC en cours.</p>')
+    + '</div>';
+  document.body.appendChild(m);
+  const fin = () => { document.removeEventListener('keydown', k, true); m.remove(); };
+  const k = e => { if (e.key === 'Escape') { e.stopPropagation(); fin(); } };
+  m.querySelector('#invX').onclick = fin;
+  m.onmousedown = e => { if (e.target === m) fin(); };
+  if (refs.length) m.querySelector('#invC').onclick = () => fscCopier(lignes);
+  document.addEventListener('keydown', k, true);
+  m.classList.add('on');
+}
+// texte simple, plus un tableau au format « texte » pour qu'Excel ne transforme aucune référence en nombre
+async function fscCopier(lignes){
+  const txt = lignes.join('\r\n'), html = '<table>' + lignes.map(x => '<tr><td style="mso-number-format:\'\\@\'">' + esc(x) + '</td></tr>').join('') + '</table>';
+  try { await navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([txt], {type: 'text/plain'}), 'text/html': new Blob([html], {type: 'text/html'})})]); }
+  catch (e) { try { await navigator.clipboard.writeText(txt); } catch (x) { return toast('Copie impossible'); } }
+  toast('Inventaire copié (' + lignes.length + ' lignes)');
 }
 $('#scanX').onclick = stopScan;
 
@@ -10224,7 +10259,7 @@ function mobList(kind) {
     const m = MOB.tm, open = mobSort(m, mobOpenRows(m)), done = (cache[m] || []).filter(r => r.archive !== true && mobFinal(m, r)).sort((a, b) => String(b.etape_le || '').localeCompare(String(a.etape_le || '')));
     const sec = (t, c, l) => l.length ? mobTete(t, l.length, ...(Array.isArray(c) ? c : {r: ['b', 'a'], o: ['a', 'l'], g: ['r', 'r']}[c] || ['c', 'c'])) + l.map(r => mobRow({ m: m, r: r })).join('') : '';
     const body = m === 'FSC' ? FSC_COLS.map(([code]) => sec(code === 'EN_ATTENTE' ? 'En attente' : stLabel(code, 'FSC'), tdTon({step: code}), open.filter(r => r.etape === code || (code === 'A_FAIRE' && !FSC_COLS.some(c => c[0] === r.etape))).sort((a, b) => tdRank(m, a) - tdRank(m, b) || String(a.cree_le).localeCompare(String(b.cree_le))).concat(done.filter(r => (FSC_FIN[r.etape] || 'CLAIMED') === code)))).join('') : sec('Retards', 'r', open.filter(r => tdRank(m, r) === 0)) + sec('À faire', 'o', open.filter(r => tdRank(m, r) === 1)) + sec('En cours', '', open.filter(r => tdRank(m, r) === 2)) + sec('Terminés', 'g', done);
-    return mobHead(MOB_LAB[m], true) + '<div class="mbody">' + (mobWr(m) ? mobNewB('mnew', m, 'Nouveau ' + (MOB_LAB[m] || m)) : '') + mobBsc() + (MOB.arc ? mobArcList(m) : body || '<p class="mmpty">Aucun dossier.</p>') + '</div>';
+    return mobHead(MOB_LAB[m], true) + '<div class="mbody">' + (mobWr(m) ? mobNewB('mnew', m, 'Nouveau ' + (MOB_LAB[m] || m)) : '') + (m === 'FSC' ? '<button type="button" class="s finv" data-a="fscinv">' + TETE_IC.l + 'Inventaire</button>' : '') + mobBsc() + (MOB.arc ? mobArcList(m) : body || '<p class="mmpty">Aucun dossier.</p>') + '</div>';
   }
   const all = mobPpwkRows(), cats = mobCats().filter(c => all.some(x => String(x.r.categorie_id) === String(c.id)));
   if (!MOB.cat || !cats.some(c => String(c.id) === String(MOB.cat))) MOB.cat = cats[0] ? cats[0].id : '';
@@ -10769,6 +10804,7 @@ function mobClick(e) {
   if (a === 'arc') { if ((d.arch === '1') !== !!MOB.arc) mobArcSet(d.arch === '1'); return; }
   if (a === 'tab') { MOB.pre = null; if (d.v === 'todo') MOB.tm = ''; if (d.v === 'todo' || d.v === 'ppwk') { MOB.q = ''; } mobGo(d.v); }
   else if (a === 'mnew') mobNewGo(d.k);
+  else if (a === 'fscinv') fscInventaire();
   else if (a === 'svnew') Promise.resolve(window.svNew()).catch(e => toast(e.message));
   else if (a === 'open') { MOB.pre = null; if (d.v === 'speed') MOB.speed = null; if (d.v === 'scan') MOB.form = null; if (d.v === 'live') { MOB.liveQ = ''; MOB.liveHtml = ''; } MOB.back = 'home'; mobGo(d.v); }
   else if (a === 'back') mobBack();
