@@ -151,8 +151,8 @@
     const h = G.host;
     if (!h || !h.isConnected || (typeof MOB !== 'undefined' && MOB.on)) return;
     let delai = 5000;
-    if (!G.busy && (tout_de_suite || !document.hidden)) {
-      G.busy = true;
+    if (!G.busy && (tout_de_suite || (!document.hidden && !(window.dortEncore && window.dortEncore(G.vuLe))))) {
+      G.busy = true; G.vuLe = Date.now();
       try {
         const r = await lire();
         delai = r.delai;
@@ -216,7 +216,7 @@
     clearTimeout(mt); mt = null;
     if (!surGalerie()) return;
     let delai = 5000;
-    if (!G.busy && !document.hidden) {
+    if (!G.busy && !document.hidden && !(window.dortEncore && window.dortEncore(mvu))) {
       G.busy = true; mvu = Date.now();
       try { delai = (await lire()).delai; } catch (e) { G.ko = true; delai = 8000; } finally { G.busy = false; }
       majMob();

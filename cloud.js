@@ -47,7 +47,7 @@
   function veille() {
     clearTimeout(minuteur);
     if (!H || !H.isConnected) return;
-    minuteur = setTimeout(async () => { if (H && H.isConnected && !document.hidden) await lire(true); veille(); }, S.ko ? 8000 : 20000);
+    minuteur = setTimeout(async () => { if (H && H.isConnected && !document.hidden && !(window.dortEncore && window.dortEncore(S.lu))) await lire(true); veille(); }, S.ko ? 8000 : 20000);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && H && H.isConnected && Date.now() - S.lu > 5000) lire(true); });
 

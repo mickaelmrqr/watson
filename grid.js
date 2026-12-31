@@ -1,10 +1,12 @@
-// Page GRID (v4.397 ; 3 colonnes depuis la v4.443) : liste partagée par agence. N° de GRID, demande, bordereaux (scan), photos avec légende, état, dates, compte à rebours.
+// Page GRID (v4.397 ; 3 colonnes depuis la v4.443 ; fichiers joints depuis la v4.453) : liste partagée par agence. N° de GRID, demande, bordereaux (scan), photos avec légende, fichiers, état, dates, compte à rebours.
 // Les alertes J-7, J-1 et Jour J au créateur sont envoyées par le serveur. Les GRID terminés restent affichés jusqu'à l'archivage.
 (function () {
   'use strict';
   const PAGE = 'GRID';
   const ETATS = [['afaire', 'À faire'], ['encours', 'En cours'], ['termine', 'Terminé']];
-  const MAXB = 200, MAXP = 40;
+  const MAXB = 200, MAXP = 40, MAXD = 20, DOC_MAX = 8 * 1048576;
+  const INTERDITS = /\.(exe|msi|msp|bat|cmd|com|scr|pif|cpl|js|jse|vb|vbe|vbs|wsf|wsh|ps1|psm1|jar|apk|sh|reg|hta|lnk|dll)$/i;   // programmes et scripts refusés
+  const PJ = ic('<path d="M21 11.5 12.6 20a5.5 5.5 0 0 1-7.8-7.8l8.8-8.8a3.7 3.7 0 0 1 5.2 5.2l-8.8 8.8a1.8 1.8 0 0 1-2.6-2.6l8.1-8.1"/>');
   IC.GRID = ic('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/>');
 
   const S = {arch: false, data: [null, null], files: {}, err: '', seq: 0};
@@ -139,7 +141,7 @@
   const alerte = g => { const r = g.etat === 'termine' || g.archive ? null : reste(g); return r === null ? '' : r < 0 ? ' al-late' : r <= 1 ? ' al-warn' : ''; };
   const glisse = g => canW() && !g.archive && !(typeof MOB !== 'undefined' && MOB.on);
   const carte = g => '<div class="grdc rl-' + ({afaire: 'a', encours: 'c', termine: 'r'}[g.etat] || 'c') + alerte(g) + '" data-id="' + esc(g.id) + '" data-st="' + g.etat + '"' + (glisse(g) ? ' draggable="true"' : '') + '><span class="rail" title="' + ETATS[rang(g)][1] + '">' + stIc({afaire: 'A_FAIRE', encours: 'EN_COURS', termine: 'TERMINE'}[g.etat]) + '</span>' + compte(g) +
-    '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + '<span>' + jfr(g.debut) + ' <span>→ ' + jfr(g.fin) + '</span></span></span></div>' +
+    '<div class="grdcm"><div class="grdct"><button type="button" class="grdnum" data-gr="open" title="Ouvrir la fiche">GRID ' + esc(g.numero) + '</button><span class="grddt">' + CAL + '<span>' + jfr(g.debut) + ' <span>→ ' + jfr(g.fin) + '</span></span></span>' + ((g.d || []).length ? '<span class="grdpj" title="' + g.d.length + (g.d.length > 1 ? ' fichiers joints' : ' fichier joint') + '">' + PJ + g.d.length + '</span>' : '') + '</div>' +
     (g.demande ? '<p title="' + esc(g.demande) + '">' + esc(g.demande) + '</p>' : '') +
     (g.b.length || g.p.length ? '<div class="grdcx">' + (g.p.length ? '<div class="gph">' + phCell(g, 4) + '</div>' : '') + (g.b.length ? '<div class="gwb">' + wbCell(g, 4) + '</div>' : '') + '</div>' : '') + ranger(g) + '</div>' +
     '<div class="grdcs">' + (typeof dernAv === 'function' ? dernAv(dernQui(g), 22, 'grdav') : '') + boutonEtape(g) + '</div>' + rapide(g) + '</div>';
@@ -218,10 +220,10 @@
   const modal = document.createElement('div'); modal.className = 'modal'; modal.id = 'mGrd'; modal.innerHTML = '<div class="sheet" id="sGrd"></div>'; document.body.appendChild(modal);
   const sheet = modal.firstChild;
   function edit(id) {
-    if (id && ENVOL[id]) return toast('Les photos de ce GRID s’envoient encore : un instant…');
+    if (id && ENVOL[id]) return toast('Les photos et fichiers de ce GRID s’envoient encore : un instant…');
     const g = id ? find(id) : null;
-    F = g ? {id: g.id, neuf: false, arch: g.archive, numero: g.numero, demande: g.demande, etat: g.etat, debut: g.debut, fin: g.fin, b: g.b.slice(), p: g.p.map(x => ({i: x.i, c: x.c})), out: [], np: [], dirty: false, cree_par: g.cree_par, cree_le: g.cree_le, pend: ''}
-      : {id: newId(), neuf: true, arch: false, numero: '', demande: '', etat: 'afaire', debut: today(), fin: '', b: [], p: [], out: [], np: [], dirty: false, pend: ''};
+    F = g ? {id: g.id, neuf: false, arch: g.archive, numero: g.numero, demande: g.demande, etat: g.etat, debut: g.debut, fin: g.fin, b: g.b.slice(), p: g.p.map(x => ({i: x.i, c: x.c})), out: [], np: [], d: (g.d || []).map(x => ({i: x.i, n: x.n, s: x.s})), outd: [], nd: [], dirty: false, cree_par: g.cree_par, cree_le: g.cree_le, pend: ''}
+      : {id: newId(), neuf: true, arch: false, numero: '', demande: '', etat: 'afaire', debut: today(), fin: '', b: [], p: [], out: [], np: [], d: [], outd: [], nd: [], dirty: false, pend: ''};
     if (g) F.depart = etatDe(F);
     fiche(); modal.classList.add('on'); sheet.scrollTop = 0;
     if (F.neuf && !(typeof MOB !== 'undefined' && MOB.on)) { const i = document.getElementById('grdN'); if (i) i.focus(); }
@@ -244,6 +246,43 @@
   const drawWb = () => { const e = document.getElementById('grdWbs'); if (e) e.innerHTML = chips(); const c = document.getElementById('grdNb'); if (c) c.textContent = F.b.length || '';
     const cp = sheet.querySelector('[data-t="copy"]'); if (e && F.b.length > 1 && !cp) e.insertAdjacentHTML('afterend', '<button type="button" class="s grdadd" data-t="copy">' + IC.copy + 'Tout copier</button>'); else if (cp && F.b.length < 2) cp.remove(); };   // v4.439 (n 57) : « Tout copier » suit le nombre de bordereaux
   const drawPh = () => { const e = document.getElementById('grdPhs'); if (e) e.innerHTML = photos(); const c = document.getElementById('grdNp'); if (c) c.textContent = (F.p.length + F.np.length) || ''; };
+  // v4.453 : fichiers joints
+  const poids = n => n < 1048576 ? Math.max(1, Math.round((n || 0) / 1024)) + ' Ko' : (n / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  const extension = nom => { const m = /\.([a-z0-9]{1,5})$/i.exec(nom || ''); return m ? m[1].toUpperCase() : 'DOC'; };
+  const docRow = (k, i, nom, s, id) => '<div class="grdfl" data-k="' + k + '" data-i="' + i + '"><span class="grdext">' + esc(extension(nom)) + '</span><span class="grdfn"><b>' + esc(nom) + '</b><small>' + poids(s) + (k === 'n' ? ' · à envoyer' : '') + '</small></span>' +
+    (k === 'd' && !String(id).startsWith('tmp_') ? '<button type="button" class="ico sm" data-t="docdl" title="Télécharger" aria-label="Télécharger ' + esc(nom) + '"' + (S.dl ? ' disabled' : '') + '>' + (S.dl === id ? '<i class="grdsp"></i>' : IC.download) + '</button>' : '') +
+    (ro() ? '' : '<button type="button" class="ico sm" data-t="docdel" title="Retirer le fichier" aria-label="Retirer ' + esc(nom) + '">' + IC.trash + '</button>') + '</div>';
+  const docs = () => F.d.map((y, i) => docRow('d', i, y.n, y.s, y.i)).concat(F.nd.map((y, i) => docRow('n', i, y.name, y.size))).join('');
+  const drawDocs = () => { if (!F) return; const e = document.getElementById('grdDocs'); if (e) e.innerHTML = docs(); const c = document.getElementById('grdNd'); if (c) c.textContent = (F.d.length + F.nd.length) || ''; };
+  const enB64 = f => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).slice(String(r.result).indexOf(',') + 1)); r.onerror = () => ko(new Error('fichier illisible')); r.readAsDataURL(f); });
+  async function addDocs(files) {
+    const f = F; if (!f || !files.length) return; read();
+    const room = MAXD - f.d.length - f.nd.length;
+    if (room <= 0) return toast(MAXD + ' fichiers au maximum par GRID');
+    let gros = '', non = '', bons = [];
+    files.forEach(x => { if (!x.size) return; if (x.size > DOC_MAX) gros = x.name; else if (INTERDITS.test(String(x.name).replace(/[. ]+$/, ''))) non = x.name; else bons.push(x); });
+    const l = bons.slice(0, room);
+    await wait(async () => { for (const x of l) { try { f.nd.push({name: x.name || 'fichier', mime: x.type || 'application/octet-stream', size: x.size, b64: await enB64(x)}); f.dirty = true; } catch (e) { toast('« ' + x.name + ' » est illisible'); } } }, true);
+    if (F !== f) return;
+    drawDocs();
+    if (gros) toast('« ' + gros + ' » dépasse 8 Mo : il n’est pas ajouté');
+    else if (non) toast('« ' + non + ' » est un programme ou un script : il n’est pas accepté');
+    else if (bons.length > l.length) toast(MAXD + ' fichiers au maximum par GRID');
+  }
+  async function dlDoc(d) {
+    if (!d || S.dl) return;
+    S.dl = d.i; drawDocs();
+    try {
+      const o = await api('grid_file_get', {id: d.i}), bin = atob(o.b64), u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      // seuls les PDF et les images gardent leur type : une page web jointe ne doit jamais s’ouvrir dans Watson
+      const type = /^(application\/pdf|image\/(jpeg|png|webp|gif))$/.test(o.mime) ? o.mime : 'application/octet-stream';
+      const url = URL.createObjectURL(new Blob([u], {type})), a = document.createElement('a');
+      a.href = url; a.download = String(o.nom || d.n || 'fichier').replace(/[\\/:*?"<>|]+/g, '_'); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 180000);
+    } catch (e) { toast('Fichier indisponible : ' + e.message); }
+    S.dl = ''; drawDocs();
+  }
   function fiche() {
     const r = ro(), dis = r ? ' readonly' : '';
     sheet.innerHTML = '<div class="tt"><h3>' + IC.GRID + (F.neuf ? 'Nouveau GRID' : 'GRID ' + esc(F.numero)) + '</h3><button type="button" class="ico" data-t="x" aria-label="Fermer" title="Fermer">' + IC.close + '</button></div>' +
@@ -259,6 +298,8 @@
       (F.b.length > 1 ? '<button type="button" class="s grdadd" data-t="copy">' + IC.copy + 'Tout copier</button>' : '') +
       '<label>Photos <b id="grdNp">' + ((F.p.length + F.np.length) || '') + '</b></label><div class="grdprs" id="grdPhs">' + photos() + '</div>' +
       (r ? '' : '<div class="grdpb"><button type="button" class="s" data-t="cam">' + IC.camera + 'Prendre une photo</button><button type="button" class="s" data-t="gal">' + IC.plus + 'Ajouter des images</button><input type="file" id="grdFC" accept="image/*" capture="environment" hidden><input type="file" id="grdFG" accept="image/*" multiple hidden></div>') +
+      (r && !F.d.length ? '' : '<label>Fichiers <b id="grdNd">' + ((F.d.length + F.nd.length) || '') + '</b></label><div class="grdfls" id="grdDocs">' + docs() + '</div>') +
+      (r ? '' : '<div class="grdpb"><button type="button" class="s" data-t="doc">' + IC.plus + 'Ajouter des fichiers</button><input type="file" id="grdFD" multiple hidden></div>') +
       (F.neuf ? '' : '<p class="grdh">Créé par ' + esc(who(F.cree_par)) + (F.cree_le ? ' le ' + esc(fdate(F.cree_le)) : '') + (F.arch ? ' · archivé' : '') + '</p>') +
       '</div><div class="grdf">' +
       (!F.neuf && canW() && (String(F.cree_par).toLowerCase() === String(ME.email).toLowerCase() || ME.rights.PARAMETRES === 'admin') ? '<button type="button" class="s grdsup" data-t="del">' + IC.trash + 'Supprimer</button>' : '') +
@@ -336,27 +377,30 @@
       const leg = {}; Object.keys(etat.leg).forEach(i => { if (etat.leg[i] !== d.leg[i]) leg[i] = etat.leg[i]; });
       if (Object.keys(leg).length) p.legendes = leg;
       if (f.out.length) p.retirer = f.out.slice();
+      if (f.outd.length) p.retirer_doc = f.outd.slice();
     }
     copie(0); copie(1);
-    const g = find(id), avant = g ? Object.assign({}, g, {b: g.b.slice(), p: g.p.map(y => ({i: y.i, c: y.c}))}) : null;
+    const g = find(id), avant = g ? Object.assign({}, g, {b: g.b.slice(), p: g.p.map(y => ({i: y.i, c: y.c})), d: (g.d || []).slice()}) : null;
     // les nouvelles photos sont visibles tout de suite, avec un numéro provisoire
     const nv = f.np.map((y, i) => {
       const t = 'tmp_' + newId() + i;
       S.files[t] = {nom: y.name, mime: y.mime, thumb: y.thumb}; LOCAL[t] = {nom: y.name, mime: y.mime, b64: y.b64};
       return {i: t, c: y.c.trim()};
     });
-    const champs = {numero, demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b.slice(), p: f.p.map(y => ({i: y.i, c: y.c.trim()})).concat(nv)};
+    const nd = f.nd.map((y, i) => ({i: 'tmp_' + newId() + 'd' + i, n: y.name, s: y.size}));
+    const champs = {numero, demande: f.demande.trim(), etat: f.etat, debut: f.debut, fin: f.fin, b: f.b.slice(), p: f.p.map(y => ({i: y.i, c: y.c.trim()})).concat(nv), d: f.d.map(y => ({i: y.i, n: y.n, s: y.s})).concat(nd)};
     const base = g || {id, archive: false, cree_par: ME.email, cree_le: new Date().toISOString()};
-    const demandes = [['grid_save', p]].concat(f.np.map(y => ['grid_file_add', {gid: id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb, c: y.c.trim()}]));
-    if (nv.length) ENVOL[id] = 1;
+    const demandes = [['grid_save', p]].concat(f.np.map(y => ['grid_file_add', {gid: id, name: y.name, mime: y.mime, b64: y.b64, thumb: y.thumb, c: y.c.trim()}]), f.nd.map(y => ['grid_file_add', {gid: id, doc: true, name: y.name, mime: y.mime, b64: y.b64}]));
+    if (nv.length || nd.length) ENVOL[id] = 1;
     close();
     toast('GRID ' + numero + ' enregistré');
     envoyer(demandes,
       () => { const x = find(id) || base; Object.assign(x, champs); posee(x, x.archive); },
-      (e, n) => { delete ENVOL[id]; reprise(f, n, avant, nv); },
+      (e, n) => { delete ENVOL[id]; reprise(f, n, avant, nv, nd); },
       {
         bien: (r, n) => {
           if (!n || !r) return;
+          if (n > nv.length) { const z = nd[n - 1 - nv.length]; if (z) { z.i = r.id; z.n = r.nom; } garde(0); garde(1); draw(); return; }   // les fichiers partent après les photos
           const y = nv[n - 1], t = y.i;
           S.files[r.id] = {nom: r.nom, mime: r.mime, thumb: S.files[t] && S.files[t].thumb}; LOCAL[r.id] = LOCAL[t];
           delete S.files[t]; delete LOCAL[t]; y.i = r.id; garde(0); garde(1); draw();
@@ -365,18 +409,20 @@
       });
   }
   // refus du serveur : rien n'est perdu, la fiche revient avec la saisie (n = nombre de demandes passées avant le refus)
-  function reprise(f, n, avant, nv) {
+  function reprise(f, n, avant, nv, nd) {
     if (!n) { if (avant) posee(avant, avant.archive); else otee(f.id); }
     else {
-      const x = find(f.id); if (x) x.p = x.p.filter(y => !String(y.i).startsWith('tmp_'));
-      f.p = f.p.concat(nv.slice(0, n - 1).map(y => ({i: y.i, c: y.c}))); f.np = f.np.slice(n - 1); f.neuf = false; f.out = []; f.depart = etatDe(f);
+      const x = find(f.id); if (x) { x.p = x.p.filter(y => !String(y.i).startsWith('tmp_')); x.d = (x.d || []).filter(y => !String(y.i).startsWith('tmp_')); }
+      const sp = Math.min(n - 1, nv.length), sd = Math.max(0, n - 1 - nv.length);   // photos puis fichiers déjà passés
+      f.p = f.p.concat(nv.slice(0, sp).map(y => ({i: y.i, c: y.c}))); f.np = f.np.slice(sp);
+      f.d = f.d.concat(nd.slice(0, sd)); f.nd = f.nd.slice(sd); f.neuf = false; f.out = []; f.outd = []; f.depart = etatDe(f);
     }
     const rouvrir = () => { if (F) return toast('Ferme d’abord la fiche ouverte'); F = f; f.dirty = true; fiche(); modal.classList.add('on'); sheet.scrollTop = 0; };
     if (!F) rouvrir(); else toast('GRID ' + f.numero.trim() + ' non enregistré', {label: 'Rouvrir', fn: rouvrir});
   }
   async function supprimer() {
     const f = F;
-    if (!await ask('Supprimer le GRID ' + f.numero + ' ?', 'Ses bordereaux et ses photos seront supprimés. Pour le garder, utilise plutôt l’état Terminé puis Archiver.', 'Supprimer')) return;
+    if (!await ask('Supprimer le GRID ' + f.numero + ' ?', 'Ses bordereaux, photos et fichiers seront supprimés. Pour le garder, utilise plutôt l’état Terminé puis Archiver.', 'Supprimer')) return;
     close(); oter1(f.id); toast('GRID supprimé');
   }
   async function copier() {
@@ -401,6 +447,14 @@
     if (t === 'copy') return copier();
     if (t === 'cam') return document.getElementById('grdFC').click();
     if (t === 'gal') return document.getElementById('grdFG').click();
+    if (t === 'doc') return document.getElementById('grdFD').click();
+    if (t === 'docdl' || t === 'docdel') {
+      const l = b.closest('.grdfl'); if (!l) return;
+      const n = +l.dataset.i;
+      if (t === 'docdl') return dlDoc(F.d[n]);
+      read(); if (l.dataset.k === 'd') F.outd.push(F.d.splice(n, 1)[0].i); else F.nd.splice(n, 1);
+      F.dirty = true; return drawDocs();
+    }
     const row = b.closest('.grdpr'); if (!row) return;
     const k = row.dataset.k, i = +row.dataset.i;
     if (t === 'phdel') { read(); if (k === 'p') F.out.push(F.p.splice(i, 1)[0].i); else F.np.splice(i, 1); F.dirty = true; return drawPh(); }
@@ -409,7 +463,7 @@
   sheet.addEventListener('input', e => { if (!F) return; if (e.target.id !== 'grdB') F.dirty = true; if (e.target.id === 'grdF') { const a = document.getElementById('grdAl'); if (a) a.textContent = alertesTxt(e.target.value); } });
   sheet.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'grdB') { e.preventDefault(); fromInput(); } });
   sheet.addEventListener('paste', e => { if (e.target.id === 'grdB') setTimeout(fromInput, 0); });
-  sheet.addEventListener('change', e => { if (e.target.id === 'grdFC' || e.target.id === 'grdFG') { const l = [...e.target.files]; e.target.value = ''; addPhotos(l); } });
+  sheet.addEventListener('change', e => { if (e.target.id === 'grdFC' || e.target.id === 'grdFG') { const l = [...e.target.files]; e.target.value = ''; addPhotos(l); } else if (e.target.id === 'grdFD') { const l = [...e.target.files]; e.target.value = ''; addDocs(l); } });
   let downOut = false;
   modal.addEventListener('mousedown', e => { downOut = e.target === modal; });
   modal.addEventListener('click', e => { if (e.target === modal && downOut && F && !F.dirty) close(); });
@@ -472,8 +526,8 @@
     // le contenu d'une fiche, ligne par ligne : {h: hauteur, voir: dessin à la hauteur donnée}
     const lignes = g => {
       const r = [], x0 = M + 7, large = L - 12, vide = h => r.push({h, voir: () => {}});
-      const nb = (g.b || []).length, np = (g.p || []).length;
-      const meta = [nb ? nb + (nb > 1 ? ' bordereaux' : ' bordereau') : '', np ? np + (np > 1 ? ' photos' : ' photo') : ''].filter(Boolean).join('  ·  ');
+      const nb = (g.b || []).length, np = (g.p || []).length, nf = (g.d || []).length;
+      const meta = [nb ? nb + (nb > 1 ? ' bordereaux' : ' bordereau') : '', np ? np + (np > 1 ? ' photos' : ' photo') : '', nf ? nf + (nf > 1 ? ' fichiers' : ' fichier') : ''].filter(Boolean).join('  ·  ');
       police(12.5, true);
       doc.splitTextToSize('GRID ' + net(g.numero).replace(/^GRID\s*/i, ''), large - 48).forEach((t, i) => r.push({h: 6.5, voir: yy => {
         police(12.5, true); doc.text(t, x0, yy + 4.6);
@@ -493,6 +547,7 @@
         for (let i = 0; i < Math.min(np, PH_MAX); i += 4) { const rg = g.p.slice(i, Math.min(i + 4, PH_MAX)); r.push({h: h + 6, voir: yy => rg.forEach((p, j) => vignette(p, x0 + j * (w + 3), yy, w, h))}); }
         if (np > PH_MAX) r.push({h: 4, voir: yy => { police(8, false, GRIS); doc.text('+ ' + (np - PH_MAX) + ' autre(s) photo(s)', x0, yy + 3); }});
       }
+      if (nf) { vide(1.5); police(8.5); doc.splitTextToSize('Fichiers : ' + g.d.map(d => net(d.n)).join('  ·  '), large).forEach(t => r.push({h: 4.2, voir: yy => { police(8.5, false, GRIS); doc.text(t, x0, yy + 3.2); }})); }
       return r;
     };
     groupes.forEach(({code, label, l}) => {
@@ -579,7 +634,7 @@
   window.grdCompte = () => { if (!ok()) return 0; copie(0); const d = S.data[0]; return d ? d.items.filter(g => rang(g) < 2).length : 0; };
   // sélection de plusieurs GRID (appui long, voir multi.js)
   window.grdSel = {
-    nom: 'GRID', delPlus: ', avec leurs bordereaux et leurs photos',
+    nom: 'GRID', delPlus: ', avec leurs bordereaux, photos et fichiers',
     items: () => { const d = L(); return d ? d.items : []; },
     arch: () => !!S.arch,
     ecrit: canW,
@@ -617,11 +672,12 @@
     [0, 1].forEach(a => S.data[a] && S.data[a].items.forEach(g => {
       const ref = 'GRID ' + g.numero;
       let sn = null;
-      const b = wb.length >= 3 && g.b.find(n => n.includes(wb)), c = g.p.find(p => f(p.c).includes(m));
+      const b = wb.length >= 3 && g.b.find(n => n.includes(wb)), c = g.p.find(p => f(p.c).includes(m)), j = (g.d || []).find(d => f(d.n).includes(m));
       if (!f(ref + ' ' + g.numero).includes(m)) {
         if (b) sn = {l: 'Bordereau', t: b};
         else if (f(g.demande).includes(m)) sn = {l: 'Demande', t: g.demande};
         else if (c) sn = {l: 'Photo', t: c.c};
+        else if (j) sn = {l: 'Fichier', t: j.n};
         else return;
       }
       if (!out.some(x => x.id === g.id)) out.push({kind: 'grid', module: PAGE, id: g.id, title: ref, sub: String(g.demande || '').split('\n')[0].slice(0, 90), archive: !!g.archive, snip: sn});
@@ -718,6 +774,13 @@
     '.grdprs{display:flex;flex-direction:column;gap:8px}.grdpr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}',
     R + '.grdth.big{margin:0}.grdth.big img,.grdth.big>svg{width:56px;height:56px}',
     '.grdpb{display:flex;flex-wrap:wrap;gap:6px}',
+    '.grdfls{display:flex;flex-direction:column;gap:8px}.grdfls:empty{display:none}',
+    '.grdfl{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;min-width:0}',
+    '.grdext{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:9px;background:rgba(20,170,160,.16);color:var(--ink);font:700 11px var(--disp)}',
+    '.grdfn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35;overflow-wrap:anywhere}.grdfn small{color:var(--mut)}',
+    '.grdfl .ico{flex:none}html[data-mob="1"] .grdfl .ico{width:44px;height:44px}',
+    '.grdsp{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--orange);animation:grdrot .8s linear infinite}@keyframes grdrot{to{rotate:360deg}}@media (prefers-reduced-motion:reduce){.grdsp{animation:none}}',
+    '.grdpj{display:inline-flex;align-items:center;gap:3px;color:var(--mut);font-size:12.5px;white-space:nowrap}.grdpj svg{width:14px;height:14px}',
     '.grdf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px}.grdf>span{flex:1}',
     R + '.grdf .grdsup{color:#E5484D!important}',
     '.grdmob .grdc{margin:0 0 10px;padding:12px;gap:10px 12px}.grdmob .grdc:hover{transform:none}.grdmob .grdcd{width:78px;min-height:64px}.grdmob .grdcm{flex-basis:160px}',

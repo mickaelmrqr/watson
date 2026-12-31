@@ -4274,7 +4274,7 @@ small:has(>.tdlav){opacity:1!important;color:color-mix(in srgb,currentColor 62%,
   <button id="bSet" class="ico hide" title="Paramètres" aria-label="Paramètres"></button>
   <button id="bOut" class="ico warn hide" title="Quitter" aria-label="Quitter"></button></div>
 </header>
-<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.452</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
+<footer id="foot" class="hide"><div class="fl"><span class="wlg" style="--lw:18px" role="img" aria-label="Watson"></span><button id="bUpd" class="hide" type="button" aria-label="Mettre à jour Watson"></button><span class="ver" id="verBtn" role="button" tabindex="0" title="À propos de Watson">v4.453</span><span class="updm hide" id="updMsg">Nouvelle version disponible</span></div>
   <div class="fm"><span id="sync" class="hide"><span class="d3"><i></i><i></i><i></i></span><span id="syncT">Synchronisé</span></span>
   </div><div class="fr"><button id="bRm" class="ico hide" title="RoadMap" aria-label="RoadMap"></button><button id="bAdm" class="ico hide" title="Administration" aria-label="Administration"></button></div></footer>
 <div id="login"><div class="logo" style="justify-content:center;flex:none;font-size:36px"><span class="lgw" style="--lw:65px"><span class="wlg" style="--lw:65px" role="img" aria-label="Watson"></span><span class="lgb"></span></span>Watson</div>
@@ -4847,6 +4847,7 @@ const APP_DATE = (() => {   // v4.364 : date de la dernière mise en ligne, lue 
 // v4.433 : « Dernières mises à jour » de la fenêtre À propos.
 // À CHAQUE MISE EN LIGNE : ajouter une ligne EN HAUT (version, date, motif court en mots simples). La fenêtre montre les 10 premières.
 const MAJ = [
+  ['4.453','31/12/2026','GRID : fichiers joints. Veille après 10 min sans toucher Watson'],
   ['4.452','31/12/2026','FSC : bouton « Inventaire », la liste des références à copier'],
   ['4.451','31/12/2026','Alerte administrateur plus claire quand le serveur met plus de 6 minutes'],
   ['4.450','29/12/2026','Outils : Cloud Watson, pour déposer un fichier et le reprendre sur un autre appareil ou compte'],
@@ -5591,7 +5592,7 @@ function navBadges(){
  async function reload(){try{await load();draw()}catch(x){toast(x.message)}}
  window.svVu=()=>!!(S.host&&S.host.isConnected);
  window.svLive=async()=>{if(S.arch||S.F||!ME||!ME.rights||!ME.rights.SUIVI||(S.host&&S.host.querySelector('.drg')))return;const same=await load();if(!same&&window.svVu())draw()};
- setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;if((on&&Date.now()-Math.max(S.at||0,S.tent||0)<(sgNo?(window.pollDelai?window.pollDelai():20000):60000)-500)||(S.vol&&Date.now()-S.vol<30000))return;S.tent=S.vol=Date.now();load().then(same=>{if(!same)draw()}).catch(()=>{}).finally(()=>{S.vol=0})},2000);
+ setInterval(()=>{const h=S.host,on=!!(h&&h.isConnected);if(S.arch||S.F||document.hidden||!ME||!ME.rights||!ME.rights.SUIVI||(h&&h.querySelector('.drg')))return;if(window.dortEncore&&window.dortEncore(Math.max(S.at||0,S.tent||0)))return;if(!on&&Date.now()-(S.at||0)<300000)return;if(on&&window.liveBusy&&window.liveBusy())return;if((on&&Date.now()-Math.max(S.at||0,S.tent||0)<(sgNo?(window.pollDelai?window.pollDelai():20000):60000)-500)||(S.vol&&Date.now()-S.vol<30000))return;S.tent=S.vol=Date.now();load().then(same=>{if(!same)draw()}).catch(()=>{}).finally(()=>{S.vol=0})},2000);
  window.svRefresh=()=>{S.loaded=false;if(S.host&&S.host.isConnected)reload()};
  // v4.434 : liste du Suivi Spark pour le bouton Télécharger
  window.svListe=()=>{const C=(k,n,w,r)=>({k,n,w,r:r||'texte'});return {titre:'Suivi Spark'+(S.arch?' (archives)':''),
@@ -8089,16 +8090,24 @@ const saveDis = () => sessionStorage.setItem('wdis', JSON.stringify([...dismisse
 const ftime = v => new Date(v).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', ...((ME.prefs && ME.prefs.tz) ? {timeZone: ME.prefs.tz} : {})});
 const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 var pollLast = 0, pollVu = 0, pollFly = 0, actLast = Date.now(), lentVu = 0;
-['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { actLast = Date.now(); }, {passive: true, capture: true}));
-// v4.438 (n 28) : toutes les 10 s ; 30 s quand l'onglet est caché ou laissé 10 min sans y toucher ; les notifications toutes les 20 s
-function pollDelai(){ return document.hidden || Date.now() - actLast > 600000 ? 30000 : 10000; }
+// v4.453 : mise en veille. Après 10 min sans toucher Watson, il ne vérifie plus que toutes les 5 min ; au premier geste, tout repart
+const VEILLE_MS = 600000, VEILLE_PAS = 300000;
+function enVeille(){ return Date.now() - actLast > VEILLE_MS; }
+function dortEncore(t){ return enVeille() && Date.now() - (t || 0) < VEILLE_PAS; }   // en veille, et la lecture faite à l'heure t suffit encore
+window.enVeille = enVeille; window.dortEncore = dortEncore;
+function reveil(){ const dormait = enVeille(); actLast = Date.now(); if (dormait) { sgAt = 0; pollVu = 0; pollLast = 0; } }
+['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, reveil, {passive: true, capture: true}));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) reveil(); });
+window.addEventListener('focus', reveil);
+// v4.438 (n 28) : toutes les 10 s ; 30 s quand l'onglet est caché ; 5 min en veille (v4.453) ; les notifications toutes les 20 s
+function pollDelai(){ return enVeille() ? VEILLE_PAS : document.hidden ? 30000 : 10000; }
 window.pollDelai = pollDelai;
 function startPoll(){ pollNotifs(); pollVu = Date.now(); clearInterval(pollT); pollT = setInterval(() => {
-  const now = Date.now();
-  if (now - pollLast >= (document.hidden ? 60000 : 20000) - 500) pollNotifs();
+  const now = Date.now(), dort = enVeille();
+  if (now - pollLast >= (dort ? VEILLE_PAS : document.hidden ? 60000 : 20000) - 500) pollNotifs();
   if (!sgNo) {
     sgTick(now);
-    if (now - pollVu < 60000) return;   // v4.420 : relecture complète de sécurité (modification faite à la main dans la feuille…)
+    if (dort || now - pollVu < 60000) return;   // v4.453 : pas de relecture complète en veille ; v4.420 : relecture complète de sécurité (modification faite à la main dans la feuille…)
   }
   if (now - pollVu < pollDelai() - 500 || (pollFly && now - pollFly < 30000)) return;   // pas deux relectures en même temps
   pollVu = now; const p = liveRefresh(); if (p && p.finally) { pollFly = now; p.catch(() => {}).finally(() => { pollFly = 0; }); }
@@ -8403,7 +8412,7 @@ function openMsg(o){
   MSG.view = o && o.ref ? 'new' : 'list'; MSG.ref = o && o.ref || null; MSG.w = null; MSG.conv = ''; MSG.titre = ''; MSG.subj = ''; MSG.to = ''; MSG.drafts = {}; MSG.dk = null;
   closeDrawer(); $('#msgp').innerHTML = ''; $('#mMsg').classList.add('on'); drawMsg(true);
   mmPreload(); clearInterval(MSG.timer);
-  MSG.timer = setInterval(() => { if (!document.hidden && mmOn()) mmPreload(); }, 12000);
+  MSG.timer = setInterval(() => { if (!document.hidden && mmOn() && !dortEncore(MSG.vu)) { MSG.vu = Date.now(); mmPreload(); } }, 12000);
 }
 function closeMsg(){ $('#mMsg').classList.remove('on'); clearInterval(MSG.timer); MSG.view = 'list'; MSG.w = null; MSG.conv = ''; mmBadge(); }
 function openThread(w, c){
@@ -10926,7 +10935,7 @@ async function itpPhoneTick(){
   const h = ITP.host;
   if (!h || !h.isConnected || (typeof MOB !== 'undefined' && MOB.on)) { clearInterval(ITPM.t); ITPM.t = null; return; }
   itpPhoneSt();
-  if (document.hidden || ITPM.busy) return; ITPM.busy = true;
+  if (document.hidden || ITPM.busy || enVeille()) return; ITPM.busy = true;
   try {
     const r = (await apiRaw('cvt_poll')) || {}, l = r.l || []; ITPM.ok = true; ITPM.lot = r.lot || null;
     const nw = l.filter(x => x && x.id && !ITPM.seen.has(x.id));
@@ -12697,12 +12706,12 @@ addEventListener('beforeunload', e => { if (typeof pending === 'number' && pendi
 })();
 </script>
 <script src="todolist.js?v=20"></script>
-<script src="grid.js?v=19"></script>
+<script src="grid.js?v=20"></script>
 <script src="decoupe.js?v=1"></script>
-<script src="cloud.js?v=1"></script>
-<script src="galerie.js?v=3"></script>
+<script src="cloud.js?v=2"></script>
+<script src="galerie.js?v=4"></script>
 <script src="multi.js?v=6"></script>
-<script src="export.js?v=5"></script>
+<script src="export.js?v=6"></script>
 <script src="confort.js?v=5"></script>
 </body>
 </html>

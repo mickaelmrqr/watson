@@ -168,11 +168,11 @@
 
   function srcGrid() {
     return {titre: 'GRID', pdf: () => { const b = document.querySelector('#main [data-gr="pdf"]'); if (b) b.click(); }, cols: [
-      COL('nom', 'GRID', 26, 'titre'), COL('etape', 'Étape', 14), COL('fin', 'Échéance', 14), COL('demande', 'Demande', 60), COL('wb', 'Bordereaux', 60), COL('photos', 'Photos', 8)
+      COL('nom', 'GRID', 26, 'titre'), COL('etape', 'Étape', 14), COL('fin', 'Échéance', 14), COL('demande', 'Demande', 60), COL('wb', 'Bordereaux', 60), COL('photos', 'Photos', 8), COL('fichiers', 'Fichiers', 8)
     ], lignes: () => {
       const d = window.grdListe ? window.grdListe() : [];
       const E = {afaire: 'À faire', encours: 'En cours', termine: 'Terminé'};
-      return d.map(g => ({_id: String(g.id), _g: E[g.etat] || 'À faire', _c: ORANGE, nom: txt(g.numero), etape: E[g.etat] || 'À faire', fin: jour(g.fin), demande: txt(g.demande), wb: (g.b || []).join(' '), photos: String((g.p || []).length)}));
+      return d.map(g => ({_id: String(g.id), _g: E[g.etat] || 'À faire', _c: ORANGE, nom: txt(g.numero), etape: E[g.etat] || 'À faire', fin: jour(g.fin), demande: txt(g.demande), wb: (g.b || []).join(' '), photos: String((g.p || []).length), fichiers: String((g.d || []).length)}));
     }};
   }
 

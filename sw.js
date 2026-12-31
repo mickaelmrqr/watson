@@ -1,6 +1,6 @@
 // Service worker minimal : rend l'appli installable et met en cache l'interface (pas les données)
-const C = 'watson-v280';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'charte.css?v=16', 'nacre.css?v=2', 'config.js', 'todolist.js?v=20', 'grid.js?v=19', 'decoupe.js?v=1', 'cloud.js?v=1', 'export.js?v=5', 'confort.js?v=5', 'skeleton.js?v=2', 'galerie.js?v=3', 'multi.js?v=6', 'icon-192.png']))); self.skipWaiting(); });
+const C = 'watson-v281';
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'charte.css?v=16', 'nacre.css?v=2', 'config.js', 'todolist.js?v=20', 'grid.js?v=20', 'decoupe.js?v=1', 'cloud.js?v=2', 'export.js?v=6', 'confort.js?v=5', 'skeleton.js?v=2', 'galerie.js?v=4', 'multi.js?v=6', 'icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== 'watson-push').map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
